@@ -33,7 +33,7 @@ def reg(s):
 FP = dict(
     R0402="Resistor_SMD:R_0402_1005Metric", R0603="Resistor_SMD:R_0603_1608Metric", R1206="Resistor_SMD:R_1206_3216Metric",
     C0402="Capacitor_SMD:C_0402_1005Metric", C0603="Capacitor_SMD:C_0603_1608Metric", C0805="Capacitor_SMD:C_0805_2012Metric",
-    L4040="Inductor_SMD:L_Bourns_SRN4018", FB0603="Inductor_SMD:L_0603_1608Metric", F1206="Fuse:Fuse_1206_3216Metric",
+    L4040="Inductor_SMD:L_Bourns-SRN4018", FB0603="Inductor_SMD:L_0603_1608Metric", F1206="Fuse:Fuse_1206_3216Metric",
     SMA="Diode_SMD:D_SMA", SMB="Diode_SMD:D_SMB", SOD123="Diode_SMD:D_SOD-123", LED0603="LED_SMD:LED_0603_1608Metric", LED0805="LED_SMD:LED_0805_2012Metric",
     SOT23="Package_TO_SOT_SMD:SOT-23", SOT236="Package_TO_SOT_SMD:SOT-23-6", TP="TestPoint:TestPoint_Pad_D1.0mm",
 )
@@ -177,7 +177,7 @@ def J(n, nets, fp, mpn="", note=""): return add(f"Conn_01x{n:02d}", mpn or f"Con
 def jst_sh(n): return f"Connector_JST:JST_SH_SM{n:02d}B-SRSS-TB_1x{n:02d}-1MP_P1.00mm_Horizontal"
 def jst_ph(n): return f"Connector_JST:JST_PH_S{n}B-PH-SM4-TB_1x{n:02d}-1MP_P2.00mm_Horizontal"
 def jst_xh(n): return f"Connector_JST:JST_XH_B{n}B-XH-A_1x{n:02d}_P2.50mm_Vertical"
-def tact(net, val, fp="Button_Switch_SMD:SW_SPST_PTS645", note=""):
+def tact(net, val, fp="Button_Switch_SMD:SW_SPST_PTS645Sx43SMTR92", note=""):
     return add("SW", val, {1: net, 2: "GND"}, prefix="SW", fp=fp, mpn="6x6x5 mm SMD tact" if "PTS645" in fp else "4x4x1.5 mm SMD tact", note=note)
 
 
@@ -235,7 +235,7 @@ PMOS("AO3407A", "PWR_GATE", "VSYS_SW", "VSYS", mpn="AO3407A", note="Vgs +-20 V (
 R("100k", "VSYS", "PWR_GATE"); C("47n", "VSYS", "PWR_GATE", note="soft start")
 NMOS("AO3400A", "PWR_HOLD", "PWR_GATE", "GND", mpn="AO3400A"); R("100k", "PWR_HOLD", "GND")
 add("BAT54C", "BAT54C", {1: "PWR_GATE", 2: "PWR_SW_N", 3: "PWR_BTN"}, mpn="BAT54C")
-add("SW", "PWR 6x6x5", {1: "PWR_BTN", 2: "GND"}, prefix="SW", fp="Button_Switch_SMD:SW_SPST_PTS645", mpn="6x6x5 mm SMD tact (any stock part)",
+add("SW", "PWR 6x6x5", {1: "PWR_BTN", 2: "GND"}, prefix="SW", fp="Button_Switch_SMD:SW_SPST_PTS645Sx43SMTR92", mpn="6x6x5 mm SMD tact (any stock part)",
     note="centre of the lit power button; red + green 0805 LEDs sit 5 mm either side on the leg-free sides, under the light-pipe cap")
 R("1k", "VBUS_C", "CHG_LED_A", note="red ~3 mA from USB 5 V")
 Dx("LED", "red", "CHG_LED_A", "CHG_LED_K", "LED0805", note="power-button red = charging: IP2326 LED pin sinks while charging, off when full, flashes on fault (sink drive ASSUMED, confirm on bench)")

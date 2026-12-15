@@ -2,6 +2,8 @@
 import json, re, sys, collections, os
 os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "kicad"))
 txt = open("net.net").read()
+# KiCad 10 writes one token per line; normalise to the KiCad 7 single-line layout the regex expects.
+txt = re.sub(r'\s+\)', ')', re.sub(r'\(\s+', '(', re.sub(r'\s+', ' ', txt)))
 nets = {}
 for m in re.finditer(r'\(net \(code "?\d+"?\) \(name "([^"]*)"\)(.*?)\)\s*(?=\(net \(code|\)\s*\)\s*$)', txt, re.S):
     name, body = m.group(1), m.group(2)
