@@ -1,0 +1,32 @@
+{
+  "meta": {
+    "filename": "baton_main.kicad_pro",
+    "version": 1
+  },
+  "sheets": [
+    [
+      "39692dcd-1984-5c4c-b16f-97eb2676a742",
+      "Root"
+    ],
+    [
+      "d30dacf5-a973-53ba-ba9d-5336a6c7dcce",
+      "Power"
+    ],
+    [
+      "0486e58f-273a-56a3-9135-c20d9aacb9c5",
+      "MCU"
+    ],
+    [
+      "dabe32b0-ac65-5681-8a4b-30f6328d319f",
+      "RF"
+    ],
+    [
+      "c19c3275-f45e-547b-9922-773e05024cff",
+      "IO"
+    ],
+    [
+      "f564f841-04af-5624-bed2-342cb6cfab43",
+      "Audio"
+    ]
+  ]
+}

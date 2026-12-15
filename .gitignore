@@ -1,0 +1,14 @@
+# generated CAD output (STEP/STL, fit reports, render meshes and images)
+cad/out/
+# KiCad netlist export used only by schematic/verify.py
+kicad/net.net
+# KiCad local files
+kicad/*-backups/
+kicad/fp-info-cache
+kicad/*.kicad_prl
+kicad/~*.lck
+kicad/_autosave-*
+# Python and logs
+__pycache__/
+*.pyc
+*.log

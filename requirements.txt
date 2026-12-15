@@ -1,0 +1,12 @@
+# enclosure CAD and fit checks (cad/)
+cadquery
+trimesh
+manifold3d
+shapely
+numpy
+# board drawings and PCB mechanical export (cad/render/board_plan.py, pcb/export_mech.py)
+matplotlib
+ezdxf
+# renders (cad/render/): Blender as a Python module, plus Pillow
+# bpy
+Pillow
