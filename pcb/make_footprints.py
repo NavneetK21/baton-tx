@@ -55,11 +55,12 @@ class FP:
     def tht(self, num, x, y, d, drill, shape="circle"):
         self.items.append(f'\t(pad "{num}" thru_hole {shape} (at {f(x)} {f(y)}) (size {f(d)} {f(d)}) (drill {f(drill)}) (layers "*.Cu" "*.Mask") (uuid "{u(self.name, "p", num, x, y)}"))')
 
-    def body(self, w, h, court=0.25, silk=True, pin1=None):
+    def body(self, w, h, court=0.25, silk=True, pin1=None, crtyd=True):
         """fab + courtyard (+ silk) for a body w x h centred on the origin."""
         self.rect("F.Fab", -w / 2, -h / 2, w / 2, h / 2)
         c = court
-        self.rect("F.CrtYd", -w / 2 - c, -h / 2 - c, w / 2 + c, h / 2 + c, 0.05)
+        if crtyd:
+            self.rect("F.CrtYd", -w / 2 - c, -h / 2 - c, w / 2 + c, h / 2 + c, 0.05)
         if silk:
             s = 0.11
             self.rect("F.SilkS", -w / 2 - s, -h / 2 - s, w / 2 + s, h / 2 + s, 0.12)
@@ -67,7 +68,9 @@ class FP:
             self.circle("F.SilkS", pin1[0], pin1[1], 0.25)
 
     def write(self, ref_y=-3.0, val_y=3.0):
-        attr = "(attr smd)" if self.attr == "smd" else "(attr through_hole)"
+        attr = {"smd": "(attr smd)", "tht": "(attr through_hole)"}[self.attr]
+        if self.name.startswith("NPTH_"):
+            attr = "(attr board_only exclude_from_pos_files exclude_from_bom)"
         s = [f'(footprint "{self.name}"', '\t(version 20240108)', '\t(generator "baton_make_footprints")', '\t(layer "F.Cu")',
              f'\t(descr "{self.descr}")', f'\t(tags "{self.tags}")',
              f'\t(property "Reference" "REF**" (at 0 {f(ref_y)} 0) (layer "F.SilkS") (uuid "{u(self.name, "ref")}")\n\t\t(effects (font (size 1 1) (thickness 0.15))))',
@@ -148,7 +151,7 @@ n.write(ref_y=-7.8, val_y=7.8)
 # ---------------------------------------------------------------- SW6 4x4x1.5 tact (PLACEHOLDER pads)
 s = FP("SW_Tact_4x4x1.5_SMD", f"4x4x1.5 mm SMD tact switch (wheel click). {PH}: need the chosen part's datasheet.",
        "tact switch 4x4 SMD PLACEHOLDER")
-s.body(4.0, 4.0, silk=False)
+s.body(4.0, 4.0, silk=False, crtyd=False)
 for num, (px, py) in (("1", (-2.6, -1.5)), ("1", (2.6, -1.5)), ("2", (-2.6, 1.5)), ("2", (2.6, 1.5))):
     s.smd(num, px, py, 1.0, 0.8)
 s.rect("F.CrtYd", -3.35, -2.25, 3.35, 2.25, 0.05)
@@ -166,3 +169,10 @@ j.smd("3", 3.6, -3.5, 1.6, 1.2)
 j.text("F.Fab", 0, 0, "PLACEHOLDER", 0.5)
 j.text("F.Fab", 0, -5.2, "barrel", 0.5)
 j.write(ref_y=-7.0, val_y=7.0)
+
+# ---------------------------------------------------------------- NPTH holes for the case (board-only, no BOM / CPL)
+for d, what in ((2.4, "M2 case screw clearance"), (2.0, "locating pin")):
+    h = FP(f"NPTH_{d:.1f}mm", f"{what}: NPTH drill {d} mm, keep-outs are rule areas on the board", "NPTH hole case", attr="tht")
+    h.items.append(f'\t(pad "" np_thru_hole circle (at 0 0) (size {f(d)} {f(d)}) (drill {f(d)}) (layers "*.Cu" "*.Mask") (uuid "{u(h.name, "p")}"))')
+    h.circle("F.Fab", 0, 0, d / 2, 0.1)
+    h.write(ref_y=-2.5, val_y=2.5)

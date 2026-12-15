@@ -104,13 +104,13 @@ reg(SL.ic("PAM8302A", "U", [(6, "VDD", "power_in"), (1, "SD"), (3, "IN+"), (4, "
           footprint="Package_SO:MSOP-8_3x3mm_P0.65mm"))
 reg(SL.ic("USBLC6-2SC6", "U", [(1, "IO1"), (6, "IO1"), (5, "VBUS", "power_in")], [(3, "IO2"), (4, "IO2"), (2, "GND", "power_in")], footprint=FP["SOT236"]))
 reg(SL.ic("MicroSD_Socket", "J", [(4, "VDD", "power_in"), (5, "CLK"), (3, "CMD"), (7, "DAT0"), (8, "DAT1"), (1, "DAT2"), (2, "DAT3")],
-          [(9, "CD_SW"), (10, "CD_COM"), None, (6, "VSS", "power_in"), (11, "SHIELD")], footprint="Connector_Card:microSD_HC_Hirose_DM3AT-SF-PEJM5"))
+          [(9, "CD_SW"), (10, "CD_COM"), None, (6, "VSS", "power_in"), ("SH", "SHIELD")], footprint="Connector_Card:microSD_HC_Hirose_DM3AT-SF-PEJM5"))
 reg(SL.ic("TC2030_SWD", "J", [(1, "VCC"), (2, "SWDIO"), (3, "NRST")], [(4, "SWCLK"), (5, "GND"), (6, "SWO")],
           footprint="Connector:Tag-Connect_TC2030-IDC-NL_2x03_P1.27mm_Vertical"))
 
 reg(SL.ic("USB_C_16P", "J", [("A4", "VBUS", "power_in"), ("A9", "VBUS", "power_in"), ("B4", "VBUS", "power_in"), ("B9", "VBUS", "power_in"), None,
                              ("A5", "CC1"), ("B5", "CC2"), ("A6", "D+"), ("B6", "D+"), ("A7", "D-"), ("B7", "D-"), ("A8", "SBU1"), ("B8", "SBU2")],
-          [("A1", "GND", "power_in"), ("A12", "GND", "power_in"), ("B1", "GND", "power_in"), ("B12", "GND", "power_in"), None, ("S1", "SHIELD")],
+          [("A1", "GND", "power_in"), ("A12", "GND", "power_in"), ("B1", "GND", "power_in"), ("B12", "GND", "power_in"), None, ("SH", "SHIELD")],
           footprint="Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12", min_w=15.24))
 reg(SL.ic("Mouse_Encoder", "EN", [("1", "A"), ("2", "C"), ("3", "B")], [], footprint="baton:MouseEncoder_5mm_TTC"))
 
@@ -153,6 +153,9 @@ def nref(prefix):
 
 
 cur = None
+
+
+NOBOM_FP = ("TestPoint:", "Connector:Tag-Connect", "Connector_Wire:")   # pads only: nothing to buy or place
 
 
 def add(sym, value, nets, prefix=None, fp="", mpn="", note="", dnp=False):
@@ -201,7 +204,7 @@ add("PWR_FLAG", "PWR_FLAG", {1: "GND"}, prefix="#FLG")
 cur = S.block("USB-C charge port -> IP2326 2S boost charger (1.0 A, 8.4 V, cell balancing)",
               "ICHG = 90000 / RISET = 0.99 A. CON_SEL, VSET, TIME_SET, UV/OV set left open: 2S, 8.4 V, 24 h, 4.65 V / 8.75 V defaults.")
 add("USB_C_16P", "USB-C charge", {"A4": "VBUS_C", "A9": "VBUS_C", "B4": "VBUS_C", "B9": "VBUS_C", "A5": "CHG_CC1", "B5": "CHG_CC2", "A6": NC, "B6": NC,
-                                   "A7": NC, "B7": NC, "A8": NC, "B8": NC, "A1": "GND", "A12": "GND", "B1": "GND", "B12": "GND", "S1": "GND"},
+                                   "A7": NC, "B7": NC, "A8": NC, "B8": NC, "A1": "GND", "A12": "GND", "B1": "GND", "B12": "GND", "SH": "GND"},
     mpn="HRO TYPE-C-31-M-12 16P top-mount", note="board bottom edge, faces down; 5.1k CC pull-downs = 5 V sink")
 R("5k1", "CHG_CC1", "GND"); R("5k1", "CHG_CC2", "GND")
 add("IP2326", "IP2326", {13: "VBUS_C", 12: "CHG_EN", 15: "CHG_LX", 16: "CHG_LX", 17: "CHG_LX", 14: "CHG_BST", 1: NC, 2: NC, 11: "CHG_ISET",
@@ -318,7 +321,7 @@ add("TC2030_SWD", "TC2030", {1: "+3V3", 2: "SWDIO", 3: "NRST", 4: "SWCLK", 5: "G
 R("680", "LED_STATUS", "LED_STATUS_A"); Dx("LED", "green", "LED_STATUS_A", "GND", "LED0805", note="power-button green = radio on; blink patterns for low battery / alarms (PC13)")
 cur = S.block("USB-C data on the board's top edge - USB FS device (EdgeTX: joystick, mass storage, serial)")
 add("USB_C_16P", "USB-C data", {"A4": "VBUS_D", "A9": "VBUS_D", "B4": "VBUS_D", "B9": "VBUS_D", "A5": "USB_CC1", "B5": "USB_CC2", "A6": "USB_DP", "B6": "USB_DP",
-                               "A7": "USB_DM", "B7": "USB_DM", "A8": NC, "B8": NC, "A1": "GND", "A12": "GND", "B1": "GND", "B12": "GND", "S1": "GND"},
+                               "A7": "USB_DM", "B7": "USB_DM", "A8": NC, "B8": NC, "A1": "GND", "A12": "GND", "B1": "GND", "B12": "GND", "SH": "GND"},
     mpn="HRO TYPE-C-31-M-12 16P top-mount", note="board top edge")
 add("USBLC6-2SC6", "USBLC6-2SC6", {1: "USB_DM", 6: "USB_DM", 3: "USB_DP", 4: "USB_DP", 5: "VBUS_D", 2: "GND"}, mpn="USBLC6-2SC6")
 R("5k1", "USB_CC1", "GND"); R("5k1", "USB_CC2", "GND")
@@ -379,7 +382,7 @@ J(7, ["+3V3", "GND", "OLED_MOSI", "OLED_SCK", "OLED_CS", "OLED_DC", "OLED_RST"],
 C("10u", "+3V3", "GND", "C0805")
 cur = S.block("microSD (SDMMC1, 4-bit)", "47k pull-ups on CMD/DAT, 22R on CLK at the MCU side.")
 add("MicroSD_Socket", "microSD push-push", {4: "+3V3", 5: "SD_CLK", 3: "SD_CMD", 7: "SD_D0", 8: "SD_D1", 1: "SD_D2", 2: "SD_D3", 9: "SD_DET",
-                                           10: "GND", 6: "GND", 11: "GND"}, mpn="Hirose DM3AT-SF-PEJM5 or equivalent TF push-push")
+                                           10: "GND", 6: "GND", "SH": "GND"}, mpn="Hirose DM3AT-SF-PEJM5 or equivalent TF push-push")
 R("22", "SD_CK", "SD_CLK")
 for n in ("SD_CMD", "SD_D0", "SD_D1", "SD_D2", "SD_D3"):
     R("47k", "+3V3", n)
@@ -467,7 +470,7 @@ def build_sheet(sh, page, global_nets):
             props.append(("MPN", c.mpn, 0, 0, True))
         if c.note:
             props.append(("Note", c.note, 0, 0, True))
-        o = [f'(symbol (lib_id "baton:{s.name}") (at {ser(ox)} {ser(oy)} 0) (unit 1) (in_bom {"no" if s.power else "yes"}) (on_board {"no" if s.power else "yes"}) (dnp {"yes" if c.dnp else "no"})',
+        o = [f'(symbol (lib_id "baton:{s.name}") (at {ser(ox)} {ser(oy)} 0) (unit 1) (in_bom {"no" if s.power or c.fp.startswith(NOBOM_FP) else "yes"}) (on_board {"no" if s.power else "yes"}) (dnp {"yes" if c.dnp else "no"})',
              f'  (uuid "{su}")']
         for k, v, px, py, hide in props:
             if k == "Value" and s.power:
