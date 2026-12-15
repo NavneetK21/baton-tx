@@ -84,7 +84,7 @@ reg(SL.ic("ESP32-WROOM-32E", "U",
            (1, "GND", "power_in"), (15, "GND", "power_in"), (38, "GND", "power_in"), (39, "EPAD", "power_in")],
           [(30, "IO18"), (31, "IO19"), (33, "IO21"), (36, "IO22"), (37, "IO23"), (10, "IO25"), (11, "IO26"), (12, "IO27"), (8, "IO32"), (9, "IO33"),
            None, (4, "SENSOR_VP"), (5, "SENSOR_VN"), (6, "IO34"), (7, "IO35"), None, (21, "SD0"), (22, "SD1"), (17, "SD2"), (18, "SD3"),
-           (19, "CMD"), (20, "CLK"), (32, "NC")], footprint="RF_Module:ESP32-WROOM-32", min_w=17.78))
+           (19, "CMD"), (20, "CLK"), (32, "NC")], footprint="baton:ESP32-WROOM-32E", min_w=17.78))
 reg(SL.ic("E28-2G4M27SX", "U",
           [(1, "VCC", "power_in"), None, (6, "NSS_CTS"), (5, "SCK_RTSN"), (4, "MOSI_RX"), (3, "MISO_TX"), None, (11, "NRESET"), (12, "BUSY"),
            (13, "DIO1"), (14, "DIO2"), (15, "DIO3")],

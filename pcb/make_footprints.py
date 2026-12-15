@@ -5,7 +5,7 @@ Origin of every footprint = body centre (placement.csv gives body centres for th
 U9  E28-2G4M27SX   from the EBYTE E28-2G4M27SX user manual (docs/datasheet/, chapter 3 drawing):
                    body 16.0 x 20.0 x 2.9; 16 castellated pads, 1.27 pitch; pad 1 centre 2.69 from the top edge;
                    1-8 down the left side, 16-9 down the right side (top view); castellation 0.80 wide, 1.00 deep.
-                   Land: 0.80 x 1.60, from 1.00 inside the body edge to 0.60 outside it (hand-solderable).
+                   Land: 0.80 x 1.40, from 1.00 inside the body edge to 0.40 outside it (hand-solderable; 0.4 keeps D6 clear).
 
 PLACEHOLDERS (no datasheet / measurement yet): body size from cad/layout.py; PAD GEOMETRY IS NOT FROM A DATASHEET.
 Each one carries a "PLACEHOLDER" note on F.Fab and in its description. Replace before routing:
@@ -60,7 +60,7 @@ class FP:
         self.rect("F.Fab", -w / 2, -h / 2, w / 2, h / 2)
         c = court
         if crtyd:
-            self.rect("F.CrtYd", -w / 2 - c, -h / 2 - c, w / 2 + c, h / 2 + c, 0.05)
+            self.crt = [-w / 2 - c, -h / 2 - c, w / 2 + c, h / 2 + c]       # grown to cover the pads in write()
         if silk:
             s = 0.11
             self.rect("F.SilkS", -w / 2 - s, -h / 2 - s, w / 2 + s, h / 2 + s, 0.12)
@@ -68,6 +68,13 @@ class FP:
             self.circle("F.SilkS", pin1[0], pin1[1], 0.25)
 
     def write(self, ref_y=-3.0, val_y=3.0):
+        crt = getattr(self, "crt", None)
+        if crt:
+            import re as _r
+            for m in _r.finditer(r'\(pad "[^"]*" \w+ \w+ \(at ([-\d.]+) ([-\d.]+)\) \(size ([-\d.]+) ([-\d.]+)\)', "\n".join(self.items)):
+                x, y, w, h = map(float, m.groups())
+                crt = [min(crt[0], x - w / 2 - 0.25), min(crt[1], y - h / 2 - 0.25), max(crt[2], x + w / 2 + 0.25), max(crt[3], y + h / 2 + 0.25)]
+            self.rect("F.CrtYd", *crt, 0.05)
         attr = {"smd": "(attr smd)", "tht": "(attr through_hole)"}[self.attr]
         if self.name.startswith("NPTH_"):
             attr = "(attr board_only exclude_from_pos_files exclude_from_bom)"
@@ -89,7 +96,7 @@ e = FP("E28-2G4M27SX", "EBYTE E28-2G4M27SX SX1281 2.4 GHz module, 16x20x2.9 mm, 
        "Source: EBYTE E28-2G4M27SX user manual, chapter 3. U.FL (IPX) on the module, bottom end in top view.",
        "EBYTE E28 SX1281 LoRa 2.4GHz module castellated")
 W, H, P, Y1 = 16.0, 20.0, 1.27, -10.0 + 2.69
-IN, OUTX, PW = 1.00, 0.60, 0.80
+IN, OUTX, PW = 1.00, 0.40, 0.80
 PL = IN + OUTX
 for i in range(8):
     y = Y1 + i * P
@@ -176,3 +183,26 @@ for d, what in ((2.4, "M2 case screw clearance"), (2.0, "locating pin")):
     h.items.append(f'\t(pad "" np_thru_hole circle (at 0 0) (size {f(d)} {f(d)}) (drill {f(d)}) (layers "*.Cu" "*.Mask") (uuid "{u(h.name, "p")}"))')
     h.circle("F.Fab", 0, 0, d / 2, 0.1)
     h.write(ref_y=-2.5, val_y=2.5)
+
+# ---------------------------------------------------------------- U8 ESP32-WROOM-32E: stock footprint, adapted
+# Stock RF_Module:ESP32-WROOM-32 with three changes:
+#  - courtyard = the module (+0.5 mm); the stock courtyard also enclosed Espressif's 48 x 21 mm clearance box,
+#    which cannot fit this board (microSD, wheel click and battery holder are inside it)
+#  - antenna keep-out (all copper layers, no tracks/vias/pads/pour/footprints) = antenna section width +-9.5 mm,
+#    from the antenna end of the module to 21 mm past it (past the board edge)
+#  - thermal-pad vias 0.2 -> 0.3 mm drill (fab's standard minimum)
+import re as _re
+_src = open(os.path.join(STOCK_DIR := os.environ.get("KICAD10_FOOTPRINT_DIR", "C:/Program Files/KiCad/10.0/share/kicad/footprints"),
+                         "RF_Module.pretty", "ESP32-WROOM-32.kicad_mod"), encoding="utf-8").read()
+_t = _src.replace('(footprint "ESP32-WROOM-32"', '(footprint "ESP32-WROOM-32E"', 1)
+_t = _re.sub(r'\(descr "[^"]*"\)', '(descr "ESP32-WROOM-32E module, stock RF_Module:ESP32-WROOM-32 adapted for Baton TX: module courtyard, '
+             'antenna keep-out +-9.5 mm to past the board edge, 0.3 mm thermal vias (pcb/make_footprints.py)")', _t, count=1)
+_t = _re.sub(r'\t\(fp_line\n(?:\t\t.*\n)*?\t\)\n', lambda m: "" if '(layer "F.CrtYd")' in m.group(0) else m.group(0), _t)
+_t = _re.sub(r'(\(zone\b.*?\(pts\s*)\(xy [^)]*\)\s*\(xy [^)]*\)\s*\(xy [^)]*\)\s*\(xy [^)]*\)',
+             r'\1(xy -9.5 -9.8) (xy 9.5 -9.8) (xy 9.5 -30.74) (xy -9.5 -30.74)', _t, count=1, flags=_re.S)
+_t = _t.replace("(drill 0.2)", "(drill 0.3)")
+_crt = ('\t(fp_rect (start -9.75 -16.24) (end 9.75 10.51) (stroke (width 0.05) (type solid)) (fill none) (layer "F.CrtYd") '
+        f'(uuid "{u("ESP32", "crtyd")}"))\n')
+_t = _t.replace("\t(fp_text user", _crt + "\t(fp_text user", 1) if "\t(fp_text user" in _t else _t.rstrip()[:-1] + _crt + ")\n"
+open(os.path.join(OUT, "ESP32-WROOM-32E.kicad_mod"), "w", encoding="utf-8", newline="\n").write(_t)
+print("wrote ESP32-WROOM-32E (adapted stock)")

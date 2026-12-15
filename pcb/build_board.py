@@ -201,11 +201,6 @@ for i, c in enumerate(sorted(comps, key=lambda c: (c["sheet_names"], re.sub(r"\d
             if f:
                 f.SetVisible(False)
                 f.SetLayer(P.F_Fab)
-    if c["footprint"] == "RF_Module:ESP32-WROOM-32":
-        # stock footprint's thermal-pad vias are 0.2 mm; the fab's standard minimum is 0.3 mm (pad 0.6 kept)
-        for pad in fp.Pads():
-            if pad.GetAttribute() == P.PAD_ATTRIB_PTH and P.ToMM(pad.GetDrillSize().x) < 0.3:
-                pad.SetDrillSize(V(0.3, 0.3))
     used = set()
     for pad in fp.Pads():
         num = pad.GetNumber()
