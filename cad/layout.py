@@ -227,7 +227,7 @@ PCB_POLY = PCB_POLY.difference(sg.box(3.0, PCB_TOP - 1.3, 6.0, 5.0))            
 PCB_POLY = PCB_POLY.buffer(-0.5, join_style=1).buffer(0.5, join_style=1)
 if PCB_POLY.geom_type != "Polygon":
     PCB_POLY = max(PCB_POLY.geoms, key=lambda g: g.area)
-add("PCB", "Main PCB: one inverted-T board (custom, 2-layer target)", "poly", src="make", poly=PCB_POLY, z0=PCB_Z_BACK, z1=PCB_Z_FRONT, holes=CASE_SCREWS + PCB_PINS)
+add("PCB", "Main PCB: one inverted-T board (custom, 4-layer)", "poly", src="make", poly=PCB_POLY, z0=PCB_Z_BACK, z1=PCB_Z_FRONT, holes=CASE_SCREWS + PCB_PINS)
 
 # ---- folding T-antenna paddle, hinged at the top of the back (Pocket-style: stands up to fly, folds flat on the back)
 ANT_PIV = (0.0, -2.5, BACK_Z - 3.0)              # hinge axis along X, behind the back face

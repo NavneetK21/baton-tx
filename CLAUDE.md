@@ -13,8 +13,23 @@ schematic in `kicad/` and fitted to the board outline and fixed part positions i
   `python3 schematic/gen.py && kicad-cli sch export netlist -o kicad/net.net kicad/baton_main.kicad_sch && python3 schematic/verify.py`
   and keep "mismatches: 0". Symbol UUIDs are deterministic, so regenerating keeps the PCB's link to the schematic.
 - Units are mm. Keep the KiCad project in `kicad/` (the PCB file is `kicad/baton_main.kicad_pcb`).
-- Board: FR-4, 1.6 mm. Try **2 layers first** (the owner wants the fewest layers); go to 4 only if routing really needs it,
-  and explain why. Design to common Indian/Chinese fab limits: 0.15 mm track/space, 0.3 mm drill / 0.6 mm via pad.
+- Board: FR-4, 1.6 mm, **4 layers** (owner's decision). Use the fab's standard 4-layer stackup (e.g. JLCPCB JLC04161H-7628)
+  and its impedance calculator:
+  - F.Cu: all parts, most signals, short power runs
+  - In1.Cu: **solid GND**, no tracks, no splits
+  - In2.Cu: power planes/islands (VSYS, +3V3, +3V3_RF, +3V3A) and a few signals if really needed
+  - B.Cu: signals that must cross, plus GND pour; the back carries only J1, J3 and J8–J13
+  Fab limits: 0.15 mm track/space, 0.3 mm drill / 0.6 mm via pad (no blind/buried vias).
+- Vendor datasheets go in `docs/datasheets/` (git-ignored; the owner supplies them, e.g. the EBYTE E28 user manual).
+
+## KiCad 10
+
+- The project files were generated in KiCad 7 format; KiCad 10 upgrades them when saved. Commit the upgraded files.
+  `schematic/gen.py` still writes KiCad 7 format, which KiCad 10 opens fine.
+- Headless work: `kicad-cli` for DRC/ERC and every export (Gerber, drill, BOM, CPL, STEP, 3D render).
+  For placement and board setup, use KiCad's bundled `pcbnew` Python module (still present in KiCad 10, removed in 11)
+  or edit `baton_main.kicad_pcb` directly. The IPC API only works with the KiCad GUI running.
+- "Update PCB from Schematic" (F8) is a GUI step: ask the owner to run it and save, then continue from the saved file.
 
 ## Coordinates
 
@@ -62,8 +77,8 @@ Check KiCad's stock libraries first and reuse a stock footprint if one fits (the
 ## RF and layout notes
 
 - E28 (U9): solid ground under and around it, stitching vias, keep the 3V3_RF supply and its bulk caps close (TX peaks ~580 mA).
-- ESP32-WROOM-32E (U8): its PCB antenna end points to the board's bottom edge; keep all copper (every layer) out from under the antenna.
-- USB (J5): route D+/D− as a 90 Ω pair through the USBLC6 to the MCU.
+- ESP32-WROOM-32E (U8): its PCB antenna end points to the board's bottom edge; keep all copper on every layer, inner layers included, out from under the antenna.
+- USB (J5): route D+/D− as a 90 Ω differential pair (width/gap from the fab calculator for this stackup) through the USBLC6 to the MCU, over unbroken In1 ground.
 - Keep the gimbal and pot ADC lines (+3V3A) away from the buck converters and the E28.
 - The battery path J1/J3 → protection FETs → VSYS carries the whole radio's current: use wide copper and short loops there.
 

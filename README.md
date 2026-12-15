@@ -19,7 +19,7 @@ They will be redone once the PCB is laid out.
 
 ## What's inside
 
-- **One custom PCB**, an inverted T about 152 × 87 mm (76 cm²). The stem runs between the gimbals, the bar under them.
+- **One custom 4-layer PCB**, an inverted T about 152 × 87 mm (76 cm²). The stem runs between the gimbals, the bar under them.
   - Front (all SMT): 1.54" OLED on a header, 4 menu keys, scroll wheel encoder with a mouse-style click (ENTER),
     8 trim tacts, 2 pots, lit power button (red/green LED under a light-pipe cap), top USB-C (data) and 3.5 mm trainer jack,
     bottom USB-C (charge, faces down), STM32H563VIT6, ESP32-WROOM-32E, E28-2G4M27SX, microSD, charger and power.
@@ -55,7 +55,7 @@ docs/images/    Renders and board plan
 ## Regenerate
 
 ```bash
-pip install -r requirements.txt          # KiCad 7+ (kicad-cli) for the schematic checks
+pip install -r requirements.txt          # KiCad 10 (kicad-cli) for the schematic checks and PCB work
 
 # enclosure
 cd cad && python3 build.py && python3 check.py && python3 fit2.py

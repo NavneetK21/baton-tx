@@ -12,3 +12,5 @@ kicad/_autosave-*
 __pycache__/
 *.pyc
 *.log
+# vendor datasheets supplied locally
+docs/datasheets/
