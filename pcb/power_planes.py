@@ -43,6 +43,14 @@ def zone(name, net, pts, prio):
     b.Add(z)
 
 
+# +3V3_RF islands from where its pads are now: the E28 / L3 cluster (upper stem) and the ESP32 supply (lower)
+rfp = [(T(p.GetPosition().x), T(p.GetPosition().y)) for p in b.GetPads() if p.GetNetname() == "+3V3_RF"]
+cut = (min(y for x, y in rfp) + max(y for x, y in rfp)) / 2
+def _box(pts, m):
+    xs, ys = [x for x, y in pts], [y for x, y in pts]
+    return [(min(xs) - m, min(ys) - m), (max(xs) + m, min(ys) - m), (max(xs) + m, max(ys) + m), (min(xs) - m, max(ys) + m)]
+RF_AREAS = {"+3V3_RF top": _box([p for p in rfp if p[1] < cut], 3.0), "+3V3_RF ESP": _box([p for p in rfp if p[1] >= cut], 2.5)}
+print("+3V3_RF islands:", {k: [tuple(round(c, 1) for c in v[0]), tuple(round(c, 1) for c in v[2])] for k, v in RF_AREAS.items()})
 zone("+3V3 plane", "+3V3", OUT, 0)
 for name, pts in RF_AREAS.items():
     zone(name, "+3V3_RF", pts, 1)

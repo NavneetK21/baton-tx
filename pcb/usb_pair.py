@@ -43,19 +43,27 @@ json.dump(out, open(r"%(obst)s", "w"))
 print("pins:", sorted(out["pins"]))
 '''
 
+CLEAR = r'''
+import pcbnew as P
+f0 = r"%(pcb)s"; b = P.LoadBoard(f0)
+old = [t for t in b.GetTracks() if t.GetNetname() in ("/MCU/USB_DP", "/MCU/USB_DM")]
+for t in old: b.Remove(t)
+P.SaveBoard(f0, b); print("old USB copper removed:", len(old))
+'''
+
 STAGE3 = r'''
 import json, pcbnew as P
 f0 = r"%(pcb)s"; b = P.LoadBoard(f0); mm = P.FromMM
-for t in [t for t in b.GetTracks() if t.GetNetname() in ("/MCU/USB_DP", "/MCU/USB_DM")]: b.Remove(t)
-P.SaveBoard(f0, b); b = P.LoadBoard(f0)
 d = json.load(open(r"%(outj)s"))
-for net, segs in d.items():
+for net, segs in d["tracks"].items():
     ni = b.FindNet(net)
-    for x1, y1, x2, y2, w in segs:
+    for x1, y1, x2, y2, w, layer in segs:
         t = P.PCB_TRACK(b); t.SetStart(P.VECTOR2I(mm(x1), mm(y1))); t.SetEnd(P.VECTOR2I(mm(x2), mm(y2)))
-        t.SetWidth(mm(w)); t.SetLayer(P.F_Cu); t.SetNet(ni); t.SetLocked(True); b.Add(t)
+        t.SetWidth(mm(w)); t.SetLayer(b.GetLayerID(layer)); t.SetNet(ni); t.SetLocked(True); b.Add(t)
+for x, y, net in d["vias"]:
+    v = P.PCB_VIA(b); v.SetPosition(P.VECTOR2I(mm(x), mm(y))); v.SetWidth(mm(0.6)); v.SetDrill(mm(0.3)); v.SetNet(b.FindNet(net)); v.SetLocked(True); b.Add(v)
 P.ZONE_FILLER(b).Fill(b.Zones()); P.SaveBoard(f0, b)
-print("USB tracks added:", {k: len(v) for k, v in d.items()})
+print("USB tracks added:", {k: len(v) for k, v in d["tracks"].items()}, "vias:", len(d["vias"]))
 '''
 
 
@@ -66,42 +74,49 @@ def stage2():
     o = json.load(open(OBST)); pins = o["pins"]
     DPn, DMn = "/MCU/USB_DP", "/MCU/USB_DM"
     def pin(ref, nets): return [(k, v) for k, v in pins.items() if k.startswith(ref + ".") and v[6] in nets]
-    segs = {DPn: [], DMn: []}
-    def add(net, pts, w):
+    segs = {DPn: [], DMn: []}; vias = []
+    def add(net, pts, w, layer="F.Cu"):
         for (x1, y1), (x2, y2) in zip(pts, pts[1:]):
-            if abs(x1 - x2) + abs(y1 - y2) > 1e-6: segs[net].append([x1, y1, x2, y2, w])
-    # ---- J5: pads in x order B6(D+) A7(D-) A6(D+) B7(D-); D+ tie on the board side, D- loop on the connector side
+            if abs(x1 - x2) + abs(y1 - y2) > 1e-6: segs[net].append([x1, y1, x2, y2, w, layer])
+    # ---- J5 (pads in x order D+ D- D+ D-) straight above U7 (rows: D+ pins / VBUS-GND / D- pins)
     j = {k.split(".")[1]: v for k, v in pins.items() if k.startswith("J5.")}
-    inner = max(j[p][5] for p in j); outer = min(j[p][3] for p in j)
-    dpx = sorted(j[p][0] for p in j if j[p][6] == DPn); dmx = sorted(j[p][0] for p in j if j[p][6] == DMn)
-    yt = inner + 0.55; yu = outer - 0.55
-    add(DPn, [(dpx[0], j["B6"][1] if "B6" in j else inner), (dpx[0], yt), (dpx[1], yt), (dpx[1], inner - 0.3)], WL)
-    add(DMn, [(dmx[0], outer + 0.3), (dmx[0], yu), (dmx[1], yu), (dmx[1], outer + 0.3)], WL)
-    # ---- U7 (USBLC6): J5-side column (larger x) and MCU-side column; pass-through straight across
+    pb = max(j[p][5] for p in j); pt = min(j[p][3] for p in j)
+    dpL, dpR = sorted([v for v in j.values() if v[6] == DPn], key=lambda v: v[0])
+    dmL, dmR = sorted([v for v in j.values() if v[6] == DMn], key=lambda v: v[0])
     u = {k.split(".")[1]: v for k, v in pins.items() if k.startswith("U7.")}
-    xs = sorted({round(v[0], 3) for v in u.values()}); xin, xout = xs[0], xs[-1]          # MCU side / J5 side
-    dp_j = [v for v in u.values() if v[6] == DPn and abs(v[0] - xout) < 0.01][0]; dp_m = [v for v in u.values() if v[6] == DPn and abs(v[0] - xin) < 0.01][0]
-    dm_j = [v for v in u.values() if v[6] == DMn and abs(v[0] - xout) < 0.01][0]; dm_m = [v for v in u.values() if v[6] == DMn and abs(v[0] - xin) < 0.01][0]
-    add(DPn, [(dp_j[0], dp_j[1]), (dp_m[0], dp_m[1])], WL)
-    add(DMn, [(dm_j[0], dm_j[1]), (dm_m[0], dm_m[1])], WL)
-    # J5 -> U7 J5-side pins: D+ straight down from its tie, D- round the right of the D+ pad
-    add(DPn, [(dpx[1], yt), (dpx[1], dp_j[3] + 0.05)], WL)
-    xr = dp_j[4] + 0.17 + WL / 2 + 0.08
-    add(DMn, [(dmx[1], outer + 0.3), (dmx[1], inner + 0.45), (xr, inner + 0.45 + (xr - dmx[1])), (xr, dm_j[1]), (dm_j[0], dm_j[1])], WL)
+    uDPl, uDPr = sorted([v for v in u.values() if v[6] == DPn], key=lambda v: v[0])
+    uDMl, uDMr = sorted([v for v in u.values() if v[6] == DMn], key=lambda v: v[0])
+    xmid = (uDPl[4] + uDPr[2]) / 2
+    # D- : loop on the connector side tying its two pads, then one trace down between U7's pin columns to the D- row
+    add(DMn, [(dmL[0], pt + 0.2), (dmL[0], pt - 0.55), (dmR[0], pt - 0.55), (dmR[0], pt + 0.2)], WL)
+    add(DMn, [(dmL[0], pb - 0.2), (dmL[0], pb + 0.2), (xmid, pb + 0.2 + abs(xmid - dmL[0])), (xmid, uDMl[1])], WL)
+    add(DMn, [(uDMl[0], uDMl[1]), (uDMr[0], uDMr[1])], WL)
+    # D+ : each pad straight down into its U7 pin, the right one stepping clear of the D- trace
+    xl = min(max(dpL[0], uDPl[2] + 0.15), uDPl[4] - 0.15)
+    add(DPn, [(dpL[0], pb - 0.2), (dpL[0], pb + 0.2), (xl, uDPl[3] - 0.25), (xl, uDPl[1])], WL)
+    xr = max(uDPr[2] + 0.15, xmid + WL + CLR + 0.02)
+    add(DPn, [(dpR[0], pb - 0.2), (dpR[0], pb + 0.2), (xr, pb + 0.2 + (xr - dpR[0])), (xr, uDPr[1])], WL)
+    # D+ pass-through pin <-> pin underneath on B.Cu (it would cross the D- trace on top)
+    vL = (uDPl[2] - 0.55, uDPl[1]); vR = (uDPr[4] + 0.55, uDPr[1])
+    vias.append(list(vL) + [DPn]); vias.append(list(vR) + [DPn])
+    add(DPn, [(uDPl[0], uDPl[1]), vL], WL); add(DPn, [(uDPr[0], uDPr[1]), vR], WL)
+    add(DPn, [vL, vR], WL, "B.Cu")
+    dp_m, dm_m = uDPl, uDMl                            # the long run leaves from U7's MCU-side column
     # ---- long run: U7 MCU-side pins (face -x) -> MCU pins
     m = {k.split(".")[1]: v for k, v in pins.items() if k.startswith("U6.")}
     mdp = [v for v in m.values() if v[6] == DPn][0]; mdm = [v for v in m.values() if v[6] == DMn][0]
-    cy_s = (dp_m[1] + dm_m[1]) / 2; S = (dp_m[2] - 1.0, cy_s)
+    cy_s = (dp_m[1] + dm_m[1]) / 2; S0 = (dp_m[2] - 0.6, cy_s); S = (dp_m[2] - 1.4, cy_s)   # leave U7 heading away from it
     # MCU pins: find which way they face (pad long axis and side of the package)
     horiz = (mdp[4] - mdp[2]) > (mdp[5] - mdp[3])
     if horiz:
         face = -1 if mdp[0] < 137 else 1
         ex = mdp[2] if face < 0 else mdp[4]
-        G = (ex + face * 1.2, (mdp[1] + mdm[1]) / 2); G2 = (G[0] + face * 1.0, G[1])
+        up, dn = sorted([mdp, mdm], key=lambda v: v[1])
+        G = (ex + face * 0.55, up[1] - 0.7); G2 = (G[0], G[1] - 1.2)     # above the pins; last 1.2 mm straight down beside the pin row
     else:
         face = -1 if mdp[1] < 118 else 1
         ey = mdp[3] if face < 0 else mdp[5]
-        G = ((mdp[0] + mdm[0]) / 2, ey + face * 1.2); G2 = (G[0], G[1] + face * 1.0)
+        G = ((mdp[0] + mdm[0]) / 2, ey + face * 0.6); G2 = G
     # grid
     res = 0.1
     x0, y0 = min(S[0], G2[0]) - 18, min(S[1], G2[1]) - 18; x1, y1 = max(S[0], G2[0]) + 18, max(S[1], G2[1]) + 18
@@ -109,9 +124,10 @@ def stage2():
     occ = np.zeros((ny, nx), bool)
     X = x0 + np.arange(nx) * res; Y = y0 + np.arange(ny) * res
     def mark_rect(r, grow=0.0):
-        i0 = max(0, int((r[0] - grow - x0) / res)); i1 = min(nx, int((r[2] + grow - x0) / res) + 1)
-        j0 = max(0, int((r[1] - grow - y0) / res)); j1 = min(ny, int((r[3] + grow - y0) / res) + 1)
-        occ[j0:j1, i0:i1] = True
+        i0 = max(0, math.floor((r[0] - grow - x0) / res)); i1 = min(nx, math.floor((r[2] + grow - x0) / res) + 1)
+        j0 = max(0, math.floor((r[1] - grow - y0) / res)); j1 = min(ny, math.floor((r[3] + grow - y0) / res) + 1)
+        if i1 > i0 and j1 > j0:                        # obstacles outside the window are skipped (no negative slices)
+            occ[j0:j1, i0:i1] = True
     for r in o["rects"]: mark_rect(r)
     for cx, cy, rr in o["circles"]: mark_rect([cx - rr, cy - rr, cx + rr, cy + rr])
     for k, v in pins.items():                          # the pair's own other pins still need clearance from the run
@@ -126,21 +142,25 @@ def stage2():
     poly = []
     segs_o = o["outline"]
     # chain the outline into a polygon via the segment start points (they are drawn in order)
-    poly = [(s[0], s[1]) for s in segs_o]
+    poly = [tuple(p) for p in json.load(open(os.path.join(HERE, "board_outline.json")))["outline_kicad"]]   # ordered polygon
     gx, gy = np.meshgrid(X, Y)
     inside = Path(poly).contains_points(np.c_[gx.ravel(), gy.ravel()]).reshape(gx.shape)
     edge_d = distance_transform_edt(inside) * res
     for kp in o["keep"]:
         kin = Path(kp).contains_points(np.c_[gx.ravel(), gy.ravel()]).reshape(gx.shape); dist[kin] = 0
-    need = HALF + W / 2 + CLR + 0.06
+    need = HALF + W / 2 + CLR + 0.10
     free = (dist >= need) & (edge_d >= HALF + W / 2 + 0.3 + 0.06)
     def cell(p): return (int(round((p[1] - y0) / res)), int(round((p[0] - x0) / res)))
     s, g = cell(S), cell(G2)
-    for c in (s, g):                                   # let the ends start inside their pin fields
-        free[max(0, c[0] - 12):c[0] + 13, max(0, c[1] - 12):c[1] + 13] |= dist[max(0, c[0] - 12):c[0] + 13, max(0, c[1] - 12):c[1] + 13] >= HALF + W / 2 + CLR - 0.02
+    R_END = int(4.0 / res)                             # within 4 mm of an end the pair may run single-file (break-out)
+    single = W / 2 + CLR + 0.01
+    for c in (s, g):
+        sl = (slice(max(0, c[0] - R_END), c[0] + R_END + 1), slice(max(0, c[1] - R_END), c[1] + R_END + 1))
+        free[sl] |= (dist[sl] >= single) & (edge_d[sl] >= W / 2 + 0.31)
     dirs = [(-1, 0), (1, 0), (0, -1), (0, 1), (-1, -1), (-1, 1), (1, -1), (1, 1)]
     def h(a): return math.hypot(a[0] - g[0], a[1] - g[1])
-    start = (s, -1); best = {start: 0.0}; prev = {}; pq = [(h(s), 0.0, start)]
+    d0 = 2 if S[0] < S0[0] else 3                     # first heading = S0 -> S
+    start = (s, d0); best = {start: 0.0}; prev = {}; pq = [(h(s), 0.0, start)]
     found = None
     while pq:
         f, cst, (c, d) = heapq.heappop(pq)
@@ -155,7 +175,14 @@ def stage2():
             if ncst < best.get((nc, k), 1e18):
                 best[(nc, k)] = ncst; prev[(nc, k)] = (c, d); heapq.heappush(pq, (ncst + h(nc), ncst, (nc, k)))
     if not found:
-        print("NO PATH for the pair centre line"); sys.exit(2)
+        try:
+            import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
+            fig, ax = plt.subplots(figsize=(10, 12)); ax.imshow(free, origin="upper", extent=(x0, x0 + nx * res, y0 + ny * res, y0), cmap="gray")
+            ax.plot([S[0], G2[0]], [S[1], G2[1]], "ro"); ax.set_title("free cells (white) for the pair centre line; red = ends")
+            plt.savefig(os.path.join(HERE, "route", "usb_free.png"), dpi=80, bbox_inches="tight")
+        except Exception as e:
+            print("debug plot failed", e)
+        print("NO PATH for the pair centre line; S", S, "free:", bool(free[s]), "G2", G2, "free:", bool(free[g]), "| free cells %.0f%%" % (100 * free.mean())); sys.exit(2)
     path = [found]
     while path[-1] in prev: path.append(prev[path[-1]])
     pts = [(x0 + c[1] * res, y0 + c[0] * res) for c, d in reversed(path)]
@@ -165,7 +192,7 @@ def stage2():
         a, b_, c = pts[i - 1], pts[i], pts[i + 1]
         if abs((b_[0] - a[0]) * (c[1] - b_[1]) - (b_[1] - a[1]) * (c[0] - b_[0])) > 1e-9: simp.append(b_)
     simp.append(pts[-1])
-    cl = [S] + simp[1:-1] + [G2, G]
+    cl = [S0, S] + simp[1:-1] + [G2, G]
     # offsets (miter); D+ side decided at the U7 end, checked at the MCU end
     def offset(poly, sgn):
         out = []
@@ -178,16 +205,21 @@ def stage2():
             out.append((p[0] + sgn * k * m_[0], p[1] + sgn * k * m_[1]))
         return out
     A, B = offset(cl, 1), offset(cl, -1)
-    dp_on_A = math.dist(A[0], (dp_m[2], dp_m[1])) < math.dist(B[0], (dp_m[2], dp_m[1]))
+    dp_on_A = (A[0][1] < B[0][1]) == (dp_m[1] < dm_m[1])   # the conductor on the D+ pin's side of the start
     DPl, DMl = (A, B) if dp_on_A else (B, A)
-    mcu_ok = math.dist(DPl[-1], (mdp[0], mdp[1])) < math.dist(DMl[-1], (mdp[0], mdp[1]))
+    # MCU end: the conductor on the pin side takes the upper pin, the other the lower one; each drops to its pin's height
+    pin_side = (lambda P_: P_[-1][0] * (-face)) if horiz else None
+    near, far = (DPl, DMl) if (DPl[-1][0] - DMl[-1][0]) * (-face) > 0 else (DMl, DPl)
+    near_net = DPn if near is DPl else DMn
+    ok = near_net == up[6]
     print("centre line corners:", len(cl), "| length %.1f mm" % sum(math.dist(a, b_) for a, b_ in zip(cl, cl[1:])),
-          "| D+/D- land on the right MCU pins:", mcu_ok)
-    if not mcu_ok:
+          "| pin-side conductor:", near_net.split("/")[-1], "| upper pin:", up[6].split("/")[-1], "| no cross-over needed:", ok)
+    if not ok:
         print("pair would cross over at the MCU: not written"); sys.exit(3)
-    add(DPn, [(dp_m[0], dp_m[1])] + DPl + [(mdp[0], mdp[1])], W)
-    add(DMn, [(dm_m[0], dm_m[1])] + DMl + [(mdm[0], mdm[1])], W)
-    json.dump(segs, open(OUTJ, "w"))
+    def tail(Pl, pin): return Pl + [(Pl[-1][0], pin[1]), (pin[0], pin[1])]
+    add(DPn, [(dp_m[0], dp_m[1]), (S0[0], dp_m[1])] + tail(DPl, mdp), W)      # straight out of the U7 pin, then turn
+    add(DMn, [(dm_m[0], dm_m[1]), (S0[0], dm_m[1])] + tail(DMl, mdm), W)
+    json.dump({"tracks": segs, "vias": vias}, open(OUTJ, "w"))
     print("segments:", {k: len(v) for k, v in segs.items()})
 
 
@@ -199,5 +231,6 @@ if __name__ == "__main__":
     print([l for l in r.stdout.splitlines() if l.startswith("pins")][0] if "pins" in r.stdout else r.stderr[-800:])
     r = subprocess.run([sys.executable, __file__, "--stage2"], capture_output=True, text=True); print(r.stdout.strip() or r.stderr[-1500:])
     if r.returncode == 0 and "--dry" not in sys.argv:
+        subprocess.run([KPY, "-c", CLEAR % {"pcb": pcb}], capture_output=True, text=True)
         r = subprocess.run([KPY, "-c", STAGE3 % {"pcb": pcb, "outj": OUTJ.replace("\\", "/")}], capture_output=True, text=True)
         print([l for l in r.stdout.splitlines() if "USB tracks" in l] or r.stderr[-800:])
