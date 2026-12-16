@@ -145,6 +145,8 @@ def stage2():
     poly = [tuple(p) for p in json.load(open(os.path.join(HERE, "board_outline.json")))["outline_kicad"]]   # ordered polygon
     gx, gy = np.meshgrid(X, Y)
     inside = Path(poly).contains_points(np.c_[gx.ravel(), gy.ravel()]).reshape(gx.shape)
+    for cc in json.load(open(os.path.join(HERE, "board_outline.json"))).get("cutouts_kicad", []):
+        inside &= ~Path(cc).contains_points(np.c_[gx.ravel(), gy.ravel()]).reshape(gx.shape)
     edge_d = distance_transform_edt(inside) * res
     for kp in o["keep"]:
         kin = Path(kp).contains_points(np.c_[gx.ravel(), gy.ravel()]).reshape(gx.shape); dist[kin] = 0

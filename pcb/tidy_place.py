@@ -31,6 +31,8 @@ ALLOW = {frozenset(p) for p in (("SW7", "SW8"), ("SW9", "SW10"), ("SW11", "SW12"
 b = P.LoadBoard(PCB)
 mech = json.load(open(os.path.join(HERE, "board_outline.json")))
 OUT = mech["outline_kicad"]
+CUTS = [c[:-1] if c[0] == c[-1] else c for c in json.load(open(os.path.join(HERE, "board_outline.json"))).get("cutouts_kicad", [])]
+EDGES = [(r[i], r[(i + 1) % len(r)]) for r in [OUT] + CUTS for i in range(len(r))]
 plan = json.load(open(os.path.join(HERE, "placement_plan.json")))
 ANT = plan.get("antenna_keepout")
 
@@ -53,7 +55,7 @@ def seg_d(px, py, x1, y1, x2, y2):
 def board_ok(bx, edge=0.3):
     x0, y0, x1, y1 = bx
     for x, y in ((x0, y0), (x1, y0), (x1, y1), (x0, y1), ((x0 + x1) / 2, y0), ((x0 + x1) / 2, y1), (x0, (y0 + y1) / 2), (x1, (y0 + y1) / 2)):
-        if not inside_poly(x, y, OUT) or min(seg_d(x, y, *OUT[i], *OUT[(i + 1) % len(OUT)]) for i in range(len(OUT))) < edge:
+        if not (inside_poly(x, y, OUT) and not any(inside_poly(x, y, cc) for cc in CUTS)) or min(seg_d(x, y, *a_, *c_) for a_, c_ in EDGES) < edge:
             return False
     for h in mech["holes"]:
         hx, hy = h["kicad"]; r = max(h.get("keepout_d_front", 4.6), h.get("keepout_d_back", 0)) / 2

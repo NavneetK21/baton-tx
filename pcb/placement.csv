@@ -7,8 +7,8 @@ SW2,K1,F,fixed,122.65,111.21,-25.85,-51.21,6.0,6.0,KEY SYS
 SW3,K2,F,fixed,122.65,119.71,-25.85,-59.71,6.0,6.0,KEY MDL
 SW4,K3,F,fixed,122.65,128.21,-25.85,-68.21,6.0,6.0,KEY PAGE
 SW5,K4,F,fixed,122.65,136.71,-25.85,-76.71,6.0,6.0,KEY RTN
-SW6,WCLK,F,fixed,186.2,123.96,37.7,-63.96,6.0,6.0,wheel click 6x6x4.3 THT tact under the wheel's RIGHT axle pin (rev H: assembly mirrored)
-EN1,ENC,F,fixed,174.2,123.96,25.7,-63.96,5.0,12.4,"mouse encoder LEFT of the wheel, shaft along x (wheel turns about x); wheel at cad x 30.0"
+SW6,WCLK,F,fixed,186.2,127.96,37.7,-67.96,6.0,6.0,wheel click 6x6x4.3 THT tact under the wheel's RIGHT axle pin (rev H: assembly mirrored)
+EN1,ENC,F,fixed,174.2,127.96,25.7,-67.96,5.0,12.4,"mouse encoder LEFT of the wheel, shaft along x (wheel turns about x); wheel at cad x 30.0"
 SW9,TVL0,F,fixed,123.848,99.537,-24.652,-39.537,6.0,6.0,TRIM LV_D
 SW10,TVL1,F,fixed,123.848,92.737,-24.652,-32.737,6.0,6.0,TRIM LV_U
 SW7,THL0,F,fixed,93.011,127.131,-55.489,-67.131,6.0,6.0,TRIM LH_L

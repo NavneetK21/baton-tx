@@ -95,6 +95,7 @@ with open(os.path.join(HERE, "placement.csv"), "w", newline="") as f:
 # ------------------------------------------------------------------ outline + holes
 poly = L.PCB_POLY.simplify(0.005)            # <= 5 um deviation; cuts ~1600 points to ~400
 ext = list(poly.exterior.coords)
+cuts = [list(r.coords) for r in poly.interiors]          # internal cut-outs (e.g. the wheel slot when it no longer meets an edge)
 holes = [dict(kind="case_screw_M2", cad=(x, y), kicad=k(x, y), drill=SCREW_HOLE_D,
               keepout_d_front=getattr(L, "CASE_SCREW_BOSS", {}).get((x, y), (6.6, 7.0))[0],
               keepout_d_back=getattr(L, "CASE_SCREW_BOSS", {}).get((x, y), (6.6, 7.0))[1])
@@ -103,13 +104,15 @@ holes += [dict(kind="locating_pin", cad=(x, y), kicad=k(x, y), drill=PIN_HOLE_D,
           for x, y in L.PCB_PINS]
 b = poly.bounds
 json.dump(dict(origin_in_kicad=[ORIGIN_X, ORIGIN_Y], units="mm",
-               outline_kicad=[k(x, y) for x, y in ext], holes=holes,
+               outline_kicad=[k(x, y) for x, y in ext], cutouts_kicad=[[k(x, y) for x, y in c] for c in cuts], holes=holes,
                bounds_cad=[round(v, 3) for v in b], area_cm2=round(poly.area / 100, 2)),
           open(os.path.join(HERE, "board_outline.json"), "w"), indent=1)
 
 doc = ezdxf.new("R2010", setup=True); doc.units = ezdxf.units.MM
 msp = doc.modelspace()
 msp.add_lwpolyline([(x, y) for x, y in ext], close=True)
+for c in cuts:
+    msp.add_lwpolyline([(x, y) for x, y in c], close=True)
 for hd in holes:
     msp.add_circle(hd["cad"], hd["drill"] / 2)
 doc.saveas(os.path.join(HERE, "board_outline.dxf"))

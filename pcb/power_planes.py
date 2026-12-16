@@ -19,6 +19,8 @@ RF_AREAS = {"+3V3_RF top": [(136.0, 58.0), (160.5, 58.0), (160.5, 103.5), (136.0
 b = P.LoadBoard(PCB)
 mech = json.load(open(os.path.join(HERE, "board_outline.json")))
 OUT = mech["outline_kicad"]; OUT = OUT[:-1] if OUT[0] == OUT[-1] else OUT
+CUTS = [c[:-1] if c[0] == c[-1] else c for c in json.load(open(os.path.join(HERE, "board_outline.json"))).get("cutouts_kicad", [])]
+EDGES = [(r[i], r[(i + 1) % len(r)]) for r in [OUT] + CUTS for i in range(len(r))]
 
 # ---- remove what an earlier run made (tagged tracks and the vias at their ends), and earlier In2 power zones
 tagged = [t for t in b.GetTracks() if t.Type() != P.PCB_VIA_T and t.GetWidth() == TAG_W]
@@ -111,7 +113,7 @@ def via_ok(x, y, net, local, lcop):
     pt = P.VECTOR2I(mm(x), mm(y))
     if any(z.Outline().Contains(pt) for z in keepouts):
         return False
-    return inside_poly(x, y, OUT) and min(seg_d(x, y, *OUT[i], *OUT[(i + 1) % len(OUT)]) for i in range(len(OUT))) >= r + 0.5
+    return (inside_poly(x, y, OUT) and not any(inside_poly(x, y, cc) for cc in CUTS)) and min(seg_d(x, y, *a_, *c_) for a_, c_ in EDGES) >= r + 0.5
 
 
 def track_ok(x1, y1, x2, y2, net, local, lcop):

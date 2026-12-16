@@ -143,10 +143,11 @@ for d in list(b.GetDrawings()):
 pts = json.load(open(os.path.join(HERE, "board_outline.json")))["outline_kicad"]
 if pts[0] == pts[-1]:
     pts = pts[:-1]
-for i in range(len(pts)):
-    s = P.PCB_SHAPE(b, P.SHAPE_T_SEGMENT)
-    s.SetStart(V(*pts[i])); s.SetEnd(V(*pts[(i + 1) % len(pts)])); s.SetLayer(P.Edge_Cuts); s.SetWidth(mm(0.05))
-    b.Add(s)
+for ring in [pts] + [c[:-1] if c[0] == c[-1] else c for c in json.load(open(os.path.join(HERE, "board_outline.json"))).get("cutouts_kicad", [])]:
+    for i in range(len(ring)):
+        s = P.PCB_SHAPE(b, P.SHAPE_T_SEGMENT)
+        s.SetStart(V(*ring[i])); s.SetEnd(V(*ring[(i + 1) % len(ring)])); s.SetLayer(P.Edge_Cuts); s.SetWidth(mm(0.05))
+        b.Add(s)
 b.BuildConnectivity()
 P.SaveBoard(PCB, b)
 import netclasses

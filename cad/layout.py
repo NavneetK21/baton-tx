@@ -38,7 +38,7 @@ PCB_Z_FRONT, PCB_T = -10.2, 1.6
 PCB_Z_BACK = PCB_Z_FRONT - PCB_T
 PCB_KEEPIN = off(WALL + crown(PCB_Z_FRONT - PCB_T / 2) + 0.6)
 STEM_HW, BAR_TOP = 32.5, -56.9                     # gimbals sit at |x| >= 31.8 and y >= -55.9
-CASE_SCREWS = [(-27.8, -23.5), (27.8, -23.5), (-63.1, -67.0), (41.0, -73.0)]   # rev H: right lower screw 11 mm down (wheel-click tact); left lower screw moved left of SW7 (frees routing space; case to follow)
+CASE_SCREWS = [(-27.8, -23.5), (27.8, -23.5), (-63.1, -67.0), (41.0, -76.2)]   # wheel 4 mm down: right lower screw 3.2 mm down (clears the wheel-click pins); rev H: right lower screw 11 mm down (wheel-click tact); left lower screw moved left of SW7 (frees routing space; case to follow)
 CASE_SCREW_BOSS = {}   # rev H: the bottom-middle screw was dropped (owner); microSD card now enters from outside through the bottom wall
 PCB_PINS = [(-28.0, -85.0), (28.0, -85.0)]
 for s, nm in ((-1, "L"), (1, "R")):
@@ -70,7 +70,7 @@ for tid, x, y, o in TRIMS:
 
 # ---- scroll wheel: low-profile mouse encoder (5 mm shaft height, TTC/Kailh class), right of the display, on its centre line
 ENC_W, ENC_T, ENC_H, ENC_TOP = 12.4, 5.0, 5.1, 3.6        # width (Y), thickness (X), shaft height above the board, body above shaft
-WX, WY, WR, WW = 31.2, OY, 6.5, 5.0                       # 13 mm wheel (rev H: 2.7 mm right so the mirrored encoder clears the OLED frame); dips into a board slot
+WX, WY, WR, WW = 31.2, OY - 4.0, 6.5, 5.0                       # 13 mm wheel (rev H: 2.7 mm right so the mirrored encoder clears the OLED frame); dips into a board slot
 WZ = PCB_Z_FRONT + ENC_H                                  # encoder soldered on the board front: wheel centre -5.1
 add("WHEEL", "Scroll wheel (printed, 13 mm)", "cyl", src="make", c=(WX, WY, WZ), r=WR, h=WW, axis="x")
 # rev H: assembly mirrored -- encoder LEFT of the wheel (toward the display), click switch RIGHT (more room, THT tact)

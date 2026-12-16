@@ -19,6 +19,7 @@ base = lambda n: n.split("/")[-1]
 b = P.LoadBoard(PCB)
 mech = json.load(open(os.path.join(HERE, "board_outline.json")))
 OUT = mech["outline_kicad"]; OUT = OUT[:-1] if OUT[0] == OUT[-1] else OUT
+CUTS = [c[:-1] if c[0] == c[-1] else c for c in mech.get("cutouts_kicad", [])]
 
 
 def seg_seg(a, b_, c, d):
@@ -58,7 +59,7 @@ for t in b.GetTracks():
 
 def ok(t, w):
     a = (T(t.GetStart().x), T(t.GetStart().y)); c = (T(t.GetEnd().x), T(t.GetEnd().y))
-    for (i, j) in zip(OUT, OUT[1:] + OUT[:1]):
+    for (i, j) in [(r[k], r[(k + 1) % len(r)]) for r in [OUT] + CUTS for k in range(len(r))]:
         if seg_seg(a, c, i, j) < w / 2 + EDGE:
             return False
     lo = (min(a[0], c[0]) - 2, min(a[1], c[1]) - 2, max(a[0], c[0]) + 2, max(a[1], c[1]) + 2)
