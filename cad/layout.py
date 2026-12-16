@@ -37,8 +37,8 @@ LENS_W, LENS_H, LENS_T = 42.0, 27.0, 1.0
 PCB_Z_FRONT, PCB_T = -10.2, 1.6
 PCB_Z_BACK = PCB_Z_FRONT - PCB_T
 PCB_KEEPIN = off(WALL + crown(PCB_Z_FRONT - PCB_T / 2) + 0.6)
-STEM_HW, BAR_TOP = 31.5, -56.9                     # gimbals sit at |x| >= 31.8 and y >= -55.9
-CASE_SCREWS = [(-27.8, -23.5), (27.8, -23.5), (-63.1, -67.0), (41.0, -73.0)]   # rev H: right lower screw 11 mm down (wheel-click tact); left lower screw moved left of SW7 (frees routing space; case to follow)
+STEM_HW, BAR_TOP = 32.5, -56.9                     # gimbals sit at |x| >= 31.8 and y >= -55.9
+CASE_SCREWS = [(-27.8, -23.5), (27.8, -23.5), (-63.1, -67.0), (41.0, -73.0), (0.7, -85.5)]   # rev H: right lower screw 11 mm down (wheel-click tact); left lower screw moved left of SW7 (frees routing space; case to follow)
 PCB_PINS = [(-28.0, -85.0), (28.0, -85.0)]
 for s, nm in ((-1, "L"), (1, "R")):
     fx, fy = px2mm(320 + s * 70, 150)
@@ -150,7 +150,7 @@ def _ys(geom):
 PCB_TOP_KEEPIN = max(_ys(PCB_KEEPIN.exterior.intersection(sg.LineString([(0, 20), (0, -60)]))))
 # rev H: the board's stem is 3.0 mm taller at the top so the 18650 holder's solder tabs (86.0 overall) fit.
 # The top-edge ports and the E28 move up with it. THE CASE TOP WALL MUST GROW 3.0 mm AT THE STEM (case not yet updated).
-PCB_TOP_GROW = 3.0
+PCB_TOP_GROW = 6.0                     # rev H: 3.0 for the holder tabs, +3.0 routing room (owner); THE CASE TOP WALL MUST FOLLOW
 PCB_TOP = PCB_TOP_KEEPIN + PCB_TOP_GROW
 JACK_X, JACK_D = -17.3, 6.2           # rev H: 3.3 mm out, 3.4 mm gap to the E28
 JACK_Z = PCB_Z_FRONT + 2.25                 # XKB PJ-327A0-SMT, barrel centre 2.25 above the board (rev H)
@@ -190,7 +190,7 @@ DOOR_OPEN = (21.5, -7.0, -83.5)                 # half-width, top, bottom (throu
 DOOR_RECESS = (22.7, -5.8, -84.7, 1.2)          # half-width, top, bottom, depth
 
 # ---- snaps (6) and lap joint
-SNAPS = [(-79.0, -16.0), (79.0, -16.0), (-74.9, -68.6), (74.9, -68.6), (-18.3, -89.3), (18.3, -89.3)]   # scanned clear of gimbals, cages, cells   # points near the wall
+SNAPS = [(-79.0, -16.0), (79.0, -16.0), (-74.9, -68.6), (74.9, -68.6)]   # rev H: the two bottom snaps replaced by the bottom-middle screw (owner)   # scanned clear of gimbals, cages, cells   # points near the wall
 LAP_IN, LAP_H, LAP_CL = 1.05, 1.5, 0.1
 
 # ---- power button: THT 6x6x5 tact on the PCB front, printed cap through the face (recessed so it is not pressed by accident)
@@ -216,8 +216,8 @@ add("E28", "E28-2G4M27SX 20x16x2.9, U.FL on the module (top edge)", "box", c=(-0
 UFL_XY = (7.5, PCB_TOP - 4.0)                   # module U.FL; the antenna lead wraps round a notch in the top edge
 # under the display module (3.5 mm under its back): MCU, microSD, ESP32 (antenna end at the bottom edge)
 add("MCU", "STM32H563VIT6 LQFP-100 + decoupling", "box", c=(-10.5, -60.0, PCB_Z_FRONT + 0.8), s=(16.0, 16.0, 1.6))
-add("USD", "microSD push-push TF-01A (rev H; internal, card via USB mass storage)", "box", c=(-7.5, -76.33, PCB_Z_FRONT + 0.93), s=(14.74, 14.5, 1.85))
-add("ESP", "ESP32-WROOM-32E (antenna end toward the bottom edge)", "box", c=(10.5, -70.5, PCB_Z_FRONT + 1.55), s=(18.0, 25.5, 3.1))
+add("USD", "microSD push-push TF-01A (rev H; internal, card via USB mass storage)", "box", c=(-10.5, -79.33, PCB_Z_FRONT + 0.93), s=(14.74, 14.5, 1.85))
+add("ESP", "ESP32-WROOM-32E (antenna end toward the bottom edge)", "box", c=(14.0, -73.5, PCB_Z_FRONT + 1.55), s=(18.0, 25.5, 3.1))
 add("OLEDh", "OLED 7-pin header on 3.5 mm spacer", "box", c=(0.0, -47.0, PCB_Z_FRONT + 1.75), s=(18.0, 2.6, 3.5))
 add("PWRZ", "Charger IP2326 (zone; rev H: protection + bucks are in the stem)", "box", c=(55.0, -79.0, PCB_Z_FRONT + 1.5), s=(14.0, 9.0, 3.0))
 add("AUDZ", "Audio amp + misc (zone)", "box", c=(-37.0, -77.0, PCB_Z_FRONT + 1.5), s=(10.0, 12.0, 3.0))
@@ -236,9 +236,10 @@ _stem = sg.box(-STEM_HW, BAR_TOP, STEM_HW, 20.0)
 _bar = sg.box(-120.0, -130.0, 120.0, BAR_TOP)
 import shapely.affinity as _sa
 # rev H: board 2.0 mm wider at its outer left and right edges, stem 1.0 mm wider each side (THE CASE MUST FOLLOW)
-_KEEPIN_W = PCB_KEEPIN.union(_sa.translate(PCB_KEEPIN, 2.0, 0)).union(_sa.translate(PCB_KEEPIN, -2.0, 0))
+_KEEPIN_W = PCB_KEEPIN.union(_sa.translate(PCB_KEEPIN, 3.0, 0)).union(_sa.translate(PCB_KEEPIN, -3.0, 0))   # rev H: +1 mm more each side (owner)
 PCB_POLY = _stem.union(_bar).intersection(_KEEPIN_W).intersection(sg.box(-200, -200, 200, PCB_TOP))
-PCB_POLY = PCB_POLY.union(sg.box(-STEM_HW, PCB_TOP_KEEPIN - 3.0, STEM_HW, PCB_TOP))            # rev H: taller stem top
+PCB_POLY = PCB_POLY.union(sg.box(-STEM_HW, PCB_TOP_KEEPIN - 3.0, STEM_HW, PCB_TOP))
+PCB_POLY = PCB_POLY.union(sg.box(-24.0, -88.6, 24.0, -80.0))   # rev H: flat bottom middle (owner): microSD / ESP32 lower; THE CASE BOTTOM WALL MUST FOLLOW            # rev H: taller stem top
 for _x, _y in SNAPS:                                    # notches round the snap hooks
     PCB_POLY = PCB_POLY.difference(sg.Point(_x, _y).buffer(6.0))
 PCB_POLY = PCB_POLY.difference(sg.box(WX - WW / 2 - 0.6, WY - WR - 0.6, WX + WW / 2 + 0.3, WY + WR + 0.6))   # wheel slot (rev H: encoder side left)

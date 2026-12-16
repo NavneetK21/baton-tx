@@ -19,16 +19,16 @@ SW13,THR0,F,fixed,197.189,127.131,48.689,-67.131,6.0,6.0,TRIM RH_L
 SW14,THR1,F,fixed,203.989,127.131,55.489,-67.131,6.0,6.0,TRIM RH_R
 RV1,PFL,F,fixed,130.801,80.306,-17.699,-20.306,9.8,11.0,"left pot RK09K, shaft centre at this point"
 RV2,PFR,F,fixed,166.199,80.306,17.699,-20.306,9.8,11.0,"right pot RK09K, shaft centre at this point"
-J16,JACK,F,fixed,131.2,66.513,-17.3,-6.513,6.1,14.05,"3.5 mm jack, barrel opening faces the board TOP edge"
-J5,USBT,F,fixed,167.6,62.863,19.1,-2.863,8.94,7.35,"USB-C data, mouth faces the board TOP edge, flush with it"
+J16,JACK,F,fixed,131.2,63.513,-17.3,-3.513,6.1,14.05,"3.5 mm jack, barrel opening faces the board TOP edge"
+J5,USBT,F,fixed,167.6,59.863,19.1,0.137,8.94,7.35,"USB-C data, mouth faces the board TOP edge, flush with it"
 J2,USBB,F,fixed,190.5,146.74,42.0,-86.74,8.94,6.8,"USB-C 6P power-only charge port, mouth faces the board BOTTOM edge, flush with it"
 J14,OLEDh,F,fixed,148.5,107.0,0.0,-47.0,18.0,2.6,"OLED 1x7 2.54 header, row along x; module sits above on a 3.5 mm spacer"
-U9,E28,F,fixed,147.95,69.288,-0.55,-9.288,20.0,16.0,E28-2G4M27SX; its U.FL is near the board-top notch (antenna lead goes through the notch)
+U9,E28,F,fixed,147.95,66.288,-0.55,-6.288,20.0,16.0,E28-2G4M27SX; its U.FL is near the board-top notch (antenna lead goes through the notch)
 J6,JGL,F,zone,98.5,119.2,-50.0,-59.2,7.0,4.25,left gimbal JST-SH; keep near the gimbal cut-out so the lead reaches
 J7,JGR,F,zone,198.5,119.2,50.0,-59.2,7.0,4.25,right gimbal JST-SH
 U6,MCU,F,zone,138.0,120.0,-10.5,-60.0,16.0,16.0,STM32H563 LQFP-100 + decoupling; must stay under the display (height <= 3.1 mm)
-J15,USD,F,zone,141.0,136.33,-7.5,-76.33,14.74,14.5,"microSD push-push; under the display, internal"
-U8,ESP,F,zone,159.0,130.5,10.5,-70.5,18.0,25.5,ESP32-WROOM-32E; antenna end must not sit over copper pour (keep its PCB antenna area clear)
+J15,USD,F,zone,138.0,139.33,-10.5,-79.33,14.74,14.5,"microSD push-push; under the display, internal"
+U8,ESP,F,zone,162.5,133.5,14.0,-73.5,18.0,25.5,ESP32-WROOM-32E; antenna end must not sit over copper pour (keep its PCB antenna area clear)
 "U1-U5,Q*,L1-L3",PWRZ,F,zone,203.5,139.0,55.0,-79.0,14.0,9.0,"charger IP2326, 2S protection, bucks"
 "U10,J17",AUDZ,F,zone,111.5,137.0,-37.0,-77.0,10.0,12.0,audio amp; speaker pads J17 near the speaker
 J17,SPK,F,zone,86.5,139.5,-62.0,-79.5,12.0,12.0,12 mm speaker sits in the front shell here; put the solder pads within ~15 mm

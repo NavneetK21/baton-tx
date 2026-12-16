@@ -100,7 +100,9 @@ def collide(fa, fb):
 
 fps = {fp.GetReference(): fp for fp in b.GetFootprints() if not fp.GetReference().startswith("H")}
 
-# 1. fixed moves
+# 1. fixed moves (skipped with TIDY_NUDGE_ONLY=1: then only overlaps are nudged and labels placed)
+if os.environ.get("TIDY_NUDGE_ONLY"):
+    MOVES = {}
 for r, (k, v) in MOVES.items():
     fp = fps[r]; lock = fp.IsLocked(); fp.SetLocked(False); o = fp.GetPosition()
     x, y = T(o.x), T(o.y)
