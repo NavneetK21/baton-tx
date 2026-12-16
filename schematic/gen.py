@@ -291,28 +291,26 @@ MCU_NETS = {
     14: "NRST", 94: "BOOT0", 12: "OSC_IN", 13: "OSC_OUT", 8: "OSC32_IN", 9: "OSC32_OUT",
     10: "GND", 27: "GND", 49: "GND", 74: "GND", 99: "GND", 19: "GND", 20: "GND",
 }
-ASSIGN = {  # pin name -> net
-    "PE2": "PWR_HOLD", "PE3": "PWR_SW_N", "PE4": "AUDIO_EN", "PE5": "CHG_STAT", "PE6": "USB_VBUS_DET", "PC13": "LED_STATUS",
-    "PC0": "POT1", "PC1": "POT2", "PC2": "VBAT_SENSE", "PC3": "VEXT_SENSE",
+ASSIGN = {  # pin name -> net (rev H: 16 GPIO pins re-mapped to shorten routing, see pcb notes)
+    "PE5": "CHG_STAT", "PE6": "USB_VBUS_DET", "PC0": "POT1", "PC1": "POT2", "PC2": "VBAT_SENSE", "PC3": "VEXT_SENSE",
     "PA0": "STICK_LH", "PA1": "STICK_LV", "PA2": "STICK_RV", "PA3": "STICK_RH", "PA4": "AUDIO_DAC", "PA5": "OLED_SCK",
-    "PA7": "OLED_MOSI", "PC4": "OLED_CS", "PC5": "OLED_DC", "PB0": "OLED_RST",
-    "PE7": "INTMOD_EN", "PE8": "INTMOD_BOOT", "PE9": "RF_PWR_EN",
-    "PE10": "SW_SA", "PE11": "SW_SB_H", "PE12": "SW_SB_L", "PE13": "SW_SC_H", "PE14": "SW_SC_L", "PE15": "SW_SD",
-    "PB10": "SW_SE", "PB12": "SW_SF",
-    "PD8": "AUX_TX", "PD9": "AUX_RX", "PD12": "ENC_A", "PD13": "ENC_B",
-    "PD14": "TRIM_LH_L", "PD15": "TRIM_LH_R", "PD0": "TRIM_LV_D", "PD1": "TRIM_LV_U", "PD7": "TRIM_RV_D", "PB4": "TRIM_RV_U",
-    "PB5": "TRIM_RH_L", "PB6": "TRIM_RH_R",
-    "PC6": "TRAINER_OUT", "PC7": "TRAINER_IN", "PC8": "SD_D0", "PC9": "SD_D1", "PC10": "SD_D2", "PC11": "SD_D3", "PC12": "SD_CK", "PD2": "SD_CMD",
-    "PD3": "SD_DET", "PA9": "INTMOD_TX", "PA10": "INTMOD_RX", "PA11": "USB_DM", "PA12": "USB_DP", "PA13": "SWDIO", "PA14": "SWCLK", "PB3": "SWO",
-    "PD4": "KEY_SYS",
-    "PB7": "KEY_PAGE", "PB8": "KEY_RTN", "PB9": "KEY_ENTER", "PE0": "KEY_MDL",
+    "PA7": "OLED_MOSI", "PC4": "OLED_CS", "PC5": "OLED_DC", "PB0": "OLED_RST", "PE9": "RF_PWR_EN", "PE10": "SW_SA",
+    "PE11": "SW_SB_H", "PE12": "SW_SB_L", "PE13": "SW_SC_H", "PE14": "SW_SC_L", "PE15": "SW_SD", "PB10": "SW_SE",
+    "PD8": "AUX_TX", "PD9": "AUX_RX", "PD12": "ENC_A", "PD13": "ENC_B", "PD14": "TRIM_LH_L", "PD15": "TRIM_LH_R",
+    "PB6": "TRIM_RH_R", "PC6": "TRAINER_OUT", "PC7": "TRAINER_IN", "PC8": "SD_D0", "PC9": "SD_D1", "PC10": "SD_D2",
+    "PC11": "SD_D3", "PC12": "SD_CK", "PD2": "SD_CMD", "PD3": "SD_DET", "PA9": "INTMOD_TX", "PA10": "INTMOD_RX",
+    "PA11": "USB_DM", "PA12": "USB_DP", "PA13": "SWDIO", "PA14": "SWCLK", "PB3": "SWO", "PB9": "KEY_ENTER",
+    "PB1": "PWR_HOLD", "PE8": "PWR_SW_N", "PA8": "AUDIO_EN", "PE7": "LED_STATUS", "PE2": "INTMOD_EN",
+    "PE4": "INTMOD_BOOT", "PB2": "SW_SF", "PB13": "TRIM_LV_D", "PB12": "TRIM_LV_U", "PC13": "TRIM_RV_D",
+    "PA6": "TRIM_RV_U", "PE3": "TRIM_RH_L", "PB14": "KEY_SYS", "PA15": "KEY_PAGE", "PD0": "KEY_RTN",
+    "PD11": "KEY_MDL",
 }
 for num, p in pinmap.items():
     if num in MCU_NETS:
         continue
     nm = short(p[1])
     MCU_NETS[num] = ASSIGN.get(nm, NC)
-cur = S.block("STM32H563VIT6 (LQFP-100, 250 MHz Cortex-M33, 2 MB flash)", "Spare I/O left unconnected: PA8 PA15 PB1 PB2 PB13-15 PD6 PD10 PD11.")
+cur = S.block("STM32H563VIT6 (LQFP-100, 250 MHz Cortex-M33, 2 MB flash)", "Spare I/O left unconnected: PB15 PD10 PD1 PD4 PD5 PD6 PD7 PB4 PB5 PB7 PB8 PE0.")
 add("STM32H563VIT6", "STM32H563VIT6", MCU_NETS, mpn="STM32H563VIT6")
 cur = S.block("Decoupling, VCAP, reset, boot")
 for _ in range(5):
@@ -691,7 +689,7 @@ with open(f"{OUT}/stm32_pinmap.csv", "w", newline="") as f:
         hint = {"STICK": "ADC1", "POT": "ADC1", "SENSE": "ADC1", "AUDIO_DAC": "DAC1_OUT1", "OLED_SCK": "SPI1_SCK", "OLED_MOSI": "SPI1_MOSI",
                 "HAPTIC": "TIM3_CH1", "ENC_A": "TIM4_CH1", "ENC_B": "TIM4_CH2", "TRAINER_OUT": "TIM8_CH1", "TRAINER_IN": "TIM8_CH2 / TIM3_CH2",
                 "SD_": "SDMMC1", "INTMOD_TX": "USART1_TX", "INTMOD_RX": "USART1_RX", "EXTMOD_TX": "USART2_TX (half-duplex)",
-                "AUX_TX": "USART3_TX", "AUX_RX": "USART3_RX", "USB_D": "USB FS", "SW": "SWD", "OSC": "RCC"}
+                "AUX_TX": "USART3_TX", "AUX_RX": "USART3_RX", "USB_D": "USB FS", "SWDIO": "SWD", "SWCLK": "SWD", "OSC": "RCC"}
         for k, v in hint.items():
             if net.startswith(k) or k in net:
                 alt = v; break
