@@ -43,10 +43,10 @@ PCB_PINS = [(-28.0, -85.0), (28.0, -85.0)]
 for s, nm in ((-1, "L"), (1, "R")):
     fx, fy = px2mm(320 + s * 70, 150)
     fy -= 4.2                                   # rev G: 4.2 mm lower, clears the board-mounted jack
-    fx -= s * 1.1                               # rev H: 1.1 mm inward, mounting legs clear the M2 screw bosses
+    fx -= s * 1.8                               # rev H: 1.8 mm inward, courtyard clears the M2 screw-boss keep-out
     add(f"PF{nm}", f"Face pot {nm} (RK09K, on PCB front)", "box", c=(fx, fy, PCB_Z_FRONT + 3.25), s=(9.8, 11.0, 6.5))
     add(f"PS{nm}", f"Face pot shaft {nm}", "cyl", c=(fx, fy, 2.0), r=3.0, h=10.0, axis="z")
-POTS = [(x - math.copysign(1.1, x), y - 4.2) for x, y in (px2mm(250, 150), px2mm(390, 150))]   # rev H: 1.1 mm inward
+POTS = [(x - math.copysign(1.8, x), y - 4.2) for x, y in (px2mm(250, 150), px2mm(390, 150))]   # rev H: 1.8 mm inward
 
 # ---- menu keys: 4 x 6x6x4.3 tacts, 8.5 mm pitch, 7 mm caps, left of the display, centred on it
 KEY_X, KEY_PITCH, KEY_CAP_R = -25.85, 8.5, 3.5   # rev H: 0.8 mm right, THT tact legs (6.5 apart) clear the stem edge   # between the left gimbal and the display module

@@ -364,8 +364,8 @@ SHEETS.append(S)
 cur = S.block("Hall gimbals (BetaFPV Nano), ratiometric to +3V3A", "1k + 10n per axis: ESD and anti-alias.")
 # rev H: BetaFPV LiteRadio Nano gimbal, POTENTIOMETER version -- two 3-wire leads per gimbal (red / yellow / brown),
 # each into a 1.25 mm 3-pin right-angle THT socket below the gimbal, mouth toward the bottom edge
-J(3, ["+3V3A", "STICK_LH_C", "GND"], "Connector_Molex:Molex_PicoBlade_53048-0310_1x03_P1.25mm_Horizontal", "1.25 mm 3P right-angle THT (CONFIRM vs the BetaFPV plug)", "left gimbal, horizontal axis pot (+3V3A / wiper / GND)")
-J(3, ["+3V3A", "STICK_RH_C", "GND"], "Connector_Molex:Molex_PicoBlade_53048-0310_1x03_P1.25mm_Horizontal", "1.25 mm 3P right-angle THT (CONFIRM vs the BetaFPV plug)", "right gimbal, horizontal axis pot (+3V3A / wiper / GND)")
+J(3, ["+3V3A", "STICK_LH_C", "GND"], "Connector_JST:JST_GH_SM03B-GHS-TB_1x03-1MP_P1.25mm_Horizontal", "JST GH SM03B-GHS-TB 1.25 mm 3P right-angle SMD (BetaFPV gimbal plug)", "left gimbal, horizontal axis pot (+3V3A / wiper / GND)")
+J(3, ["+3V3A", "STICK_RH_C", "GND"], "Connector_JST:JST_GH_SM03B-GHS-TB_1x03-1MP_P1.25mm_Horizontal", "JST GH SM03B-GHS-TB 1.25 mm 3P right-angle SMD (BetaFPV gimbal plug)", "right gimbal, horizontal axis pot (+3V3A / wiper / GND)")
 for a in ("LH", "LV", "RH", "RV"):
     R("1k", f"STICK_{a}_C", f"STICK_{a}"); C("10n", f"STICK_{a}", "GND")
 cur = S.block("Face pots (RK09K 10k B on the PCB front)")
@@ -628,8 +628,8 @@ S = SHEETS[3]
 cur = S.block("Trainer jack ESD (rev H)", "PESD5V0S2BT: bidirectional, 5 V stand-off, tip and ring to GND at the jack.")
 add("PESD5V0S2BT", "PESD5V0S2BT", {1: "JACK_TIP", 2: "JACK_RING", 3: "GND"}, prefix="D", mpn="Nexperia PESD5V0S2BT,215 (LCSC C49338)")
 cur = S.block("Gimbal vertical-axis pots (rev H, potentiometer gimbals)", "Second 3-wire lead of each gimbal; the horizontal axes are J6 / J7.")
-J(3, ["+3V3A", "STICK_LV_C", "GND"], "Connector_Molex:Molex_PicoBlade_53048-0310_1x03_P1.25mm_Horizontal", "1.25 mm 3P right-angle THT (CONFIRM vs the BetaFPV plug)", "left gimbal, vertical axis pot (+3V3A / wiper / GND)")
-J(3, ["+3V3A", "STICK_RV_C", "GND"], "Connector_Molex:Molex_PicoBlade_53048-0310_1x03_P1.25mm_Horizontal", "1.25 mm 3P right-angle THT (CONFIRM vs the BetaFPV plug)", "right gimbal, vertical axis pot (+3V3A / wiper / GND)")
+J(3, ["+3V3A", "STICK_LV_C", "GND"], "Connector_JST:JST_GH_SM03B-GHS-TB_1x03-1MP_P1.25mm_Horizontal", "JST GH SM03B-GHS-TB 1.25 mm 3P right-angle SMD (BetaFPV gimbal plug)", "left gimbal, vertical axis pot (+3V3A / wiper / GND)")
+J(3, ["+3V3A", "STICK_RV_C", "GND"], "Connector_JST:JST_GH_SM03B-GHS-TB_1x03-1MP_P1.25mm_Horizontal", "JST GH SM03B-GHS-TB 1.25 mm 3P right-angle SMD (BetaFPV gimbal plug)", "right gimbal, vertical axis pot (+3V3A / wiper / GND)")
 S = SHEETS[0]
 cur = S.block("Charging from the top USB-C too (rev H)",
               "Schottky from the data port's VBUS into the charger input. Either port charges; with both plugged the bottom port "
