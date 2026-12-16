@@ -11,11 +11,17 @@ b.BuildConnectivity(); conn = b.GetConnectivity()
 tracks = [t for t in b.GetTracks() if t.Type() != P.PCB_VIA_T]
 kill = [t for t in tracks if not t.IsLocked() and conn.TestTrackEndpointDangling(t, False)]
 pads = list(b.GetPads())
+zones = [z for z in b.Zones() if not z.GetIsRuleArea()]
 for v in [t for t in b.GetTracks() if t.Type() == P.PCB_VIA_T and not t.IsLocked()]:
     r = v.GetWidth(P.F_Cu) / 2; pos = v.GetPosition(); layers = set()
     for t in tracks:
         if t.GetNetCode() == v.GetNetCode() and any((e - pos).EuclideanNorm() <= r for e in (t.GetStart(), t.GetEnd())):
             layers.add(t.GetLayer())
+    for z in zones:                                   # a pour of the via's own net that reaches it counts as a layer
+        if z.GetNetCode() == v.GetNetCode():
+            for L in (P.F_Cu, P.In1_Cu, P.In2_Cu, P.B_Cu):
+                if z.IsOnLayer(L) and z.HitTestFilledArea(L, pos, 0):
+                    layers.add(L)
     if len(layers) + (1 if any(p.GetNetCode() == v.GetNetCode() and p.GetBoundingBox().Contains(pos) for p in pads) else 0) < 2:
         kill.append(v)
 for t in kill:
