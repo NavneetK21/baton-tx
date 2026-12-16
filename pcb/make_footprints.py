@@ -210,17 +210,17 @@ for d, what in ((2.4, "M2 case screw clearance"), (2.0, "locating pin")):
 #    which cannot fit this board (microSD, wheel click and battery holder are inside it)
 #  - antenna keep-out (all copper layers, no tracks/vias/pads/pour/footprints) = antenna section width +-9.5 mm,
 #    from the antenna end of the module to 21 mm past it (past the board edge)
-#  - thermal-pad vias 0.2 -> 0.3 mm drill (fab's standard minimum)
+#  - thermal-pad vias removed: no via in pad (owner); pad 39 reaches In1 GND through vias beside it
 import re as _re
 _src = open(os.path.join(STOCK_DIR := os.environ.get("KICAD10_FOOTPRINT_DIR", "C:/Program Files/KiCad/10.0/share/kicad/footprints"),
                          "RF_Module.pretty", "ESP32-WROOM-32.kicad_mod"), encoding="utf-8").read()
 _t = _src.replace('(footprint "ESP32-WROOM-32"', '(footprint "ESP32-WROOM-32E"', 1)
 _t = _re.sub(r'\(descr "[^"]*"\)', '(descr "ESP32-WROOM-32E module, stock RF_Module:ESP32-WROOM-32 adapted for Baton TX: module courtyard, '
-             'antenna keep-out +-9.5 mm to past the board edge, 0.3 mm thermal vias (pcb/make_footprints.py)")', _t, count=1)
+             'antenna keep-out +-9.5 mm to past the board edge, no vias in the GND pad (pcb/make_footprints.py)")', _t, count=1)
 _t = _re.sub(r'\t\(fp_line\n(?:\t\t.*\n)*?\t\)\n', lambda m: "" if '(layer "F.CrtYd")' in m.group(0) else m.group(0), _t)
 _t = _re.sub(r'(\(zone\b.*?\(pts\s*)\(xy [^)]*\)\s*\(xy [^)]*\)\s*\(xy [^)]*\)\s*\(xy [^)]*\)',
              r'\1(xy -9.5 -9.8) (xy 9.5 -9.8) (xy 9.5 -30.74) (xy -9.5 -30.74)', _t, count=1, flags=_re.S)
-_t = _t.replace("(drill 0.2)", "(drill 0.3)")
+_t = _re.sub(r'\t\(pad "39" thru_hole circle\n(?:\t\t.*\n)*?\t\)\n', "", _t)   # no via in pad (owner): GND vias go beside pad 39 when routing
 _crt = ('\t(fp_rect (start -9.75 -16.24) (end 9.75 10.51) (stroke (width 0.05) (type solid)) (fill none) (layer "F.CrtYd") '
         f'(uuid "{u("ESP32", "crtyd")}"))\n')
 _t = _t.replace("\t(fp_text user", _crt + "\t(fp_text user", 1) if "\t(fp_text user" in _t else _t.rstrip()[:-1] + _crt + ")\n"
