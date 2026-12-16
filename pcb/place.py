@@ -27,7 +27,9 @@ GND = "GND"
 mech = json.load(open(os.path.join(HERE, "board_outline.json")))
 BOARD = sg.Polygon(mech["outline_kicad"]).buffer(0)
 INNER = BOARD.buffer(-0.5)
-fixed = {r["ref"]: r for r in csv.DictReader(open(os.path.join(HERE, "placement.csv"))) if r["position"] == "fixed"}
+ROWS = list(csv.DictReader(open(os.path.join(HERE, "placement.csv"))))
+fixed = {r["ref"]: r for r in ROWS if r["position"] == "fixed"}
+SPK_XY = next((float(r["kicad_x"]), float(r["kicad_y"])) for r in ROWS if r["layout_id"] == "SPK")
 
 
 def rot(x, y, deg):
@@ -124,12 +126,13 @@ for ref, deg in dict(SW1=0,                                      # THT 6x6: legs
                      D5=0, D6=0, SW6=90, EN1=0, RV1=90, RV2=90,   # pots: pins toward the board centre (down)
                      J16=0, J5=180, J2=0, J14=90, U9=90).items():   # J5 mouth up, J2 mouth down; E28 U.FL top right
     place_fixed(ref, deg)
-for ref, deg in dict(J1=0, J3=180, J8=0, J9=0, J10=90, J11=0, J12=0, J13=90).items():   # J3 mating face down;
+for ref, deg in dict(J1=0, J3=180, J8=0, J9=0, J10=90, J11=90, J12=0, J13=90).items():   # J3 mating face down;
     place_fixed(ref, deg, "B")                                                         # J10/J13 per pcb/zh_fit.py
 
 # ------------------------------------------------------------------ zone cores (hand-placed)
-place_at_body("U6", 137.8, 117.75, 0, grow=0.8)       # MCU under the display, 1 mm fan-out ring
-commit("J15", 141.0, 135.5, 0)                        # microSD (origin = socket centre), card mouth to the bottom edge
+place_at_body("U6", 137.0, 117.75, 180, grow=0.3)     # MCU under the display; turned so the OSC pins face the free side
+commit("J15", 139.9, 134.0, 0)                        # microSD TF-01A, mouth (+y) toward the bottom edge; latched card stays on the board
+CARD_PATH = sg.box(139.9 - 7.6, 134.0 + 9.58, 139.9 + 4.4, 155.0)   # card (11 wide, centred on the contacts) + 0.5 mm, past the edge
 place_at_body("U8", 158.8, 130.5, 180)                # ESP32, antenna end at the bottom edge
 
 # ------------------------------------------------------------------ keep-outs (front)
@@ -140,10 +143,11 @@ esp = plan["U8"]
 ax0, ay0 = rot(-9.5, -9.8, 180); ax1, ay1 = rot(9.5, -30.74, 180)
 ANT = sg.box(esp["x"] + min(ax0, ax1), esp["y"] + min(ay0, ay1), esp["x"] + max(ax0, ax1), esp["y"] + max(ay0, ay1))
 forbid.append(ANT)
+forbid.append(CARD_PATH)                                          # nothing in front of the microSD mouth
 forbid.append(sg.Point(148.5, 86.5).buffer(5.6))                  # light-pipe cap skirt round the power tact
 forbid.append(sg.box(170.0, 116.0, 190.0, 132.0))                 # scroll wheel, click tact + guides, encoder (rev H)
 OLED = sg.box(148.5 - 21.5, 124.0 - 18.75, 148.5 + 21.5, 124.0 + 18.75)
-NO_OLED = {"J4", "J17", "J18"}                                    # must stay reachable / carry wires
+NO_OLED = {"J4", "J17", "L1", "L2", "L3"}   # reachable / wired, or taller than the 3.1 mm under the display (6045 inductors 4.5)
 FORBID = unary_union(forbid)
 forbidB = [sg.Point(*h["kicad"]).buffer(h["keepout_d_back"] / 2) for h in mech["holes"] if "keepout_d_back" in h] + [ANT]
 FORBID_B = unary_union(forbidB)
@@ -152,12 +156,13 @@ SUPPLY = re.compile(r"(\+3V3|VBAT|VSYS|VBUS|VEXT|BAT_|CHG_|BUCK|VCAP|OSC|PROT_)"
 
 
 def back_allowed(ref):                                              # switching loops, VCAP or crystals
+    return False          # owner (rev H): every SMD part on the front -> one reflow pass; only THT (and J1's tabs) by hand
     if not ref.startswith(BACK_OK):
         return False
     if ref.startswith("C"):
         return not any(SUPPLY.search(n) for n in nets_of(ref))
     return True
-BACK_PENALTY = 1.0                     # mm-equivalent cost of the via a back-side part needs
+BACK_PENALTY = 6.0                     # mm-equivalent cost: back only when the front is clearly worse (owner: prefer the front)
 
 
 def free(box, ref, side="F"):
@@ -203,7 +208,7 @@ def score(ref, ox, oy, deg, ax, ay, side="F"):
     return s + 0.2 * math.hypot(ox - ax, oy - ay)
 
 
-def pack(ref, ax, ay, rots=(0, 90, 180, 270), grow=0.15, rmax=40.0, want=10):
+def pack(ref, ax, ay, rots=(0, 90, 180, 270), grow=0.15, rmax=70.0, want=10):
     global tree, treeB
     tree, treeB = STRtree(occ), STRtree(occB)
     sides = ("F", "B") if back_allowed(ref) else ("F",)
@@ -223,7 +228,16 @@ def pack(ref, ax, ay, rots=(0, 90, 180, 270), grow=0.15, rmax=40.0, want=10):
                         found.append((score(ref, ox, oy, d, ax, ay, sd), ox, oy, d, sd))
         r += 0.3
     if not found:
-        raise SystemExit(f"no room for {ref} near ({ax:.1f}, {ay:.1f})")
+        why = {"edge": 0, "forbid": 0, "occupied": 0}
+        for d in rots:
+            for dx in range(-60, 61, 3):
+                for dy in range(-60, 61, 3):
+                    c = g(ref)["crtyd"]; cx, cy = xf((c[0] + c[2]) / 2, (c[1] + c[3]) / 2, d)
+                    box = crt_box(ref, ax + dx - cx, ay + dy - cy, d, grow)
+                    if not INNER.contains(box): why["edge"] += 1
+                    elif box.intersects(FORBID): why["forbid"] += 1
+                    else: why["occupied"] += 1
+        raise SystemExit(f"no room for {ref} near ({ax:.1f}, {ay:.1f}); rejected: {why}; crtyd {g(ref)['crtyd']}, grow {grow}")
     s, ox, oy, d, sd = min(found)
     commit(ref, ox, oy, d, side=sd, grow=grow)
 
@@ -237,8 +251,8 @@ GROUPS = [
     ("gimbal R", "J7", (175.4, 110.0, 90), []),
     # (name, core, core position (body centre) + rotation or None if already placed, members)
     ("E28 bulk", "U9", None, ["C48", "C49", "C50"]),
-    ("MCU", "U6", None, ["C37", "C38", "C28", "C29", "C30", "C31", "C32", "C34", "C33", "C35", "C36", "C39",
-                         "Y1", "C40", "C41", "Y2", "C42", "C43", "R26", "TP6",
+    ("MCU", "U6", None, ["Y1", "C40", "C41", "Y2", "C42", "C43",          # crystals first: right at their pins
+                         "C37", "C38", "C28", "C29", "C30", "C31", "C32", "C34", "C33", "C35", "C36", "C39", "R26", "TP6",
                          "R35", "R36", "R37", "R38", "C51", "C52", "C53", "C54", "C55", "C56", "TP11", "TP12"]),
     ("+3V3A filter", "FB1", (131.0, 107.5, 90), ["C21", "C22"]),
     ("SWD", "J4", (113.5, 128.0, 0), []),
@@ -251,26 +265,29 @@ GROUPS = [
     ("trainer", "J16", None, ["R46", "R47"]),
     ("buck RF", "U5", (160.0, 91.5, 0), ["L3", "C23", "C24", "C25", "C26", "C27", "R24", "R25", "R23", "TP4"]),
     ("buck 3V3", "U4", (160.0, 100.0, 0), ["L2", "C15", "C16", "C17", "C18", "C19", "C20", "R21", "R22", "R19", "R20", "TP3"]),
-    ("power path", "Q1", (141.0, 95.0, 0), ["C14", "R15", "Q2", "R16", "D4", "R18", "C11", "D1", "D2", "D3",
-                                            "TP1", "TP2", "R11", "R12", "C12", "R13", "R14", "C13"]),
-    ("protection", "U2", (137.0, 101.0, 0), ["U1", "R1", "R2", "R3", "C1", "C2"]),
+    ("power path", "Q1", (141.0, 95.0, 0), ["R55", "D11", "C14", "R15", "Q2", "R16", "D4", "R18", "C11", "D1", "D3",
+                                            "TP1", "TP2", "R11", "R12", "C12"]),
+    # XT60 input protection (rev H): TVS at the connector pins, then the over-voltage cut-off and the VEXT_IN sense
+    ("XT60 input", "D8", (111.0, 131.0, 0), ["Q3", "D9", "Q4", "R52", "R53", "R54", "D10", "D2", "R13", "R14", "C13"]),
+    ("protection", "U2", (213.0, 122.0, 0), ["U1", "R1", "R2", "R3", "C1", "C2"]),   # right bar, the old ERM spot
     ("charger", "U3", (204.0, 139.0, 0), ["L1", "C3", "C4", "C5", "C6", "C7", "C8", "C9", "C10",
                                           "R4", "R5", "R6", "R7", "R8", "R9", "R10", "R17"]),
     ("audio", "U10", (111.5, 137.0, 0), ["FB2", "C62", "C63", "C64", "C65", "C66", "R48", "R49", "R50", "R51"]),
-    ("speaker pads", "J17", (101.0, 141.0, 0), []),
+    ("speaker pads", "J17", (SPK_XY[0] + 4.5, SPK_XY[1], 0), []),          # beside the speaker (placement.csv)
     ("charge TP", "TP5", (186.0, 136.0, 0), []),
 ]
+GROW_IC, GROW_P = 0.5, 0.25       # courtyard growth: ~1.2 mm round ICs/inductors, ~0.6 mm between passives (routing room)
 tree, treeB = STRtree(occ), STRtree(occB)
 for name, core, pos, members in GROUPS:
     if pos is not None:
         x, y, d = pos
         rots = (d,) if core in ("J6", "J7") else (d, (d + 90) % 360)
-        pack(core, x, y, rots=rots, grow=0.4 if core.startswith(("U", "Q")) else 0.15)
+        pack(core, x, y, rots=rots, grow=GROW_IC if core.startswith(("U", "Q")) else GROW_P)
     for ref in members:
         a = anchor_for(ref, core)
         if a is None:
             p = plan[core]; a = (p["x"], p["y"])
-        grow = 0.4 if ref[0] in "UQL" else 0.15
+        grow = GROW_IC if ref[0] in "UQL" else GROW_P
         pack(ref, *a, grow=grow)
 
 missing = sorted(set(C) - set(plan), key=lambda r: (re.sub(r"\d", "", r), int(re.sub(r"\D", "", r) or 0)))

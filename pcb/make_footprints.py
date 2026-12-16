@@ -9,7 +9,6 @@ U9  E28-2G4M27SX   from the EBYTE E28-2G4M27SX user manual (docs/datasheet/, cha
 
 PLACEHOLDERS (no datasheet / measurement yet): body size from cad/layout.py; PAD GEOMETRY IS NOT FROM A DATASHEET.
 Each one carries a "PLACEHOLDER" note on F.Fab and in its description. Replace before routing:
-  J1  BatteryHolder_18650x2_SMD_78x40   measure the Robu 130215 / Robocraze TIFPS0122 holder
   EN1 MouseEncoder_5mm_TTC              measure the TTC/Kailh encoder (pin pitch, legs, shaft height)
   J16 Jack_3.5mm_PJ-320A_SMD            measure the PJ-320A (pads, locating pegs)
 
@@ -91,7 +90,7 @@ class FP:
 
 
 PH = "PLACEHOLDER pads - not from a datasheet"
-MODELS = {"E28-2G4M27SX", "BatteryHolder_18650x2_SMD_78x40", "Jack_3.5mm_PJ-320A_SMD", "MouseEncoder_5mm_TTC"}   # pcb/make_3d.py
+MODELS = {"microSD_TF-01A", "E28-2G4M27SX", "BatteryHolder_18650x2_SMD_78x40", "Jack_3.5mm_PJ-320A_SMD", "MouseEncoder_5mm_TTC"}   # pcb/make_3d.py
 
 # ---------------------------------------------------------------- U9 E28-2G4M27SX (from the EBYTE manual)
 e = FP("E28-2G4M27SX", "EBYTE E28-2G4M27SX SX1281 2.4 GHz module, 16x20x2.9 mm, 16 castellated pads, 1.27 mm pitch. "
@@ -120,19 +119,26 @@ e.text("F.Fab", 4.5, 7.6, "IPX", 0.6)
 e.text("F.Fab", 0, 0, "${REFERENCE}", 1.0)
 e.write(ref_y=-11.2, val_y=11.2)
 
-# ---------------------------------------------------------------- J1 dual 18650 holder (PLACEHOLDER pads)
-# body 40 (x) x 78 (y) from cad/layout.py HOLD_S; cells along y at x = +-9.65 (layout.py B1/B2).
-# 2S in series: cell A + (VBAT) top / - (BAT_MID) bottom; cell B + (BAT_MID) bottom / - (BAT_N) top.
-b = FP("BatteryHolder_18650x2_SMD_78x40", f"2x18650 SMD holder 78x40x15 (Robu 130215 / Robocraze TIFPS0122). {PH}: measure the real part.",
-       "battery holder 18650 2S SMD PLACEHOLDER")
-b.body(40.0, 78.0)
-for num, (x, y) in {"1": (-9.65, -36.5), "2": (-9.65, 36.5), "3": (9.65, 36.5), "4": (9.65, -36.5)}.items():
-    b.smd(num, x, y, 6.0, 4.0)
-b.text("F.Fab", 0, 0, PH, 1.0)
-b.text("F.SilkS", -9.65, -31.5, "+", 2.0)
-b.text("F.SilkS", 9.65, -31.5, "-", 2.0)
-b.text("F.Fab", 0, 3, "${REFERENCE}", 1.5)
-b.write(ref_y=-40.5, val_y=40.5)
+# ---------------------------------------------------------------- J1 dual 18650 SMT holder (vendor drawing, rev H)
+# "2 X 18650 Cell Lithium Ion Battery Holder SMT SMD Socket" drawing: body 77.10 x 39.90 x 15.00, 86.00 over the tabs;
+# PCB layout: pads 7.34 long, centres 78.66 apart lengthwise and +-9.55 across; 2 x dia 3.20 holes +-27.70 on the centreline;
+# dia 1.50 locating-peg hole at 35.90 along / 17.40 across. Pad width across (6.5) is scaled from the drawing, not dimensioned.
+# Drawing (X along, Y across, top view) -> footprint: x = -Y, y = X. Cells along y. 2S: VBAT + BAT_N at -y, BAT_MID x2 at +y.
+b = FP("BatteryHolder_18650x2_SMD_78x40", "2x18650 SMT holder 77.1 x 39.9 x 15 (86.0 over the tabs), generic (Robu/Zbotic), "
+       "from the vendor drawing; pad width 6.5 scaled. Check which tab is + with the holder seated on its locating peg.",
+       "battery holder 18650 2S SMD")
+b.body(39.9, 77.1, crtyd=False)
+for num, (x, y) in {"1": (-9.55, -39.33), "4": (9.55, -39.33), "2": (-9.55, 39.33), "3": (9.55, 39.33)}.items():
+    b.smd(num, x, y, 6.5, 7.34, "rect")
+# the two dia 3.20 holes are the holder's optional screw holes (no pegs there in the side view); not drilled: on this board
+# they would land under the E28 and the microSD. The holder is held by its solder tabs, its peg and the case.
+b.items.append(f'\t(pad "" np_thru_hole circle (at -17.4 35.9) (size 1.5 1.5) (drill 1.5) (layers "*.Cu" "*.Mask") (uuid "{u(b.name, "peg")}"))')
+b.crt = [-20.2, -43.25, 20.2, 43.25]
+b.text("F.SilkS", -9.55, -33.5, "VBAT", 1.2)
+b.text("F.SilkS", 9.55, -33.5, "BAT-", 1.2)
+b.text("F.Fab", 0, 0, "${REFERENCE}", 1.5)
+b.text("F.Fab", 0, 3, "check + tabs with the holder on its peg", 0.8)
+b.write(ref_y=-44.5, val_y=44.5)
 
 # ---------------------------------------------------------------- EN1 mouse encoder (PLACEHOLDER pads)
 # body 5 (x, along the shaft) x 12.4 (y) from cad/layout.py; pins 1 A, 2 C, 3 B.
@@ -157,6 +163,28 @@ j.smd("3", 3.6, -3.5, 1.6, 1.2)
 j.text("F.Fab", 0, 0, "PLACEHOLDER", 0.5)
 j.text("F.Fab", 0, -5.2, "barrel", 0.5)
 j.write(ref_y=-7.0, val_y=7.0)
+
+# ---------------------------------------------------------------- J15 microSD push-push, Korean Hroparts TF-01A (LCSC C91145)
+# Geometry from LCSC's EasyEDA footprint for C91145, checked against the Hroparts TF-01A drawing (2014/9/29): 9 contacts
+# 0.70 x 1.30 at 1.10 pitch (LCSC had 0.60 wide; the drawing says 9-0.70), 2 x dia 1.00 post holes 8.00 apart, shell tabs
+# 2 x 2.00 and 2 x 1.40 long. Body 14.74 x 14.5 x 1.85 (JLCPCB spec). Card enters at +y (side away from the contacts);
+# latched, it sits ~1.3 mm past the mouth (drawing, approximate). Pins 1-8 card, 9 = card detect, SH = shell (GND).
+m = FP("microSD_TF-01A", "Push-push microSD socket, Korean Hroparts TF-01A (LCSC C91145), 14.7 x 14.5 x 1.85 mm, card detect. "
+       "LCSC footprint checked against the Hroparts drawing (pcb/make_footprints.py)", "microSD TF push-push TF-01A")
+for i in range(8):
+    m.smd(str(i + 1), 2.24 - i * 1.10, -5.28, 0.70, 1.30, "rect")
+m.smd("9", -6.56, -5.28, 0.70, 1.30, "rect")
+for (x, y, w, h) in ((-7.76, -4.43, 1.2, 1.4), (6.92, -4.43, 1.2, 1.4), (-7.76, 5.28, 1.2, 2.0), (7.76, 5.28, 1.2, 2.0)):
+    m.smd("SH", x, y, w, h, "rect")
+for x in (-4.95, 3.05):
+    m.items.append(f'\t(pad "" np_thru_hole circle (at {f(x)} 5.57) (size 1.0 1.0) (drill 1.0) (layers "*.Cu" "*.Mask") (uuid "{u(m.name, "post", x)}"))')
+m.rect("F.Fab", -7.37, -4.93, 7.37, 9.58)
+m.rect("F.Fab", -5.5 - 1.6, 9.58, 5.5 - 1.6, 10.9)                 # latched card end (approx.)
+m.line("F.SilkS", -7.48, -3.3, -7.48, 4.0); m.line("F.SilkS", 7.48, -3.3, 7.48, 4.0)
+m.line("F.SilkS", -7.48, 6.6, -7.48, 9.69); m.line("F.SilkS", -7.48, 9.69, 7.48, 9.69); m.line("F.SilkS", 7.48, 6.6, 7.48, 9.69)
+m.crt = [-7.62, -5.18, 7.62, 9.83]
+m.text("F.Fab", 0, 2.0, "${REFERENCE}", 1.0)
+m.write(ref_y=-7.2, val_y=11.6)
 
 # ---------------------------------------------------------------- NPTH holes for the case (board-only, no BOM / CPL)
 for d, what in ((2.4, "M2 case screw clearance"), (2.0, "locating pin")):

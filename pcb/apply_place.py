@@ -95,7 +95,8 @@ for fp in b.GetFootprints():
         fp.Models().clear()
         add_model(fp, name)
 hang(b.FindFootprintByReference("J14"), "OLED_1.54_module", 148.5, 124.0, 0.5)   # OLED module centre; see-through
-hang(b.FindFootprintByReference("J17"), "Speaker_12mm", 96.5, 141.0)             # speaker (cad/layout.py SPK)
+_spk = next(r for r in csv.DictReader(open(os.path.join(HERE, "placement.csv"))) if r["layout_id"] == "SPK")
+hang(b.FindFootprintByReference("J17"), "Speaker_12mm", float(_spk["kicad_x"]), float(_spk["kicad_y"]))   # speaker (cad/layout.py SPK)
 
 # ------------------------------------------------------------------ check: every pad where the planner put it
 import sys

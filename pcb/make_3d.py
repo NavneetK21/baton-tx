@@ -38,11 +38,12 @@ def save(name, parts):
 # E28-2G4M27SX (EBYTE drawing: 16 x 20 x 2.9, U.FL at the bottom right in top view; can outline scaled from the drawing)
 save("E28-2G4M27SX", [(box(-8, -10, 0, 8, 10, 0.8), "blue"), (box(-6.1, -9.2, 0.8, 5.9, 9.0, 2.9), "metal"),
                       (box(3.2, 6.3, 0.8, 5.8, 8.9, 2.0), "gold")])
-# 2x18650 holder 78 x 40 x 15 (cad/layout.py) with two cells, axis along y, cell bottom 1.0 above the board
-holder = box(-20, -39, 0, 20, 39, 1.2).union(box(-20, -39, 0, 20, -36, 15)).union(box(-20, 36, 0, 20, 39, 15)) \
-    .union(box(-20, -36, 0, -19, 36, 8)).union(box(19, -36, 0, 20, 36, 8)).union(box(-0.6, -36, 0, 0.6, 36, 8))
-cells = [cq.Workplane().add(cq.Solid.makeCylinder(9.3, 65.2, cq.Vector(x, -32.6, 10.3), cq.Vector(0, 1, 0))) for x in (-9.65, 9.65)]
-save("BatteryHolder_18650x2_SMD_78x40", [(holder, "black")] + [(c, "cell") for c in cells])
+# 2x18650 holder (vendor drawing): body 77.10 x 39.90 x 15.00, tabs to 86.00 overall, cells along y, bottom 1.0 above the board
+holder = box(-19.95, -38.55, 0, 19.95, 38.55, 1.2).union(box(-19.95, -38.55, 0, 19.95, -35.55, 15)).union(box(-19.95, 35.55, 0, 19.95, 38.55, 15)) \
+    .union(box(-19.95, -35.55, 0, -18.95, 35.55, 8)).union(box(18.95, -35.55, 0, 19.95, 35.55, 8)).union(box(-0.6, -35.55, 0, 0.6, 35.55, 8))
+tabs = [box(x - 3.0, y0, 0, x + 3.0, y1, 0.3) for x in (-9.55, 9.55) for (y0, y1) in ((-43.0, -38.55), (38.55, 43.0))]
+cells = [cq.Workplane().add(cq.Solid.makeCylinder(9.3, 65.2, cq.Vector(x, -32.6, 10.3), cq.Vector(0, 1, 0))) for x in (-9.55, 9.55)]
+save("BatteryHolder_18650x2_SMD_78x40", [(holder, "black")] + [(tb, "gold") for tb in tabs] + [(c, "cell") for c in cells])
 # PJ-320A jack: body 6 x 12 x 5 (cad/layout.py), barrel dia 5 at the -y end (board top edge), centre 2.5 above the board
 save("Jack_3.5mm_PJ-320A_SMD", [(box(-3, -6, 0, 3, 6, 5), "black"),
                                  (cq.Workplane().add(cq.Solid.makeCylinder(2.5, 0.8, cq.Vector(0, 6, 2.5), cq.Vector(0, 1, 0))), "black")])
@@ -53,6 +54,8 @@ save("MouseEncoder_5mm_TTC", [(box(-2.5, -6.2, 0, 2.5, 6.2, 8.7), "grey"),
 # Amass XT60PW-M (Amass drawing: 15.5 wide, 18.2 long, 8.4 thick); footprint fab x -4.15..11.35, y -16.35..1.85
 save("AMASS_XT60PW-M_1x02_P7.20mm_Horizontal", [(box(-4.15, -16.35, 0, 11.35, 1.85, 8.4), "yellow"),
                                                  (box(-1.5, -16.6, 1.5, 8.7, -16.35, 6.9), "gold")])
+# microSD TF-01A (Hroparts drawing / JLCPCB spec: 14.74 x 14.5 x 1.85), body from the footprint fab outline
+save("microSD_TF-01A", [(box(-7.37, -4.93, 0, 7.37, 9.58, 1.85), "metal")])
 # 2012 crystal 2.0 x 1.2 x 0.6
 save("Crystal_SMD_2012-2Pin_2.0x1.2mm", [(box(-1.0, -0.6, 0, 1.0, 0.6, 0.6), "metal")])
 # JST ZH vertical B2B/B3B-ZR: footprint fab outline, height 6.0 ASSUMED

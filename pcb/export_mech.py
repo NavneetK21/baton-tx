@@ -66,7 +66,7 @@ PARTS = [
     ("HOLD", "J1", "B", "fixed", "18650 dual SMD holder on the BACK, cells along y"),
     ("XT60", "J3", "B", "fixed", "XT60PW-M right-angle on the BACK, mating face out through the bottom edge"),
     ("JSB", "J8", "B", "fixed", "JST-ZH 3p for SB, BACK"), ("JSE", "J9", "B", "fixed", "JST-ZH 2p for SE, BACK"),
-    ("JSA", "J10", "B", "fixed", "JST-ZH 2p for SA, BACK (rev H: moved up)"), ("JSC", "J11", "B", "fixed", "JST-ZH 3p for SC, BACK"),
+    ("JSA", "J10", "B", "fixed", "JST-ZH 2p for SA, BACK (rev H: moved up)"), ("JSC", "J11", "B", "fixed", "JST-ZH 3p for SC, BACK (rev H: turned 90 deg, 2 mm right, clears J5)"),
     ("JSF", "J12", "B", "fixed", "JST-ZH 2p for SF, BACK"), ("JSD", "J13", "B", "fixed", "JST-ZH 2p for SD, BACK (rev H: moved up)"),
 ]
 

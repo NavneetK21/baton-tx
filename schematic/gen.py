@@ -33,7 +33,7 @@ def reg(s):
 FP = dict(
     R0402="Resistor_SMD:R_0402_1005Metric", R0603="Resistor_SMD:R_0603_1608Metric", R1206="Resistor_SMD:R_1206_3216Metric",
     C0402="Capacitor_SMD:C_0402_1005Metric", C0603="Capacitor_SMD:C_0603_1608Metric", C0805="Capacitor_SMD:C_0805_2012Metric",
-    L4040="Inductor_SMD:L_Bourns-SRN4018", FB0603="Inductor_SMD:L_0603_1608Metric", F1206="Fuse:Fuse_1206_3216Metric",
+    L4040="Inductor_SMD:L_Bourns-SRN4018", L6045="Inductor_SMD:L_Bourns_SRN6045TA", C1206="Capacitor_SMD:C_1206_3216Metric", FB0603="Inductor_SMD:L_0603_1608Metric", F1206="Fuse:Fuse_1206_3216Metric",
     SMA="Diode_SMD:D_SMA", SMB="Diode_SMD:D_SMB", SOD123="Diode_SMD:D_SOD-123", LED0603="LED_SMD:LED_0603_1608Metric", LED0805="LED_SMD:LED_0805_2012Metric",
     SOT23="Package_TO_SOT_SMD:SOT-23", SOT236="Package_TO_SOT_SMD:SOT-23-6", TP="TestPoint:TestPoint_Pad_D1.0mm",
 )
@@ -99,12 +99,14 @@ reg(SL.ic("IP2326", "U",
 reg(SL.ic("HY2120-CB", "U", [(5, "VDD", "power_in"), (4, "VC"), (6, "VSS", "power_in")], [(1, "OD"), (2, "OC"), (3, "CS")], footprint=FP["SOT236"]))
 reg(SL.ic("FS8205A", "U", [(2, "S1"), (3, "S1"), (4, "G1")], [(1, "D"), (8, "D"), None, (5, "G2"), (6, "S2"), (7, "S2")],
           footprint="Package_SO:TSSOP-8_4.4x3mm_P0.65mm"))
+reg(SL.ic("TPS54202", "U", [(3, "VIN", "power_in"), (5, "EN"), (4, "FB")], [(2, "SW"), (6, "BOOT"), (1, "GND", "power_in")], footprint=FP["SOT236"]))
+reg(SL.ic("PNP", "Q", [(1, "B")], [(2, "E"), (3, "C")], footprint=FP["SOT23"]))
 reg(SL.ic("TPS563201", "U", [(3, "VIN", "power_in"), (5, "EN"), (4, "VFB")], [(2, "SW"), (6, "VBST"), (1, "GND", "power_in")], footprint=FP["SOT236"]))
 reg(SL.ic("PAM8302A", "U", [(6, "VDD", "power_in"), (1, "SD"), (3, "IN+"), (4, "IN-"), (2, "NC")], [(5, "VO+"), (8, "VO-"), None, (7, "GND", "power_in")],
           footprint="Package_SO:MSOP-8_3x3mm_P0.65mm"))
 reg(SL.ic("USBLC6-2SC6", "U", [(1, "IO1"), (6, "IO1"), (5, "VBUS", "power_in")], [(3, "IO2"), (4, "IO2"), (2, "GND", "power_in")], footprint=FP["SOT236"]))
 reg(SL.ic("MicroSD_Socket", "J", [(4, "VDD", "power_in"), (5, "CLK"), (3, "CMD"), (7, "DAT0"), (8, "DAT1"), (1, "DAT2"), (2, "DAT3")],
-          [(9, "CD_SW"), (10, "CD_COM"), None, (6, "VSS", "power_in"), ("SH", "SHIELD")], footprint="Connector_Card:microSD_HC_Hirose_DM3AT-SF-PEJM5"))
+          [(9, "CD"), None, (6, "VSS", "power_in"), ("SH", "SHIELD")], footprint="baton:microSD_TF-01A"))
 reg(SL.ic("TC2030_SWD", "J", [(1, "VCC"), (2, "SWDIO"), (3, "NRST")], [(4, "SWCLK"), (5, "GND"), (6, "SWO")],
           footprint="Connector:Tag-Connect_TC2030-IDC-NL_2x03_P1.27mm_Vertical"))
 
@@ -224,21 +226,23 @@ R("100", "CHG_VBATM", "BAT_MID", "R1206", note="balance current limit (< 40 mA)"
 C("100n", "CHG_VBATM", "BAT_N", "C0603")
 R("10k", "CHG_STAT_RAW", "CHG_STAT")
 
-cur = S.block("Power path: internal pack or XT60 external battery (2S-3S), diode-OR", "SMBJ15A clamps VSYS for the 17 V bucks.")
-J(2, ["GND", "VEXT"], "Connector_AMASS:AMASS_XT60PW-M_1x02_P7.20mm_Horizontal", "Amass XT60PW-M",
+cur = S.block("Power path: internal 2S pack or XT60 external battery (2S-4S), diode-OR",
+              "XT60 -> over-voltage cut-off (see 'XT60 input protection') -> VEXT -> D2. SMBJ18A clamps VSYS for the 28 V bucks.")
+J(2, ["GND", "VEXT_IN"], "Connector_AMASS:AMASS_XT60PW-M_1x02_P7.20mm_Horizontal", "Amass XT60PW-M",
   "rev H: right-angle on the board BACK at the bottom edge; footprint marks pad 2 = +, pad 1 = -")
 Dx("DS", "SS34", "VBAT", "VSYS", "SMA", mpn="SS34")
 Dx("DS", "SS34", "VEXT", "VSYS", "SMA", mpn="SS34")
-Dx("TVS", "SMBJ15A", "GND", "VSYS", "SMB", mpn="SMBJ15A")
-C("10u 25V", "VSYS", "GND", "C0805")
+Dx("TVS", "SMBJ18A", "GND", "VSYS", "SMB", mpn="SMBJ18A", note="18 V stand-off: 4S full (16.8 V) passes")
+C("10u 35V", "VSYS", "GND", "C1206")
 add("PWR_FLAG", "PWR_FLAG", {1: "VSYS"}, prefix="#FLG")
 R("1M", "VBAT", "VBAT_SENSE"); R("330k", "VBAT_SENSE", "GND"); C("100n", "VBAT_SENSE", "GND")
-R("100k", "VEXT", "VEXT_SENSE"); R("22k", "VEXT_SENSE", "GND"); C("100n", "VEXT_SENSE", "GND")
+R("150k", "VEXT_IN", "VEXT_SENSE", note="reads the XT60 side, before the cut-off: 6S (25.2 V) -> 2.70 V, full scale 30.8 V")
+R("18k", "VEXT_SENSE", "GND"); C("100n", "VEXT_SENSE", "GND")
 
 cur = S.block("Soft power latch (power tact on the PCB front)",
               "Press: BAT54C pulls the P-FET gate low. MCU then holds PWR_HOLD high. Long press read on PWR_SW_N; MCU releases PWR_HOLD to switch off.")
-PMOS("AO3407A", "PWR_GATE", "VSYS_SW", "VSYS", mpn="AO3407A", note="Vgs +-20 V (3S XT60 safe)")
-R("100k", "VSYS", "PWR_GATE"); C("47n", "VSYS", "PWR_GATE", note="soft start")
+PMOS("AO3407A", "PWR_GATE_Q", "VSYS_SW", "VSYS", mpn="AO3407A", note="gate clamped to -12 V (D, R in 'XT60 input protection')")
+R("100k", "VSYS", "PWR_GATE"); C("47n 50V", "VSYS", "PWR_GATE", "C0603", note="soft start")
 NMOS("AO3400A", "PWR_HOLD", "PWR_GATE", "GND", mpn="AO3400A"); R("100k", "PWR_HOLD", "GND")
 add("BAT54C", "BAT54C", {1: "PWR_GATE", 2: "PWR_SW_N", 3: "PWR_BTN"}, mpn="BAT54C")
 add("SW", "PWR 6x6x5", {1: "PWR_BTN", 2: "GND"}, prefix="SW", fp="Button_Switch_THT:SW_PUSH_6mm_H5mm", mpn="6x6x5 mm THT tact (any stock part)",
@@ -246,30 +250,31 @@ add("SW", "PWR 6x6x5", {1: "PWR_BTN", 2: "GND"}, prefix="SW", fp="Button_Switch_
 R("1k", "VBUS_C", "CHG_LED_A", note="red ~3 mA from USB 5 V")
 Dx("LED", "red", "CHG_LED_A", "CHG_LED_K", "LED0805", note="power-button red = charging: IP2326 LED pin sinks while charging, off when full, flashes on fault (sink drive ASSUMED, confirm on bench)")
 R("10k", "PWR_SW_N", "+3V3")
-C("10u 25V", "VSYS_SW", "GND", "C0805")
+C("10u 35V", "VSYS_SW", "GND", "C1206")
 add("PWR_FLAG", "PWR_FLAG", {1: "VSYS_SW"}, prefix="#FLG")
 
-cur = S.block("3V3 main rail (MCU, OLED, SD, audio)", "Vout = 0.768 x (1 + 33.2k / 10k) = 3.32 V. EN divider starts at ~4.1 V.")
-add("TPS563201", "TPS563201", {3: "VSYS_SW", 5: "BUCK1_EN", 4: "BUCK1_FB", 2: "BUCK1_SW", 6: "BUCK1_BST", 1: "GND"}, mpn="TPS563201DDCR")
-C("10u 25V", "VSYS_SW", "GND", "C0805"); C("100n", "VSYS_SW", "GND")
-R("100k", "VSYS_SW", "BUCK1_EN"); R("47k", "BUCK1_EN", "GND")
+cur = S.block("3V3 main rail (MCU, OLED, SD, audio)",
+              "TPS54202 (4.5-28 V). Vout = 0.596 x (1 + 100k / 22k) = 3.305 V. EN 100k/30k: on at ~5.2 V, EN < 7 V up to 30 V. L >= 12.2 uH (TI eq. 8, Vin 20 V, 1.5 A, K 0.3).")
+add("TPS54202", "TPS54202", {3: "VSYS_SW", 5: "BUCK1_EN", 4: "BUCK1_FB", 2: "BUCK1_SW", 6: "BUCK1_BST", 1: "GND"}, mpn="TPS54202DDCR")
+C("10u 35V", "VSYS_SW", "GND", "C1206"); C("100n 50V", "VSYS_SW", "GND", "C0603")
+R("100k", "VSYS_SW", "BUCK1_EN"); R("30k", "BUCK1_EN", "GND")
 C("100n", "BUCK1_BST", "BUCK1_SW", "C0603")
-Lx("3.3u 3A", "BUCK1_SW", "+3V3")
+Lx("15u", "BUCK1_SW", "+3V3", fp="L6045", mpn="Bourns SRN6045TA-150M (15 uH; confirm Isat >= 2.2 A)")
 C("22u", "+3V3", "GND", "C0805"); C("22u", "+3V3", "GND", "C0805")
-R("33k2 1%", "+3V3", "BUCK1_FB"); R("10k 1%", "BUCK1_FB", "GND")
+R("100k 1%", "+3V3", "BUCK1_FB"); R("22k 1%", "BUCK1_FB", "GND")
 add("PWR_FLAG", "PWR_FLAG", {1: "+3V3"}, prefix="#FLG")
 FBx("BLM18PG221", "+3V3", "+3V3A", mpn="BLM18PG221SN1D")
 C("1u", "+3V3A", "GND"); C("100n", "+3V3A", "GND")
 add("PWR_FLAG", "PWR_FLAG", {1: "+3V3A"}, prefix="#FLG")
 
 cur = S.block("3V3_RF rail (ESP32 + E28 PA, 580 mA TX peaks), enabled by the MCU", "Internal module off until RF_PWR_EN goes high.")
-add("TPS563201", "TPS563201", {3: "VSYS_SW", 5: "RF_PWR_EN", 4: "BUCK2_FB", 2: "BUCK2_SW", 6: "BUCK2_BST", 1: "GND"}, mpn="TPS563201DDCR")
-C("10u 25V", "VSYS_SW", "GND", "C0805"); C("100n", "VSYS_SW", "GND")
+add("TPS54202", "TPS54202", {3: "VSYS_SW", 5: "RF_PWR_EN", 4: "BUCK2_FB", 2: "BUCK2_SW", 6: "BUCK2_BST", 1: "GND"}, mpn="TPS54202DDCR")
+C("10u 35V", "VSYS_SW", "GND", "C1206"); C("100n 50V", "VSYS_SW", "GND", "C0603")
 R("100k", "RF_PWR_EN", "GND")
 C("100n", "BUCK2_BST", "BUCK2_SW", "C0603")
-Lx("3.3u 3A", "BUCK2_SW", "+3V3_RF")
+Lx("15u", "BUCK2_SW", "+3V3_RF", fp="L6045", mpn="Bourns SRN6045TA-150M (15 uH; confirm Isat >= 2.2 A)")
 C("22u", "+3V3_RF", "GND", "C0805"); C("22u", "+3V3_RF", "GND", "C0805")
-R("33k2 1%", "+3V3_RF", "BUCK2_FB"); R("10k 1%", "BUCK2_FB", "GND")
+R("100k 1%", "+3V3_RF", "BUCK2_FB"); R("22k 1%", "BUCK2_FB", "GND")
 add("PWR_FLAG", "PWR_FLAG", {1: "+3V3_RF"}, prefix="#FLG")
 
 cur = S.block("Test points")
@@ -385,7 +390,8 @@ J(7, ["+3V3", "GND", "OLED_MOSI", "OLED_SCK", "OLED_CS", "OLED_DC", "OLED_RST"],
 C("10u", "+3V3", "GND", "C0805")
 cur = S.block("microSD (SDMMC1, 4-bit)", "47k pull-ups on CMD/DAT, 22R on CLK at the MCU side.")
 add("MicroSD_Socket", "microSD push-push", {4: "+3V3", 5: "SD_CLK", 3: "SD_CMD", 7: "SD_D0", 8: "SD_D1", 1: "SD_D2", 2: "SD_D3", 9: "SD_DET",
-                                           10: "GND", 6: "GND", "SH": "GND"}, mpn="Hirose DM3AT-SF-PEJM5 or equivalent TF push-push")
+                                           6: "GND", "SH": "GND"},
+    mpn="Korean Hroparts TF-01A (LCSC C91145)", note="card detect switches to the shell (GND) -- confirm polarity on the part")
 R("22", "SD_CK", "SD_CLK")
 for n in ("SD_CMD", "SD_D0", "SD_D1", "SD_D2", "SD_D3"):
     R("47k", "+3V3", n)
@@ -570,9 +576,9 @@ def build_root():
         sheets.append(f'(text {SL._q(sh.title)} (at {ser(x + 2.54)} {ser(yy + 10.16)} 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "{U("rt", i)}"))')
     notes = [
         "BATON TX - MAIN BOARD (the only custom PCB in the radio). Inverted-T outline about 152 x 87 mm (pcb/board_outline.dxf). Front: SMT plus THT 6x6 tacts and pots; back: holder, XT60 and JST-ZH only.",
-        "Rails: VBAT 6.0-8.4 V (2S 18650) | VEXT 2S-3S via XT60 | VSYS = diode-OR | VSYS_SW after the soft latch | +3V3 (MCU, OLED, SD) | +3V3_RF (ESP32 + E28) | +3V3A (ADC, gimbals, pots).",
+        "Rails: VBAT 6.0-8.4 V (2S 18650) | VEXT_IN 2S-4S via XT60, cut off above ~18-19.8 V | VSYS = diode-OR | VSYS_SW after the soft latch | +3V3 (MCU, OLED, SD) | +3V3_RF (ESP32 + E28) | +3V3A (ADC, gimbals, pots).",
         "One inverted-T board. Only the 2 gimbals (JST-SH) and the 6 shoulder switches (JST-ZH, board back) are wired; the speaker leads solder to pads (rev H: no haptic motor).",
-        "Board-mounted: STM32H563VIT6, ESP32-WROOM-32E, E28-2G4M27SX, IP2326 charger, HY2120 + FS8205A protection, 2x TPS563201, PAM8302A, microSD, 2x RK09K pots, lit power button (6x6 tact + red/green 0805 LEDs under a light-pipe cap).",
+        "Board-mounted: STM32H563VIT6, ESP32-WROOM-32E, E28-2G4M27SX, IP2326 charger, HY2120 + FS8205A protection, 2x TPS54202, PAM8302A, microSD, 2x RK09K pots, lit power button (6x6 tact + red/green 0805 LEDs under a light-pipe cap).",
         "Firmware note: EdgeTX does not yet ship an STM32H5 target; the H563 port is the main firmware risk (see plan doc).",
         "Assumed pinouts to confirm with parts in hand: BetaFPV gimbal lead order, OLED header order, microSD footprint pin map.",
     ]
@@ -585,6 +591,22 @@ def build_root():
     pro = {"meta": {"filename": f"{PROJECT}.kicad_pro", "version": 1}, "sheets": [[ROOT_UUID, "Root"]] + [[s.uuid, s.name] for s in SHEETS]}
     json.dump(pro, open(f"{OUT}/{PROJECT}.kicad_pro", "w"), indent=2)
 
+
+# ------------------------------------------------------------------------------------------------ rev H additions to the power sheet
+S = SHEETS[0]
+cur = S.block("XT60 input protection: 2S-4S works, 5S/6S plugged by mistake is cut off",
+              "Q4 conducts while VEXT_IN < ~18-19.8 V (BZT52C18 +-5 % + 0.9 V); above it Q5 lifts Q4's gate and VEXT goes dead (the radio "
+              "stays on the internal pack via D1). SMBJ28CA: hot-plug spikes, bidirectional so a 6S pack (25.2 V) or reversed pack does not drive it.")
+Dx("TVS", "SMBJ28CA", "GND", "VEXT_IN", "SMB", mpn="SMBJ28CA", note="bidirectional, 28 V stand-off, at the XT60 pins")
+PMOS("Si2309CDS", "OVP_G", "VEXT", "VEXT_IN", mpn="SI2309CDS-T1-GE3", note="-60 V, Vgs +-20 V, 0.345 ohm at -10 V (Vishay)")
+R("100k", "OVP_G", "GND")
+Dx("D", "BZT52C12", "OVP_G", "VEXT_IN", "SOD123", mpn="BZT52C12", note="clamps Q4 Vgs to -12 V")
+add("PNP", "MMBT5401", {1: "OVP_B", 2: "VEXT_IN", 3: "OVP_G"}, prefix="Q", mpn="MMBT5401", note="150 V PNP")
+R("10k", "VEXT_IN", "OVP_B"); R("4.7k", "OVP_B", "OVP_Z")
+Dx("D", "BZT52C18", "GND", "OVP_Z", "SOD123", mpn="BZT52C18", note="sets the cut-off: cathode on OVP_Z")
+cur = S.block("Soft-latch gate clamp (rev H)", "Keeps Q1 Vgs at -12 V when VSYS is up to 20 V (4S) or clamped by the TVS.")
+R("4.7k", "PWR_GATE", "PWR_GATE_Q")
+Dx("D", "BZT52C12", "PWR_GATE_Q", "VSYS", "SOD123", mpn="BZT52C12")
 
 # nets that appear on more than one sheet -> global labels
 net_sheets = collections.defaultdict(set)

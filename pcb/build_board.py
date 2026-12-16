@@ -255,7 +255,7 @@ def nc(name, prio, track, clear, via_d, via_dr, dp_w=None, dp_gap=None):
             "pcb_color": "rgba(0, 0, 0, 0.000)", "schematic_color": "rgba(0, 0, 0, 0.000)"}
 
 
-POWER = ["VBAT", "*/BAT_MID", "*/BAT_N", "*/VEXT", "VSYS", "VSYS_SW", "*/VBUS_C", "*/VBUS_D",
+POWER = ["VBAT", "*/BAT_MID", "*/BAT_N", "*/VEXT", "*/VEXT_IN", "VSYS", "VSYS_SW", "*/VBUS_C", "*/VBUS_D",
          "*/CHG_LX", "*/CHG_VSYS", "*/BUCK1_SW", "*/BUCK2_SW"]
 RAILS = ["+3V3", "+3V3_RF", "+3V3A", "+3V3_AUD"]
 USB = ["*/USB_DP", "*/USB_DM"]

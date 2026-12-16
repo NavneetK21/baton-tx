@@ -211,24 +211,24 @@
   },
   "J16": {
    "x": 131.2,
-   "y": 68.788,
+   "y": 65.788,
    "rot": 0,
    "side": "F",
    "kind": "fixed",
    "target": [
     131.2,
-    68.788
+    65.788
    ]
   },
   "J5": {
-   "x": 165.8,
-   "y": 65.863,
+   "x": 167.6,
+   "y": 62.863,
    "rot": 180,
    "side": "F",
    "kind": "fixed",
    "target": [
-    165.8,
-    65.863
+    167.6,
+    62.863
    ]
   },
   "J2": {
@@ -255,24 +255,24 @@
   },
   "U9": {
    "x": 147.61,
-   "y": 72.148,
+   "y": 69.148,
    "rot": 90,
    "side": "F",
    "kind": "fixed",
    "target": [
     147.61,
-    72.148
+    69.148
    ]
   },
   "J1": {
    "x": 148.5,
-   "y": 104.5,
+   "y": 103.2,
    "rot": 0,
    "side": "B",
    "kind": "fixed",
    "target": [
     148.5,
-    104.5
+    103.2
    ]
   },
   "J3": {
@@ -320,13 +320,13 @@
    ]
   },
   "J11": {
-   "x": 175.395,
-   "y": 65.605,
-   "rot": 0,
+   "x": 175.705,
+   "y": 64.555,
+   "rot": 90,
    "side": "B",
    "kind": "fixed",
    "target": [
-    174.05,
+    176.0,
     65.9
    ]
   },
@@ -353,19 +353,19 @@
    ]
   },
   "U6": {
-   "x": 137.8,
+   "x": 137.0,
    "y": 117.75,
-   "rot": 0,
+   "rot": 180,
    "side": "F",
    "kind": "zone",
    "target": [
-    137.8,
+    137.0,
     117.75
    ]
   },
   "J15": {
-   "x": 141.0,
-   "y": 135.5,
+   "x": 139.9,
+   "y": 134.0,
    "rot": 0,
    "side": "F",
    "kind": "zone",
@@ -383,8 +383,8 @@
    ]
   },
   "J6": {
-   "x": 84.98,
-   "y": 120.9,
+   "x": 84.811,
+   "y": 121.179,
    "rot": 180,
    "side": "F",
    "kind": "zone",
@@ -399,760 +399,760 @@
    "target": null
   },
   "C48": {
-   "x": 139.558,
-   "y": 82.131,
+   "x": 139.85,
+   "y": 79.205,
    "rot": 180,
    "side": "F",
    "kind": "zone",
    "target": null
   },
   "C49": {
-   "x": 138.817,
-   "y": 84.413,
-   "rot": 180,
+   "x": 143.832,
+   "y": 79.637,
+   "rot": 0,
    "side": "F",
    "kind": "zone",
    "target": null
   },
   "C50": {
-   "x": 142.576,
-   "y": 81.802,
-   "rot": 0,
-   "side": "F",
-   "kind": "zone",
-   "target": null
-  },
-  "C37": {
-   "x": 148.344,
-   "y": 115.122,
-   "rot": 90,
-   "side": "F",
-   "kind": "zone",
-   "target": null
-  },
-  "C38": {
-   "x": 131.758,
-   "y": 107.262,
+   "x": 140.45,
+   "y": 81.345,
    "rot": 180,
    "side": "F",
-   "kind": "zone",
-   "target": null
-  },
-  "C28": {
-   "x": 128.927,
-   "y": 107.455,
-   "rot": 180,
-   "side": "F",
-   "kind": "zone",
-   "target": null
-  },
-  "C29": {
-   "x": 134.56,
-   "y": 107.565,
-   "rot": 0,
-   "side": "F",
-   "kind": "zone",
-   "target": null
-  },
-  "C30": {
-   "x": 131.908,
-   "y": 127.973,
-   "rot": 180,
-   "side": "F",
-   "kind": "zone",
-   "target": null
-  },
-  "C31": {
-   "x": 147.956,
-   "y": 124.82,
-   "rot": 90,
-   "side": "F",
-   "kind": "zone",
-   "target": null
-  },
-  "C32": {
-   "x": 148.414,
-   "y": 112.146,
-   "rot": 0,
-   "side": "F",
-   "kind": "zone",
-   "target": null
-  },
-  "C34": {
-   "x": 148.653,
-   "y": 110.86,
-   "rot": 0,
-   "side": "F",
-   "kind": "zone",
-   "target": null
-  },
-  "C33": {
-   "x": 130.606,
-   "y": 105.426,
-   "rot": 0,
-   "side": "F",
-   "kind": "zone",
-   "target": null
-  },
-  "C35": {
-   "x": 129.975,
-   "y": 128.348,
-   "rot": 270,
-   "side": "F",
-   "kind": "zone",
-   "target": null
-  },
-  "C36": {
-   "x": 128.555,
-   "y": 128.351,
-   "rot": 270,
-   "side": "F",
-   "kind": "zone",
-   "target": null
-  },
-  "C39": {
-   "x": 126.778,
-   "y": 119.575,
-   "rot": 0,
-   "side": "B",
    "kind": "zone",
    "target": null
   },
   "Y1": {
-   "x": 125.016,
-   "y": 105.405,
-   "rot": 180,
+   "x": 148.117,
+   "y": 114.487,
+   "rot": 90,
    "side": "F",
    "kind": "zone",
    "target": null
   },
   "C40": {
-   "x": 127.959,
-   "y": 105.447,
+   "x": 146.753,
+   "y": 118.556,
    "rot": 270,
    "side": "F",
    "kind": "zone",
    "target": null
   },
   "C41": {
-   "x": 134.605,
-   "y": 106.295,
-   "rot": 0,
-   "side": "F",
-   "kind": "zone",
-   "target": null
-  },
-  "Y2": {
-   "x": 137.466,
-   "y": 106.528,
+   "x": 146.754,
+   "y": 121.049,
    "rot": 270,
    "side": "F",
    "kind": "zone",
    "target": null
   },
+  "Y2": {
+   "x": 147.496,
+   "y": 124.133,
+   "rot": 90,
+   "side": "F",
+   "kind": "zone",
+   "target": null
+  },
   "C42": {
-   "x": 134.511,
-   "y": 105.053,
+   "x": 147.316,
+   "y": 126.625,
    "rot": 180,
    "side": "F",
    "kind": "zone",
    "target": null
   },
   "C43": {
-   "x": 132.143,
-   "y": 103.921,
+   "x": 150.864,
+   "y": 115.513,
+   "rot": 90,
+   "side": "F",
+   "kind": "zone",
+   "target": null
+  },
+  "C37": {
+   "x": 131.55,
+   "y": 107.718,
    "rot": 180,
    "side": "F",
    "kind": "zone",
    "target": null
   },
-  "R26": {
-   "x": 137.088,
-   "y": 104.205,
+  "C38": {
+   "x": 130.103,
+   "y": 128.548,
+   "rot": 270,
+   "side": "F",
+   "kind": "zone",
+   "target": null
+  },
+  "C28": {
+   "x": 152.795,
+   "y": 116.129,
    "rot": 0,
    "side": "F",
    "kind": "zone",
    "target": null
   },
+  "C29": {
+   "x": 146.832,
+   "y": 110.942,
+   "rot": 270,
+   "side": "F",
+   "kind": "zone",
+   "target": null
+  },
+  "C30": {
+   "x": 137.77,
+   "y": 107.226,
+   "rot": 180,
+   "side": "F",
+   "kind": "zone",
+   "target": null
+  },
+  "C31": {
+   "x": 129.097,
+   "y": 107.379,
+   "rot": 90,
+   "side": "F",
+   "kind": "zone",
+   "target": null
+  },
+  "C32": {
+   "x": 128.352,
+   "y": 128.366,
+   "rot": 270,
+   "side": "F",
+   "kind": "zone",
+   "target": null
+  },
+  "C34": {
+   "x": 128.273,
+   "y": 130.873,
+   "rot": 270,
+   "side": "F",
+   "kind": "zone",
+   "target": null
+  },
+  "C33": {
+   "x": 152.706,
+   "y": 113.598,
+   "rot": 90,
+   "side": "F",
+   "kind": "zone",
+   "target": null
+  },
+  "C35": {
+   "x": 148.728,
+   "y": 111.178,
+   "rot": 0,
+   "side": "F",
+   "kind": "zone",
+   "target": null
+  },
+  "C36": {
+   "x": 148.725,
+   "y": 109.678,
+   "rot": 0,
+   "side": "F",
+   "kind": "zone",
+   "target": null
+  },
+  "C39": {
+   "x": 150.864,
+   "y": 113.013,
+   "rot": 90,
+   "side": "F",
+   "kind": "zone",
+   "target": null
+  },
+  "R26": {
+   "x": 130.361,
+   "y": 132.057,
+   "rot": 270,
+   "side": "F",
+   "kind": "zone",
+   "target": null
+  },
   "TP6": {
-   "x": 134.8,
-   "y": 103.175,
+   "x": 129.701,
+   "y": 134.611,
    "rot": 0,
    "side": "F",
    "kind": "zone",
    "target": null
   },
   "R35": {
-   "x": 125.785,
-   "y": 123.939,
-   "rot": 180,
-   "side": "B",
+   "x": 150.729,
+   "y": 110.121,
+   "rot": 270,
+   "side": "F",
    "kind": "zone",
    "target": null
   },
   "R36": {
-   "x": 123.841,
-   "y": 122.797,
-   "rot": 90,
-   "side": "B",
+   "x": 142.957,
+   "y": 104.334,
+   "rot": 0,
+   "side": "F",
    "kind": "zone",
    "target": null
   },
   "R37": {
-   "x": 131.876,
-   "y": 129.324,
+   "x": 146.3,
+   "y": 104.359,
    "rot": 180,
    "side": "F",
    "kind": "zone",
    "target": null
   },
   "R38": {
-   "x": 126.843,
-   "y": 128.038,
-   "rot": 0,
-   "side": "B",
+   "x": 152.725,
+   "y": 110.848,
+   "rot": 180,
+   "side": "F",
    "kind": "zone",
    "target": null
   },
   "C51": {
-   "x": 123.46,
-   "y": 124.536,
-   "rot": 0,
-   "side": "B",
+   "x": 149.344,
+   "y": 104.362,
+   "rot": 180,
+   "side": "F",
    "kind": "zone",
    "target": null
   },
   "C52": {
-   "x": 123.75,
-   "y": 120.609,
-   "rot": 270,
-   "side": "B",
+   "x": 140.616,
+   "y": 104.217,
+   "rot": 180,
+   "side": "F",
    "kind": "zone",
    "target": null
   },
   "C53": {
-   "x": 130.682,
-   "y": 130.708,
+   "x": 143.452,
+   "y": 102.889,
    "rot": 180,
    "side": "F",
    "kind": "zone",
    "target": null
   },
   "C54": {
-   "x": 124.651,
-   "y": 127.95,
-   "rot": 0,
-   "side": "B",
+   "x": 148.189,
+   "y": 120.036,
+   "rot": 270,
+   "side": "F",
    "kind": "zone",
    "target": null
   },
   "C55": {
-   "x": 126.626,
-   "y": 115.464,
-   "rot": 0,
-   "side": "B",
+   "x": 154.434,
+   "y": 113.785,
+   "rot": 90,
+   "side": "F",
    "kind": "zone",
    "target": null
   },
   "C56": {
-   "x": 123.914,
-   "y": 118.197,
-   "rot": 270,
-   "side": "B",
+   "x": 155.171,
+   "y": 115.949,
+   "rot": 0,
+   "side": "F",
    "kind": "zone",
    "target": null
   },
   "TP11": {
-   "x": 150.559,
-   "y": 115.444,
+   "x": 127.023,
+   "y": 105.984,
    "rot": 0,
    "side": "F",
    "kind": "zone",
    "target": null
   },
   "TP12": {
-   "x": 152.891,
-   "y": 115.638,
+   "x": 134.749,
+   "y": 107.448,
    "rot": 0,
    "side": "F",
    "kind": "zone",
    "target": null
   },
   "FB1": {
-   "x": 130.101,
-   "y": 102.785,
+   "x": 131.0,
+   "y": 104.8,
    "rot": 90,
    "side": "F",
    "kind": "zone",
    "target": null
   },
   "C21": {
-   "x": 130.328,
-   "y": 100.515,
+   "x": 131.671,
+   "y": 102.342,
    "rot": 0,
    "side": "F",
    "kind": "zone",
    "target": null
   },
   "C22": {
-   "x": 132.201,
-   "y": 101.998,
-   "rot": 0,
+   "x": 132.697,
+   "y": 104.612,
+   "rot": 270,
    "side": "F",
    "kind": "zone",
    "target": null
   },
   "J4": {
-   "x": 114.02,
-   "y": 127.7,
-   "rot": 0,
-   "side": "F",
-   "kind": "zone",
-   "target": null
-  },
-  "R27": {
-   "x": 154.087,
-   "y": 82.694,
+   "x": 113.8,
+   "y": 127.48,
    "rot": 90,
    "side": "F",
    "kind": "zone",
    "target": null
   },
-  "U7": {
-   "x": 158.487,
-   "y": 83.141,
+  "R27": {
+   "x": 148.477,
+   "y": 79.632,
    "rot": 0,
    "side": "F",
    "kind": "zone",
    "target": null
   },
+  "U7": {
+   "x": 166.974,
+   "y": 70.488,
+   "rot": 180,
+   "side": "F",
+   "kind": "zone",
+   "target": null
+  },
   "R28": {
-   "x": 167.581,
-   "y": 71.94,
+   "x": 170.917,
+   "y": 69.082,
    "rot": 0,
    "side": "F",
    "kind": "zone",
    "target": null
   },
   "R29": {
-   "x": 164.581,
-   "y": 71.94,
-   "rot": 0,
-   "side": "F",
-   "kind": "zone",
-   "target": null
-  },
-  "R30": {
-   "x": 169.536,
-   "y": 71.934,
-   "rot": 90,
-   "side": "B",
-   "kind": "zone",
-   "target": null
-  },
-  "R31": {
-   "x": 126.692,
-   "y": 111.331,
-   "rot": 0,
-   "side": "B",
-   "kind": "zone",
-   "target": null
-  },
-  "C44": {
-   "x": 162.064,
-   "y": 71.934,
+   "x": 162.938,
+   "y": 69.024,
    "rot": 180,
    "side": "F",
    "kind": "zone",
    "target": null
   },
-  "R39": {
-   "x": 132.406,
-   "y": 132.465,
+  "R30": {
+   "x": 170.277,
+   "y": 71.102,
    "rot": 270,
    "side": "F",
    "kind": "zone",
    "target": null
   },
-  "R40": {
-   "x": 148.239,
-   "y": 122.655,
-   "rot": 90,
-   "side": "F",
-   "kind": "zone",
-   "target": null
-  },
-  "R41": {
-   "x": 130.9,
-   "y": 132.408,
-   "rot": 270,
-   "side": "F",
-   "kind": "zone",
-   "target": null
-  },
-  "R42": {
-   "x": 129.452,
-   "y": 132.438,
-   "rot": 90,
-   "side": "F",
-   "kind": "zone",
-   "target": null
-  },
-  "R43": {
-   "x": 148.211,
-   "y": 120.291,
-   "rot": 90,
-   "side": "F",
-   "kind": "zone",
-   "target": null
-  },
-  "R44": {
-   "x": 148.138,
-   "y": 118.112,
-   "rot": 90,
-   "side": "F",
-   "kind": "zone",
-   "target": null
-  },
-  "R45": {
-   "x": 131.203,
-   "y": 134.168,
+  "R31": {
+   "x": 156.328,
+   "y": 114.358,
    "rot": 0,
    "side": "F",
    "kind": "zone",
    "target": null
   },
+  "C44": {
+   "x": 161.393,
+   "y": 65.862,
+   "rot": 90,
+   "side": "F",
+   "kind": "zone",
+   "target": null
+  },
+  "R39": {
+   "x": 129.521,
+   "y": 136.62,
+   "rot": 0,
+   "side": "F",
+   "kind": "zone",
+   "target": null
+  },
+  "R40": {
+   "x": 129.613,
+   "y": 138.159,
+   "rot": 0,
+   "side": "F",
+   "kind": "zone",
+   "target": null
+  },
+  "R41": {
+   "x": 129.829,
+   "y": 139.614,
+   "rot": 0,
+   "side": "F",
+   "kind": "zone",
+   "target": null
+  },
+  "R42": {
+   "x": 129.738,
+   "y": 141.054,
+   "rot": 0,
+   "side": "F",
+   "kind": "zone",
+   "target": null
+  },
+  "R43": {
+   "x": 145.497,
+   "y": 144.875,
+   "rot": 0,
+   "side": "F",
+   "kind": "zone",
+   "target": null
+  },
+  "R44": {
+   "x": 127.079,
+   "y": 141.459,
+   "rot": 180,
+   "side": "F",
+   "kind": "zone",
+   "target": null
+  },
+  "R45": {
+   "x": 124.941,
+   "y": 141.866,
+   "rot": 90,
+   "side": "F",
+   "kind": "zone",
+   "target": null
+  },
   "C45": {
-   "x": 169.875,
-   "y": 133.893,
+   "x": 169.931,
+   "y": 134.189,
    "rot": 90,
    "side": "F",
    "kind": "zone",
    "target": null
   },
   "C46": {
-   "x": 169.386,
-   "y": 136.862,
+   "x": 169.727,
+   "y": 137.358,
    "rot": 270,
    "side": "F",
    "kind": "zone",
    "target": null
   },
   "R32": {
-   "x": 169.561,
-   "y": 133.825,
-   "rot": 270,
-   "side": "B",
-   "kind": "zone",
-   "target": null
-  },
-  "C47": {
-   "x": 169.386,
-   "y": 130.848,
+   "x": 171.89,
+   "y": 134.409,
    "rot": 90,
    "side": "F",
    "kind": "zone",
    "target": null
   },
+  "C47": {
+   "x": 173.361,
+   "y": 134.712,
+   "rot": 270,
+   "side": "F",
+   "kind": "zone",
+   "target": null
+  },
   "R33": {
-   "x": 155.156,
-   "y": 116.099,
+   "x": 157.803,
+   "y": 116.018,
    "rot": 180,
    "side": "F",
    "kind": "zone",
    "target": null
   },
   "R34": {
-   "x": 147.155,
-   "y": 144.556,
-   "rot": 0,
-   "side": "B",
+   "x": 148.035,
+   "y": 144.745,
+   "rot": 180,
+   "side": "F",
    "kind": "zone",
    "target": null
   },
   "D7": {
-   "x": 141.93,
-   "y": 145.456,
-   "rot": 0,
+   "x": 169.687,
+   "y": 140.863,
+   "rot": 270,
    "side": "F",
    "kind": "zone",
    "target": null
   },
   "TP7": {
-   "x": 157.523,
-   "y": 115.633,
+   "x": 160.578,
+   "y": 115.346,
    "rot": 0,
    "side": "F",
    "kind": "zone",
    "target": null
   },
   "TP8": {
-   "x": 142.313,
-   "y": 145.15,
+   "x": 156.618,
+   "y": 112.32,
    "rot": 0,
-   "side": "B",
+   "side": "F",
    "kind": "zone",
    "target": null
   },
   "TP9": {
-   "x": 151.473,
-   "y": 113.113,
+   "x": 159.412,
+   "y": 112.746,
    "rot": 0,
    "side": "F",
    "kind": "zone",
    "target": null
   },
   "TP10": {
-   "x": 170.202,
-   "y": 131.256,
+   "x": 172.482,
+   "y": 137.14,
    "rot": 0,
-   "side": "B",
+   "side": "F",
    "kind": "zone",
    "target": null
   },
   "C59": {
-   "x": 142.125,
-   "y": 103.944,
-   "rot": 0,
+   "x": 137.63,
+   "y": 104.339,
+   "rot": 90,
    "side": "F",
    "kind": "zone",
    "target": null
   },
   "C60": {
-   "x": 140.058,
-   "y": 101.663,
-   "rot": 180,
+   "x": 140.204,
+   "y": 101.34,
+   "rot": 90,
    "side": "F",
    "kind": "zone",
    "target": null
   },
   "C61": {
-   "x": 139.497,
-   "y": 104.004,
-   "rot": 270,
+   "x": 135.621,
+   "y": 104.801,
+   "rot": 90,
    "side": "F",
    "kind": "zone",
    "target": null
   },
   "C57": {
-   "x": 172.406,
-   "y": 121.613,
-   "rot": 90,
-   "side": "B",
-   "kind": "zone",
-   "target": null
-  },
-  "C58": {
-   "x": 172.406,
-   "y": 126.307,
-   "rot": 270,
-   "side": "B",
-   "kind": "zone",
-   "target": null
-  },
-  "R46": {
-   "x": 127.3,
-   "y": 72.808,
-   "rot": 270,
-   "side": "B",
-   "kind": "zone",
-   "target": null
-  },
-  "R47": {
-   "x": 135.771,
-   "y": 64.476,
-   "rot": 180,
-   "side": "B",
-   "kind": "zone",
-   "target": null
-  },
-  "U5": {
-   "x": 159.7,
-   "y": 92.02,
+   "x": 175.327,
+   "y": 115.262,
    "rot": 0,
    "side": "F",
    "kind": "zone",
    "target": null
   },
+  "C58": {
+   "x": 174.728,
+   "y": 132.738,
+   "rot": 0,
+   "side": "F",
+   "kind": "zone",
+   "target": null
+  },
+  "R46": {
+   "x": 125.639,
+   "y": 70.038,
+   "rot": 90,
+   "side": "F",
+   "kind": "zone",
+   "target": null
+  },
+  "R47": {
+   "x": 133.822,
+   "y": 73.012,
+   "rot": 180,
+   "side": "F",
+   "kind": "zone",
+   "target": null
+  },
+  "U5": {
+   "x": 159.48,
+   "y": 91.8,
+   "rot": 90,
+   "side": "F",
+   "kind": "zone",
+   "target": null
+  },
   "L3": {
-   "x": 154.219,
-   "y": 94.063,
+   "x": 158.071,
+   "y": 98.15,
    "rot": 180,
    "side": "F",
    "kind": "zone",
    "target": null
   },
   "C23": {
-   "x": 159.304,
-   "y": 95.252,
-   "rot": 0,
-   "side": "F",
-   "kind": "zone",
-   "target": null
-  },
-  "C24": {
-   "x": 156.508,
-   "y": 90.013,
+   "x": 163.187,
+   "y": 91.754,
    "rot": 90,
    "side": "F",
    "kind": "zone",
    "target": null
   },
+  "C24": {
+   "x": 163.149,
+   "y": 96.139,
+   "rot": 270,
+   "side": "F",
+   "kind": "zone",
+   "target": null
+  },
   "C25": {
-   "x": 159.154,
-   "y": 88.959,
-   "rot": 180,
+   "x": 156.299,
+   "y": 91.546,
+   "rot": 270,
    "side": "F",
    "kind": "zone",
    "target": null
   },
   "C26": {
-   "x": 139.025,
-   "y": 86.696,
+   "x": 139.824,
+   "y": 83.29,
    "rot": 180,
    "side": "F",
    "kind": "zone",
    "target": null
   },
   "C27": {
-   "x": 140.96,
-   "y": 89.062,
-   "rot": 0,
+   "x": 139.696,
+   "y": 85.757,
+   "rot": 180,
    "side": "F",
    "kind": "zone",
    "target": null
   },
   "R24": {
-   "x": 162.848,
-   "y": 93.575,
-   "rot": 90,
+   "x": 159.409,
+   "y": 88.491,
+   "rot": 0,
    "side": "F",
    "kind": "zone",
    "target": null
   },
   "R25": {
-   "x": 163.27,
-   "y": 91.798,
-   "rot": 0,
+   "x": 159.026,
+   "y": 87.024,
+   "rot": 180,
    "side": "F",
    "kind": "zone",
    "target": null
   },
   "R23": {
-   "x": 163.3,
-   "y": 90.306,
-   "rot": 0,
+   "x": 155.93,
+   "y": 89.049,
+   "rot": 180,
    "side": "F",
    "kind": "zone",
    "target": null
   },
   "TP4": {
-   "x": 137.921,
-   "y": 89.435,
+   "x": 140.629,
+   "y": 88.239,
    "rot": 0,
    "side": "F",
    "kind": "zone",
    "target": null
   },
   "U4": {
-   "x": 159.85,
-   "y": 99.74,
+   "x": 164.791,
+   "y": 100.301,
    "rot": 0,
    "side": "F",
    "kind": "zone",
    "target": null
   },
   "L2": {
-   "x": 154.732,
-   "y": 101.081,
+   "x": 150.183,
+   "y": 99.4,
    "rot": 270,
    "side": "F",
    "kind": "zone",
    "target": null
   },
   "C15": {
-   "x": 159.454,
-   "y": 102.973,
-   "rot": 0,
+   "x": 162.332,
+   "y": 103.945,
+   "rot": 180,
    "side": "F",
    "kind": "zone",
    "target": null
   },
   "C16": {
-   "x": 160.196,
-   "y": 105.255,
+   "x": 167.498,
+   "y": 105.043,
    "rot": 0,
    "side": "F",
    "kind": "zone",
    "target": null
   },
   "C17": {
-   "x": 159.975,
-   "y": 97.0,
-   "rot": 0,
-   "side": "F",
-   "kind": "zone",
-   "target": null
-  },
-  "C18": {
-   "x": 163.219,
-   "y": 99.674,
+   "x": 165.207,
+   "y": 96.08,
    "rot": 270,
    "side": "F",
    "kind": "zone",
    "target": null
   },
+  "C18": {
+   "x": 167.174,
+   "y": 96.295,
+   "rot": 90,
+   "side": "F",
+   "kind": "zone",
+   "target": null
+  },
   "C19": {
-   "x": 133.387,
-   "y": 100.058,
+   "x": 160.088,
+   "y": 109.998,
    "rot": 0,
    "side": "F",
    "kind": "zone",
    "target": null
   },
   "C20": {
-   "x": 136.811,
-   "y": 99.939,
-   "rot": 90,
+   "x": 143.651,
+   "y": 100.771,
+   "rot": 0,
    "side": "F",
    "kind": "zone",
    "target": null
   },
   "R21": {
-   "x": 162.517,
-   "y": 102.539,
+   "x": 162.992,
+   "y": 106.137,
    "rot": 0,
    "side": "F",
    "kind": "zone",
    "target": null
   },
   "R22": {
-   "x": 163.316,
-   "y": 103.818,
+   "x": 165.401,
+   "y": 107.228,
    "rot": 0,
    "side": "F",
    "kind": "zone",
    "target": null
   },
   "R19": {
-   "x": 161.81,
-   "y": 96.235,
-   "rot": 270,
+   "x": 165.928,
+   "y": 93.401,
+   "rot": 0,
    "side": "F",
    "kind": "zone",
    "target": null
   },
   "R20": {
-   "x": 163.552,
-   "y": 96.802,
+   "x": 171.232,
+   "y": 104.229,
    "rot": 0,
    "side": "F",
    "kind": "zone",
    "target": null
   },
   "TP3": {
-   "x": 130.965,
-   "y": 135.948,
+   "x": 137.571,
+   "y": 100.963,
    "rot": 0,
    "side": "F",
    "kind": "zone",
@@ -1166,441 +1166,521 @@
    "kind": "zone",
    "target": null
   },
-  "C14": {
-   "x": 138.313,
-   "y": 94.507,
+  "R55": {
+   "x": 139.684,
+   "y": 92.062,
+   "rot": 0,
+   "side": "F",
+   "kind": "zone",
+   "target": null
+  },
+  "D11": {
+   "x": 137.378,
+   "y": 95.646,
    "rot": 90,
    "side": "F",
    "kind": "zone",
    "target": null
   },
+  "C14": {
+   "x": 140.513,
+   "y": 98.345,
+   "rot": 180,
+   "side": "F",
+   "kind": "zone",
+   "target": null
+  },
   "R15": {
-   "x": 140.134,
-   "y": 97.735,
+   "x": 143.535,
+   "y": 98.218,
    "rot": 180,
    "side": "F",
    "kind": "zone",
    "target": null
   },
   "Q2": {
-   "x": 135.6,
-   "y": 94.652,
+   "x": 133.713,
+   "y": 93.695,
    "rot": 90,
    "side": "F",
    "kind": "zone",
    "target": null
   },
   "R16": {
-   "x": 124.443,
-   "y": 111.299,
-   "rot": 0,
-   "side": "B",
-   "kind": "zone",
-   "target": null
-  },
-  "D4": {
-   "x": 145.729,
-   "y": 94.649,
-   "rot": 0,
-   "side": "F",
-   "kind": "zone",
-   "target": null
-  },
-  "R18": {
-   "x": 153.489,
-   "y": 113.316,
-   "rot": 270,
-   "side": "F",
-   "kind": "zone",
-   "target": null
-  },
-  "C11": {
-   "x": 143.147,
-   "y": 98.681,
-   "rot": 0,
-   "side": "F",
-   "kind": "zone",
-   "target": null
-  },
-  "D1": {
-   "x": 147.235,
-   "y": 100.237,
+   "x": 154.641,
+   "y": 110.978,
    "rot": 90,
    "side": "F",
    "kind": "zone",
    "target": null
   },
-  "D2": {
-   "x": 131.408,
-   "y": 95.049,
+  "D4": {
+   "x": 154.269,
+   "y": 80.168,
+   "rot": 90,
+   "side": "F",
+   "kind": "zone",
+   "target": null
+  },
+  "R18": {
+   "x": 129.249,
+   "y": 104.863,
+   "rot": 90,
+   "side": "F",
+   "kind": "zone",
+   "target": null
+  },
+  "C11": {
+   "x": 134.573,
+   "y": 99.119,
    "rot": 270,
    "side": "F",
    "kind": "zone",
    "target": null
   },
+  "D1": {
+   "x": 158.224,
+   "y": 82.268,
+   "rot": 90,
+   "side": "F",
+   "kind": "zone",
+   "target": null
+  },
   "D3": {
-   "x": 157.984,
-   "y": 111.346,
-   "rot": 0,
+   "x": 164.574,
+   "y": 112.094,
+   "rot": 270,
    "side": "F",
    "kind": "zone",
    "target": null
   },
   "TP1": {
-   "x": 159.172,
-   "y": 65.828,
+   "x": 159.281,
+   "y": 64.727,
    "rot": 0,
    "side": "F",
    "kind": "zone",
    "target": null
   },
   "TP2": {
-   "x": 141.714,
-   "y": 91.742,
+   "x": 145.1,
+   "y": 94.102,
    "rot": 0,
    "side": "F",
    "kind": "zone",
    "target": null
   },
   "R11": {
-   "x": 149.784,
-   "y": 99.128,
-   "rot": 270,
+   "x": 159.811,
+   "y": 77.722,
+   "rot": 0,
    "side": "F",
    "kind": "zone",
    "target": null
   },
   "R12": {
-   "x": 123.405,
-   "y": 116.419,
+   "x": 156.659,
+   "y": 110.217,
    "rot": 0,
-   "side": "B",
+   "side": "F",
    "kind": "zone",
    "target": null
   },
   "C12": {
-   "x": 151.015,
-   "y": 98.782,
+   "x": 159.251,
+   "y": 76.275,
+   "rot": 180,
+   "side": "F",
+   "kind": "zone",
+   "target": null
+  },
+  "D8": {
+   "x": 112.42,
+   "y": 138.67,
+   "rot": 0,
+   "side": "F",
+   "kind": "zone",
+   "target": null
+  },
+  "Q3": {
+   "x": 109.371,
+   "y": 143.385,
+   "rot": 180,
+   "side": "F",
+   "kind": "zone",
+   "target": null
+  },
+  "D9": {
+   "x": 113.227,
+   "y": 143.891,
+   "rot": 270,
+   "side": "F",
+   "kind": "zone",
+   "target": null
+  },
+  "Q4": {
+   "x": 104.734,
+   "y": 143.729,
    "rot": 90,
    "side": "F",
    "kind": "zone",
    "target": null
   },
+  "R52": {
+   "x": 109.63,
+   "y": 146.322,
+   "rot": 180,
+   "side": "F",
+   "kind": "zone",
+   "target": null
+  },
+  "R53": {
+   "x": 107.722,
+   "y": 139.561,
+   "rot": 270,
+   "side": "F",
+   "kind": "zone",
+   "target": null
+  },
+  "R54": {
+   "x": 101.734,
+   "y": 144.21,
+   "rot": 90,
+   "side": "F",
+   "kind": "zone",
+   "target": null
+  },
+  "D10": {
+   "x": 99.502,
+   "y": 142.816,
+   "rot": 90,
+   "side": "F",
+   "kind": "zone",
+   "target": null
+  },
+  "D2": {
+   "x": 100.825,
+   "y": 136.149,
+   "rot": 270,
+   "side": "F",
+   "kind": "zone",
+   "target": null
+  },
   "R13": {
-   "x": 115.345,
-   "y": 130.66,
+   "x": 110.496,
+   "y": 135.077,
    "rot": 0,
    "side": "F",
    "kind": "zone",
    "target": null
   },
   "R14": {
-   "x": 122.569,
-   "y": 118.316,
-   "rot": 270,
-   "side": "B",
+   "x": 152.04,
+   "y": 104.296,
+   "rot": 0,
+   "side": "F",
    "kind": "zone",
    "target": null
   },
   "C13": {
-   "x": 113.155,
-   "y": 130.66,
-   "rot": 180,
+   "x": 110.93,
+   "y": 132.978,
+   "rot": 90,
    "side": "F",
    "kind": "zone",
    "target": null
   },
   "U2": {
-   "x": 164.436,
-   "y": 108.714,
-   "rot": 90,
+   "x": 212.85,
+   "y": 121.74,
+   "rot": 0,
    "side": "F",
    "kind": "zone",
    "target": null
   },
   "U1": {
-   "x": 168.76,
-   "y": 110.383,
-   "rot": 90,
+   "x": 211.621,
+   "y": 126.247,
+   "rot": 0,
    "side": "F",
    "kind": "zone",
    "target": null
   },
   "R1": {
-   "x": 169.635,
-   "y": 108.424,
-   "rot": 90,
-   "side": "B",
+   "x": 214.99,
+   "y": 125.363,
+   "rot": 270,
+   "side": "F",
    "kind": "zone",
    "target": null
   },
   "R2": {
-   "x": 169.407,
-   "y": 139.202,
+   "x": 171.43,
+   "y": 140.731,
    "rot": 90,
    "side": "F",
    "kind": "zone",
    "target": null
   },
   "R3": {
-   "x": 170.01,
-   "y": 111.521,
+   "x": 209.805,
+   "y": 129.184,
    "rot": 180,
-   "side": "B",
+   "side": "F",
    "kind": "zone",
    "target": null
   },
   "C1": {
-   "x": 169.032,
-   "y": 107.258,
-   "rot": 180,
+   "x": 215.083,
+   "y": 127.793,
+   "rot": 270,
    "side": "F",
    "kind": "zone",
    "target": null
   },
   "C2": {
-   "x": 166.047,
-   "y": 113.603,
-   "rot": 180,
+   "x": 207.555,
+   "y": 120.894,
+   "rot": 90,
    "side": "F",
    "kind": "zone",
    "target": null
   },
   "U3": {
-   "x": 203.7,
-   "y": 139.0,
+   "x": 204.15,
+   "y": 138.74,
    "rot": 0,
    "side": "F",
    "kind": "zone",
    "target": null
   },
   "L1": {
-   "x": 209.351,
-   "y": 140.441,
+   "x": 210.017,
+   "y": 140.474,
    "rot": 90,
    "side": "F",
    "kind": "zone",
    "target": null
   },
   "C3": {
-   "x": 204.254,
-   "y": 143.246,
+   "x": 204.982,
+   "y": 143.1,
    "rot": 180,
    "side": "F",
    "kind": "zone",
    "target": null
   },
   "C4": {
-   "x": 208.1,
-   "y": 144.716,
+   "x": 209.301,
+   "y": 136.03,
    "rot": 0,
    "side": "F",
    "kind": "zone",
    "target": null
   },
   "C5": {
-   "x": 208.357,
-   "y": 136.549,
+   "x": 205.335,
+   "y": 134.446,
    "rot": 0,
    "side": "F",
    "kind": "zone",
    "target": null
   },
   "C6": {
-   "x": 204.208,
-   "y": 134.78,
+   "x": 201.347,
+   "y": 134.231,
    "rot": 180,
    "side": "F",
    "kind": "zone",
    "target": null
   },
   "C7": {
-   "x": 207.982,
-   "y": 134.274,
-   "rot": 0,
-   "side": "F",
-   "kind": "zone",
-   "target": null
-  },
-  "C8": {
-   "x": 201.117,
-   "y": 133.962,
-   "rot": 90,
-   "side": "F",
-   "kind": "zone",
-   "target": null
-  },
-  "C9": {
-   "x": 199.318,
-   "y": 137.817,
+   "x": 199.552,
+   "y": 137.551,
    "rot": 270,
    "side": "F",
    "kind": "zone",
    "target": null
   },
+  "C8": {
+   "x": 209.341,
+   "y": 133.399,
+   "rot": 0,
+   "side": "F",
+   "kind": "zone",
+   "target": null
+  },
+  "C9": {
+   "x": 199.063,
+   "y": 140.839,
+   "rot": 180,
+   "side": "F",
+   "kind": "zone",
+   "target": null
+  },
   "C10": {
-   "x": 198.918,
-   "y": 134.274,
+   "x": 198.394,
+   "y": 133.826,
    "rot": 270,
    "side": "F",
    "kind": "zone",
    "target": null
   },
   "R4": {
-   "x": 189.7,
-   "y": 143.66,
-   "rot": 0,
-   "side": "B",
+   "x": 188.978,
+   "y": 141.488,
+   "rot": 180,
+   "side": "F",
    "kind": "zone",
    "target": null
   },
   "R5": {
-   "x": 191.9,
-   "y": 143.66,
-   "rot": 180,
-   "side": "B",
+   "x": 192.022,
+   "y": 141.488,
+   "rot": 0,
+   "side": "F",
    "kind": "zone",
    "target": null
   },
   "R6": {
-   "x": 205.1,
-   "y": 140.678,
-   "rot": 90,
-   "side": "B",
+   "x": 205.85,
+   "y": 145.155,
+   "rot": 180,
+   "side": "F",
    "kind": "zone",
    "target": null
   },
   "R7": {
-   "x": 203.761,
-   "y": 140.359,
+   "x": 202.175,
+   "y": 143.03,
    "rot": 270,
-   "side": "B",
+   "side": "F",
    "kind": "zone",
    "target": null
   },
   "R8": {
-   "x": 201.462,
-   "y": 139.25,
-   "rot": 0,
-   "side": "B",
+   "x": 200.05,
+   "y": 142.936,
+   "rot": 180,
+   "side": "F",
    "kind": "zone",
    "target": null
   },
   "R9": {
-   "x": 202.65,
-   "y": 137.062,
-   "rot": 0,
-   "side": "B",
+   "x": 196.021,
+   "y": 135.459,
+   "rot": 270,
+   "side": "F",
    "kind": "zone",
    "target": null
   },
   "R10": {
-   "x": 200.998,
-   "y": 140.675,
-   "rot": 0,
-   "side": "B",
+   "x": 196.865,
+   "y": 138.742,
+   "rot": 180,
+   "side": "F",
    "kind": "zone",
    "target": null
   },
   "R17": {
-   "x": 206.512,
-   "y": 139.429,
-   "rot": 270,
-   "side": "B",
+   "x": 208.004,
+   "y": 144.716,
+   "rot": 90,
+   "side": "F",
    "kind": "zone",
    "target": null
   },
   "U10": {
-   "x": 112.689,
-   "y": 138.351,
+   "x": 107.837,
+   "y": 128.452,
    "rot": 0,
    "side": "F",
    "kind": "zone",
    "target": null
   },
   "FB2": {
-   "x": 113.76,
-   "y": 141.489,
-   "rot": 0,
+   "x": 113.136,
+   "y": 122.656,
+   "rot": 180,
    "side": "F",
    "kind": "zone",
    "target": null
   },
   "C62": {
-   "x": 113.168,
-   "y": 143.508,
-   "rot": 180,
+   "x": 113.184,
+   "y": 120.378,
+   "rot": 0,
    "side": "F",
    "kind": "zone",
    "target": null
   },
   "C63": {
-   "x": 116.47,
-   "y": 141.867,
-   "rot": 0,
-   "side": "F",
-   "kind": "zone",
-   "target": null
-  },
-  "C64": {
-   "x": 111.039,
-   "y": 141.209,
-   "rot": 0,
-   "side": "F",
-   "kind": "zone",
-   "target": null
-  },
-  "C65": {
-   "x": 108.482,
-   "y": 138.523,
+   "x": 116.79,
+   "y": 127.876,
    "rot": 270,
    "side": "F",
    "kind": "zone",
    "target": null
   },
-  "C66": {
-   "x": 108.028,
-   "y": 140.218,
-   "rot": 0,
-   "side": "F",
-   "kind": "zone",
-   "target": null
-  },
-  "R48": {
-   "x": 110.426,
-   "y": 134.981,
+  "C64": {
+   "x": 103.789,
+   "y": 133.665,
    "rot": 90,
    "side": "F",
    "kind": "zone",
    "target": null
   },
-  "R49": {
-   "x": 110.183,
-   "y": 142.661,
+  "C65": {
+   "x": 103.723,
+   "y": 136.005,
+   "rot": 90,
+   "side": "F",
+   "kind": "zone",
+   "target": null
+  },
+  "C66": {
+   "x": 106.697,
+   "y": 136.863,
    "rot": 180,
    "side": "F",
    "kind": "zone",
    "target": null
   },
+  "R48": {
+   "x": 102.958,
+   "y": 121.485,
+   "rot": 180,
+   "side": "F",
+   "kind": "zone",
+   "target": null
+  },
+  "R49": {
+   "x": 105.706,
+   "y": 138.871,
+   "rot": 90,
+   "side": "F",
+   "kind": "zone",
+   "target": null
+  },
   "R50": {
-   "x": 108.362,
-   "y": 141.933,
+   "x": 101.652,
+   "y": 141.456,
    "rot": 90,
    "side": "F",
    "kind": "zone",
    "target": null
   },
   "R51": {
-   "x": 106.237,
-   "y": 139.49,
+   "x": 98.052,
+   "y": 135.068,
    "rot": 270,
    "side": "F",
    "kind": "zone",
    "target": null
   },
   "J17": {
-   "x": 101.3,
-   "y": 142.58,
+   "x": 91.15,
+   "y": 141.34,
    "rot": 90,
    "side": "F",
    "kind": "zone",

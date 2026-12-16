@@ -146,12 +146,16 @@ def _ys(geom):
     return [g.y for g in getattr(geom, "geoms", [geom])]
 
 
-PCB_TOP = max(_ys(PCB_KEEPIN.exterior.intersection(sg.LineString([(0, 20), (0, -60)]))))
+PCB_TOP_KEEPIN = max(_ys(PCB_KEEPIN.exterior.intersection(sg.LineString([(0, 20), (0, -60)]))))
+# rev H: the board's stem is 3.0 mm taller at the top so the 18650 holder's solder tabs (86.0 overall) fit.
+# The top-edge ports and the E28 move up with it. THE CASE TOP WALL MUST GROW 3.0 mm AT THE STEM (case not yet updated).
+PCB_TOP_GROW = 3.0
+PCB_TOP = PCB_TOP_KEEPIN + PCB_TOP_GROW
 JACK_X, JACK_D = -17.3, 6.2           # rev H: 3.3 mm out, 3.4 mm gap to the E28
 JACK_Z = PCB_Z_FRONT + 2.5                  # PJ-320A-type SMD jack, barrel centre 2.5 above the board
 add("JACK", "3.5 mm jack PJ-320A type (on board)", "box", c=(JACK_X, PCB_TOP - 6.0, PCB_Z_FRONT + 2.5), s=(6.0, 12.0, 5.0))
 add("JACKb", "3.5 mm jack barrel", "cyl", c=(JACK_X, PCB_TOP + 0.3, JACK_Z), r=2.5, h=0.6, axis="y")
-UD_X = 17.3                                 # rev H: 3.3 mm out, 3.7 mm gap to the E28 (shell legs clear back J11)
+UD_X = 19.1                                 # rev H: shell legs clear the holder's VBAT tab (left) and the turned J11 (right)
 UT_Z = PCB_Z_FRONT + 1.63                   # 16-pin top-mount USB-C, mouth 0.6 past the board edge
 add("USBT", "USB-C data/charge receptacle 16P top-mount (on board)", "box", c=(UD_X, PCB_TOP + 0.6 - 3.675, UT_Z), s=(8.94, 7.35, 3.26))
 SMA_X, SMA_Z = 0.0, None                    # kept for older scripts; no SMA in rev G
@@ -170,12 +174,12 @@ XT_Y = PCB_BOT_XT - 0.6 + XT_L / 2          # mating face 0.6 past the board edg
 XT_Z = PCB_Z_BACK - XT_H / 2
 add("XT60", "XT60PW-M right-angle board-mount (board back, faces down)", "box", c=(XT_X, XT_Y, XT_Z), s=(XT_W, XT_L, XT_H))
 # ---- speaker in the face ring, leads soldered to pads right under it; haptic coin motor on the board front
-SPK = (-52.0, -81.0); SPK_D, SPK_T = 12.0, 3.0
+SPK = (-62.0, -79.5); SPK_D, SPK_T = 12.0, 3.0     # rev H: 10 mm left (owner), 1 mm inside the keep-in
 add("SPK", "Speaker 12 mm (front-firing, leads to board pads)", "cyl", c=(SPK[0], SPK[1], FRONT_IN - 0.3 - SPK_T / 2), r=SPK_D / 2, h=SPK_T, axis="z")
 # rev H: haptic coin motor removed (not needed for this version)
 CUPS = []
 # ---- dual 18650 SMD holder on the board back, in the stem between the gimbals (78 x 40 x 15, Robu/Robocraze)
-HOLD_C, HOLD_S = (0.0, -44.5), (40.0, 78.0, 15.0)
+HOLD_C, HOLD_S = (0.0, -43.2), (39.9, 77.1, 15.0)      # rev H: vendor drawing (body 77.10 x 39.90 x 15.00, 86.00 over the tabs); 1.3 mm up
 CELL_R, CELL_L, CELL_GAP = 9.3, 65.2, 1.0                     # cell bottom 1.0 above the board (ASSUMED)
 CELL_Z = PCB_Z_BACK - CELL_GAP - CELL_R
 add("HOLD", "18650 dual SMD holder (board back)", "box", c=(HOLD_C[0], HOLD_C[1], PCB_Z_BACK - HOLD_S[2] / 2), s=HOLD_S)
@@ -208,7 +212,7 @@ add("E28", "E28-2G4M27SX 20x16x2.9, U.FL on the module (top edge)", "box", c=(-0
 UFL_XY = (7.5, PCB_TOP - 4.0)                   # module U.FL; the antenna lead wraps round a notch in the top edge
 # under the display module (3.5 mm under its back): MCU, microSD, ESP32 (antenna end at the bottom edge)
 add("MCU", "STM32H563VIT6 LQFP-100 + decoupling", "box", c=(-10.5, -60.0, PCB_Z_FRONT + 0.8), s=(16.0, 16.0, 1.6))
-add("USD", "microSD push-push (internal; card via USB mass storage)", "box", c=(-10.5, -76.0, PCB_Z_FRONT + 0.95), s=(15.0, 14.5, 1.9))
+add("USD", "microSD push-push TF-01A (rev H; internal, card via USB mass storage)", "box", c=(-7.5, -76.33, PCB_Z_FRONT + 0.93), s=(14.74, 14.5, 1.85))
 add("ESP", "ESP32-WROOM-32E (antenna end toward the bottom edge)", "box", c=(10.5, -70.5, PCB_Z_FRONT + 1.55), s=(18.0, 25.5, 3.1))
 add("OLEDh", "OLED 7-pin header on 3.5 mm spacer", "box", c=(0.0, -47.0, PCB_Z_FRONT + 1.75), s=(18.0, 2.6, 3.5))
 add("PWRZ", "Charger IP2326 (zone; rev H: protection + bucks are in the stem)", "box", c=(55.0, -79.0, PCB_Z_FRONT + 1.5), s=(14.0, 9.0, 3.0))
@@ -218,7 +222,7 @@ add("AUDZ", "Audio amp + misc (zone)", "box", c=(-37.0, -77.0, PCB_Z_FRONT + 1.5
 # top screw bosses (the XH spot put their pins under the trim tacts). Envelope height with the plug fitted kept at 10.
 XH_H = 10.0
 for nm, (x, y, w, h) in dict(SB=(-25.55, -5.9, 6.31, 3.81), SE=(-26.8, -12.0, 4.81, 3.81), SA=(-27.8, -16.8, 3.81, 4.81),
-                             SC=(25.55, -5.9, 6.31, 3.81), SF=(26.8, -12.0, 4.81, 3.81), SD=(27.8, -16.8, 3.81, 4.81)).items():
+                             SC=(27.5, -5.9, 3.81, 6.31), SF=(26.8, -12.0, 4.81, 3.81), SD=(27.8, -16.8, 3.81, 4.81)).items():
     add(f"J{nm}", f"JST-ZH {'3' if nm in ('SB', 'SC') else '2'}-pin vertical for {nm} (board back, plug fitted)", "box", c=(x, y, PCB_Z_BACK - XH_H / 2), s=(w, h, XH_H))
 for sx, nm in ((-1, "L"), (1, "R")):
     add(f"JG{nm}", f"JST-SH 4-pin gimbal {nm}", "box", c=(sx * 50.0, -59.2, PCB_Z_FRONT + 1.5), s=(7.0, 4.25, 3.0))
@@ -227,12 +231,13 @@ for sx, nm in ((-1, "L"), (1, "R")):
 _stem = sg.box(-STEM_HW, BAR_TOP, STEM_HW, 20.0)
 _bar = sg.box(-120.0, -130.0, 120.0, BAR_TOP)
 PCB_POLY = _stem.union(_bar).intersection(PCB_KEEPIN).intersection(sg.box(-200, -200, 200, PCB_TOP))
+PCB_POLY = PCB_POLY.union(sg.box(-STEM_HW, PCB_TOP_KEEPIN - 3.0, STEM_HW, PCB_TOP))            # rev H: taller stem top
 for _x, _y in SNAPS:                                    # notches round the snap hooks
     PCB_POLY = PCB_POLY.difference(sg.Point(_x, _y).buffer(6.0))
 PCB_POLY = PCB_POLY.difference(sg.box(WX - WW / 2 - 0.6, WY - WR - 0.6, WX + WW / 2 + 0.3, WY + WR + 0.6))   # wheel slot (rev H: encoder side left)
 for _s in (-1, 1):                                      # 1 mm round the gimbal frames
     PCB_POLY = PCB_POLY.difference(sg.box(_s * GX - G_W / 2 - 1.0, GY - G_H / 2 - 1.0, _s * GX + G_W / 2 + 1.0, GY + G_H / 2 + 1.0))
-PCB_POLY = PCB_POLY.difference(sg.box(3.0, PCB_TOP - 1.3, 6.0, 5.0))                                     # antenna-lead notch
+PCB_POLY = PCB_POLY.difference(sg.box(2.5, PCB_TOP - 1.3, 5.5, 5.0))                                     # antenna-lead notch (rev H: 0.5 left, clears J1's tab)
 PCB_POLY = PCB_POLY.buffer(-0.5, join_style=1).buffer(0.5, join_style=1)
 if PCB_POLY.geom_type != "Polygon":
     PCB_POLY = max(PCB_POLY.geoms, key=lambda g: g.area)
