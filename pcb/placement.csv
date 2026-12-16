@@ -17,13 +17,13 @@ SW11,TVR0,F,fixed,173.152,99.537,24.652,-39.537,6.0,6.0,TRIM RV_D
 SW12,TVR1,F,fixed,173.152,92.737,24.652,-32.737,6.0,6.0,TRIM RV_U
 SW13,THR0,F,fixed,197.189,127.131,48.689,-67.131,6.0,6.0,TRIM RH_L
 SW14,THR1,F,fixed,203.989,127.131,55.489,-67.131,6.0,6.0,TRIM RH_R
-RV1,PFL,F,fixed,130.801,80.356,-17.699,-20.356,9.8,11.0,"left pot RK09K, shaft centre at this point"
-RV2,PFR,F,fixed,166.199,80.356,17.699,-20.356,9.8,11.0,"right pot RK09K, shaft centre at this point"
+RV1,PFL,F,fixed,130.801,80.306,-17.699,-20.306,9.8,11.0,"left pot RK09K, shaft centre at this point"
+RV2,PFR,F,fixed,166.199,80.306,17.699,-20.306,9.8,11.0,"right pot RK09K, shaft centre at this point"
 J16,JACK,F,fixed,131.2,66.513,-17.3,-6.513,6.1,14.05,"3.5 mm jack, barrel opening faces the board TOP edge"
 J5,USBT,F,fixed,167.6,62.863,19.1,-2.863,8.94,7.35,"USB-C data, mouth faces the board TOP edge, flush with it"
 J2,USBB,F,fixed,190.5,146.74,42.0,-86.74,8.94,6.8,"USB-C 6P power-only charge port, mouth faces the board BOTTOM edge, flush with it"
 J14,OLEDh,F,fixed,148.5,107.0,0.0,-47.0,18.0,2.6,"OLED 1x7 2.54 header, row along x; module sits above on a 3.5 mm spacer"
-U9,E28,F,fixed,147.75,69.288,-0.75,-9.288,20.0,16.0,E28-2G4M27SX; its U.FL is near the board-top notch (antenna lead goes through the notch)
+U9,E28,F,fixed,147.95,69.288,-0.55,-9.288,20.0,16.0,E28-2G4M27SX; its U.FL is near the board-top notch (antenna lead goes through the notch)
 J6,JGL,F,zone,98.5,119.2,-50.0,-59.2,7.0,4.25,left gimbal JST-SH; keep near the gimbal cut-out so the lead reaches
 J7,JGR,F,zone,198.5,119.2,50.0,-59.2,7.0,4.25,right gimbal JST-SH
 U6,MCU,F,zone,138.0,120.0,-10.5,-60.0,16.0,16.0,STM32H563 LQFP-100 + decoupling; must stay under the display (height <= 3.1 mm)

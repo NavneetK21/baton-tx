@@ -37,16 +37,16 @@ LENS_W, LENS_H, LENS_T = 42.0, 27.0, 1.0
 PCB_Z_FRONT, PCB_T = -10.2, 1.6
 PCB_Z_BACK = PCB_Z_FRONT - PCB_T
 PCB_KEEPIN = off(WALL + crown(PCB_Z_FRONT - PCB_T / 2) + 0.6)
-STEM_HW, BAR_TOP = 30.5, -56.9                     # gimbals sit at |x| >= 31.8 and y >= -55.9
+STEM_HW, BAR_TOP = 31.5, -56.9                     # gimbals sit at |x| >= 31.8 and y >= -55.9
 CASE_SCREWS = [(-27.8, -23.5), (27.8, -23.5), (-41.0, -62.0), (41.0, -73.0)]   # rev H: right lower screw 11 mm down (wheel-click tact)
 PCB_PINS = [(-28.0, -85.0), (28.0, -85.0)]
 for s, nm in ((-1, "L"), (1, "R")):
     fx, fy = px2mm(320 + s * 70, 150)
-    fy -= 4.2                                   # rev G: 4.2 mm lower, clears the board-mounted jack
+    fy -= 4.15                                  # rev G: 4.2 mm lower, clears the board-mounted jack (rev H: 4.15, clears the trim tacts)
     fx -= s * 1.8                               # rev H: 1.8 mm inward, courtyard clears the M2 screw-boss keep-out
     add(f"PF{nm}", f"Face pot {nm} (RK09K, on PCB front)", "box", c=(fx, fy, PCB_Z_FRONT + 3.25), s=(9.8, 11.0, 6.5))
     add(f"PS{nm}", f"Face pot shaft {nm}", "cyl", c=(fx, fy, 2.0), r=3.0, h=10.0, axis="z")
-POTS = [(x - math.copysign(1.8, x), y - 4.2) for x, y in (px2mm(250, 150), px2mm(390, 150))]   # rev H: 1.8 mm inward
+POTS = [(x - math.copysign(1.8, x), y - 4.15) for x, y in (px2mm(250, 150), px2mm(390, 150))]   # rev H: 1.8 mm inward
 
 # ---- menu keys: 4 x 6x6x4.3 tacts, 8.5 mm pitch, 7 mm caps, left of the display, centred on it
 KEY_X, KEY_PITCH, KEY_CAP_R = -25.85, 8.5, 3.5   # rev H: 0.8 mm right, THT tact legs (6.5 apart) clear the stem edge   # between the left gimbal and the display module
@@ -211,7 +211,7 @@ PWR_SKIRT = (4.55, 5.4)      # light-pipe skirt ring over the LEDs, clear of the
 
 # ---- board-front electronics envelopes (rev G), all single-sided SMT on the front
 # E28 at the top of the stem: its own U.FL (IPX) takes the T-antenna lead directly; no RF on the main board.
-add("E28", "E28-2G4M27SX 20x16x2.9, U.FL on the module (top edge)", "box", c=(-0.75, PCB_TOP - 1.5 - 8.0, PCB_Z_FRONT + 1.45), s=(20.0, 16.0, 2.9))
+add("E28", "E28-2G4M27SX 20x16x2.9, U.FL on the module (top edge)", "box", c=(-0.55, PCB_TOP - 1.5 - 8.0, PCB_Z_FRONT + 1.45), s=(20.0, 16.0, 2.9))
 UFL_XY = (7.5, PCB_TOP - 4.0)                   # module U.FL; the antenna lead wraps round a notch in the top edge
 # under the display module (3.5 mm under its back): MCU, microSD, ESP32 (antenna end at the bottom edge)
 add("MCU", "STM32H563VIT6 LQFP-100 + decoupling", "box", c=(-10.5, -60.0, PCB_Z_FRONT + 0.8), s=(16.0, 16.0, 1.6))
@@ -234,8 +234,8 @@ for sx, nm in ((-1, "L"), (1, "R")):
 _stem = sg.box(-STEM_HW, BAR_TOP, STEM_HW, 20.0)
 _bar = sg.box(-120.0, -130.0, 120.0, BAR_TOP)
 import shapely.affinity as _sa
-# rev H: board 1.0 mm wider at its outer left and right edges for routing room (THE CASE MUST FOLLOW); stem edges unchanged
-_KEEPIN_W = PCB_KEEPIN.union(_sa.translate(PCB_KEEPIN, 1.0, 0)).union(_sa.translate(PCB_KEEPIN, -1.0, 0))
+# rev H: board 2.0 mm wider at its outer left and right edges, stem 1.0 mm wider each side (THE CASE MUST FOLLOW)
+_KEEPIN_W = PCB_KEEPIN.union(_sa.translate(PCB_KEEPIN, 2.0, 0)).union(_sa.translate(PCB_KEEPIN, -2.0, 0))
 PCB_POLY = _stem.union(_bar).intersection(_KEEPIN_W).intersection(sg.box(-200, -200, 200, PCB_TOP))
 PCB_POLY = PCB_POLY.union(sg.box(-STEM_HW, PCB_TOP_KEEPIN - 3.0, STEM_HW, PCB_TOP))            # rev H: taller stem top
 for _x, _y in SNAPS:                                    # notches round the snap hooks
