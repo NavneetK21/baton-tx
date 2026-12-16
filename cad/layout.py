@@ -38,7 +38,7 @@ PCB_Z_FRONT, PCB_T = -10.2, 1.6
 PCB_Z_BACK = PCB_Z_FRONT - PCB_T
 PCB_KEEPIN = off(WALL + crown(PCB_Z_FRONT - PCB_T / 2) + 0.6)
 STEM_HW, BAR_TOP = 31.5, -56.9                     # gimbals sit at |x| >= 31.8 and y >= -55.9
-CASE_SCREWS = [(-27.8, -23.5), (27.8, -23.5), (-41.0, -62.0), (41.0, -73.0)]   # rev H: right lower screw 11 mm down (wheel-click tact)
+CASE_SCREWS = [(-27.8, -23.5), (27.8, -23.5), (-63.1, -67.0), (41.0, -73.0)]   # rev H: right lower screw 11 mm down (wheel-click tact); left lower screw moved left of SW7 (frees routing space; case to follow)
 PCB_PINS = [(-28.0, -85.0), (28.0, -85.0)]
 for s, nm in ((-1, "L"), (1, "R")):
     fx, fy = px2mm(320 + s * 70, 150)
