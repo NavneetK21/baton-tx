@@ -44,9 +44,9 @@ holder = box(-19.95, -38.55, 0, 19.95, 38.55, 1.2).union(box(-19.95, -38.55, 0, 
 tabs = [box(x - 3.0, y0, 0, x + 3.0, y1, 0.3) for x in (-9.55, 9.55) for (y0, y1) in ((-43.0, -38.55), (38.55, 43.0))]
 cells = [cq.Workplane().add(cq.Solid.makeCylinder(9.3, 65.2, cq.Vector(x, -32.6, 10.3), cq.Vector(0, 1, 0))) for x in (-9.55, 9.55)]
 save("BatteryHolder_18650x2_SMD_78x40", [(holder, "black")] + [(tb, "gold") for tb in tabs] + [(c, "cell") for c in cells])
-# PJ-320A jack: body 6 x 12 x 5 (cad/layout.py), barrel dia 5 at the -y end (board top edge), centre 2.5 above the board
-save("Jack_3.5mm_PJ-320A_SMD", [(box(-3, -6, 0, 3, 6, 5), "black"),
-                                 (cq.Workplane().add(cq.Solid.makeCylinder(2.5, 0.8, cq.Vector(0, 6, 2.5), cq.Vector(0, 1, 0))), "black")])
+# XKB PJ-327A0-SMT: body 12.0 x 6.1 x 4.5, dia 5.0 nose 2.0 long at -x, barrel centre 2.25 above the board
+save("Jack_3.5mm_PJ-327A0_SMD", [(box(-6.35, -3.0, 0, 5.65, 3.1, 4.5), "black"),
+                                  (cq.Workplane().add(cq.Solid.makeCylinder(2.5, 2.08, cq.Vector(-8.43, 0, 2.25), cq.Vector(1, 0, 0))), "black")])
 # mouse encoder: 5 (x) x 12.4 (y), shaft 5.1 above the board, body 3.6 above the shaft (cad/layout.py, ASSUMED);
 # shaft toward +x (the wheel is right of the encoder since rev H)
 save("MouseEncoder_5mm_TTC", [(box(-2.5, -6.2, 0, 2.5, 6.2, 8.7), "grey"),

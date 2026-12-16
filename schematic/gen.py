@@ -100,6 +100,8 @@ reg(SL.ic("HY2120-CB", "U", [(5, "VDD", "power_in"), (4, "VC"), (6, "VSS", "powe
 reg(SL.ic("FS8205A", "U", [(2, "S1"), (3, "S1"), (4, "G1")], [(1, "D"), (8, "D"), None, (5, "G2"), (6, "S2"), (7, "S2")],
           footprint="Package_SO:TSSOP-8_4.4x3mm_P0.65mm"))
 reg(SL.ic("TPS54202", "U", [(3, "VIN", "power_in"), (5, "EN"), (4, "FB")], [(2, "SW"), (6, "BOOT"), (1, "GND", "power_in")], footprint=FP["SOT236"]))
+reg(SL.ic("HT7533-1", "U", [(2, "VIN", "power_in")], [(3, "VOUT"), (1, "GND", "power_in")], footprint="Package_TO_SOT_SMD:SOT-89-3"))
+reg(SL.ic("PESD5V0S2BT", "D", [(1, "K1"), (2, "K2")], [(3, "COM")], footprint=FP["SOT23"]))
 reg(SL.ic("PNP", "Q", [(1, "B")], [(2, "E"), (3, "C")], footprint=FP["SOT23"]))
 reg(SL.ic("TPS563201", "U", [(3, "VIN", "power_in"), (5, "EN"), (4, "VFB")], [(2, "SW"), (6, "VBST"), (1, "GND", "power_in")], footprint=FP["SOT236"]))
 reg(SL.ic("PAM8302A", "U", [(6, "VDD", "power_in"), (1, "SD"), (3, "IN+"), (4, "IN-"), (2, "NC")], [(5, "VO+"), (8, "VO-"), None, (7, "GND", "power_in")],
@@ -196,7 +198,7 @@ S = Sheet("Power", "power.kicad_sch", "Power: 2S protection, IP2326 boost charge
 SHEETS.append(S)
 cur = S.block("2S Li-ion pack (2x 18650 in a dual SMD holder on the board back) + HY2120 protection",
               "OD/OC drive the dual FET in the B- leg. Pack minus after the FETs is board GND.")
-J(4, ["VBAT", "BAT_MID", "BAT_MID", "BAT_N"], "baton:BatteryHolder_18650x2_SMD_78x40", "18650 dual SMD holder (Robu 130215 / Robocraze TIFPS0122)",
+J(4, ["VBAT", "BAT_MID", "BAT_MID", "BAT_NEG"], "baton:BatteryHolder_18650x2_SMD_78x40", "18650 dual SMD holder (Robu 130215 / Robocraze TIFPS0122)",
   "board BACK; pads: cell A +/-, cell B +/-; series link and balance tap made on the board")
 add("HY2120-CB", "HY2120-CB", {5: "PROT_VDD", 4: "PROT_VC", 6: "BAT_N", 1: "PROT_OD", 2: "PROT_OC", 3: "PROT_CS"}, mpn="HY2120-CB", note="LCSC C116509")
 R("330", "VBAT", "PROT_VDD"); C("100n", "PROT_VDD", "PROT_VC")
@@ -285,7 +287,7 @@ for n in ("VBAT", "VSYS_SW", "+3V3", "+3V3_RF", "GND"):
 S = Sheet("MCU", "mcu.kicad_sch", "STM32H563VIT6, clocks, SWD, USB", "A2", 560)
 SHEETS.append(S)
 MCU_NETS = {
-    11: "+3V3", 28: "+3V3", 50: "+3V3", 75: "+3V3", 100: "+3V3", 73: "+3V3", 6: "+3V3", 22: "+3V3A", 21: "+3V3A", 48: "VCAP1", 98: "VCAP2",
+    11: "+3V3", 28: "+3V3", 50: "+3V3", 75: "+3V3", 100: "+3V3", 73: "+3V3", 6: "VBAT_RTC", 22: "+3V3A", 21: "+3V3A", 48: "VCAP1", 98: "VCAP2",
     14: "NRST", 94: "BOOT0", 12: "OSC_IN", 13: "OSC_OUT", 8: "OSC32_IN", 9: "OSC32_OUT",
     10: "GND", 27: "GND", 49: "GND", 74: "GND", 99: "GND", 19: "GND", 20: "GND",
 }
@@ -360,8 +362,10 @@ C("22u", "+3V3_RF", "GND", "C0805"); C("22u", "+3V3_RF", "GND", "C0805"); C("100
 S = Sheet("IO", "io.kicad_sch", "Gimbals, pots, switches, keys, encoder, trims, OLED, microSD, trainer jack", "A2", 560)
 SHEETS.append(S)
 cur = S.block("Hall gimbals (BetaFPV Nano), ratiometric to +3V3A", "1k + 10n per axis: ESD and anti-alias.")
-J(4, ["+3V3A", "STICK_LH_C", "STICK_LV_C", "GND"], jst_sh(4), "SM04B-SRSS-TB", "left gimbal (rudder / throttle) - check pinout of the gimbal lead")
-J(4, ["+3V3A", "STICK_RH_C", "STICK_RV_C", "GND"], jst_sh(4), "SM04B-SRSS-TB", "right gimbal (aileron / elevator)")
+# rev H: BetaFPV LiteRadio Nano gimbal, POTENTIOMETER version -- two 3-wire leads per gimbal (red / yellow / brown),
+# each into a 1.25 mm 3-pin right-angle THT socket below the gimbal, mouth toward the bottom edge
+J(3, ["+3V3A", "STICK_LH_C", "GND"], "Connector_Molex:Molex_PicoBlade_53048-0310_1x03_P1.25mm_Horizontal", "1.25 mm 3P right-angle THT (CONFIRM vs the BetaFPV plug)", "left gimbal, horizontal axis pot (+3V3A / wiper / GND)")
+J(3, ["+3V3A", "STICK_RH_C", "GND"], "Connector_Molex:Molex_PicoBlade_53048-0310_1x03_P1.25mm_Horizontal", "1.25 mm 3P right-angle THT (CONFIRM vs the BetaFPV plug)", "right gimbal, horizontal axis pot (+3V3A / wiper / GND)")
 for a in ("LH", "LV", "RH", "RV"):
     R("1k", f"STICK_{a}_C", f"STICK_{a}"); C("10n", f"STICK_{a}", "GND")
 cur = S.block("Face pots (RK09K 10k B on the PCB front)")
@@ -397,7 +401,8 @@ for n in ("SD_CMD", "SD_D0", "SD_D1", "SD_D2", "SD_D3"):
     R("47k", "+3V3", n)
 R("100k", "+3V3", "SD_DET"); C("10u", "+3V3", "GND", "C0805"); C("100n", "+3V3", "GND")
 cur = S.block("Trainer jack (3.5 mm, on the board's top edge)")
-J(3, ["JACK_TIP", "JACK_RING", "GND"], "baton:Jack_3.5mm_PJ-320A_SMD", "PJ-320A", "3.5 mm trainer jack: tip PPM out, ring PPM in")
+J(5, ["JACK_TIP", "JACK_RING", "GND", NC, NC], "baton:Jack_3.5mm_PJ-327A0_SMD", "XKB PJ-327A0-SMT (LCSC C381135)",
+  "3.5 mm trainer jack: tip PPM out, ring PPM in; footprint pins 1 tip / 2 ring / 3 sleeve / 4-5 tip and ring switches (XKB pins 3/2/4/5/6)")
 R("1k", "TRAINER_OUT", "JACK_TIP"); R("1k", "JACK_RING", "TRAINER_IN")
 TP("AUX_TX"); TP("AUX_RX")
 
@@ -607,6 +612,30 @@ Dx("D", "BZT52C18", "GND", "OVP_Z", "SOD123", mpn="BZT52C18", note="sets the cut
 cur = S.block("Soft-latch gate clamp (rev H)", "Keeps Q1 Vgs at -12 V when VSYS is up to 20 V (4S) or clamped by the TVS.")
 R("4.7k", "PWR_GATE", "PWR_GATE_Q")
 Dx("D", "BZT52C12", "PWR_GATE_Q", "VSYS", "SOD123", mpn="BZT52C12")
+C("1u", "PWR_HOLD", "GND", note="with R16 (100k) holds the power latch ~100 ms: power survives a watchdog reset")
+cur = S.block("Pack reverse-polarity protection (rev H)",
+              "N-FET in the pack's negative lead: drain on the holder (BAT_NEG), source on BAT_N, gate from VBAT. Correct pack: on (both "
+              "directions, so charging works). Pack reversed: off and its body diode blocks. A single cell reversed is not covered.")
+NMOS("AO3400A", "REV_G", "BAT_NEG", "BAT_N", mpn="AO3400A", note="30 V, Vgs +-12 V (2S max 8.4 V)")
+R("100k", "VBAT", "REV_G")
+cur = S.block("RTC backup supply (rev H)", "HT7533-1 (30 V in, ~4 uA) from the pack keeps the MCU backup domain (RTC, LSE) alive while the radio is off.")
+add("HT7533-1", "HT7533-1", {2: "VBAT", 3: "VBAT_RTC", 1: "GND"}, mpn="Holtek HT7533-1 SOT-89 (LCSC C14289: 1 GND, 2 VIN, 3 VOUT)")
+C("1u 25V", "VBAT", "GND", "C0603"); C("1u", "VBAT_RTC", "GND"); C("100n", "VBAT_RTC", "GND")
+# supply nets fed by parts ERC cannot see as power outputs (connectors, the protection IC, the MCU's own VCAP regulator)
+for _n in ("VBAT_RTC", "VBUS_C", "VBUS_D", "PROT_VDD", "BAT_N", "VCAP1", "VCAP2"):
+    add("PWR_FLAG", "PWR_FLAG", {1: _n}, prefix="#FLG")
+S = SHEETS[3]
+cur = S.block("Trainer jack ESD (rev H)", "PESD5V0S2BT: bidirectional, 5 V stand-off, tip and ring to GND at the jack.")
+add("PESD5V0S2BT", "PESD5V0S2BT", {1: "JACK_TIP", 2: "JACK_RING", 3: "GND"}, prefix="D", mpn="Nexperia PESD5V0S2BT,215 (LCSC C49338)")
+cur = S.block("Gimbal vertical-axis pots (rev H, potentiometer gimbals)", "Second 3-wire lead of each gimbal; the horizontal axes are J6 / J7.")
+J(3, ["+3V3A", "STICK_LV_C", "GND"], "Connector_Molex:Molex_PicoBlade_53048-0310_1x03_P1.25mm_Horizontal", "1.25 mm 3P right-angle THT (CONFIRM vs the BetaFPV plug)", "left gimbal, vertical axis pot (+3V3A / wiper / GND)")
+J(3, ["+3V3A", "STICK_RV_C", "GND"], "Connector_Molex:Molex_PicoBlade_53048-0310_1x03_P1.25mm_Horizontal", "1.25 mm 3P right-angle THT (CONFIRM vs the BetaFPV plug)", "right gimbal, vertical axis pot (+3V3A / wiper / GND)")
+S = SHEETS[0]
+cur = S.block("Charging from the top USB-C too (rev H)",
+              "Schottky from the data port's VBUS into the charger input. Either port charges; with both plugged the bottom port "
+              "wins and neither back-feeds the other. Drop ~0.45 V at the ~2 A input current.")
+Dx("DS", "SS54", "VBUS_D", "VBUS_C", "SMA", mpn="SS54 (5 A Schottky, SMA)")
+
 
 # nets that appear on more than one sheet -> global labels
 net_sheets = collections.defaultdict(set)

@@ -2,14 +2,14 @@ Qty,Value,MPN / description,Footprint,References
 1,18650 dual SMD holder (Robu 130215 / Robocraze TIFPS0122),18650 dual SMD holder (Robu 130215 / Robocraze TIFPS0122),baton:BatteryHolder_18650x2_SMD_78x40,J1
 1,HY2120-CB,HY2120-CB,Package_TO_SOT_SMD:SOT-23-6,U1
 2,330,,Resistor_SMD:R_0402_1005Metric,R1 R2
-16,100n,,Capacitor_SMD:C_0402_1005Metric,C1 C2 C12 C13 C22 C28 C29 C30 C31 C32 C34 C36 C39 C46 C50 C61
+17,100n,,Capacitor_SMD:C_0402_1005Metric,C1 C2 C12 C13 C22 C28 C29 C30 C31 C32 C34 C36 C39 C46 C50 C61 C70
 1,2k2,,Resistor_SMD:R_0402_1005Metric,R3
 1,FS8205A,FS8205A,Package_SO:TSSOP-8_4.4x3mm_P0.65mm,U2
 1,USB-C charge,USB-C 6P power-only top-mount (GCT USB4125 land),Connector_USB:USB_C_Receptacle_GCT_USB4125-xx-x_6P_TopMnt_Horizontal,J2
 4,5k1,,Resistor_SMD:R_0402_1005Metric,R4 R5 R28 R29
 1,IP2326,IP2326,Package_DFN_QFN:QFN-24-1EP_4x4mm_P0.5mm_EP2.6x2.6mm,U3
 4,10u 25V,,Capacitor_SMD:C_0805_2012Metric,C3 C4 C8 C9
-8,100k,,Resistor_SMD:R_0402_1005Metric,R6 R15 R16 R19 R23 R45 R48 R52
+9,100k,,Resistor_SMD:R_0402_1005Metric,R6 R15 R16 R19 R23 R45 R48 R52 R56
 1,2.2u >5A,"CD43-class 2.2 uH, Isat > 5 A, DCR < 20 mOhm",Inductor_SMD:L_Bourns-SRN4018,L1
 4,100n,,Capacitor_SMD:C_0603_1608Metric,C5 C10 C18 C25
 2,22u 25V,,Capacitor_SMD:C_0805_2012Metric,C6 C7
@@ -27,7 +27,7 @@ Qty,Value,MPN / description,Footprint,References
 1,18k,,Resistor_SMD:R_0402_1005Metric,R14
 1,AO3407A,AO3407A,Package_TO_SOT_SMD:SOT-23,Q1
 1,47n 50V,,Capacitor_SMD:C_0603_1608Metric,C14
-1,AO3400A,AO3400A,Package_TO_SOT_SMD:SOT-23,Q2
+2,AO3400A,AO3400A,Package_TO_SOT_SMD:SOT-23,Q2 Q5
 1,BAT54C,BAT54C,Package_TO_SOT_SMD:SOT-23,D4
 1,PWR 6x6x5,6x6x5 mm THT tact (any stock part),Button_Switch_THT:SW_PUSH_6mm_H5mm,SW1
 9,1k,,Resistor_SMD:R_0402_1005Metric,R17 R34 R35 R36 R37 R38 R46 R47 R49
@@ -40,7 +40,7 @@ Qty,Value,MPN / description,Footprint,References
 2,100k 1%,,Resistor_SMD:R_0402_1005Metric,R21 R24
 2,22k 1%,,Resistor_SMD:R_0402_1005Metric,R22 R25
 2,BLM18PG221,BLM18PG221SN1D,Inductor_SMD:L_0603_1608Metric,FB1 FB2
-7,1u,,Capacitor_SMD:C_0402_1005Metric,C21 C35 C44 C47 C63 C65 C66
+9,1u,,Capacitor_SMD:C_0402_1005Metric,C21 C35 C44 C47 C63 C65 C66 C67 C69
 12,Test point,,TestPoint:TestPoint_Pad_D1.0mm,TP1 TP2 TP3 TP4 TP5 TP6 TP7 TP8 TP9 TP10 TP11 TP12
 1,SMBJ28CA,SMBJ28CA,Diode_SMD:D_SMB,D8
 1,Si2309CDS,SI2309CDS-T1-GE3,Package_TO_SOT_SMD:SOT-23,Q3
@@ -48,6 +48,9 @@ Qty,Value,MPN / description,Footprint,References
 1,MMBT5401,MMBT5401,Package_TO_SOT_SMD:SOT-23,Q4
 2,4.7k,,Resistor_SMD:R_0402_1005Metric,R54 R55
 1,BZT52C18,BZT52C18,Diode_SMD:D_SOD-123,D10
+1,HT7533-1,"Holtek HT7533-1 SOT-89 (LCSC C14289: 1 GND, 2 VIN, 3 VOUT)",Package_TO_SOT_SMD:SOT-89-3,U11
+1,1u 25V,,Capacitor_SMD:C_0603_1608Metric,C68
+1,SS54,"SS54 (5 A Schottky, SMA)",Diode_SMD:D_SMA,D13
 1,STM32H563VIT6,STM32H563VIT6,Package_QFP:LQFP-100_14x14mm_P0.5mm,U6
 1,4u7,,Capacitor_SMD:C_0603_1608Metric,C33
 2,2u2,,Capacitor_SMD:C_0603_1608Metric,C37 C38
@@ -65,7 +68,7 @@ Qty,Value,MPN / description,Footprint,References
 4,10u,,Capacitor_SMD:C_0805_2012Metric,C45 C59 C60 C62
 1,blue,,LED_SMD:LED_0603_1608Metric,D7
 1,E28-2G4M27SX,E28-2G4M27SX,baton:E28-2G4M27SX,U9
-2,SM04B-SRSS-TB,SM04B-SRSS-TB,Connector_JST:JST_SH_SM04B-SRSS-TB_1x04-1MP_P1.00mm_Horizontal,J6 J7
+4,1.25 mm 3P right-angle THT (CONFIRM vs the BetaFPV plug),1.25 mm 3P right-angle THT (CONFIRM vs the BetaFPV plug),Connector_Molex:Molex_PicoBlade_53048-0310_1x03_P1.25mm_Horizontal,J6 J7 J18 J19
 9,10n,,Capacitor_SMD:C_0402_1005Metric,C51 C52 C53 C54 C55 C56 C57 C58 C64
 2,10k B,"Alps RK09K 10k B, vertical",Potentiometer_THT:Potentiometer_Alps_RK09K_Single_Vertical,RV1 RV2
 2,B3B-ZR,B3B-ZR,Connector_JST:JST_ZH_B3B-ZR_1x03_P1.50mm_Vertical,J8 J11
@@ -88,6 +91,7 @@ Qty,Value,MPN / description,Footprint,References
 1,microSD push-push,Korean Hroparts TF-01A (LCSC C91145),baton:microSD_TF-01A,J15
 1,22,,Resistor_SMD:R_0402_1005Metric,R39
 5,47k,,Resistor_SMD:R_0402_1005Metric,R40 R41 R42 R43 R44
-1,PJ-320A,PJ-320A,baton:Jack_3.5mm_PJ-320A_SMD,J16
+1,XKB PJ-327A0-SMT (LCSC C381135),XKB PJ-327A0-SMT (LCSC C381135),baton:Jack_3.5mm_PJ-327A0_SMD,J16
+1,PESD5V0S2BT,"Nexperia PESD5V0S2BT,215 (LCSC C49338)",Package_TO_SOT_SMD:SOT-23,D12
 1,PAM8302A,PAM8302AASCR,Package_SO:MSOP-8_3x3mm_P0.65mm,U10
 1,solder pads,solder pads,Connector_Wire:SolderWire-0.25sqmm_1x02_P4.2mm_D0.65mm_OD1.7mm,J17

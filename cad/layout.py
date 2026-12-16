@@ -152,8 +152,8 @@ PCB_TOP_KEEPIN = max(_ys(PCB_KEEPIN.exterior.intersection(sg.LineString([(0, 20)
 PCB_TOP_GROW = 3.0
 PCB_TOP = PCB_TOP_KEEPIN + PCB_TOP_GROW
 JACK_X, JACK_D = -17.3, 6.2           # rev H: 3.3 mm out, 3.4 mm gap to the E28
-JACK_Z = PCB_Z_FRONT + 2.5                  # PJ-320A-type SMD jack, barrel centre 2.5 above the board
-add("JACK", "3.5 mm jack PJ-320A type (on board)", "box", c=(JACK_X, PCB_TOP - 6.0, PCB_Z_FRONT + 2.5), s=(6.0, 12.0, 5.0))
+JACK_Z = PCB_Z_FRONT + 2.25                 # XKB PJ-327A0-SMT, barrel centre 2.25 above the board (rev H)
+add("JACK", "3.5 mm jack XKB PJ-327A0-SMT (on board; rev H)", "box", c=(JACK_X, PCB_TOP + 0.3 - 7.025, PCB_Z_FRONT + 2.25), s=(6.1, 14.05, 4.5))
 add("JACKb", "3.5 mm jack barrel", "cyl", c=(JACK_X, PCB_TOP + 0.3, JACK_Z), r=2.5, h=0.6, axis="y")
 UD_X = 19.1                                 # rev H: shell legs clear the holder's VBAT tab (left) and the turned J11 (right)
 UT_Z = PCB_Z_FRONT + 1.63                   # 16-pin top-mount USB-C, mouth 0.6 past the board edge
@@ -202,6 +202,8 @@ add("PWRa", "Power tact actuator dia 3.5", "cyl", c=(PWR[0], PWR[1], PCB_Z_FRONT
 PWR_LED_R = 5.0
 add("PWRg", "Power LED green 0805 (PCB front, leg-free side of the tact)", "box", c=(PWR[0], PWR[1] + PWR_LED_R, PCB_Z_FRONT + 0.4), s=(2.0, 1.25, 0.8))
 add("PWRr", "Power LED red 0805 (PCB front, leg-free side of the tact)", "box", c=(PWR[0], PWR[1] - PWR_LED_R, PCB_Z_FRONT + 0.4), s=(2.0, 1.25, 0.8))
+# rev H: blue ELRS status LED (ESP32, D7) under the same light-pipe skirt, between the tact's right-hand legs
+add("PWRb", "Power LED blue 0603 (ELRS status, under the light-pipe skirt)", "box", c=(PWR[0] + PWR_LED_R, PWR[1], PCB_Z_FRONT + 0.4), s=(0.8, 1.6, 0.8))
 PWR_CAP_R = 4.0              # lit power cap: 8 mm translucent light-pipe cap, face 0.4 mm below the skin (deliberate press)
 PWR_SKIRT = (4.55, 5.4)      # light-pipe skirt ring over the LEDs, clear of the tact body corners (r 4.24)
 
@@ -230,7 +232,10 @@ for sx, nm in ((-1, "L"), (1, "R")):
 # ---- the inverted-T board outline
 _stem = sg.box(-STEM_HW, BAR_TOP, STEM_HW, 20.0)
 _bar = sg.box(-120.0, -130.0, 120.0, BAR_TOP)
-PCB_POLY = _stem.union(_bar).intersection(PCB_KEEPIN).intersection(sg.box(-200, -200, 200, PCB_TOP))
+import shapely.affinity as _sa
+# rev H: board 1.0 mm wider at its outer left and right edges for routing room (THE CASE MUST FOLLOW); stem edges unchanged
+_KEEPIN_W = PCB_KEEPIN.union(_sa.translate(PCB_KEEPIN, 1.0, 0)).union(_sa.translate(PCB_KEEPIN, -1.0, 0))
+PCB_POLY = _stem.union(_bar).intersection(_KEEPIN_W).intersection(sg.box(-200, -200, 200, PCB_TOP))
 PCB_POLY = PCB_POLY.union(sg.box(-STEM_HW, PCB_TOP_KEEPIN - 3.0, STEM_HW, PCB_TOP))            # rev H: taller stem top
 for _x, _y in SNAPS:                                    # notches round the snap hooks
     PCB_POLY = PCB_POLY.difference(sg.Point(_x, _y).buffer(6.0))

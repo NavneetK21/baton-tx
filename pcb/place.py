@@ -124,7 +124,7 @@ for ref, deg in dict(SW1=0,                                      # THT 6x6: legs
                      SW9=0, SW10=0, SW11=0, SW12=0,               # vertical trim pairs: legs left/right
                      SW7=90, SW8=90, SW13=90, SW14=90,            # horizontal trim pairs: legs top/bottom
                      D5=0, D6=0, SW6=90, EN1=0, RV1=90, RV2=90,   # pots: pins toward the board centre (down)
-                     J16=0, J5=180, J2=0, J14=90, U9=90).items():   # J5 mouth up, J2 mouth down; E28 U.FL top right
+                     D7=90, J16=270, J5=180, J2=0, J14=90, U9=90).items():   # J5 mouth up, J2 mouth down; E28 U.FL top right
     place_fixed(ref, deg)
 for ref, deg in dict(J1=0, J3=180, J8=0, J9=0, J10=90, J11=90, J12=0, J13=90).items():   # J3 mating face down;
     place_fixed(ref, deg, "B")                                                         # J10/J13 per pcb/zh_fit.py
@@ -247,25 +247,26 @@ GROUPS = [
     # footprint; the 3D model's housing is open there and walled behind the signal pads), hence 180 / 90. The CAD zones (98.5/198.5, 119.2) put the
     # signal pads on the cut-out edge and the mounting tabs on the trim tacts' pads, so: J6 on the bar left of the
     # left trims, J7 on the stem's right edge facing the right cut-out (the bar under it holds H4, trims and the ERM).
-    ("gimbal L", "J6", (85.5, 120.6, 180), []),
-    ("gimbal R", "J7", (175.4, 110.0, 90), []),
+    ("gimbal L", "J6", (100.0, 121.0, 0), ["J18"]),     # rev H: pot-gimbal sockets below the cut-out, mouth down
+    ("gimbal R", "J7", (205.0, 121.0, 0), ["J19"]),
     # (name, core, core position (body centre) + rotation or None if already placed, members)
     ("E28 bulk", "U9", None, ["C48", "C49", "C50"]),
     ("MCU", "U6", None, ["Y1", "C40", "C41", "Y2", "C42", "C43",          # crystals first: right at their pins
-                         "C37", "C38", "C28", "C29", "C30", "C31", "C32", "C34", "C33", "C35", "C36", "C39", "R26", "TP6",
+                         "C37", "C38", "C28", "C29", "C30", "C31", "C32", "C34", "C33", "C35", "C36", "C39", "R26", "TP6", "U11",
                          "R35", "R36", "R37", "R38", "C51", "C52", "C53", "C54", "C55", "C56", "TP11", "TP12"]),
     ("+3V3A filter", "FB1", (131.0, 107.5, 90), ["C21", "C22"]),
     ("SWD", "J4", (113.5, 128.0, 0), []),
     ("status LED", "D6", None, ["R27"]),
-    ("USB", "J5", None, ["U7", "R28", "R29", "R30", "R31", "C44"]),
+    ("USB", "J5", None, ["U7", "R28", "R29", "R30", "R31", "C44", "D13"]),
     ("microSD", "J15", None, ["R39", "R40", "R41", "R42", "R43", "R44", "R45"]),
-    ("ESP32", "U8", None, ["C45", "C46", "R32", "C47", "R33", "R34", "D7", "TP7", "TP8", "TP9", "TP10"]),
+    ("ESP32", "U8", None, ["C45", "C46", "R32", "C47", "R33", "TP7", "TP8", "TP9", "TP10"]),
+    ("ELRS LED", "D7", None, ["R34"]),
     ("OLED", "J14", None, ["C59", "C60", "C61"]),
     ("encoder", "EN1", None, ["C57", "C58"]),
-    ("trainer", "J16", None, ["R46", "R47"]),
+    ("trainer", "J16", None, ["D12", "R46", "R47"]),
     ("buck RF", "U5", (160.0, 91.5, 0), ["L3", "C23", "C24", "C25", "C26", "C27", "R24", "R25", "R23", "TP4"]),
     ("buck 3V3", "U4", (160.0, 100.0, 0), ["L2", "C15", "C16", "C17", "C18", "C19", "C20", "R21", "R22", "R19", "R20", "TP3"]),
-    ("power path", "Q1", (141.0, 95.0, 0), ["R55", "D11", "C14", "R15", "Q2", "R16", "D4", "R18", "C11", "D1", "D3",
+    ("power path", "Q1", (141.0, 95.0, 0), ["C67", "R55", "D11", "C14", "R15", "Q2", "R16", "D4", "R18", "C11", "D1", "D3",
                                             "TP1", "TP2", "R11", "R12", "C12"]),
     # XT60 input protection (rev H): TVS at the connector pins, then the over-voltage cut-off and the VEXT_IN sense
     ("XT60 input", "D8", (111.0, 131.0, 0), ["Q3", "D9", "Q4", "R52", "R53", "R54", "D10", "D2", "R13", "R14", "C13"]),
@@ -275,6 +276,8 @@ GROUPS = [
     ("audio", "U10", (111.5, 137.0, 0), ["FB2", "C62", "C63", "C64", "C65", "C66", "R48", "R49", "R50", "R51"]),
     ("speaker pads", "J17", (SPK_XY[0] + 4.5, SPK_XY[1], 0), []),          # beside the speaker (placement.csv)
     ("charge TP", "TP5", (186.0, 136.0, 0), []),
+    ("pack reverse protection", "J1", None, ["Q5", "R56"]),     # at the holder's negative tab
+    ("RTC supply", "U11", None, ["C68", "C69", "C70"]),
 ]
 GROW_IC, GROW_P = 0.5, 0.25       # courtyard growth: ~1.2 mm round ICs/inductors, ~0.6 mm between passives (routing room)
 tree, treeB = STRtree(occ), STRtree(occB)
@@ -288,7 +291,7 @@ for name, core, pos, members in GROUPS:
         if a is None:
             p = plan[core]; a = (p["x"], p["y"])
         grow = GROW_IC if ref[0] in "UQL" else GROW_P
-        pack(ref, *a, grow=grow)
+        pack(ref, *a, grow=grow, rots=(0,) if ref in ("J18", "J19") else (0, 90, 180, 270))
 
 missing = sorted(set(C) - set(plan), key=lambda r: (re.sub(r"\d", "", r), int(re.sub(r"\D", "", r) or 0)))
 if missing:

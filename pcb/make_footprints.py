@@ -10,7 +10,6 @@ U9  E28-2G4M27SX   from the EBYTE E28-2G4M27SX user manual (docs/datasheet/, cha
 PLACEHOLDERS (no datasheet / measurement yet): body size from cad/layout.py; PAD GEOMETRY IS NOT FROM A DATASHEET.
 Each one carries a "PLACEHOLDER" note on F.Fab and in its description. Replace before routing:
   EN1 MouseEncoder_5mm_TTC              measure the TTC/Kailh encoder (pin pitch, legs, shaft height)
-  J16 Jack_3.5mm_PJ-320A_SMD            measure the PJ-320A (pads, locating pegs)
 
 J3 (XT60PW-M right-angle) and SW6 (6x6x4.3 THT) use stock KiCad footprints since rev H.
 
@@ -90,7 +89,7 @@ class FP:
 
 
 PH = "PLACEHOLDER pads - not from a datasheet"
-MODELS = {"microSD_TF-01A", "E28-2G4M27SX", "BatteryHolder_18650x2_SMD_78x40", "Jack_3.5mm_PJ-320A_SMD", "MouseEncoder_5mm_TTC"}   # pcb/make_3d.py
+MODELS = {"Jack_3.5mm_PJ-327A0_SMD", "microSD_TF-01A", "E28-2G4M27SX", "BatteryHolder_18650x2_SMD_78x40", "MouseEncoder_5mm_TTC"}   # pcb/make_3d.py
 
 # ---------------------------------------------------------------- U9 E28-2G4M27SX (from the EBYTE manual)
 e = FP("E28-2G4M27SX", "EBYTE E28-2G4M27SX SX1281 2.4 GHz module, 16x20x2.9 mm, 16 castellated pads, 1.27 mm pitch. "
@@ -125,7 +124,7 @@ e.write(ref_y=-11.2, val_y=11.2)
 # dia 1.50 locating-peg hole at 35.90 along / 17.40 across. Pad width across (6.5) is scaled from the drawing, not dimensioned.
 # Drawing (X along, Y across, top view) -> footprint: x = -Y, y = X. Cells along y. 2S: VBAT + BAT_N at -y, BAT_MID x2 at +y.
 b = FP("BatteryHolder_18650x2_SMD_78x40", "2x18650 SMT holder 77.1 x 39.9 x 15 (86.0 over the tabs), generic (Robu/Zbotic), "
-       "from the vendor drawing; pad width 6.5 scaled. Check which tab is + with the holder seated on its locating peg.",
+       "from the vendor drawing; pad width 6.5 scaled. All four contacts are identical springs: + / - marked in each slot.",
        "battery holder 18650 2S SMD")
 b.body(39.9, 77.1, crtyd=False)
 for num, (x, y) in {"1": (-9.55, -39.33), "4": (9.55, -39.33), "2": (-9.55, 39.33), "3": (9.55, 39.33)}.items():
@@ -134,10 +133,14 @@ for num, (x, y) in {"1": (-9.55, -39.33), "4": (9.55, -39.33), "2": (-9.55, 39.3
 # they would land under the E28 and the microSD. The holder is held by its solder tabs, its peg and the case.
 b.items.append(f'\t(pad "" np_thru_hole circle (at -17.4 35.9) (size 1.5 1.5) (drill 1.5) (layers "*.Cu" "*.Mask") (uuid "{u(b.name, "peg")}"))')
 b.crt = [-20.2, -43.25, 20.2, 43.25]
-b.text("F.SilkS", -9.55, -33.5, "VBAT", 1.2)
-b.text("F.SilkS", 9.55, -33.5, "BAT-", 1.2)
+# all four contacts are identical leaf springs (holder is not polarised): polarity comes only from this wiring, so mark it
+# big inside each slot -- the slots are open-bottomed, the board is visible while inserting cells. Cell A (pads 1-2) + at -y;
+# cell B (pads 3-4) + at +y.
+for x, y, s in ((-9.55, -33.0, "+"), (-9.55, 33.0, "-"), (9.55, 33.0, "+"), (9.55, -33.0, "-")):
+    b.text("F.SilkS", x, y, s, 4.0)
+b.text("F.SilkS", -9.55, 0, "CELL A", 1.5)
+b.text("F.SilkS", 9.55, 0, "CELL B", 1.5)
 b.text("F.Fab", 0, 0, "${REFERENCE}", 1.5)
-b.text("F.Fab", 0, 3, "check + tabs with the holder on its peg", 0.8)
 b.write(ref_y=-44.5, val_y=44.5)
 
 # ---------------------------------------------------------------- EN1 mouse encoder (PLACEHOLDER pads)
@@ -152,17 +155,22 @@ for y in (-5.0, 5.0):
 n.text("F.Fab", 0, -7.2, "PLACEHOLDER", 0.5)
 n.write(ref_y=-7.8, val_y=7.8)
 
-# ---------------------------------------------------------------- J16 PJ-320A (PLACEHOLDER pads)
-# body 6 (x) x 12 (y) from cad/layout.py; barrel opening at -y (board top edge). 1 tip, 2 ring, 3 sleeve.
-j = FP("Jack_3.5mm_PJ-320A_SMD", f"PJ-320A 3.5 mm SMD jack, barrel toward -y. {PH}: measure the jack.",
-       "audio jack 3.5mm PJ-320A SMD PLACEHOLDER")
-j.body(6.0, 12.0)
-j.smd("1", -3.6, 3.5, 1.6, 1.2)
-j.smd("2", 3.6, 1.0, 1.6, 1.2)
-j.smd("3", 3.6, -3.5, 1.6, 1.2)
-j.text("F.Fab", 0, 0, "PLACEHOLDER", 0.5)
-j.text("F.Fab", 0, -5.2, "barrel", 0.5)
-j.write(ref_y=-7.0, val_y=7.0)
+# ---------------------------------------------------------------- J16 3.5 mm jack XKB PJ-327A0-SMT (LCSC C381135)
+# Geometry from LCSC's EasyEDA footprint, checked against the XKB drawing PJ-327AX-SMT: body 12.0 x 6.1 x 4.5 with a 2.0 mm
+# dia 5.0 nose (barrel at -x, centre 2.25 above the board); 2 x dia 1.1 peg holes 6.0 apart. XKB pins -> ours:
+# 3 tip -> 1, 2 ring -> 2, 4 sleeve -> 3, 5 tip switch -> 4, 6 ring switch -> 5.
+j = FP("Jack_3.5mm_PJ-327A0_SMD", "3.5 mm SMT jack XKB PJ-327A0-SMT (LCSC C381135), barrel toward -x. Pins: 1 tip, 2 ring, 3 sleeve, "
+       "4/5 tip/ring switches (XKB 3/2/4/5/6)", "audio jack 3.5mm PJ-327A0 SMT")
+for num, (x, y) in {"1": (-3.75, 3.5), "2": (3.15, 3.5), "3": (-4.75, -3.5), "4": (-1.15, -3.5), "5": (4.75, -3.5)}.items():
+    j.smd(num, x, y, 1.5, 3.0, "rect")
+for x in (-3.35, 2.65):
+    j.items.append(f'\t(pad "" np_thru_hole circle (at {f(x)} 0.05) (size 1.1 1.1) (drill 1.1) (layers "*.Cu" "*.Mask") (uuid "{u(j.name, "peg", x)}"))')
+j.rect("F.Fab", -6.35, -3.0, 5.65, 3.1)
+j.rect("F.Fab", -8.43, -2.5, -6.35, 2.5)
+j.line("F.SilkS", -6.46, -2.4, -6.46, 2.5); j.line("F.SilkS", 5.76, -1.7, 5.76, 1.7)
+j.crt = [-8.68, -5.25, 6.0, 5.25]
+j.text("F.Fab", 0, 0, "${REFERENCE}", 0.8)
+j.write(ref_y=-6.2, val_y=6.2)
 
 # ---------------------------------------------------------------- J15 microSD push-push, Korean Hroparts TF-01A (LCSC C91145)
 # Geometry from LCSC's EasyEDA footprint for C91145, checked against the Hroparts TF-01A drawing (2014/9/29): 9 contacts

@@ -2,6 +2,7 @@ ref,layout_id,side,position,kicad_x,kicad_y,cad_x,cad_y,body_w,body_h,note
 SW1,PWRt,F,fixed,148.5,86.5,0.0,-26.5,6.0,6.0,power button 6x6 tact; light-pipe cap above it
 D5,PWRr,F,fixed,148.5,91.5,0.0,-31.5,2.0,1.25,"red 0805 (charging), 5 mm below the power tact centre, under the cap skirt"
 D6,PWRg,F,fixed,148.5,81.5,0.0,-21.5,2.0,1.25,"green 0805 (on), 5 mm above the power tact centre, under the cap skirt"
+D7,PWRb,F,fixed,153.5,86.5,5.0,-26.5,0.8,1.6,"blue 0603 (ELRS status), 5 mm right of the power tact centre, under the cap skirt (rev H)"
 SW2,K1,F,fixed,122.65,111.21,-25.85,-51.21,6.0,6.0,KEY SYS
 SW3,K2,F,fixed,122.65,119.71,-25.85,-59.71,6.0,6.0,KEY MDL
 SW4,K3,F,fixed,122.65,128.21,-25.85,-68.21,6.0,6.0,KEY PAGE
@@ -18,7 +19,7 @@ SW13,THR0,F,fixed,197.189,127.131,48.689,-67.131,6.0,6.0,TRIM RH_L
 SW14,THR1,F,fixed,203.989,127.131,55.489,-67.131,6.0,6.0,TRIM RH_R
 RV1,PFL,F,fixed,129.001,80.356,-19.499,-20.356,9.8,11.0,"left pot RK09K, shaft centre at this point"
 RV2,PFR,F,fixed,167.999,80.356,19.499,-20.356,9.8,11.0,"right pot RK09K, shaft centre at this point"
-J16,JACK,F,fixed,131.2,65.788,-17.3,-5.788,6.0,12.0,"3.5 mm jack, barrel opening faces the board TOP edge"
+J16,JACK,F,fixed,131.2,66.513,-17.3,-6.513,6.1,14.05,"3.5 mm jack, barrel opening faces the board TOP edge"
 J5,USBT,F,fixed,167.6,62.863,19.1,-2.863,8.94,7.35,"USB-C data, mouth faces the board TOP edge, flush with it"
 J2,USBB,F,fixed,190.5,146.74,42.0,-86.74,8.94,6.8,"USB-C 6P power-only charge port, mouth faces the board BOTTOM edge, flush with it"
 J14,OLEDh,F,fixed,148.5,107.0,0.0,-47.0,18.0,2.6,"OLED 1x7 2.54 header, row along x; module sits above on a 3.5 mm spacer"
