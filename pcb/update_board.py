@@ -20,7 +20,7 @@ sys.path.insert(0, HERE)
 import netlist
 
 MOVE = set()         # owner placement is final for everything already on the board          # rev H: blue ELRS LED moves under the power light-pipe skirt
-REFRESH = set()
+REFRESH = set(os.environ.get("REFRESH", "").split())   # e.g. REFRESH="C13 C21": reload from the library in place
 mm, T = P.FromMM, P.ToMM
 V = lambda x, y: P.VECTOR2I(mm(x), mm(y))
 b = P.LoadBoard(PCB)
