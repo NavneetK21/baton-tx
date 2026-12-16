@@ -38,7 +38,8 @@ PCB_Z_FRONT, PCB_T = -10.2, 1.6
 PCB_Z_BACK = PCB_Z_FRONT - PCB_T
 PCB_KEEPIN = off(WALL + crown(PCB_Z_FRONT - PCB_T / 2) + 0.6)
 STEM_HW, BAR_TOP = 32.5, -56.9                     # gimbals sit at |x| >= 31.8 and y >= -55.9
-CASE_SCREWS = [(-27.8, -23.5), (27.8, -23.5), (-63.1, -67.0), (41.0, -73.0), (0.7, -85.5)]   # rev H: right lower screw 11 mm down (wheel-click tact); left lower screw moved left of SW7 (frees routing space; case to follow)
+CASE_SCREWS = [(-27.8, -23.5), (27.8, -23.5), (-63.1, -67.0), (41.0, -73.0), (-2.5, -86.12)]   # rev H: right lower screw 11 mm down (wheel-click tact); left lower screw moved left of SW7 (frees routing space; case to follow)
+CASE_SCREW_BOSS = {(-2.5, -86.12): (5.6, 6.0)}   # rev H: bottom-middle screw under the microSD: smaller M2 boss (front, back keep-out dia); the microSD stays up (its pegs straddle the holder's BAT_MID tab)
 PCB_PINS = [(-28.0, -85.0), (28.0, -85.0)]
 for s, nm in ((-1, "L"), (1, "R")):
     fx, fy = px2mm(320 + s * 70, 150)
@@ -205,7 +206,7 @@ add("PWRg", "Power LED green 0805 (PCB front, leg-free side of the tact)", "box"
 add("PWRr", "Power LED red 0805 (PCB front, leg-free side of the tact)", "box", c=(PWR[0], PWR[1] - PWR_LED_R, PCB_Z_FRONT + 0.4), s=(2.0, 1.25, 0.8))
 # rev H (owner): blue ELRS status LED (ESP32, D7) moved off the power light-pipe to the bottom edge of the stem, by the
 # microSD, below the display. THE CASE NEEDS A LIGHT WINDOW / PIPE HERE (case not yet updated).
-add("PWRb", "ELRS status LED blue 0603 (bottom of the stem, below the display; case light window)", "box", c=(-2.25, -85.0, PCB_Z_FRONT + 0.4), s=(1.6, 0.8, 0.8))
+add("PWRb", "ELRS status LED blue 0603 (bottom of the stem, below the display; case light window)", "box", c=(-7.5, -87.3, PCB_Z_FRONT + 0.4), s=(1.6, 0.8, 0.8))
 PWR_CAP_R = 4.0              # lit power cap: 8 mm translucent light-pipe cap, face 0.4 mm below the skin (deliberate press)
 PWR_SKIRT = (4.55, 5.4)      # light-pipe skirt ring over the LEDs, clear of the tact body corners (r 4.24)
 
@@ -216,8 +217,8 @@ add("E28", "E28-2G4M27SX 20x16x2.9, U.FL on the module (top edge)", "box", c=(-0
 UFL_XY = (7.5, PCB_TOP - 4.0)                   # module U.FL; the antenna lead wraps round a notch in the top edge
 # under the display module (3.5 mm under its back): MCU, microSD, ESP32 (antenna end at the bottom edge)
 add("MCU", "STM32H563VIT6 LQFP-100 + decoupling", "box", c=(-10.5, -60.0, PCB_Z_FRONT + 0.8), s=(16.0, 16.0, 1.6))
-add("USD", "microSD push-push TF-01A (rev H; internal, card via USB mass storage)", "box", c=(-10.5, -79.33, PCB_Z_FRONT + 0.93), s=(14.74, 14.5, 1.85))
-add("ESP", "ESP32-WROOM-32E (antenna end toward the bottom edge)", "box", c=(14.0, -73.5, PCB_Z_FRONT + 1.55), s=(18.0, 25.5, 3.1))
+add("USD", "microSD push-push TF-01A (rev H; internal, card via USB mass storage)", "box", c=(-7.5, -76.33, PCB_Z_FRONT + 0.93), s=(14.74, 14.5, 1.85))
+add("ESP", "ESP32-WROOM-32E (antenna end toward the bottom edge)", "box", c=(11.0, -73.5, PCB_Z_FRONT + 1.55), s=(18.0, 25.5, 3.1))
 add("OLEDh", "OLED 7-pin header on 3.5 mm spacer", "box", c=(0.0, -47.0, PCB_Z_FRONT + 1.75), s=(18.0, 2.6, 3.5))
 add("PWRZ", "Charger IP2326 (zone; rev H: protection + bucks are in the stem)", "box", c=(55.0, -79.0, PCB_Z_FRONT + 1.5), s=(14.0, 9.0, 3.0))
 add("AUDZ", "Audio amp + misc (zone)", "box", c=(-37.0, -77.0, PCB_Z_FRONT + 1.5), s=(10.0, 12.0, 3.0))

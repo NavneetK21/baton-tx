@@ -67,11 +67,11 @@ for hx, hy in holes:
     if (round(hx, 1), round(hy, 1)) in have:
         continue
     n = 1 + max(int(f.GetReference()[1:]) for f in b.GetFootprints() if f.GetReference()[1:].isdigit() and f.GetReference().startswith("H"))
-    nf = h1.Duplicate(); nf.SetReference(f"H{n}"); d = P.VECTOR2I(mm(hx), mm(hy)) - h1.GetPosition(); nf.SetPosition(P.VECTOR2I(mm(hx), mm(hy))); b.Add(nf)
+    nf = P.FOOTPRINT(h1); nf.SetReference(f"H{n}"); d = P.VECTOR2I(mm(hx), mm(hy)) - h1.GetPosition(); nf.SetPosition(P.VECTOR2I(mm(hx), mm(hy))); b.Add(nf)
     for i in range(b.GetAreaCount()):
         z = b.GetArea(i)
         if z.GetZoneName().startswith("H1 "):
-            nz = z.Duplicate(); nz.SetZoneName(z.GetZoneName().replace("H1 ", f"H{n} ")); nz.Move(d); b.Add(nz)
+            nz = P.ZONE(z); nz.SetZoneName(z.GetZoneName().replace("H1 ", f"H{n} ")); nz.Move(d); b.Add(nz)
     print(f"new hole H{n} at ({hx}, {hy}) with H1's keep-outs")
 P.SaveBoard(PCB, b)
 print(f"old top edge y {OLD_TOP:.2f}; parts moved: {moved}")

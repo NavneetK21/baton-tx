@@ -102,7 +102,7 @@ fps = {fp.GetReference(): fp for fp in b.GetFootprints() if not fp.GetReference(
 
 # 1. fixed moves (skipped with TIDY_NUDGE_ONLY=1: then only overlaps are nudged and labels placed)
 if os.environ.get("TIDY_NUDGE_ONLY"):
-    MOVES = {}
+    MOVES = {}; ANCHOR = {}; RADIUS = {}
 for r, (k, v) in MOVES.items():
     fp = fps[r]; lock = fp.IsLocked(); fp.SetLocked(False); o = fp.GetPosition()
     x, y = T(o.x), T(o.y)
@@ -149,7 +149,7 @@ for _ in range(3):
         if not overlaps(fp):
             continue
         o = fp.GetPosition(); ax, ay = ANCHOR.get(r, (T(o.x), T(o.y))); done = False; rr = 0.0
-        while rr < RADIUS.get(r, 3.0) and not done:
+        while rr < RADIUS.get(r, float(os.environ.get("TIDY_RADIUS", "3.0"))) and not done:
             n = max(1, int(2 * math.pi * rr / 0.05))
             for k in range(n):
                 x, y = ax + rr * math.cos(2 * math.pi * k / n), ay + rr * math.sin(2 * math.pi * k / n)

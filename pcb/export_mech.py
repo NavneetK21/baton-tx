@@ -95,7 +95,9 @@ with open(os.path.join(HERE, "placement.csv"), "w", newline="") as f:
 # ------------------------------------------------------------------ outline + holes
 poly = L.PCB_POLY.simplify(0.005)            # <= 5 um deviation; cuts ~1600 points to ~400
 ext = list(poly.exterior.coords)
-holes = [dict(kind="case_screw_M2", cad=(x, y), kicad=k(x, y), drill=SCREW_HOLE_D, keepout_d_front=6.6, keepout_d_back=7.0)
+holes = [dict(kind="case_screw_M2", cad=(x, y), kicad=k(x, y), drill=SCREW_HOLE_D,
+              keepout_d_front=getattr(L, "CASE_SCREW_BOSS", {}).get((x, y), (6.6, 7.0))[0],
+              keepout_d_back=getattr(L, "CASE_SCREW_BOSS", {}).get((x, y), (6.6, 7.0))[1])
          for x, y in L.CASE_SCREWS]
 holes += [dict(kind="locating_pin", cad=(x, y), kicad=k(x, y), drill=PIN_HOLE_D, keepout_d_front=4.6, keepout_d_back=3.0)
           for x, y in L.PCB_PINS]

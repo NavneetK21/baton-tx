@@ -2,7 +2,7 @@ ref,layout_id,side,position,kicad_x,kicad_y,cad_x,cad_y,body_w,body_h,note
 SW1,PWRt,F,fixed,148.5,86.5,0.0,-26.5,6.0,6.0,power button 6x6 tact; light-pipe cap above it
 D5,PWRr,F,fixed,148.5,91.5,0.0,-31.5,2.0,1.25,"red 0805 (charging), 5 mm below the power tact centre, under the cap skirt"
 D6,PWRg,F,fixed,148.5,81.5,0.0,-21.5,2.0,1.25,"green 0805 (on), 5 mm above the power tact centre, under the cap skirt"
-D7,PWRb,F,fixed,146.25,145.0,-2.25,-85.0,1.6,0.8,"blue 0603 (ELRS status) at the bottom of the stem by the microSD, below the display: case light window (rev H, owner)"
+D7,PWRb,F,fixed,141.0,147.3,-7.5,-87.3,1.6,0.8,"blue 0603 (ELRS status) at the bottom of the stem by the microSD, below the display: case light window (rev H, owner)"
 SW2,K1,F,fixed,122.65,111.21,-25.85,-51.21,6.0,6.0,KEY SYS
 SW3,K2,F,fixed,122.65,119.71,-25.85,-59.71,6.0,6.0,KEY MDL
 SW4,K3,F,fixed,122.65,128.21,-25.85,-68.21,6.0,6.0,KEY PAGE
@@ -27,8 +27,8 @@ U9,E28,F,fixed,147.95,66.288,-0.55,-6.288,20.0,16.0,E28-2G4M27SX; its U.FL is ne
 J6,JGL,F,zone,98.5,119.2,-50.0,-59.2,7.0,4.25,left gimbal JST-SH; keep near the gimbal cut-out so the lead reaches
 J7,JGR,F,zone,198.5,119.2,50.0,-59.2,7.0,4.25,right gimbal JST-SH
 U6,MCU,F,zone,138.0,120.0,-10.5,-60.0,16.0,16.0,STM32H563 LQFP-100 + decoupling; must stay under the display (height <= 3.1 mm)
-J15,USD,F,zone,138.0,139.33,-10.5,-79.33,14.74,14.5,"microSD push-push; under the display, internal"
-U8,ESP,F,zone,162.5,133.5,14.0,-73.5,18.0,25.5,ESP32-WROOM-32E; antenna end must not sit over copper pour (keep its PCB antenna area clear)
+J15,USD,F,zone,141.0,136.33,-7.5,-76.33,14.74,14.5,"microSD push-push; under the display, internal"
+U8,ESP,F,zone,159.5,133.5,11.0,-73.5,18.0,25.5,ESP32-WROOM-32E; antenna end must not sit over copper pour (keep its PCB antenna area clear)
 "U1-U5,Q*,L1-L3",PWRZ,F,zone,203.5,139.0,55.0,-79.0,14.0,9.0,"charger IP2326, 2S protection, bucks"
 "U10,J17",AUDZ,F,zone,111.5,137.0,-37.0,-77.0,10.0,12.0,audio amp; speaker pads J17 near the speaker
 J17,SPK,F,zone,86.5,139.5,-62.0,-79.5,12.0,12.0,12 mm speaker sits in the front shell here; put the solder pads within ~15 mm
