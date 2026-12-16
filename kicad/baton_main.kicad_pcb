@@ -7202,7 +7202,7 @@
 	(footprint "Capacitor_SMD:C_0603_1608Metric"
 		(layer "F.Cu")
 		(uuid "339c8a5b-6cd6-43de-aa8c-87d4517f5d98")
-		(at 176.5 110.75 180)
+		(at 176.5 111.5 180)
 		(descr "Capacitor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
 		(property "Reference" "C18"
@@ -7964,7 +7964,7 @@
 	(footprint "Inductor_SMD:L_Bourns_SRN6045TA"
 		(layer "F.Cu")
 		(uuid "3b6aeea8-5443-44b7-9ab1-eb1b01d8390a")
-		(at 158.071 98.15 180)
+		(at 161.5 101 180)
 		(descr "http://www.bourns.com/docs/product-datasheets/srn6045ta.pdf")
 		(tags "Semi-shielded Power Inductor")
 		(property "Reference" "L2"
@@ -14423,7 +14423,7 @@
 		(property "Reference" "U4"
 			(at -4.4 -2.528601 0)
 			(layer "F.SilkS")
-			(uuid "7febc339-50e4-4af1-8eae-fbb6517a2f88")
+			(uuid "cd313862-9059-4895-8434-95c345e2b66f")
 			(effects
 				(font
 					(size 0.8 0.8)
@@ -14435,7 +14435,7 @@
 			(at 0 2.4 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "458e00f9-60d1-4ddb-a253-5939d913d154")
+			(uuid "72b667d5-e827-4d2e-ad4f-f531ed147272")
 			(effects
 				(font
 					(size 1 1)
@@ -14447,7 +14447,7 @@
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "423282a8-a762-4098-b346-5835208e4edd")
+			(uuid "eb78b8c0-cf84-4b49-bedc-8bc13f09b07a")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -14458,7 +14458,7 @@
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "fba7ce9c-b479-4f21-afbd-dc3d7825fef9")
+			(uuid "939c9489-90ad-468c-a674-a822269dc7c5")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -30407,7 +30407,7 @@
 	(footprint "Capacitor_SMD:C_0603_1608Metric"
 		(layer "F.Cu")
 		(uuid "b1675c35-958f-4638-8d30-613689f5d6e3")
-		(at 176.5 112.5)
+		(at 176.5 113)
 		(descr "Capacitor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
 		(property "Reference" "C24"
@@ -38296,7 +38296,7 @@
 			(at 0 -1.85 0)
 			(layer "F.SilkS")
 			(hide yes)
-			(uuid "c0ff31d2-0d61-4d47-b45a-b306d9e0c527")
+			(uuid "ef8c766e-79f2-492c-8f8b-cec68aff4c48")
 			(effects
 				(font
 					(size 1 1)
@@ -38308,7 +38308,7 @@
 			(at 0 1.85 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "dcd40049-3a8f-4282-883f-c95c2ebb962c")
+			(uuid "3f5162db-ec7d-4584-88a5-03b3b8392042")
 			(effects
 				(font
 					(size 1 1)
@@ -38320,7 +38320,7 @@
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "b1f0b354-828a-448a-a1f2-cc96e4dddec0")
+			(uuid "30b357d4-c8d2-4d42-afb5-8836d94668ec")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -38331,7 +38331,7 @@
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "ad8d34e8-d5a5-4395-b749-5767721d8465")
+			(uuid "d89605e7-aa9a-4ed8-8ed4-20f56652e280")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -38591,11 +38591,11 @@
 	(footprint "Inductor_SMD:L_Bourns_SRN6045TA"
 		(layer "F.Cu")
 		(uuid "e096858c-8933-4c62-8ab2-40316f673d53")
-		(at 150.183 99.4 180)
+		(at 153.75 99.75)
 		(descr "http://www.bourns.com/docs/product-datasheets/srn6045ta.pdf")
 		(tags "Semi-shielded Power Inductor")
 		(property "Reference" "L3"
-			(at 0 -4.6 180)
+			(at 0 -4.6 0)
 			(layer "F.SilkS")
 			(hide yes)
 			(uuid "83c8d26c-4156-44a1-afd3-d3dbc9ed54c1")
@@ -38607,7 +38607,7 @@
 			)
 		)
 		(property "Value" "15u"
-			(at 0 4.2 180)
+			(at 0 4.2 0)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "1cc4630a-5bfa-4db1-a23a-0abc6f06f0fa")
@@ -38619,7 +38619,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 0 0 180)
+			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -38632,7 +38632,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 0 0 180)
+			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -38645,7 +38645,7 @@
 			)
 		)
 		(property "MPN" "Bourns SRN6045TA-150M (15 uH; confirm Isat >= 2.2 A)"
-			(at 0 0 180)
+			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "dfac304e-d01c-4da0-b285-5b6428e0e1b1")
@@ -38662,44 +38662,14 @@
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
-			(start 3.1 3.1)
-			(end 3.1 2.65)
+			(start -3.1 -3.1)
+			(end -3.1 -2.65)
 			(stroke
 				(width 0.12)
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "9c8c4709-8528-47ab-b1be-bb7fe4337be9")
-		)
-		(fp_line
-			(start 3.1 3.1)
-			(end -3.1 3.1)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "a0cf1838-3481-43e8-b516-bd7638612034")
-		)
-		(fp_line
-			(start 3.1 -3.1)
-			(end 3.1 -2.65)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "e13e908e-a026-4257-9d6c-0b97998dbc33")
-		)
-		(fp_line
-			(start -3.1 3.1)
-			(end -3.1 2.65)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "b6c059d9-5ccc-4c1c-a31b-4b77074e7a99")
+			(uuid "02231ade-10dd-4efc-b74e-3a3b0e7aa4f1")
 		)
 		(fp_line
 			(start -3.1 -3.1)
@@ -38712,44 +38682,44 @@
 			(uuid "9621a69c-9119-4f58-a936-3a65ddcfac77")
 		)
 		(fp_line
-			(start -3.1 -3.1)
-			(end -3.1 -2.65)
+			(start -3.1 3.1)
+			(end -3.1 2.65)
 			(stroke
 				(width 0.12)
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "02231ade-10dd-4efc-b74e-3a3b0e7aa4f1")
+			(uuid "b6c059d9-5ccc-4c1c-a31b-4b77074e7a99")
 		)
 		(fp_line
-			(start 3.5 3.25)
-			(end 3.5 -3.25)
+			(start 3.1 -3.1)
+			(end 3.1 -2.65)
 			(stroke
-				(width 0.05)
+				(width 0.12)
 				(type solid)
 			)
-			(layer "F.CrtYd")
-			(uuid "202e38c1-77ed-45a8-a8f8-966bc9c06d1e")
+			(layer "F.SilkS")
+			(uuid "e13e908e-a026-4257-9d6c-0b97998dbc33")
 		)
 		(fp_line
-			(start 3.5 -3.25)
-			(end -3.5 -3.25)
+			(start 3.1 3.1)
+			(end -3.1 3.1)
 			(stroke
-				(width 0.05)
+				(width 0.12)
 				(type solid)
 			)
-			(layer "F.CrtYd")
-			(uuid "4b096c27-bf99-4bfd-9d21-8fb05144ca47")
+			(layer "F.SilkS")
+			(uuid "a0cf1838-3481-43e8-b516-bd7638612034")
 		)
 		(fp_line
-			(start -3.5 3.25)
-			(end 3.5 3.25)
+			(start 3.1 3.1)
+			(end 3.1 2.65)
 			(stroke
-				(width 0.05)
+				(width 0.12)
 				(type solid)
 			)
-			(layer "F.CrtYd")
-			(uuid "07685fe4-2524-461c-b3b8-7509cbc78647")
+			(layer "F.SilkS")
+			(uuid "9c8c4709-8528-47ab-b1be-bb7fe4337be9")
 		)
 		(fp_line
 			(start -3.5 -3.25)
@@ -38762,24 +38732,44 @@
 			(uuid "0012d31d-a1ca-438e-b1c3-cbe51b9e7771")
 		)
 		(fp_line
-			(start 3 3)
-			(end 3 -3)
+			(start -3.5 3.25)
+			(end 3.5 3.25)
 			(stroke
-				(width 0.1)
+				(width 0.05)
 				(type solid)
 			)
-			(layer "F.Fab")
-			(uuid "2f55f5f9-a824-4fe8-9f0a-ded186e477d6")
+			(layer "F.CrtYd")
+			(uuid "07685fe4-2524-461c-b3b8-7509cbc78647")
 		)
 		(fp_line
-			(start -3 3)
-			(end 3 3)
+			(start 3.5 -3.25)
+			(end -3.5 -3.25)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "F.CrtYd")
+			(uuid "4b096c27-bf99-4bfd-9d21-8fb05144ca47")
+		)
+		(fp_line
+			(start 3.5 3.25)
+			(end 3.5 -3.25)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "F.CrtYd")
+			(uuid "202e38c1-77ed-45a8-a8f8-966bc9c06d1e")
+		)
+		(fp_line
+			(start -3 -3)
+			(end -3 3)
 			(stroke
 				(width 0.1)
 				(type solid)
 			)
 			(layer "F.Fab")
-			(uuid "180db887-7f9c-49d4-99a4-1aa078339613")
+			(uuid "17d6ee82-75e7-41ca-b418-6f8ab422d121")
 		)
 		(fp_line
 			(start -3 -3)
@@ -38792,17 +38782,27 @@
 			(uuid "180d0f82-7244-4a5c-90aa-8dffe2cfab34")
 		)
 		(fp_line
-			(start -3 -3)
-			(end -3 3)
+			(start -3 3)
+			(end 3 3)
 			(stroke
 				(width 0.1)
 				(type solid)
 			)
 			(layer "F.Fab")
-			(uuid "17d6ee82-75e7-41ca-b418-6f8ab422d121")
+			(uuid "180db887-7f9c-49d4-99a4-1aa078339613")
+		)
+		(fp_line
+			(start 3 3)
+			(end 3 -3)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "2f55f5f9-a824-4fe8-9f0a-ded186e477d6")
 		)
 		(fp_text user "${REFERENCE}"
-			(at 0 0 270)
+			(at 0 0 90)
 			(layer "F.Fab")
 			(uuid "7d94b0d7-741b-4c3f-99d4-5f72cc93f1bf")
 			(effects
@@ -38813,14 +38813,14 @@
 			)
 		)
 		(pad "1" smd rect
-			(at -2.075 0 180)
+			(at -2.075 0)
 			(size 2.35 5.1)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "/Power/BUCK2_SW")
 			(uuid "2d535269-068d-47f3-9ac4-9a574bc77e7a")
 		)
 		(pad "2" smd rect
-			(at 2.075 0 180)
+			(at 2.075 0)
 			(size 2.35 5.1)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "+3V3_RF")
@@ -41357,7 +41357,7 @@
 			(at 0 -1.85 0)
 			(layer "F.SilkS")
 			(hide yes)
-			(uuid "0c8aeed0-c5e0-447f-9896-85cbeeac3900")
+			(uuid "88c24165-d675-4273-9a43-41bbd4fe6f3c")
 			(effects
 				(font
 					(size 1 1)
@@ -41369,7 +41369,7 @@
 			(at 0 1.85 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "9a280203-f225-4a1b-bd72-c7f7ea1a0d55")
+			(uuid "534fc173-ed4e-484e-bee4-32fb7cbac26e")
 			(effects
 				(font
 					(size 1 1)
@@ -41381,7 +41381,7 @@
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "b06b1383-12ae-421e-a227-e82e5d4e3453")
+			(uuid "0b2f3dee-19ab-420f-9b4e-9be05bd447e9")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -41392,7 +41392,7 @@
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "f3b4ec00-4ba8-41ae-ab4c-483646a715a5")
+			(uuid "d0008013-514c-4fa6-9859-6f163de5c41d")
 			(effects
 				(font
 					(size 1.27 1.27)
