@@ -13,14 +13,14 @@ def write_pro(PRO):
                 "pcb_color": "rgba(0, 0, 0, 0.000)", "schematic_color": "rgba(0, 0, 0, 0.000)"}
 
 
-    POWER = ["VBAT", "*/BAT_MID", "*/BAT_N", "*/BAT_NEG", "*/VEXT", "*/VEXT_IN", "VSYS", "VSYS_SW", "*/VBUS_C", "*/VBUS_D",
+    POWER = ["VBAT", "*/BAT_MID", "*/BAT_N", "*/BAT_NEG", "*/VEXT", "*/VEXT_IN", "VSYS", "VSYS_SW", "*/VBUS_C", "*/VBUS_D", "VBUS_D",
              "*/CHG_LX", "*/CHG_VSYS", "*/BUCK1_SW", "*/BUCK2_SW"]
     RAILS = ["+3V3", "+3V3_RF", "+3V3A", "+3V3_AUD"]
     USB = ["*/USB_DP", "*/USB_DM"]
     pro["net_settings"] = {
         "classes": [nc("Default", 2147483647, 0.2, 0.15, 0.6, 0.3),
                     nc("Power", 0, 0.8, 0.2, 0.8, 0.4),
-                    nc("Rails", 1, 0.4, 0.15, 0.6, 0.3),
+                    nc("Rails", 1, 0.3, 0.15, 0.6, 0.3),
                     nc("USB_90R", 2, 0.27, 0.15, 0.6, 0.3, dp_w=0.27, dp_gap=0.15)],
         "meta": {"version": 4}, "net_colors": None, "netclass_assignments": None,
         "netclass_patterns": [{"netclass": "Power", "pattern": p} for p in POWER] +
