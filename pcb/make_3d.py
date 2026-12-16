@@ -47,10 +47,9 @@ save("BatteryHolder_18650x2_SMD_78x40", [(holder, "black")] + [(tb, "gold") for 
 # XKB PJ-327A0-SMT: body 12.0 x 6.1 x 4.5, dia 5.0 nose 2.0 long at -x, barrel centre 2.25 above the board
 save("Jack_3.5mm_PJ-327A0_SMD", [(box(-6.35, -3.0, 0, 5.65, 3.1, 4.5), "black"),
                                   (cq.Workplane().add(cq.Solid.makeCylinder(2.5, 2.08, cq.Vector(-8.43, 0, 2.25), cq.Vector(1, 0, 0))), "black")])
-# mouse encoder: 5 (x) x 12.4 (y), shaft 5.1 above the board, body 3.6 above the shaft (cad/layout.py, ASSUMED);
-# shaft toward +x (the wheel is right of the encoder since rev H)
-save("MouseEncoder_5mm_TTC", [(box(-2.5, -6.2, 0, 2.5, 6.2, 8.7), "grey"),
-                               (cq.Workplane().add(cq.Solid.makeCylinder(1.0, 1.8, cq.Vector(2.5, 0, 5.1), cq.Vector(1, 0, 0))), "metal")])
+# TTC mouse encoder H = 11 (shaft centre 11 mm above the board), body 10.4 wide x 5 deep, 3.88 above the shaft (TTC drawing)
+save("MouseEncoder_TTC_H9-16", [(box(-2.5, -5.2, 0, 2.5, 5.2, 11.0 + 3.88), "grey"),
+                                 (cq.Workplane().add(cq.Solid.makeCylinder(1.0, 1.8, cq.Vector(2.5, 0, 11.0), cq.Vector(1, 0, 0))), "metal")])
 # Amass XT60PW-M (Amass drawing: 15.5 wide, 18.2 long, 8.4 thick); footprint fab x -4.15..11.35, y -16.35..1.85
 save("AMASS_XT60PW-M_1x02_P7.20mm_Horizontal", [(box(-4.15, -16.35, 0, 11.35, 1.85, 8.4), "yellow"),
                                                  (box(-1.5, -16.6, 1.5, 8.7, -16.35, 6.9), "gold")])

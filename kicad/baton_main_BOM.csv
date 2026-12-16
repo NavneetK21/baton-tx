@@ -78,7 +78,7 @@ Qty,Value,MPN / description,Footprint,References
 1,KEY PAGE,6x6x5 mm THT tact,Button_Switch_THT:SW_PUSH_6mm_H5mm,SW4
 1,KEY RTN,6x6x5 mm THT tact,Button_Switch_THT:SW_PUSH_6mm_H5mm,SW5
 1,WHEEL CLICK,6x6x4.3 mm THT tact,Button_Switch_THT:SW_PUSH_6mm_H4.3mm,SW6
-1,Mouse encoder 5 mm,TTC/Kailh 5 mm mouse encoder,baton:MouseEncoder_5mm_TTC,EN1
+1,Mouse encoder 5 mm,TTC/Kailh 5 mm mouse encoder,baton:MouseEncoder_TTC_H9-16,EN1
 1,TRIM LH_L,6x6x5 mm THT tact,Button_Switch_THT:SW_PUSH_6mm_H5mm,SW7
 1,TRIM LH_R,6x6x5 mm THT tact,Button_Switch_THT:SW_PUSH_6mm_H5mm,SW8
 1,TRIM LV_D,6x6x5 mm THT tact,Button_Switch_THT:SW_PUSH_6mm_H5mm,SW9

@@ -9,7 +9,6 @@ U9  E28-2G4M27SX   from the EBYTE E28-2G4M27SX user manual (docs/datasheet/, cha
 
 PLACEHOLDERS (no datasheet / measurement yet): body size from cad/layout.py; PAD GEOMETRY IS NOT FROM A DATASHEET.
 Each one carries a "PLACEHOLDER" note on F.Fab and in its description. Replace before routing:
-  EN1 MouseEncoder_5mm_TTC              measure the TTC/Kailh encoder (pin pitch, legs, shaft height)
 
 J3 (XT60PW-M right-angle) and SW6 (6x6x4.3 THT) use stock KiCad footprints since rev H.
 
@@ -89,7 +88,7 @@ class FP:
 
 
 PH = "PLACEHOLDER pads - not from a datasheet"
-MODELS = {"Jack_3.5mm_PJ-327A0_SMD", "microSD_TF-01A", "E28-2G4M27SX", "BatteryHolder_18650x2_SMD_78x40", "MouseEncoder_5mm_TTC"}   # pcb/make_3d.py
+MODELS = {"MouseEncoder_TTC_H9-16", "Jack_3.5mm_PJ-327A0_SMD", "microSD_TF-01A", "E28-2G4M27SX", "BatteryHolder_18650x2_SMD_78x40", }   # pcb/make_3d.py
 
 # ---------------------------------------------------------------- U9 E28-2G4M27SX (from the EBYTE manual)
 e = FP("E28-2G4M27SX", "EBYTE E28-2G4M27SX SX1281 2.4 GHz module, 16x20x2.9 mm, 16 castellated pads, 1.27 mm pitch. "
@@ -143,17 +142,21 @@ b.text("F.SilkS", 9.55, 0, "CELL B", 1.5)
 b.text("F.Fab", 0, 0, "${REFERENCE}", 1.5)
 b.write(ref_y=-44.5, val_y=44.5)
 
-# ---------------------------------------------------------------- EN1 mouse encoder (PLACEHOLDER pads)
-# body 5 (x, along the shaft) x 12.4 (y) from cad/layout.py; pins 1 A, 2 C, 3 B.
-n = FP("MouseEncoder_5mm_TTC", f"TTC/Kailh 5 mm mouse scroll encoder, shaft along x, 3 pins + 2 legs. {PH}: measure the encoder.",
-       "mouse encoder scroll wheel TTC Kailh PLACEHOLDER", attr="tht")
-n.body(5.0, 12.4)
+# ---------------------------------------------------------------- EN1 mouse scroll encoder, TTC (H 9/10/11/12/14/16)
+# TTC mouse-encoder drawing (FacFox selection guide): 3 pins A / C / B in dia 1.00 holes at 2.50 pitch; 2 mounting legs in
+# 1.80 (along the pin row) x 2.10 slots, 10.80 apart, leg row 2.00 off the pin row; body 10.40 wide (11.60 over the legs);
+# H = shaft-centre height above the board. Pin row along y, shaft along x. The drawing's front view does not show which
+# side of the pin row the legs sit: here they are at +x (toward the wheel) -- turn EN1 180 deg if the part is the other way.
+n = FP("MouseEncoder_TTC_H9-16", "TTC mouse scroll encoder (H 9-16 mm), pins A/C/B at 2.50, legs 10.80 apart in 1.8x2.1 slots "
+       "(TTC drawing); shaft along x", "mouse encoder scroll wheel TTC Kailh", attr="tht")
 for i, num in enumerate(("1", "2", "3")):
-    n.tht(num, 0, (i - 1) * 2.5, 1.6, 0.9, "rect" if num == "1" else "circle")
-for y in (-5.0, 5.0):
-    n.tht("", 0, y, 2.0, 1.3)
-n.text("F.Fab", 0, -7.2, "PLACEHOLDER", 0.5)
-n.write(ref_y=-7.8, val_y=7.8)
+    n.tht(num, 0, (i - 1) * 2.5, 1.6, 1.0, "rect" if num == "1" else "circle")
+for y in (-5.40, 5.40):
+    n.items.append(f'\t(pad "" thru_hole oval (at 2.0 {f(y)}) (size 2.6 2.3) (drill oval 2.1 1.8) (layers "*.Cu" "*.Mask") (uuid "{u(n.name, "leg", y)}"))')
+n.rect("F.Fab", -2.5, -5.2, 2.5, 5.2)
+n.crt = [-2.75, -6.8, 3.6, 6.8]
+n.text("F.Fab", 0, -6.4, "${REFERENCE}", 0.6)
+n.write(ref_y=-7.6, val_y=7.6)
 
 # ---------------------------------------------------------------- J16 3.5 mm jack XKB PJ-327A0-SMT (LCSC C381135)
 # Geometry from LCSC's EasyEDA footprint, checked against the XKB drawing PJ-327AX-SMT: body 12.0 x 6.1 x 4.5 with a 2.0 mm

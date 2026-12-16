@@ -119,7 +119,7 @@ reg(SL.ic("USB_C_16P", "J", [("A4", "VBUS", "power_in"), ("A9", "VBUS", "power_i
 reg(SL.ic("USB_C_6P", "J", [("A9", "VBUS", "power_in"), ("B9", "VBUS", "power_in"), None, ("A5", "CC1"), ("B5", "CC2")],
           [("A12", "GND", "power_in"), ("B12", "GND", "power_in"), None, ("SH", "SHIELD")],
           footprint="Connector_USB:USB_C_Receptacle_GCT_USB4125-xx-x_6P_TopMnt_Horizontal", min_w=15.24))
-reg(SL.ic("Mouse_Encoder", "EN", [("1", "A"), ("2", "C"), ("3", "B")], [], footprint="baton:MouseEncoder_5mm_TTC"))
+reg(SL.ic("Mouse_Encoder", "EN", [("1", "A"), ("2", "C"), ("3", "B")], [], footprint="baton:MouseEncoder_TTC_H9-16"))
 
 POWER_NETS = ["GND", "+3V3", "+3V3A", "+3V3_RF", "+3V3_AUD", "VBAT", "VSYS", "VSYS_SW"]
 for n in POWER_NETS:

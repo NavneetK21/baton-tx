@@ -102,7 +102,7 @@ def commit(ref, ox, oy, deg, side="F", kind="zone", grow=0.15, target=None):
 
 # fixed parts nudged inside the +-0.2 mm tolerance (reported in placement_report.csv)
 NUDGE = {"U9": (-0.14, -0.14)}     # E28: clears D6's pad (0.15 mm rule) and J5's shell leg under its corner
-NUDGE.update(RV1=(0.2, 0.0), RV2=(-0.2, 0.0))   # pot mounting legs out of the M2 screw-boss keep-outs
+# rev H: the pots' 0.4 mm inward shift is now in cad/layout.py (was a +-0.2 nudge here)
 
 
 def place_fixed(ref, deg, side="F", grow=0.15):
@@ -123,7 +123,7 @@ for ref, deg in dict(SW1=0,                                      # THT 6x6: legs
                      SW2=0, SW3=0, SW4=0, SW5=0,                  # keys: legs left/right (turned, the 6.5 mm leg rows clash at 8.5 pitch)
                      SW9=0, SW10=0, SW11=0, SW12=0,               # vertical trim pairs: legs left/right
                      SW7=90, SW8=90, SW13=90, SW14=90,            # horizontal trim pairs: legs top/bottom
-                     D5=0, D6=0, SW6=90, EN1=0, RV1=90, RV2=90,   # pots: pins toward the board centre (down)
+                     D5=0, D6=0, SW6=90, EN1=180, RV1=90, RV2=90,   # pots: pins toward the board centre (down)
                      D7=90, J16=270, J5=180, J2=0, J14=90, U9=90).items():   # J5 mouth up, J2 mouth down; E28 U.FL top right
     place_fixed(ref, deg)
 for ref, deg in dict(J1=0, J3=180, J8=0, J9=0, J10=90, J11=90, J12=0, J13=90).items():   # J3 mating face down;

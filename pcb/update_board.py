@@ -19,8 +19,8 @@ STOCK = os.environ.get("KICAD10_FOOTPRINT_DIR", "C:/Program Files/KiCad/10.0/sha
 sys.path.insert(0, HERE)
 import netlist
 
-MOVE = {"D7", "J6", "J7"}          # rev H: blue ELRS LED moves under the power light-pipe skirt
-REFRESH = {"J1"}       # reload from the library in place (rev H: + / - marks in each holder slot)
+MOVE = set()         # owner placement is final for everything already on the board          # rev H: blue ELRS LED moves under the power light-pipe skirt
+REFRESH = set()
 mm, T = P.FromMM, P.ToMM
 V = lambda x, y: P.VECTOR2I(mm(x), mm(y))
 b = P.LoadBoard(PCB)
