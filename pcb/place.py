@@ -229,11 +229,12 @@ def pack(ref, ax, ay, rots=(0, 90, 180, 270), grow=0.15, rmax=40.0, want=10):
 
 
 GROUPS = [
-    # gimbal JST-SH: mouth (signal-pad side) toward the gimbal cut-out. The CAD zones (98.5/198.5, 119.2) put the
+    # gimbal JST-SH: cable opening toward the gimbal cut-out. The opening is on the MOUNTING-TAB side (+y in the
+    # footprint; the 3D model's housing is open there and walled behind the signal pads), hence 180 / 90. The CAD zones (98.5/198.5, 119.2) put the
     # signal pads on the cut-out edge and the mounting tabs on the trim tacts' pads, so: J6 on the bar left of the
     # left trims, J7 on the stem's right edge facing the right cut-out (the bar under it holds H4, trims and the ERM).
-    ("gimbal L", "J6", (85.5, 120.6, 0), []),
-    ("gimbal R", "J7", (175.4, 110.0, 270), []),
+    ("gimbal L", "J6", (85.5, 120.6, 180), []),
+    ("gimbal R", "J7", (175.4, 110.0, 90), []),
     # (name, core, core position (body centre) + rotation or None if already placed, members)
     ("E28 bulk", "U9", None, ["C48", "C49", "C50"]),
     ("MCU", "U6", None, ["C37", "C38", "C28", "C29", "C30", "C31", "C32", "C34", "C33", "C35", "C36", "C39",
