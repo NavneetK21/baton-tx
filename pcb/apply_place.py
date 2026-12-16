@@ -65,6 +65,38 @@ for ref, p in plan["plan"].items():
     if p["kind"] == "fixed":
         fp.SetLocked(True)
 
+# ------------------------------------------------------------------ 3D models (pcb/make_3d.py) for the render
+MODEL_DIR = "${KIPRJMOD}/baton.3dshapes/"
+STOCK3D = "C:/Program Files/KiCad/10.0/share/kicad/3dmodels"
+NOT_INSTALLED = {"AMASS_XT60PW-M_1x02_P7.20mm_Horizontal", "Crystal_SMD_2012-2Pin_2.0x1.2mm", "JST_ZH_B2B-ZR_1x02_P1.50mm_Vertical",
+                 "JST_ZH_B3B-ZR_1x03_P1.50mm_Vertical", "Potentiometer_Alps_RK09K_Single_Vertical", "USB_C_Receptacle_HRO_TYPE-C-31-M-12"}
+
+
+def add_model(fp, name, off=(0.0, 0.0, 0.0), rot_z=0.0, opacity=1.0):
+    m = P.FP_3DMODEL()
+    m.m_Opacity = opacity
+    m.m_Filename = MODEL_DIR + name + ".step"
+    m.m_Offset = P.VECTOR3D(*off)
+    m.m_Rotation = P.VECTOR3D(0.0, 0.0, rot_z)
+    fp.Models().push_back(m)
+
+
+def hang(fp, name, bx, by, opacity=1.0):
+    """model of a part that sits at board point (bx, by) but belongs to footprint fp (offset in its local frame)"""
+    o = fp.GetPosition(); a = math.radians(fp.GetOrientationDegrees())
+    dx, dy = bx - T(o.x), by - T(o.y)
+    lx = dx * math.cos(a) - dy * math.sin(a); ly = dx * math.sin(a) + dy * math.cos(a)   # undo the rotation
+    add_model(fp, name, (lx, -ly, 0.0), -fp.GetOrientationDegrees(), opacity)
+
+
+for fp in b.GetFootprints():
+    name = fp.GetFPID().GetLibItemName().wx_str()
+    if name in NOT_INSTALLED:
+        fp.Models().clear()
+        add_model(fp, name)
+hang(b.FindFootprintByReference("J14"), "OLED_1.54_module", 148.5, 124.0, 0.5)   # OLED module centre; see-through
+hang(b.FindFootprintByReference("J17"), "Speaker_12mm", 96.5, 141.0)             # speaker (cad/layout.py SPK)
+
 # ------------------------------------------------------------------ check: every pad where the planner put it
 import sys
 sys.path.insert(0, HERE)

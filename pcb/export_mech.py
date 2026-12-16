@@ -63,7 +63,6 @@ PARTS = [
     ("PWRZ", "U1-U5,Q*,L1-L3", "F", "zone", "charger IP2326, 2S protection, bucks"),
     ("AUDZ", "U10,J17", "F", "zone", "audio amp; speaker pads J17 near the speaker"),
     ("SPK", "J17", "F", "zone", "12 mm speaker sits in the front shell here; put the solder pads within ~15 mm"),
-    ("ERM", "J18", "F", "fixed", "8 mm coin motor stuck to the board front here; pads beside it"),
     ("HOLD", "J1", "B", "fixed", "18650 dual SMD holder on the BACK, cells along y"),
     ("XT60", "J3", "B", "fixed", "XT60PW-M right-angle on the BACK, mating face out through the bottom edge"),
     ("JSB", "J8", "B", "fixed", "JST-ZH 3p for SB, BACK"), ("JSE", "J9", "B", "fixed", "JST-ZH 2p for SE, BACK"),

@@ -19,4 +19,5 @@
 	(fp_text user "barrel" (at 0 -5.2) (layer "F.Fab") (uuid "3d23c641-8daf-5c4c-a97b-2c8f22d3f5de")
 		(effects (font (size 0.5 0.5) (thickness 0.075))))
 	(fp_rect (start -4.65 -6.25) (end 4.65 6.25) (stroke (width 0.05) (type solid)) (fill none) (layer "F.CrtYd") (uuid "81350f5b-31cf-5762-9b81-adc7257fcda0"))
+	(model "${KIPRJMOD}/baton.3dshapes/Jack_3.5mm_PJ-320A_SMD.step" (offset (xyz 0 0 0)) (scale (xyz 1 1 1)) (rotate (xyz 0 0 0)))
 )

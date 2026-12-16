@@ -82,7 +82,8 @@ class FP:
              f'\t(descr "{self.descr}")', f'\t(tags "{self.tags}")',
              f'\t(property "Reference" "REF**" (at 0 {f(ref_y)} 0) (layer "F.SilkS") (uuid "{u(self.name, "ref")}")\n\t\t(effects (font (size 1 1) (thickness 0.15))))',
              f'\t(property "Value" "{self.name}" (at 0 {f(val_y)} 0) (layer "F.Fab") (uuid "{u(self.name, "val")}")\n\t\t(effects (font (size 1 1) (thickness 0.15))))',
-             f'\t{attr}'] + self.items + [')']
+             f'\t{attr}'] + self.items + ([f'\t(model "${{KIPRJMOD}}/baton.3dshapes/{self.name}.step" (offset (xyz 0 0 0)) (scale (xyz 1 1 1)) (rotate (xyz 0 0 0)))']
+                                           if self.name in MODELS else []) + [')']
         os.makedirs(OUT, exist_ok=True)
         with open(os.path.join(OUT, self.name + ".kicad_mod"), "w", newline="\n") as fh:
             fh.write("\n".join(s) + "\n")
@@ -90,6 +91,7 @@ class FP:
 
 
 PH = "PLACEHOLDER pads - not from a datasheet"
+MODELS = {"E28-2G4M27SX", "BatteryHolder_18650x2_SMD_78x40", "Jack_3.5mm_PJ-320A_SMD", "MouseEncoder_5mm_TTC"}   # pcb/make_3d.py
 
 # ---------------------------------------------------------------- U9 E28-2G4M27SX (from the EBYTE manual)
 e = FP("E28-2G4M27SX", "EBYTE E28-2G4M27SX SX1281 2.4 GHz module, 16x20x2.9 mm, 16 castellated pads, 1.27 mm pitch. "

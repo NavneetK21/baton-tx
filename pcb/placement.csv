@@ -18,8 +18,8 @@ SW13,THR0,F,fixed,197.189,127.131,48.689,-67.131,6.0,6.0,TRIM RH_L
 SW14,THR1,F,fixed,203.989,127.131,55.489,-67.131,6.0,6.0,TRIM RH_R
 RV1,PFL,F,fixed,129.001,80.356,-19.499,-20.356,9.8,11.0,"left pot RK09K, shaft centre at this point"
 RV2,PFR,F,fixed,167.999,80.356,19.499,-20.356,9.8,11.0,"right pot RK09K, shaft centre at this point"
-J16,JACK,F,fixed,134.5,68.788,-14.0,-8.788,6.0,12.0,"3.5 mm jack, barrel opening faces the board TOP edge"
-J5,USBT,F,fixed,162.5,65.863,14.0,-5.863,8.94,7.35,"USB-C data, mouth faces the board TOP edge, flush with it"
+J16,JACK,F,fixed,131.2,68.788,-17.3,-8.788,6.0,12.0,"3.5 mm jack, barrel opening faces the board TOP edge"
+J5,USBT,F,fixed,165.8,65.863,17.3,-5.863,8.94,7.35,"USB-C data, mouth faces the board TOP edge, flush with it"
 J2,USBB,F,fixed,190.5,146.74,42.0,-86.74,8.94,6.8,"USB-C 6P power-only charge port, mouth faces the board BOTTOM edge, flush with it"
 J14,OLEDh,F,fixed,148.5,107.0,0.0,-47.0,18.0,2.6,"OLED 1x7 2.54 header, row along x; module sits above on a 3.5 mm spacer"
 U9,E28,F,fixed,147.75,72.288,-0.75,-12.288,20.0,16.0,E28-2G4M27SX; its U.FL is near the board-top notch (antenna lead goes through the notch)
@@ -31,7 +31,6 @@ U8,ESP,F,zone,159.0,130.5,10.5,-70.5,18.0,25.5,ESP32-WROOM-32E; antenna end must
 "U1-U5,Q*,L1-L3",PWRZ,F,zone,203.5,139.0,55.0,-79.0,14.0,9.0,"charger IP2326, 2S protection, bucks"
 "U10,J17",AUDZ,F,zone,111.5,137.0,-37.0,-77.0,10.0,12.0,audio amp; speaker pads J17 near the speaker
 J17,SPK,F,zone,96.5,141.0,-52.0,-81.0,12.0,12.0,12 mm speaker sits in the front shell here; put the solder pads within ~15 mm
-J18,ERM,F,fixed,214.5,126.0,66.0,-66.0,8.0,8.0,8 mm coin motor stuck to the board front here; pads beside it
 J1,HOLD,B,fixed,148.5,104.5,0.0,-44.5,40.0,78.0,"18650 dual SMD holder on the BACK, cells along y"
 J3,XT60,B,fixed,110.5,140.966,-38.0,-80.966,15.5,18.2,"XT60PW-M right-angle on the BACK, mating face out through the bottom edge"
 J8,JSB,B,fixed,122.95,65.9,-25.55,-5.9,6.31,3.81,"JST-ZH 3p for SB, BACK"

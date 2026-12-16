@@ -39,4 +39,5 @@
 		(effects (font (size 0.6 0.6) (thickness 0.09))))
 	(fp_text user "${REFERENCE}" (at 0 0) (layer "F.Fab") (uuid "d6aecb2f-7f11-5d84-82ab-7649569104d5")
 		(effects (font (size 1 1) (thickness 0.15))))
+	(model "${KIPRJMOD}/baton.3dshapes/E28-2G4M27SX.step" (offset (xyz 0 0 0)) (scale (xyz 1 1 1)) (rotate (xyz 0 0 0)))
 )

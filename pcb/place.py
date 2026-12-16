@@ -8,7 +8,7 @@ Writes pcb/placement_plan.json: for every reference the target, rotation and sid
   core that shares a non-GND net with it (decoupling caps -> supply pins, filters -> ADC pins, pull-ups -> their pins);
   candidates spiral out from the anchor and the best by wire length wins.
 - keep-outs on the front: board edge (0.5 mm), screw/pin bosses, ESP32 antenna strip, power-button light-pipe skirt,
-  scroll wheel, ERM motor, through-hole pins of back-side parts, OLED box for parts that must stay accessible.
+  scroll wheel, through-hole pins of back-side parts, OLED box for parts that must stay accessible.
 """
 import csv, json, math, os, re, sys
 import shapely.geometry as sg
@@ -142,7 +142,6 @@ ANT = sg.box(esp["x"] + min(ax0, ax1), esp["y"] + min(ay0, ay1), esp["x"] + max(
 forbid.append(ANT)
 forbid.append(sg.Point(148.5, 86.5).buffer(5.6))                  # light-pipe cap skirt round the power tact
 forbid.append(sg.box(170.0, 116.0, 190.0, 132.0))                 # scroll wheel, click tact + guides, encoder (rev H)
-forbid.append(sg.Point(214.5, 126.0).buffer(4.3))                 # ERM coin motor stuck to the board front
 OLED = sg.box(148.5 - 21.5, 124.0 - 18.75, 148.5 + 21.5, 124.0 + 18.75)
 NO_OLED = {"J4", "J17", "J18"}                                    # must stay reachable / carry wires
 FORBID = unary_union(forbid)
@@ -258,7 +257,6 @@ GROUPS = [
                                           "R4", "R5", "R6", "R7", "R8", "R9", "R10", "R17"]),
     ("audio", "U10", (111.5, 137.0, 0), ["FB2", "C62", "C63", "C64", "C65", "C66", "R48", "R49", "R50", "R51"]),
     ("speaker pads", "J17", (101.0, 141.0, 0), []),
-    ("haptic", "J18", (214.5, 133.0, 0), ["Q3", "D8", "C67", "R52", "R53"]),
     ("charge TP", "TP5", (186.0, 136.0, 0), []),
 ]
 tree, treeB = STRtree(occ), STRtree(occB)

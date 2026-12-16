@@ -32,7 +32,7 @@ LENS_W, LENS_H, LENS_T = 42.0, 27.0, 1.0
 
 # ---- main PCB (rev G: ONE inverted-T board). Stem rises between the gimbals, bar runs under them across the grips.
 # Front (all SMT, single reflow): display, 4 keys, wheel encoder, 4 trims, pots, lit power button, top USB-C + 3.5 mm
-# jack, top + bottom USB-C, ERM, speaker pads, JSTs for the 6 top switches and 2 gimbals, all electronics.
+# jack, top + bottom USB-C, speaker pads, JSTs for the 6 top switches and 2 gimbals, all electronics.
 # Back: only the dual 18650 holder and the XT60 (plus through-hole solder joints).
 PCB_Z_FRONT, PCB_T = -10.2, 1.6
 PCB_Z_BACK = PCB_Z_FRONT - PCB_T
@@ -147,11 +147,11 @@ def _ys(geom):
 
 
 PCB_TOP = max(_ys(PCB_KEEPIN.exterior.intersection(sg.LineString([(0, 20), (0, -60)]))))
-JACK_X, JACK_D = -14.0, 6.2
+JACK_X, JACK_D = -17.3, 6.2           # rev H: 3.3 mm out, 3.4 mm gap to the E28
 JACK_Z = PCB_Z_FRONT + 2.5                  # PJ-320A-type SMD jack, barrel centre 2.5 above the board
 add("JACK", "3.5 mm jack PJ-320A type (on board)", "box", c=(JACK_X, PCB_TOP - 6.0, PCB_Z_FRONT + 2.5), s=(6.0, 12.0, 5.0))
 add("JACKb", "3.5 mm jack barrel", "cyl", c=(JACK_X, PCB_TOP + 0.3, JACK_Z), r=2.5, h=0.6, axis="y")
-UD_X = 14.0
+UD_X = 17.3                                 # rev H: 3.3 mm out, 3.7 mm gap to the E28 (shell legs clear back J11)
 UT_Z = PCB_Z_FRONT + 1.63                   # 16-pin top-mount USB-C, mouth 0.6 past the board edge
 add("USBT", "USB-C data/charge receptacle 16P top-mount (on board)", "box", c=(UD_X, PCB_TOP + 0.6 - 3.675, UT_Z), s=(8.94, 7.35, 3.26))
 SMA_X, SMA_Z = 0.0, None                    # kept for older scripts; no SMA in rev G
@@ -172,8 +172,7 @@ add("XT60", "XT60PW-M right-angle board-mount (board back, faces down)", "box", 
 # ---- speaker in the face ring, leads soldered to pads right under it; haptic coin motor on the board front
 SPK = (-52.0, -81.0); SPK_D, SPK_T = 12.0, 3.0
 add("SPK", "Speaker 12 mm (front-firing, leads to board pads)", "cyl", c=(SPK[0], SPK[1], FRONT_IN - 0.3 - SPK_T / 2), r=SPK_D / 2, h=SPK_T, axis="z")
-ERM, ERM_R = (66.0, -66.0), 4.0
-add("ERM", "Haptic coin motor 8 mm (board front)", "cyl", c=(ERM[0], ERM[1], PCB_Z_FRONT + 1.5), r=ERM_R, h=3.0, axis="z")
+# rev H: haptic coin motor removed (not needed for this version)
 CUPS = []
 # ---- dual 18650 SMD holder on the board back, in the stem between the gimbals (78 x 40 x 15, Robu/Robocraze)
 HOLD_C, HOLD_S = (0.0, -44.5), (40.0, 78.0, 15.0)

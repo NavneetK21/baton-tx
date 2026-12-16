@@ -19,4 +19,5 @@
 	(fp_text user "PLACEHOLDER" (at 0 -7.2) (layer "F.Fab") (uuid "7d9a445d-4da3-5238-b770-581e2cdf2ea4")
 		(effects (font (size 0.5 0.5) (thickness 0.075))))
 	(fp_rect (start -2.75 -6.45) (end 2.75 6.45) (stroke (width 0.05) (type solid)) (fill none) (layer "F.CrtYd") (uuid "fc4f78ff-1b45-5fe9-a2e8-5d2b5c4dd124"))
+	(model "${KIPRJMOD}/baton.3dshapes/MouseEncoder_5mm_TTC.step" (offset (xyz 0 0 0)) (scale (xyz 1 1 1)) (rotate (xyz 0 0 0)))
 )

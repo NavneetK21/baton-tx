@@ -287,7 +287,7 @@ MCU_NETS = {
 ASSIGN = {  # pin name -> net
     "PE2": "PWR_HOLD", "PE3": "PWR_SW_N", "PE4": "AUDIO_EN", "PE5": "CHG_STAT", "PE6": "USB_VBUS_DET", "PC13": "LED_STATUS",
     "PC0": "POT1", "PC1": "POT2", "PC2": "VBAT_SENSE", "PC3": "VEXT_SENSE",
-    "PA0": "STICK_LH", "PA1": "STICK_LV", "PA2": "STICK_RV", "PA3": "STICK_RH", "PA4": "AUDIO_DAC", "PA5": "OLED_SCK", "PA6": "HAPTIC_PWM",
+    "PA0": "STICK_LH", "PA1": "STICK_LV", "PA2": "STICK_RV", "PA3": "STICK_RH", "PA4": "AUDIO_DAC", "PA5": "OLED_SCK",
     "PA7": "OLED_MOSI", "PC4": "OLED_CS", "PC5": "OLED_DC", "PB0": "OLED_RST",
     "PE7": "INTMOD_EN", "PE8": "INTMOD_BOOT", "PE9": "RF_PWR_EN",
     "PE10": "SW_SA", "PE11": "SW_SB_H", "PE12": "SW_SB_L", "PE13": "SW_SC_H", "PE14": "SW_SC_L", "PE15": "SW_SD",
@@ -396,7 +396,7 @@ R("1k", "TRAINER_OUT", "JACK_TIP"); R("1k", "JACK_RING", "TRAINER_IN")
 TP("AUX_TX"); TP("AUX_RX")
 
 # ------------------------------------------------------------------------------------------------ AUDIO / HAPTIC
-S = Sheet("Audio", "audio.kicad_sch", "Audio (DAC -> PAM8302A -> 12 mm speaker) and haptic (8 mm ERM)", "A3", 380)
+S = Sheet("Audio", "audio.kicad_sch", "Audio (DAC -> PAM8302A -> 12 mm speaker); rev H: no haptic motor", "A3", 380)
 SHEETS.append(S)
 cur = S.block("Class-D speaker amp, off until AUDIO_EN", "DAC -> 1k/10n anti-imaging -> AC-coupled differential input.")
 add("PAM8302A", "PAM8302A", {6: "+3V3_AUD", 1: "AUDIO_EN", 3: "AUD_INP", 4: "AUD_INN", 2: NC, 5: "SPK_P", 8: "SPK_N", 7: "GND"}, mpn="PAM8302AASCR")
@@ -407,11 +407,6 @@ R("1k", "AUDIO_DAC", "AUD_F"); C("10n", "AUD_F", "GND")
 R("10k", "AUD_F", "AUD_R1"); C("1u", "AUD_R1", "AUD_INP")
 R("10k", "GND", "AUD_R2"); C("1u", "AUD_R2", "AUD_INN")
 J(2, ["SPK_P", "SPK_N"], "Connector_Wire:SolderWire-0.25sqmm_1x02_P4.2mm_D0.65mm_OD1.7mm", "solder pads", "12 mm 8 ohm speaker leads, pads right under the speaker")
-cur = S.block("Haptic coin motor (0830, 3 V)")
-NMOS("AO3400A", "HAP_G", "ERM_N", "GND", mpn="AO3400A")
-R("100", "HAPTIC_PWM", "HAP_G"); R("100k", "HAP_G", "GND")
-J(2, ["+3V3", "ERM_N"], "Connector_Wire:SolderWire-0.25sqmm_1x02_P4.2mm_D0.65mm_OD1.7mm", "solder pads", "8 mm coin motor leads (motor stuck to the board front)")
-Dx("D", "1N4148W", "ERM_N", "+3V3", "SOD123", mpn="1N4148W"); C("100n", "+3V3", "ERM_N")
 
 
 # =====================================================================================================  layout + serialize
@@ -576,7 +571,7 @@ def build_root():
     notes = [
         "BATON TX - MAIN BOARD (the only custom PCB in the radio). Inverted-T outline about 152 x 87 mm (pcb/board_outline.dxf). Front: SMT plus THT 6x6 tacts and pots; back: holder, XT60 and JST-ZH only.",
         "Rails: VBAT 6.0-8.4 V (2S 18650) | VEXT 2S-3S via XT60 | VSYS = diode-OR | VSYS_SW after the soft latch | +3V3 (MCU, OLED, SD) | +3V3_RF (ESP32 + E28) | +3V3A (ADC, gimbals, pots).",
-        "One inverted-T board. Only the 2 gimbals (JST-SH) and the 6 shoulder switches (JST-ZH, board back) are wired; the speaker and ERM leads solder to pads.",
+        "One inverted-T board. Only the 2 gimbals (JST-SH) and the 6 shoulder switches (JST-ZH, board back) are wired; the speaker leads solder to pads (rev H: no haptic motor).",
         "Board-mounted: STM32H563VIT6, ESP32-WROOM-32E, E28-2G4M27SX, IP2326 charger, HY2120 + FS8205A protection, 2x TPS563201, PAM8302A, microSD, 2x RK09K pots, lit power button (6x6 tact + red/green 0805 LEDs under a light-pipe cap).",
         "Firmware note: EdgeTX does not yet ship an STM32H5 target; the H563 port is the main firmware risk (see plan doc).",
         "Assumed pinouts to confirm with parts in hand: BetaFPV gimbal lead order, OLED header order, microSD footprint pin map.",

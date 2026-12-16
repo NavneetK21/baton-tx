@@ -2,14 +2,14 @@ Qty,Value,MPN / description,Footprint,References
 1,18650 dual SMD holder (Robu 130215 / Robocraze TIFPS0122),18650 dual SMD holder (Robu 130215 / Robocraze TIFPS0122),baton:BatteryHolder_18650x2_SMD_78x40,J1
 1,HY2120-CB,HY2120-CB,Package_TO_SOT_SMD:SOT-23-6,U1
 2,330,,Resistor_SMD:R_0402_1005Metric,R1 R2
-19,100n,,Capacitor_SMD:C_0402_1005Metric,C1 C2 C12 C13 C17 C22 C24 C28 C29 C30 C31 C32 C34 C36 C39 C46 C50 C61 C67
+18,100n,,Capacitor_SMD:C_0402_1005Metric,C1 C2 C12 C13 C17 C22 C24 C28 C29 C30 C31 C32 C34 C36 C39 C46 C50 C61
 1,2k2,,Resistor_SMD:R_0402_1005Metric,R3
 1,FS8205A,FS8205A,Package_SO:TSSOP-8_4.4x3mm_P0.65mm,U2
 1,USB-C charge,USB-C 6P power-only top-mount (GCT USB4125 land),Connector_USB:USB_C_Receptacle_GCT_USB4125-xx-x_6P_TopMnt_Horizontal,J2
 4,5k1,,Resistor_SMD:R_0402_1005Metric,R4 R5 R28 R29
 1,IP2326,IP2326,Package_DFN_QFN:QFN-24-1EP_4x4mm_P0.5mm_EP2.6x2.6mm,U3
 8,10u 25V,,Capacitor_SMD:C_0805_2012Metric,C3 C4 C8 C9 C11 C15 C16 C23
-9,100k,,Resistor_SMD:R_0402_1005Metric,R6 R13 R15 R16 R19 R23 R45 R48 R53
+8,100k,,Resistor_SMD:R_0402_1005Metric,R6 R13 R15 R16 R19 R23 R45 R48
 1,2.2u >5A,"CD43-class 2.2 uH, Isat > 5 A, DCR < 20 mOhm",Inductor_SMD:L_Bourns-SRN4018,L1
 4,100n,,Capacitor_SMD:C_0603_1608Metric,C5 C10 C18 C25
 2,22u 25V,,Capacitor_SMD:C_0805_2012Metric,C6 C7
@@ -25,7 +25,7 @@ Qty,Value,MPN / description,Footprint,References
 1,22k,,Resistor_SMD:R_0402_1005Metric,R14
 1,AO3407A,AO3407A,Package_TO_SOT_SMD:SOT-23,Q1
 1,47n,,Capacitor_SMD:C_0402_1005Metric,C14
-2,AO3400A,AO3400A,Package_TO_SOT_SMD:SOT-23,Q2 Q3
+1,AO3400A,AO3400A,Package_TO_SOT_SMD:SOT-23,Q2
 1,BAT54C,BAT54C,Package_TO_SOT_SMD:SOT-23,D4
 1,PWR 6x6x5,6x6x5 mm THT tact (any stock part),Button_Switch_THT:SW_PUSH_6mm_H5mm,SW1
 9,1k,,Resistor_SMD:R_0402_1005Metric,R17 R34 R35 R36 R37 R38 R46 R47 R49
@@ -80,6 +80,4 @@ Qty,Value,MPN / description,Footprint,References
 1,22,,Resistor_SMD:R_0402_1005Metric,R39
 1,PJ-320A,PJ-320A,baton:Jack_3.5mm_PJ-320A_SMD,J16
 1,PAM8302A,PAM8302AASCR,Package_SO:MSOP-8_3x3mm_P0.65mm,U10
-2,solder pads,solder pads,Connector_Wire:SolderWire-0.25sqmm_1x02_P4.2mm_D0.65mm_OD1.7mm,J17 J18
-1,100,,Resistor_SMD:R_0402_1005Metric,R52
-1,1N4148W,1N4148W,Diode_SMD:D_SOD-123,D8
+1,solder pads,solder pads,Connector_Wire:SolderWire-0.25sqmm_1x02_P4.2mm_D0.65mm_OD1.7mm,J17
