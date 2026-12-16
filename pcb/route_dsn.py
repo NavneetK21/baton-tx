@@ -28,7 +28,7 @@ for m in reversed(list(re.finditer(r"\n    \(class (\S+)(.*?)\n    \)", t, re.S)
     t = t[:m.start()] + "\n    (class " + name + " " + " ".join(keep) + "\n      " + rest.strip() + "\n    )" + t[m.end():]
 i = t.index("\n    (class ")
 t = t[:i] + ("\n    (class FAST " + " ".join(fast) + "\n      (circuit\n        (use_via \"Via[0-3]_600:300_um\")\n"
-             "        (use_layer F.Cu B.Cu)\n      )\n      (rule\n        (width 200)\n        (clearance 150)\n      )\n    )") + t[i:]
+             "        (use_layer F.Cu B.Cu)\n      )\n      (rule\n        (width 200)\n        (clearance 170)\n      )\n    )") + t[i:]
 for arg in sys.argv:                                   # --width Power=400 : route a class narrower (widened again after import)
     if arg.startswith("--width="):
         cls, w = arg.split("=", 1)[1].split(":")

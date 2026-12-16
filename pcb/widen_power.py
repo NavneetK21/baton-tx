@@ -41,7 +41,8 @@ def seg_rect(a, b_, r):
     return min(seg_seg(a, b_, e1, e2) for e1, e2 in edges)
 
 
-obst = []          # (layer set, kind, geometry, half-width)
+obst = []          # (net, layer set, kind, geometry, half-width[, key])
+def key(t): return (t.GetLayer(), t.GetStart().x, t.GetStart().y, t.GetEnd().x, t.GetEnd().y)
 for p in b.GetPads():
     bb = p.GetBoundingBox()
     lay = {L for L in (P.F_Cu, P.B_Cu) if p.IsOnLayer(L)}
@@ -52,7 +53,7 @@ for t in b.GetTracks():
         obst.append((t.GetNetCode(), {P.F_Cu, P.B_Cu}, "seg", ((x, y), (x, y)), T(t.GetWidth(P.F_Cu)) / 2))
     else:
         obst.append((t.GetNetCode(), {t.GetLayer()}, "seg", ((T(t.GetStart().x), T(t.GetStart().y)), (T(t.GetEnd().x), T(t.GetEnd().y))),
-                     T(t.GetWidth()) / 2, t))
+                     T(t.GetWidth()) / 2, key(t)))
 
 
 def ok(t, w):
@@ -89,9 +90,10 @@ for t in segs:
             break
         if ok(t, w):
             t.SetWidth(mm(w)); changed += 1
-            for o in obst:                       # its obstacle entry grows too
-                if len(o) > 5 and o[5] is t:
-                    obst[obst.index(o)] = o[:4] + (w / 2, t)
+            k = key(t)                           # its obstacle entry grows too (matched by geometry, not wrapper identity)
+            for i, o in enumerate(obst):
+                if len(o) > 5 and o[5] == k:
+                    obst[i] = o[:4] + (w / 2, k)
             break
     else:
         kept += 1
