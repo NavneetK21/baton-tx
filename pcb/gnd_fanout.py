@@ -1,4 +1,4 @@
-"""GND fan-out: a via BESIDE (never in) each front-side SMD GND pad, joined by a short track, down to In1 GND;
+"""GND fan-out: a via BESIDE (never in) each SMD GND pad (front or back side), joined by a short track, down to In1 GND;
 a via ring stitching the E28 (U9) to ground; vias round the ESP32 (U8) centre pad, under the module.
 Removes the vias/tracks it made before (tagged by net GND + this script's widths) so it can be re-run.
 Board closed in KiCad:  "C:/Program Files/KiCad/10.0/bin/python.exe" pcb/gnd_fanout.py
@@ -93,7 +93,7 @@ def track_ok(x1, y1, x2, y2, local):
     for i in range(n + 1):
         x, y = x1 + (x2 - x1) * i / n, y1 + (y2 - y1) * i / n
         for q in local:
-            if q["net"] != "GND" and q["front"] and rect_d(x, y, q["r"]) < TRACK_W / 2 + 0.151:   # fab rule 0.15
+            if q["net"] != "GND" and (q["front"] if CUR == P.F_Cu else q["back"]) and rect_d(x, y, q["r"]) < TRACK_W / 2 + 0.151:
                 return False
     return True
 
@@ -105,7 +105,7 @@ def add_via(x, y):
 
 def add_track(x1, y1, x2, y2):
     t = P.PCB_TRACK(b); t.SetStart(P.VECTOR2I(mm(x1), mm(y1))); t.SetEnd(P.VECTOR2I(mm(x2), mm(y2)))
-    t.SetWidth(TAG_W); t.SetLayer(P.F_Cu); t.SetNet(gnd); b.Add(t)
+    t.SetWidth(TAG_W); t.SetLayer(CUR); t.SetNet(gnd); b.Add(t)
 
 
 def fan(p, fp, count=1, extra=1.2):
@@ -137,17 +137,17 @@ def fan(p, fp, count=1, extra=1.2):
 
 
 done, failed = 0, []
+CUR = P.F_Cu                                     # copper side of the pad being fanned out
 # 1. ESP32 centre pad: 8 vias round it, under the module
 u8 = b.FindFootprintByReference("U8")
 p39 = [p for p in u8.Pads() if p.GetNumber() == "39" and T(p.GetSize(P.F_Cu).x) > 3][0]
 n39 = fan(p39, u8, count=8, extra=0.8)
 print("U8 centre pad: vias beside it:", n39)
-# 2. every other front SMD GND pad
+# 2. every other SMD GND pad, on whichever side its part is (back-side parts: stub on B.Cu)
 for fp in b.GetFootprints():
-    if fp.IsFlipped():
-        continue
+    CUR = P.B_Cu if fp.IsFlipped() else P.F_Cu
     for p in fp.Pads():
-        if p.GetNetname() != "GND" or p.GetAttribute() != P.PAD_ATTRIB_SMD or p is p39 or not p.IsOnLayer(P.F_Cu):
+        if p.GetNetname() != "GND" or p.GetAttribute() != P.PAD_ATTRIB_SMD or p is p39 or not p.IsOnLayer(CUR):
             continue
         if fp.GetReference() == "U8" and p.GetNumber() == "39":
             continue                               # the paste segments of the centre pad

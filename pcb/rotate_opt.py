@@ -5,7 +5,7 @@ crossings between ratsnest segments of different nets, tie-break total ratsnest 
 lowers the crossings and the part's courtyard stays clear of every other courtyard, the board edge (0.5 mm), the hole,
 antenna and card-path keep-outs, and (tall inductors) the OLED area.
 
-Skipped: locked (case-fixed) parts, parts whose direction matters (connectors, MCU, modules, microSD) and back-side parts.
+Skipped: locked (case-fixed) parts and parts whose direction matters (connectors, MCU, modules, microSD). Both sides.
 Run with KiCad's Python, board closed in KiCad:  "C:/Program Files/KiCad/10.0/bin/python.exe" pcb/rotate_opt.py
 """
 import json, math, os, sys
@@ -24,8 +24,11 @@ OLED = (127.0, 105.25, 170.0, 142.75)
 
 b = P.LoadBoard(PCB)
 mech = json.load(open(os.path.join(HERE, "board_outline.json")))
-plan = json.load(open(os.path.join(HERE, "placement_plan.json")))
-ANT = plan.get("antenna_keepout")
+ANT = None                                         # the ESP32 antenna keep-out, from the board itself (current position)
+for _f in b.GetFootprints():
+    for _z in _f.Zones():
+        if _z.GetIsRuleArea():
+            _bb = _z.GetBoundingBox(); ANT = [T(_bb.GetLeft()), T(_bb.GetTop()), T(_bb.GetRight()), T(_bb.GetBottom())]
 OUT = mech["outline_kicad"]
 
 
@@ -66,11 +69,10 @@ def rot(x, y, d):
     a = math.radians(d); return x * math.cos(a) + y * math.sin(a), -x * math.sin(a) + y * math.cos(a)
 
 
-def crt_box(fp, deg):
-    c = fpgeom.geom(fp.GetFPID().GetUniStringLibId())["crtyd"]
-    o = fp.GetPosition(); ox, oy = T(o.x), T(o.y)
-    pts = [rot(x, y, deg) for x, y in ((c[0], c[1]), (c[2], c[1]), (c[2], c[3]), (c[0], c[3]))]
-    return (ox + min(p[0] for p in pts), oy + min(p[1] for p in pts), ox + max(p[0] for p in pts), oy + max(p[1] for p in pts))
+def crt_box(fp, deg):                              # KiCad's own outline at that rotation (right for either side)
+    d0 = fp.GetOrientationDegrees(); fp.SetOrientationDegrees(deg)
+    bb = fp.GetBoundingBox(False); fp.SetOrientationDegrees(d0)
+    return (T(bb.GetLeft()), T(bb.GetTop()), T(bb.GetRight()), T(bb.GetBottom()))
 
 
 def overlap(a, c):
@@ -78,7 +80,7 @@ def overlap(a, c):
 
 
 fps = {fp.GetReference(): fp for fp in b.GetFootprints()}
-front = [r for r, fp in fps.items() if not fp.IsFlipped()]
+front = [r for r, fp in fps.items()]                 # both sides; overlaps are checked per side
 boxes = {}
 for r in front:
     try:
@@ -92,7 +94,7 @@ def pads_by_net():
     for r, fp in fps.items():
         for p in fp.Pads():
             n = p.GetNetname()
-            if n and n != "GND" and not n.startswith("unconnected"):
+            if n and n not in ("GND", "+3V3", "+3V3_RF") and not n.startswith("unconnected"):
                 q = p.GetPosition(); d.setdefault(n, []).append((T(q.x), T(q.y), r))
     return d
 
@@ -160,7 +162,7 @@ for sweep in range(2):
         fp = fps[r]
         if r in SKIP or r.startswith(SKIP_PREFIX) or fp.IsLocked() or r not in boxes:
             continue
-        nets = {p.GetNetname() for p in fp.Pads()} - {"GND", ""}
+        nets = {p.GetNetname() for p in fp.Pads()} - {"GND", "", "+3V3", "+3V3_RF"}
         nets = {n for n in nets if not n.startswith("unconnected")}
         if not nets:
             continue
@@ -171,7 +173,7 @@ for sweep in range(2):
         for k in (90, 180, 270):
             d = (deg0 + k) % 360
             bx = crt_box(fp, d)
-            if not box_ok_board(bx) or any(overlap(bx, boxes[o]) for o in boxes if o != r):
+            if not box_ok_board(bx) or any(overlap(bx, boxes[o]) for o in boxes if o != r and fps[o].IsFlipped() == fp.IsFlipped()):
                 continue
             if r in TALL and overlap(bx, OLED):
                 continue

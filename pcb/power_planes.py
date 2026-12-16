@@ -79,16 +79,16 @@ pads = []
 for fp in b.GetFootprints():
     for p in fp.Pads():
         bb = p.GetBoundingBox()
-        pads.append(dict(net=p.GetNetname(), front=p.IsOnLayer(P.F_Cu),
+        pads.append(dict(net=p.GetNetname(), front=p.IsOnLayer(P.F_Cu), back=p.IsOnLayer(P.B_Cu),
                          r=(T(bb.GetLeft()), T(bb.GetTop()), T(bb.GetRight()), T(bb.GetBottom()))))
 copper = []                                   # existing tracks and vias as (net, x1, y1, x2, y2, half-width, front-only)
 for t in b.GetTracks():
     if t.Type() == P.PCB_VIA_T:
         x, y = T(t.GetPosition().x), T(t.GetPosition().y)
-        copper.append((t.GetNetname(), x, y, x, y, T(t.GetWidth(P.F_Cu)) / 2, False))
+        copper.append((t.GetNetname(), x, y, x, y, T(t.GetWidth(P.F_Cu)) / 2, None))
     else:
         copper.append((t.GetNetname(), T(t.GetStart().x), T(t.GetStart().y), T(t.GetEnd().x), T(t.GetEnd().y),
-                       T(t.GetWidth()) / 2, t.GetLayer() == P.F_Cu))
+                       T(t.GetWidth()) / 2, t.GetLayer()))
 holes = [(h["kicad"][0], h["kicad"][1], max(h.get("keepout_d_front", 4.6), h.get("keepout_d_back", 0)) / 2) for h in mech["holes"]]
 keepouts = [z for z in list(b.Zones()) + [z for fp in b.GetFootprints() for z in fp.Zones()]
             if z.GetIsRuleArea() and z.GetDoNotAllowVias()]
@@ -119,11 +119,11 @@ def track_ok(x1, y1, x2, y2, net, local, lcop):
     for i in range(n + 1):
         x, y = x1 + (x2 - x1) * i / n, y1 + (y2 - y1) * i / n
         for q in local:
-            if q["net"] != net and q["front"] and rect_d(x, y, q["r"]) < TRACK_W / 2 + 0.151:
+            if q["net"] != net and (q["front"] if CUR == P.F_Cu else q["back"]) and rect_d(x, y, q["r"]) < TRACK_W / 2 + 0.151:
                 return False
         for (nn, a1, b1, a2, b2, hw, fo) in lcop:
             if nn != net and seg_d(x, y, a1, b1, a2, b2) < TRACK_W / 2 + hw + 0.151:
-                if fo or hw > 0.25:              # front tracks, and vias
+                if fo is None or fo == CUR:      # tracks on this side, and vias
                     return False
     return True
 
@@ -150,18 +150,18 @@ def fan(p, fp, extra):
             v = P.PCB_VIA(b); v.SetPosition(P.VECTOR2I(mm(x), mm(y))); v.SetWidth(mm(VIA_D)); v.SetDrill(mm(VIA_DRILL))
             v.SetNet(p.GetNet()); v.SetViaType(P.VIATYPE_THROUGH); b.Add(v); vias.append((x, y))
             t = P.PCB_TRACK(b); t.SetStart(P.VECTOR2I(mm(cx), mm(cy))); t.SetEnd(P.VECTOR2I(mm(x), mm(y)))
-            t.SetWidth(TAG_W); t.SetLayer(P.F_Cu); t.SetNet(p.GetNet()); b.Add(t)
-            copper.append((net, x, y, x, y, VIA_D / 2, False)); copper.append((net, cx, cy, x, y, TRACK_W / 2, True))
+            t.SetWidth(TAG_W); t.SetLayer(CUR); t.SetNet(p.GetNet()); b.Add(t)
+            copper.append((net, x, y, x, y, VIA_D / 2, None)); copper.append((net, cx, cy, x, y, TRACK_W / 2, CUR))
             return True
     return False
 
 
 done, failed = 0, []
+CUR = P.F_Cu
 for fp in b.GetFootprints():
-    if fp.IsFlipped():
-        continue
+    CUR = P.B_Cu if fp.IsFlipped() else P.F_Cu
     for p in fp.Pads():
-        if p.GetNetname() not in NETS or p.GetAttribute() != P.PAD_ATTRIB_SMD or not p.IsOnLayer(P.F_Cu):
+        if p.GetNetname() not in NETS or p.GetAttribute() != P.PAD_ATTRIB_SMD or not p.IsOnLayer(CUR):
             continue
         bb = p.GetBoundingBox(); cx, cy = T(bb.GetCenter().x), T(bb.GetCenter().y)
         if fan(p, fp, 2.2 if fp.GetReference() == "U6" else 1.2) or fan(p, fp, 2.6):

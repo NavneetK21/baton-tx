@@ -1,4 +1,4 @@
-"""CHG_LX (IP2326 switch node) as a solid F.Cu copper area over its pads: U3 LX pins, C5's LX pad, L1's LX pad.
+"""CHG_LX (IP2326 switch node) as a solid copper area on the charger's side over its pads: U3 LX pins, C5's LX pad, L1's LX pad.
 Polygon = their bounding hull grown by 0.6 mm; the fill keeps clearance from everything else.
   "C:/Program Files/KiCad/10.0/bin/python.exe" pcb/chg_lx_zone.py
 """
@@ -30,10 +30,11 @@ grow = []
 for x, y in h:
     dx, dy = x - cx, y - cy; L = (dx * dx + dy * dy) ** 0.5 or 1
     grow.append((x + 0.6 * dx / L, y + 0.6 * dy / L))
-z = P.ZONE(b); z.SetLayer(P.F_Cu); z.SetNet(net); z.SetZoneName("CHG_LX copper"); z.SetAssignedPriority(3)
+LAY = P.B_Cu if b.FindFootprintByReference("U3").IsFlipped() else P.F_Cu   # the charger's side
+z = P.ZONE(b); z.SetLayer(LAY); z.SetNet(net); z.SetZoneName("CHG_LX copper"); z.SetAssignedPriority(3)
 z.SetLocalClearance(mm(0.2)); z.SetMinThickness(mm(0.25)); z.SetPadConnection(P.ZONE_CONNECTION_FULL); z.SetIslandRemovalMode(P.ISLAND_REMOVAL_MODE_ALWAYS)
 o = z.Outline(); o.NewOutline()
 for x, y in grow: o.Append(mm(x), mm(y))
 b.Add(z); P.ZONE_FILLER(b).Fill(b.Zones()); P.SaveBoard(PCB, b)
-fp = z.GetFilledPolysList(P.F_Cu)
+fp = z.GetFilledPolysList(LAY)
 print("CHG_LX copper: %.1f mm2 in %d piece(s)" % (z.GetFilledArea() / 1e12, fp.OutlineCount()))
