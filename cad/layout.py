@@ -203,8 +203,9 @@ add("PWRa", "Power tact actuator dia 3.5", "cyl", c=(PWR[0], PWR[1], PCB_Z_FRONT
 PWR_LED_R = 5.0
 add("PWRg", "Power LED green 0805 (PCB front, leg-free side of the tact)", "box", c=(PWR[0], PWR[1] + PWR_LED_R, PCB_Z_FRONT + 0.4), s=(2.0, 1.25, 0.8))
 add("PWRr", "Power LED red 0805 (PCB front, leg-free side of the tact)", "box", c=(PWR[0], PWR[1] - PWR_LED_R, PCB_Z_FRONT + 0.4), s=(2.0, 1.25, 0.8))
-# rev H: blue ELRS status LED (ESP32, D7) under the same light-pipe skirt, between the tact's right-hand legs
-add("PWRb", "Power LED blue 0603 (ELRS status, under the light-pipe skirt)", "box", c=(PWR[0] + PWR_LED_R, PWR[1], PCB_Z_FRONT + 0.4), s=(0.8, 1.6, 0.8))
+# rev H (owner): blue ELRS status LED (ESP32, D7) moved off the power light-pipe to the bottom edge of the stem, by the
+# microSD, below the display. THE CASE NEEDS A LIGHT WINDOW / PIPE HERE (case not yet updated).
+add("PWRb", "ELRS status LED blue 0603 (bottom of the stem, below the display; case light window)", "box", c=(-2.25, -85.0, PCB_Z_FRONT + 0.4), s=(1.6, 0.8, 0.8))
 PWR_CAP_R = 4.0              # lit power cap: 8 mm translucent light-pipe cap, face 0.4 mm below the skin (deliberate press)
 PWR_SKIRT = (4.55, 5.4)      # light-pipe skirt ring over the LEDs, clear of the tact body corners (r 4.24)
 

@@ -40,7 +40,7 @@ PARTS = [
     ("PWRt", "SW1", "F", "fixed", "power button 6x6 tact; light-pipe cap above it"),
     ("PWRr", "D5", "F", "fixed", "red 0805 (charging), 5 mm below the power tact centre, under the cap skirt"),
     ("PWRg", "D6", "F", "fixed", "green 0805 (on), 5 mm above the power tact centre, under the cap skirt"),
-    ("PWRb", "D7", "F", "fixed", "blue 0603 (ELRS status), 5 mm right of the power tact centre, under the cap skirt (rev H)"),
+    ("PWRb", "D7", "F", "fixed", "blue 0603 (ELRS status) at the bottom of the stem by the microSD, below the display: case light window (rev H, owner)"),
     ("K1", "SW2", "F", "fixed", "KEY SYS"), ("K2", "SW3", "F", "fixed", "KEY MDL"),
     ("K3", "SW4", "F", "fixed", "KEY PAGE"), ("K4", "SW5", "F", "fixed", "KEY RTN"),
     ("WCLK", "SW6", "F", "fixed", "wheel click 6x6x4.3 THT tact under the wheel's RIGHT axle pin (rev H: assembly mirrored)"),

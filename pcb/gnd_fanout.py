@@ -153,7 +153,7 @@ for fp in b.GetFootprints():
         bb = p.GetBoundingBox(); cx, cy = T(bb.GetCenter().x), T(bb.GetCenter().y)
         if any(math.hypot(cx - vx, cy - vy) < 1.0 for vx, vy in vias):
             done += 1; continue                    # a via already sits right beside it (F.Cu pour joins them)
-        if fan(p, fp, extra=2.2 if fp.GetReference() == "U6" else 1.2):
+        if fan(p, fp, extra=2.2 if fp.GetReference() == "U6" else 1.2) or fan(p, fp, extra=2.6):   # second try: reach further
             done += 1
         else:
             failed.append(f"{fp.GetReference()}.{p.GetNumber()}")
