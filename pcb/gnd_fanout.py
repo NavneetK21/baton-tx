@@ -21,7 +21,10 @@ OUT = mech["outline_kicad"]
 OUT = OUT[:-1] if OUT[0] == OUT[-1] else OUT
 
 # ---- remove what an earlier run made
-old = [t for t in b.GetTracks() if t.GetNetCode() == gnd.GetNetCode() and (t.Type() == P.PCB_VIA_T or t.GetWidth() == TAG_W)]
+tagged = [t for t in b.GetTracks() if t.Type() != P.PCB_VIA_T and t.GetWidth() == TAG_W]   # ours, whatever net KiCad gave them
+ends = {(t.GetStart().x, t.GetStart().y) for t in tagged} | {(t.GetEnd().x, t.GetEnd().y) for t in tagged}
+old = tagged + [t for t in b.GetTracks() if t.Type() == P.PCB_VIA_T and
+                (t.GetNetCode() == gnd.GetNetCode() or (t.GetPosition().x, t.GetPosition().y) in ends)]
 if old:
     for t in old:
         b.Remove(t)
