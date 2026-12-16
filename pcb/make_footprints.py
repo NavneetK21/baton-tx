@@ -10,10 +10,10 @@ U9  E28-2G4M27SX   from the EBYTE E28-2G4M27SX user manual (docs/datasheet/, cha
 PLACEHOLDERS (no datasheet / measurement yet): body size from cad/layout.py; PAD GEOMETRY IS NOT FROM A DATASHEET.
 Each one carries a "PLACEHOLDER" note on F.Fab and in its description. Replace before routing:
   J1  BatteryHolder_18650x2_SMD_78x40   measure the Robu 130215 / Robocraze TIFPS0122 holder
-  J3  XT60PT-M                          need the Amass XT60PT-M drawing (pin diameter, pins per contact)
   EN1 MouseEncoder_5mm_TTC              measure the TTC/Kailh encoder (pin pitch, legs, shaft height)
-  SW6 SW_Tact_4x4x1.5_SMD               need the chosen 4x4x1.5 tact's datasheet
   J16 Jack_3.5mm_PJ-320A_SMD            measure the PJ-320A (pads, locating pegs)
+
+J3 (XT60PW-M right-angle) and SW6 (6x6x4.3 THT) use stock KiCad footprints since rev H.
 
 Run:  python pcb/make_footprints.py
 """
@@ -132,17 +132,6 @@ b.text("F.SilkS", 9.65, -31.5, "-", 2.0)
 b.text("F.Fab", 0, 3, "${REFERENCE}", 1.5)
 b.write(ref_y=-40.5, val_y=40.5)
 
-# ---------------------------------------------------------------- J3 XT60PT-M (PLACEHOLDER pads)
-# body 16 (x) x 8.5 (y) from cad/layout.py; contact spacing 7.2 as every XT60. 1 = VEXT (+), 2 = GND (-).
-x = FP("XT60PT-M", f"Amass XT60PT-M male, vertical PCB mount, through-hole. {PH}: need the Amass XT60PT-M drawing.",
-       "XT60 XT60PT male vertical PLACEHOLDER", attr="tht")
-x.body(16.0, 8.5)
-x.tht("1", -3.6, 0, 3.6, 2.2, "rect")
-x.tht("2", 3.6, 0, 3.6, 2.2)
-x.text("F.SilkS", -3.6, -3.0, "+", 1.5)
-x.text("F.Fab", 0, 2.6, PH, 0.5)
-x.write(ref_y=-5.5, val_y=5.5)
-
 # ---------------------------------------------------------------- EN1 mouse encoder (PLACEHOLDER pads)
 # body 5 (x, along the shaft) x 12.4 (y) from cad/layout.py; pins 1 A, 2 C, 3 B.
 n = FP("MouseEncoder_5mm_TTC", f"TTC/Kailh 5 mm mouse scroll encoder, shaft along x, 3 pins + 2 legs. {PH}: measure the encoder.",
@@ -154,16 +143,6 @@ for y in (-5.0, 5.0):
     n.tht("", 0, y, 2.0, 1.3)
 n.text("F.Fab", 0, -7.2, "PLACEHOLDER", 0.5)
 n.write(ref_y=-7.8, val_y=7.8)
-
-# ---------------------------------------------------------------- SW6 4x4x1.5 tact (PLACEHOLDER pads)
-s = FP("SW_Tact_4x4x1.5_SMD", f"4x4x1.5 mm SMD tact switch (wheel click). {PH}: need the chosen part's datasheet.",
-       "tact switch 4x4 SMD PLACEHOLDER")
-s.body(4.0, 4.0, silk=False, crtyd=False)
-for num, (px, py) in (("1", (-2.6, -1.5)), ("1", (2.6, -1.5)), ("2", (-2.6, 1.5)), ("2", (2.6, 1.5))):
-    s.smd(num, px, py, 1.0, 0.8)
-s.rect("F.CrtYd", -3.35, -2.25, 3.35, 2.25, 0.05)
-s.text("F.Fab", 0, 0, "PH", 0.5)
-s.write(ref_y=-3.2, val_y=3.2)
 
 # ---------------------------------------------------------------- J16 PJ-320A (PLACEHOLDER pads)
 # body 6 (x) x 12 (y) from cad/layout.py; barrel opening at -y (board top edge). 1 tip, 2 ring, 3 sleeve.

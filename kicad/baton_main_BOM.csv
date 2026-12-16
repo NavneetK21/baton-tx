@@ -5,7 +5,7 @@ Qty,Value,MPN / description,Footprint,References
 19,100n,,Capacitor_SMD:C_0402_1005Metric,C1 C2 C12 C13 C17 C22 C24 C28 C29 C30 C31 C32 C34 C36 C39 C46 C50 C61 C67
 1,2k2,,Resistor_SMD:R_0402_1005Metric,R3
 1,FS8205A,FS8205A,Package_SO:TSSOP-8_4.4x3mm_P0.65mm,U2
-1,USB-C charge,HRO TYPE-C-31-M-12 16P top-mount,Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12,J2
+1,USB-C charge,USB-C 6P power-only top-mount (GCT USB4125 land),Connector_USB:USB_C_Receptacle_GCT_USB4125-xx-x_6P_TopMnt_Horizontal,J2
 4,5k1,,Resistor_SMD:R_0402_1005Metric,R4 R5 R28 R29
 1,IP2326,IP2326,Package_DFN_QFN:QFN-24-1EP_4x4mm_P0.5mm_EP2.6x2.6mm,U3
 8,10u 25V,,Capacitor_SMD:C_0805_2012Metric,C3 C4 C8 C9 C11 C15 C16 C23
@@ -17,7 +17,7 @@ Qty,Value,MPN / description,Footprint,References
 1,51k,,Resistor_SMD:R_0402_1005Metric,R8
 1,100,,Resistor_SMD:R_1206_3216Metric,R9
 8,10k,,Resistor_SMD:R_0402_1005Metric,R10 R18 R26 R30 R32 R33 R50 R51
-1,Amass XT60PT-M,Amass XT60PT-M,baton:XT60PT-M,J3
+1,Amass XT60PW-M,Amass XT60PW-M,Connector_AMASS:AMASS_XT60PW-M_1x02_P7.20mm_Horizontal,J3
 2,SS34,SS34,Diode_SMD:D_SMA,D1 D2
 1,SMBJ15A,SMBJ15A,Diode_SMD:D_SMB,D3
 1,1M,,Resistor_SMD:R_0402_1005Metric,R11
@@ -27,7 +27,7 @@ Qty,Value,MPN / description,Footprint,References
 1,47n,,Capacitor_SMD:C_0402_1005Metric,C14
 2,AO3400A,AO3400A,Package_TO_SOT_SMD:SOT-23,Q2 Q3
 1,BAT54C,BAT54C,Package_TO_SOT_SMD:SOT-23,D4
-1,PWR 6x6x5,6x6x5 mm SMD tact (any stock part),Button_Switch_SMD:SW_SPST_PTS645Sx43SMTR92,SW1
+1,PWR 6x6x5,6x6x5 mm THT tact (any stock part),Button_Switch_THT:SW_PUSH_6mm_H5mm,SW1
 9,1k,,Resistor_SMD:R_0402_1005Metric,R17 R34 R35 R36 R37 R38 R46 R47 R49
 1,red,,LED_SMD:LED_0805_2012Metric,D5
 2,TPS563201,TPS563201DDCR,Package_TO_SOT_SMD:SOT-23-6,U4 U5
@@ -59,22 +59,22 @@ Qty,Value,MPN / description,Footprint,References
 2,SM04B-SRSS-TB,SM04B-SRSS-TB,Connector_JST:JST_SH_SM04B-SRSS-TB_1x04-1MP_P1.00mm_Horizontal,J6 J7
 9,10n,,Capacitor_SMD:C_0402_1005Metric,C51 C52 C53 C54 C55 C56 C57 C58 C64
 2,10k B,"Alps RK09K 10k B, vertical",Potentiometer_THT:Potentiometer_Alps_RK09K_Single_Vertical,RV1 RV2
-2,B3B-XH-A,B3B-XH-A,Connector_JST:JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical,J8 J11
-4,B2B-XH-A,B2B-XH-A,Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical,J9 J10 J12 J13
-1,KEY SYS,6x6x5 mm SMD tact,Button_Switch_SMD:SW_SPST_PTS645Sx43SMTR92,SW2
-1,KEY MDL,6x6x5 mm SMD tact,Button_Switch_SMD:SW_SPST_PTS645Sx43SMTR92,SW3
-1,KEY PAGE,6x6x5 mm SMD tact,Button_Switch_SMD:SW_SPST_PTS645Sx43SMTR92,SW4
-1,KEY RTN,6x6x5 mm SMD tact,Button_Switch_SMD:SW_SPST_PTS645Sx43SMTR92,SW5
-1,WHEEL CLICK,4x4x1.5 mm SMD tact,baton:SW_Tact_4x4x1.5_SMD,SW6
+2,B3B-ZR,B3B-ZR,Connector_JST:JST_ZH_B3B-ZR_1x03_P1.50mm_Vertical,J8 J11
+4,B2B-ZR,B2B-ZR,Connector_JST:JST_ZH_B2B-ZR_1x02_P1.50mm_Vertical,J9 J10 J12 J13
+1,KEY SYS,6x6x5 mm THT tact,Button_Switch_THT:SW_PUSH_6mm_H5mm,SW2
+1,KEY MDL,6x6x5 mm THT tact,Button_Switch_THT:SW_PUSH_6mm_H5mm,SW3
+1,KEY PAGE,6x6x5 mm THT tact,Button_Switch_THT:SW_PUSH_6mm_H5mm,SW4
+1,KEY RTN,6x6x5 mm THT tact,Button_Switch_THT:SW_PUSH_6mm_H5mm,SW5
+1,WHEEL CLICK,6x6x4.3 mm THT tact,Button_Switch_THT:SW_PUSH_6mm_H4.3mm,SW6
 1,Mouse encoder 5 mm,TTC/Kailh 5 mm mouse encoder,baton:MouseEncoder_5mm_TTC,EN1
-1,TRIM LH_L,6x6x5 mm SMD tact,Button_Switch_SMD:SW_SPST_PTS645Sx43SMTR92,SW7
-1,TRIM LH_R,6x6x5 mm SMD tact,Button_Switch_SMD:SW_SPST_PTS645Sx43SMTR92,SW8
-1,TRIM LV_D,6x6x5 mm SMD tact,Button_Switch_SMD:SW_SPST_PTS645Sx43SMTR92,SW9
-1,TRIM LV_U,6x6x5 mm SMD tact,Button_Switch_SMD:SW_SPST_PTS645Sx43SMTR92,SW10
-1,TRIM RV_D,6x6x5 mm SMD tact,Button_Switch_SMD:SW_SPST_PTS645Sx43SMTR92,SW11
-1,TRIM RV_U,6x6x5 mm SMD tact,Button_Switch_SMD:SW_SPST_PTS645Sx43SMTR92,SW12
-1,TRIM RH_L,6x6x5 mm SMD tact,Button_Switch_SMD:SW_SPST_PTS645Sx43SMTR92,SW13
-1,TRIM RH_R,6x6x5 mm SMD tact,Button_Switch_SMD:SW_SPST_PTS645Sx43SMTR92,SW14
+1,TRIM LH_L,6x6x5 mm THT tact,Button_Switch_THT:SW_PUSH_6mm_H5mm,SW7
+1,TRIM LH_R,6x6x5 mm THT tact,Button_Switch_THT:SW_PUSH_6mm_H5mm,SW8
+1,TRIM LV_D,6x6x5 mm THT tact,Button_Switch_THT:SW_PUSH_6mm_H5mm,SW9
+1,TRIM LV_U,6x6x5 mm THT tact,Button_Switch_THT:SW_PUSH_6mm_H5mm,SW10
+1,TRIM RV_D,6x6x5 mm THT tact,Button_Switch_THT:SW_PUSH_6mm_H5mm,SW11
+1,TRIM RV_U,6x6x5 mm THT tact,Button_Switch_THT:SW_PUSH_6mm_H5mm,SW12
+1,TRIM RH_L,6x6x5 mm THT tact,Button_Switch_THT:SW_PUSH_6mm_H5mm,SW13
+1,TRIM RH_R,6x6x5 mm THT tact,Button_Switch_THT:SW_PUSH_6mm_H5mm,SW14
 1,1x7 2.54 header,1x7 2.54 header,Connector_PinHeader_2.54mm:PinHeader_1x07_P2.54mm_Vertical,J14
 1,microSD push-push,Hirose DM3AT-SF-PEJM5 or equivalent TF push-push,Connector_Card:microSD_HC_Hirose_DM3AT-SF-PEJM5,J15
 1,22,,Resistor_SMD:R_0402_1005Metric,R39

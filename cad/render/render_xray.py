@@ -107,7 +107,7 @@ for f in ("front_shell", "back_shell", "battery_door"):
     imp(f"{OUT}/{f}.stl", "shell")
 imp(f"{OUT}/asm_power_cap.stl", "glow")
 imp(f"{OUT}/asm_antenna_paddle.stl", "shell")
-for f in ("key_cap", "trim_cap", "scroll_wheel", "button_cap", "slide_cap", "wheel_cradle"):
+for f in ("key_cap", "trim_cap", "scroll_wheel", "button_cap", "slide_cap"):
     imp(f"{OUT}/asm_{f}.stl", "part")
 imp(f"{OUT}/asm_lens.stl", "shell")
 for g in ("pcb", "gimbal", "cell", "holder", "display", "chip", "pot", "switch", "topsw", "conn", "audio", "led"):

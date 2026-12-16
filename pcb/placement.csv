@@ -2,12 +2,12 @@ ref,layout_id,side,position,kicad_x,kicad_y,cad_x,cad_y,body_w,body_h,note
 SW1,PWRt,F,fixed,148.5,86.5,0.0,-26.5,6.0,6.0,power button 6x6 tact; light-pipe cap above it
 D5,PWRr,F,fixed,148.5,91.5,0.0,-31.5,2.0,1.25,"red 0805 (charging), 5 mm below the power tact centre, under the cap skirt"
 D6,PWRg,F,fixed,148.5,81.5,0.0,-21.5,2.0,1.25,"green 0805 (on), 5 mm above the power tact centre, under the cap skirt"
-SW2,K1,F,fixed,121.85,111.21,-26.65,-51.21,6.0,6.0,KEY SYS
-SW3,K2,F,fixed,121.85,119.71,-26.65,-59.71,6.0,6.0,KEY MDL
-SW4,K3,F,fixed,121.85,128.21,-26.65,-68.21,6.0,6.0,KEY PAGE
-SW5,K4,F,fixed,121.85,136.71,-26.65,-76.71,6.0,6.0,KEY RTN
-SW6,WCLK,F,fixed,171.9,123.96,23.4,-63.96,4.0,4.0,wheel click 4x4x1.5 tact under the wheel's left axle pin
-EN1,ENC,F,fixed,182.5,123.96,34.0,-63.96,5.0,12.4,"mouse encoder, shaft along x (wheel turns about x); wheel sits at x 28.5"
+SW2,K1,F,fixed,122.65,111.21,-25.85,-51.21,6.0,6.0,KEY SYS
+SW3,K2,F,fixed,122.65,119.71,-25.85,-59.71,6.0,6.0,KEY MDL
+SW4,K3,F,fixed,122.65,128.21,-25.85,-68.21,6.0,6.0,KEY PAGE
+SW5,K4,F,fixed,122.65,136.71,-25.85,-76.71,6.0,6.0,KEY RTN
+SW6,WCLK,F,fixed,186.2,123.96,37.7,-63.96,6.0,6.0,wheel click 6x6x4.3 THT tact under the wheel's RIGHT axle pin (rev H: assembly mirrored)
+EN1,ENC,F,fixed,174.2,123.96,25.7,-63.96,5.0,12.4,"mouse encoder LEFT of the wheel, shaft along x (wheel turns about x); wheel at cad x 30.0"
 SW9,TVL0,F,fixed,123.848,99.537,-24.652,-39.537,6.0,6.0,TRIM LV_D
 SW10,TVL1,F,fixed,123.848,92.737,-24.652,-32.737,6.0,6.0,TRIM LV_U
 SW7,THL0,F,fixed,93.011,127.131,-55.489,-67.131,6.0,6.0,TRIM LH_L
@@ -20,7 +20,7 @@ RV1,PFL,F,fixed,129.001,80.356,-19.499,-20.356,9.8,11.0,"left pot RK09K, shaft c
 RV2,PFR,F,fixed,167.999,80.356,19.499,-20.356,9.8,11.0,"right pot RK09K, shaft centre at this point"
 J16,JACK,F,fixed,134.5,68.788,-14.0,-8.788,6.0,12.0,"3.5 mm jack, barrel opening faces the board TOP edge"
 J5,USBT,F,fixed,162.5,65.863,14.0,-5.863,8.94,7.35,"USB-C data, mouth faces the board TOP edge, flush with it"
-J2,USBB,F,fixed,190.5,146.465,42.0,-86.465,8.94,7.35,"USB-C charge, mouth faces the board BOTTOM edge, flush with it"
+J2,USBB,F,fixed,190.5,146.74,42.0,-86.74,8.94,6.8,"USB-C 6P power-only charge port, mouth faces the board BOTTOM edge, flush with it"
 J14,OLEDh,F,fixed,148.5,107.0,0.0,-47.0,18.0,2.6,"OLED 1x7 2.54 header, row along x; module sits above on a 3.5 mm spacer"
 U9,E28,F,fixed,147.75,72.288,-0.75,-12.288,20.0,16.0,E28-2G4M27SX; its U.FL is near the board-top notch (antenna lead goes through the notch)
 J6,JGL,F,zone,98.5,119.2,-50.0,-59.2,7.0,4.25,left gimbal JST-SH; keep near the gimbal cut-out so the lead reaches
@@ -28,15 +28,15 @@ J7,JGR,F,zone,198.5,119.2,50.0,-59.2,7.0,4.25,right gimbal JST-SH
 U6,MCU,F,zone,138.0,120.0,-10.5,-60.0,16.0,16.0,STM32H563 LQFP-100 + decoupling; must stay under the display (height <= 3.1 mm)
 J15,USD,F,zone,138.0,136.0,-10.5,-76.0,15.0,14.5,"microSD push-push; under the display, internal"
 U8,ESP,F,zone,159.0,130.5,10.5,-70.5,18.0,25.5,ESP32-WROOM-32E; antenna end must not sit over copper pour (keep its PCB antenna area clear)
-"U1-U5,Q*,L1-L3",PWRZ,F,zone,195.5,137.5,47.0,-77.5,14.0,9.0,"charger IP2326, 2S protection, bucks"
+"U1-U5,Q*,L1-L3",PWRZ,F,zone,203.5,139.0,55.0,-79.0,14.0,9.0,"charger IP2326, 2S protection, bucks"
 "U10,J17",AUDZ,F,zone,111.5,137.0,-37.0,-77.0,10.0,12.0,audio amp; speaker pads J17 near the speaker
 J17,SPK,F,zone,96.5,141.0,-52.0,-81.0,12.0,12.0,12 mm speaker sits in the front shell here; put the solder pads within ~15 mm
 J18,ERM,F,fixed,214.5,126.0,66.0,-66.0,8.0,8.0,8 mm coin motor stuck to the board front here; pads beside it
 J1,HOLD,B,fixed,148.5,104.5,0.0,-44.5,40.0,78.0,"18650 dual SMD holder on the BACK, cells along y"
-J3,XT60,B,fixed,103.5,132.0,-45.0,-72.0,16.0,8.5,"XT60PT-M on the BACK, mating face out through the back shell"
-J8,JSB,B,fixed,122.95,65.9,-25.55,-5.9,9.9,5.75,"JST-XH 3p for SB, BACK"
-J9,JSE,B,fixed,121.7,72.0,-26.8,-12.0,7.4,5.75,"JST-XH 2p for SE, BACK"
-J10,JSA,B,fixed,121.7,91.0,-26.8,-31.0,7.4,5.75,"JST-XH 2p for SA, BACK"
-J11,JSC,B,fixed,174.05,65.9,25.55,-5.9,9.9,5.75,"JST-XH 3p for SC, BACK"
-J12,JSF,B,fixed,175.3,72.0,26.8,-12.0,7.4,5.75,"JST-XH 2p for SF, BACK"
-J13,JSD,B,fixed,175.3,91.0,26.8,-31.0,7.4,5.75,"JST-XH 2p for SD, BACK"
+J3,XT60,B,fixed,110.5,140.966,-38.0,-80.966,15.5,18.2,"XT60PW-M right-angle on the BACK, mating face out through the bottom edge"
+J8,JSB,B,fixed,122.95,65.9,-25.55,-5.9,6.31,3.81,"JST-ZH 3p for SB, BACK"
+J9,JSE,B,fixed,121.7,72.0,-26.8,-12.0,4.81,3.81,"JST-ZH 2p for SE, BACK"
+J10,JSA,B,fixed,120.7,76.8,-27.8,-16.8,3.81,4.81,"JST-ZH 2p for SA, BACK (rev H: moved up)"
+J11,JSC,B,fixed,174.05,65.9,25.55,-5.9,6.31,3.81,"JST-ZH 3p for SC, BACK"
+J12,JSF,B,fixed,175.3,72.0,26.8,-12.0,4.81,3.81,"JST-ZH 2p for SF, BACK"
+J13,JSD,B,fixed,176.3,76.8,27.8,-16.8,3.81,4.81,"JST-ZH 2p for SD, BACK (rev H: moved up)"

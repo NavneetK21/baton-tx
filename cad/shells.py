@@ -420,13 +420,13 @@ def front_shell(outer, inner):
     # scroll wheel: face slot, encoder pocket walls, axle bearing post
     cuts.append(s_rrect(WX, WY, 6.0, 13.4, 1.5, FRONT_IN - 0.1, 1.0))
     pocket = rr_poly(ENC_X, WY, ENC_T + 0.2 + 2.4, ENC_W + 0.2 + 2.4, 1.0).difference(rr_poly(ENC_X, WY, ENC_T + 0.2, ENC_W + 0.2, 0.3))
-    pocket = pocket.difference(sg.box(ENC_X - 5.0, WY - 10, ENC_X - ENC_T / 2 - 0.1, WY + 10))           # open toward the wheel
+    pocket = pocket.difference(sg.box(ENC_X + ENC_T / 2 + 0.1, WY - 10, ENC_X + 5.0, WY + 10))           # open toward the wheel (rev H: wheel on +x)
     adds.append(s_poly(pocket, WZ - ENC_H + 1.0, zi))                                               # holds the upper body, stays above the cells
-    # wheel click: guide walls for the cradle and a stop bar over the axle pin (the tact pushes cradle + pin up to it)
+    # wheel click (rev H): guide walls either side of the right axle pin, above the 6x6 THT tact, and a stop bar over it
     cx0, cx1 = WCLK_X - 1.2, WCLK_X + 1.2
     for sy in (-1, 1):
-        ya, yb = sorted((WY + sy * 2.15, WY + sy * 3.35))
-        adds.append(s_boxz(cx0 - 0.3, cx1 + 0.3, ya, yb, WZ - 3.2, zi))
+        ya, yb = sorted((WY + sy * 0.85, WY + sy * 2.05))
+        adds.append(s_boxz(cx0 - 0.3, cx1 + 0.3, ya, yb, PCB_Z_FRONT + WCLK_H + 0.25, zi))
     adds.append(s_boxz(cx0 - 0.3, cx1 + 0.3, WY - 3.35, WY + 3.35, WZ + 0.95, zi))
     cuts.append(cq.Solid.makeCylinder(WR + 0.5, WW + 0.8, V(WX - WW / 2 - 0.4, WY, WZ), V(1, 0, 0)))       # wheel well through the edge fillet
     cuts.append(s_boxz(ENC_X - ENC_T / 2 - 0.3, ENC_X + ENC_T / 2 + 0.3, WY - ENC_W / 2 - 0.3, WY + ENC_W / 2 + 0.3,
@@ -459,6 +459,7 @@ def front_shell(outer, inner):
         adds.append(ctrl_solid(nm).intersect(halfspace(True)))
     for args in PORTS:                                          # board-mounted jack + 2 USB-C: opening + slot to the split
         fc, _ = port_cut(*args); cuts += fc
+    cuts.append(wall_cutter(XT_X, "bottom", XT_W + 0.6, XT_H + 0.6, XT_Z, 1.0)[0])   # XT60 edge opening (rev H), front half
 
     # snap catch windows (formed by lifters in the tool)
     for p, t, n in snap_frames():
@@ -495,10 +496,8 @@ def back_shell(outer, inner):
         late_cuts.append(s_cylz(x, y, BACK_Z - 1.0, PCB_Z_BACK + 0.1, 1.15))
         late_cuts.append(s_cylz(x, y, BACK_Z - 1.0, BACK_Z + 2.2, 2.15))
 
-    # XT60 board-mount: opening in the back wall + guide collar down to the connector face
-    xt_face = PCB_Z_BACK - XT_H
-    adds.append(s_poly(rr_poly(XT_X, XT_Y, 16.6 + 2.4, 9.1 + 2.4, 2.0).difference(rr_poly(XT_X, XT_Y, 16.6, 9.1, 1.0)), zf, xt_face - 0.4))
-    late_cuts.append(s_rrect(XT_X, XT_Y, 16.6, 9.1, 1.0, BACK_Z - 1.0, xt_face - 0.3))
+    # XT60 (rev H): right-angle on the board back at the bottom edge; edge opening straddles the split (both shells)
+    late_cuts.append(wall_cutter(XT_X, "bottom", XT_W + 0.6, XT_H + 0.6, XT_Z, 1.0)[0])
 
     # tongues that fill the front-shell port slots up to each opening
     for args in PORTS:
@@ -610,8 +609,8 @@ def wheel():
     grooves = [cq.Solid.makeCylinder(0.45, WW + 1, V(WX - WW / 2 - 0.5, WY + WR * math.cos(2 * math.pi * k / 24), WZ + WR * math.sin(2 * math.pi * k / 24)), V(1, 0, 0))
                for k in range(24)]
     w = w.cut(*grooves)
-    pin = cq.Solid.makeCylinder(0.72, WX - WW / 2 - WPIN_X0, V(WPIN_X0, WY, WZ), V(1, 0, 0))      # long left pin rides in the click cradle
-    hexp = cq.Workplane("YZ", origin=(WX + WW / 2 - 0.01, 0, 0)).center(WY, WZ).polygon(6, 1.7 / math.cos(math.pi / 6)).extrude(3.2).val()
+    pin = cq.Solid.makeCylinder(0.72, WPIN_X1 - (WX + WW / 2), V(WX + WW / 2, WY, WZ), V(1, 0, 0))   # long right pin bears on the click tact
+    hexp = cq.Workplane("YZ", origin=(WX - WW / 2 - 3.19, 0, 0)).center(WY, WZ).polygon(6, 1.7 / math.cos(math.pi / 6)).extrude(3.2).val()  # into the encoder (left)
     return fuse_all(w, [pin, hexp])
 
 

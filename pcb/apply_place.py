@@ -53,15 +53,36 @@ for ref, p in plan["plan"].items():
         fp.Flip(fp.GetPosition(), P.FLIP_DIRECTION_LEFT_RIGHT)
     fp.SetOrientationDegrees(0)
     fp.SetPosition(V(p["x"], p["y"]))
-    fp.SetOrientationDegrees(p["rot"])
-    if p["side"] == "B":
+    if p["side"] == "B":                                # planner: mirror x, then rotate by rot
+        fp.SetOrientationDegrees(-p["rot"])
         fp.Flip(fp.GetPosition(), P.FLIP_DIRECTION_LEFT_RIGHT)
+    else:
+        fp.SetOrientationDegrees(p["rot"])
     if p["target"]:
         for _ in range(2):                              # centre the body exactly on the target
             cx, cy = body_centre(fp)
             fp.Move(V(p["target"][0] - cx, p["target"][1] - cy))
     if p["kind"] == "fixed":
         fp.SetLocked(True)
+
+# ------------------------------------------------------------------ check: every pad where the planner put it
+import sys
+sys.path.insert(0, HERE)
+import fpgeom, netlist
+comps, _ = netlist.read(os.path.join(HERE, "..", "kicad", "net.net"))
+FPID = {c["ref"]: c["footprint"] for c in comps}
+worst_pad = (0.0, "")
+for ref, p in plan["plan"].items():
+    if p["target"]:
+        continue                                        # re-centred on the body; checked below instead
+    fp = b.FindFootprintByReference(ref)
+    q = fpgeom.geom(FPID[ref])["pads"][0]
+    a = math.radians(p["rot"]); lx = -q["x"] if p["side"] == "B" else q["x"]
+    ex = p["x"] + lx * math.cos(a) + q["y"] * math.sin(a); ey = p["y"] - lx * math.sin(a) + q["y"] * math.cos(a)
+    pad = [pd for pd in fp.Pads() if pd.GetNumber() == q["num"]]
+    d = min(math.hypot(T(pd.GetPosition().x) - ex, T(pd.GetPosition().y) - ey) for pd in pad)
+    worst_pad = max(worst_pad, (d, ref))
+print("planner vs board, worst pad offset: %.3f mm (%s)" % worst_pad)
 
 # ------------------------------------------------------------------ report
 placement = {r["ref"]: r for r in csv.DictReader(open(os.path.join(HERE, "placement.csv")))}

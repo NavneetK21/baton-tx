@@ -38,7 +38,7 @@ PCB_Z_FRONT, PCB_T = -10.2, 1.6
 PCB_Z_BACK = PCB_Z_FRONT - PCB_T
 PCB_KEEPIN = off(WALL + crown(PCB_Z_FRONT - PCB_T / 2) + 0.6)
 STEM_HW, BAR_TOP = 30.5, -56.9                     # gimbals sit at |x| >= 31.8 and y >= -55.9
-CASE_SCREWS = [(-27.8, -23.5), (27.8, -23.5), (-41.0, -62.0), (41.0, -62.0)]
+CASE_SCREWS = [(-27.8, -23.5), (27.8, -23.5), (-41.0, -62.0), (41.0, -73.0)]   # rev H: right lower screw 11 mm down (wheel-click tact)
 PCB_PINS = [(-28.0, -85.0), (28.0, -85.0)]
 for s, nm in ((-1, "L"), (1, "R")):
     fx, fy = px2mm(320 + s * 70, 150)
@@ -48,7 +48,7 @@ for s, nm in ((-1, "L"), (1, "R")):
 POTS = [(x, y - 4.2) for x, y in (px2mm(250, 150), px2mm(390, 150))]
 
 # ---- menu keys: 4 x 6x6x4.3 tacts, 8.5 mm pitch, 7 mm caps, left of the display, centred on it
-KEY_X, KEY_PITCH, KEY_CAP_R = -26.65, 8.5, 3.5   # between the left gimbal and the display module
+KEY_X, KEY_PITCH, KEY_CAP_R = -25.85, 8.5, 3.5   # rev H: 0.8 mm right, THT tact legs (6.5 apart) clear the stem edge   # between the left gimbal and the display module
 KEY_Y = [OY + KEY_PITCH * (1.5 - i) for i in range(4)]
 TACT_TOP = PCB_Z_FRONT + 5.0              # 6x6x5 tacts soldered on the board front (actuator tip)
 for i, y in enumerate(KEY_Y):
@@ -68,14 +68,17 @@ for tid, x, y, o in TRIMS:
 
 # ---- scroll wheel: low-profile mouse encoder (5 mm shaft height, TTC/Kailh class), right of the display, on its centre line
 ENC_W, ENC_T, ENC_H, ENC_TOP = 12.4, 5.0, 5.1, 3.6        # width (Y), thickness (X), shaft height above the board, body above shaft
-WX, WY, WR, WW = 28.5, OY, 6.5, 5.0                       # 13 mm wheel (rev G: 2.5 mm right for the click switch); dips into a board slot
+WX, WY, WR, WW = 31.2, OY, 6.5, 5.0                       # 13 mm wheel (rev H: 2.7 mm right so the mirrored encoder clears the OLED frame); dips into a board slot
 WZ = PCB_Z_FRONT + ENC_H                                  # encoder soldered on the board front: wheel centre -5.1
 add("WHEEL", "Scroll wheel (printed, 13 mm)", "cyl", src="make", c=(WX, WY, WZ), r=WR, h=WW, axis="x")
-ENC_X = WX + WW / 2 + 0.5 + ENC_T / 2
-# wheel click (mouse style): the wheel's left axle pin rests in a printed cradle on a 4x4x1.5 SMD tact -> press = Enter
-WCLK_X = WX - WW / 2 - 2.6
-WPIN_X0 = WX - WW / 2 - 3.6
-add("WCLK", "Wheel-click tact 4x4x1.5 SMD (on board)", "box", c=(WCLK_X, WY, PCB_Z_FRONT + 0.75), s=(4.0, 4.0, 1.5))
+# rev H: assembly mirrored -- encoder LEFT of the wheel (toward the display), click switch RIGHT (more room, THT tact)
+ENC_X = WX - WW / 2 - 0.5 - ENC_T / 2
+# wheel click (mouse style): the wheel's right axle pin bears directly on a 6x6x4.3 THT tact's actuator -> press = Enter
+# (pin bottom = ENC_H - 0.72 = 4.38 above the board, actuator top 4.3: 0.08 gap -- confirm ENC_H on the real encoder)
+WCLK_H = 4.3
+WCLK_X = WX + WW / 2 + 4.0                                # legs (turned 90 deg, +-2.25 in x) clear the wheel slot
+WPIN_X1 = WCLK_X + 1.6                                    # end of the right axle pin, past the actuator centre
+add("WCLK", "Wheel-click tact 6x6x4.3 THT (on board)", "box", c=(WCLK_X, WY, PCB_Z_FRONT + WCLK_H / 2), s=(6.0, 6.0, WCLK_H))
 add("ENC", "Mouse encoder 5 mm (on board)", "box", c=(ENC_X, WY, WZ + (ENC_TOP - ENC_H) / 2), s=(ENC_T, ENC_W, ENC_H + ENC_TOP),
     note="TTC/Kailh 5 mm mouse encoder (shaft centre 5 mm above base); measure body-above-shaft before freezing")
 
@@ -156,10 +159,16 @@ SMA_X, SMA_Z = 0.0, None                    # kept for older scripts; no SMA in 
 UC_X = 42.0
 PCB_BOT_UC = min(_ys(PCB_KEEPIN.exterior.intersection(sg.LineString([(UC_X, -50), (UC_X, -130)]))))
 UC_Z = PCB_Z_FRONT + 1.63
-add("USBB", "USB-C charge receptacle 16P top-mount (on board, faces down)", "box", c=(UC_X, PCB_BOT_UC - 0.6 + 3.675, UC_Z), s=(8.94, 7.35, 3.26))
-# ---- XT60 board-mount (Amass XT60PT-M) on the board BACK, mating face reached through a hole in the back shell
-XT_X, XT_Y, XT_H = -45.0, -72.0, 15.0      # body height ASSUMED 15
-add("XT60", "XT60PT-M board-mount (board back)", "box", c=(XT_X, XT_Y, PCB_Z_BACK - XT_H / 2), s=(16.0, 8.5, XT_H))
+# rev H: charge-only port is a 6-pin power-only USB-C (GCT USB4125 land, 8.94 x 6.8); mouth plane unchanged
+add("USBB", "USB-C charge receptacle 6P power-only top-mount (on board, faces down)", "box", c=(UC_X, PCB_BOT_UC - 0.6 + 3.4, UC_Z), s=(8.94, 6.8, 3.26))
+# ---- XT60 (rev H): right-angle Amass XT60PW-M on the board BACK at the bottom edge, mating face out through an edge
+# opening that straddles the split (like the charge USB-C). Amass drawing: 15.5 wide, 18.2 long, 8.4 thick.
+XT_X = -38.0                                # legs clear the left trims' and K4's THT legs on the front
+XT_W, XT_L, XT_H = 15.5, 18.2, 8.4
+PCB_BOT_XT = min(_ys(PCB_KEEPIN.exterior.intersection(sg.LineString([(XT_X, -50), (XT_X, -130)]))))
+XT_Y = PCB_BOT_XT - 0.6 + XT_L / 2          # mating face 0.6 past the board edge
+XT_Z = PCB_Z_BACK - XT_H / 2
+add("XT60", "XT60PW-M right-angle board-mount (board back, faces down)", "box", c=(XT_X, XT_Y, XT_Z), s=(XT_W, XT_L, XT_H))
 # ---- speaker in the face ring, leads soldered to pads right under it; haptic coin motor on the board front
 SPK = (-52.0, -81.0); SPK_D, SPK_T = 12.0, 3.0
 add("SPK", "Speaker 12 mm (front-firing, leads to board pads)", "cyl", c=(SPK[0], SPK[1], FRONT_IN - 0.3 - SPK_T / 2), r=SPK_D / 2, h=SPK_T, axis="z")
@@ -203,14 +212,15 @@ add("MCU", "STM32H563VIT6 LQFP-100 + decoupling", "box", c=(-10.5, -60.0, PCB_Z_
 add("USD", "microSD push-push (internal; card via USB mass storage)", "box", c=(-10.5, -76.0, PCB_Z_FRONT + 0.95), s=(15.0, 14.5, 1.9))
 add("ESP", "ESP32-WROOM-32E (antenna end toward the bottom edge)", "box", c=(10.5, -70.5, PCB_Z_FRONT + 1.55), s=(18.0, 25.5, 3.1))
 add("OLEDh", "OLED 7-pin header on 3.5 mm spacer", "box", c=(0.0, -47.0, PCB_Z_FRONT + 1.75), s=(18.0, 2.6, 3.5))
-add("PWRZ", "Charger IP2326 + 2S protection + bucks (zone)", "box", c=(47.0, -77.5, PCB_Z_FRONT + 1.5), s=(14.0, 9.0, 3.0))
+add("PWRZ", "Charger IP2326 (zone; rev H: protection + bucks are in the stem)", "box", c=(55.0, -79.0, PCB_Z_FRONT + 1.5), s=(14.0, 9.0, 3.0))
 add("AUDZ", "Audio amp + misc (zone)", "box", c=(-37.0, -77.0, PCB_Z_FRONT + 1.5), s=(10.0, 12.0, 3.0))
-# connectors: one JST-XH (2.5 mm, vertical) per shoulder switch, on the BACK of the stem's upper corners beside the
-# battery holder (3-pin for the slides, 2-pin for the buttons). Header 7.0 tall; with the plug fitted ~10 (ASSUMED).
+# connectors (rev H): one JST-ZH (1.5 mm, vertical, B2B/B3B-ZR) per shoulder switch, on the BACK of the stem's upper
+# corners beside the battery holder (3-pin for the slides, 2-pin for the buttons). SA/SD moved up between SE/SF and the
+# top screw bosses (the XH spot put their pins under the trim tacts). Envelope height with the plug fitted kept at 10.
 XH_H = 10.0
-for nm, (x, y, w, h) in dict(SB=(-25.55, -5.9, 9.9, 5.75), SE=(-26.8, -12.0, 7.4, 5.75), SA=(-26.8, -31.0, 7.4, 5.75),
-                             SC=(25.55, -5.9, 9.9, 5.75), SF=(26.8, -12.0, 7.4, 5.75), SD=(26.8, -31.0, 7.4, 5.75)).items():
-    add(f"J{nm}", f"JST-XH {'3' if nm in ('SB', 'SC') else '2'}-pin vertical for {nm} (board back, plug fitted)", "box", c=(x, y, PCB_Z_BACK - XH_H / 2), s=(w, h, XH_H))
+for nm, (x, y, w, h) in dict(SB=(-25.55, -5.9, 6.31, 3.81), SE=(-26.8, -12.0, 4.81, 3.81), SA=(-27.8, -16.8, 3.81, 4.81),
+                             SC=(25.55, -5.9, 6.31, 3.81), SF=(26.8, -12.0, 4.81, 3.81), SD=(27.8, -16.8, 3.81, 4.81)).items():
+    add(f"J{nm}", f"JST-ZH {'3' if nm in ('SB', 'SC') else '2'}-pin vertical for {nm} (board back, plug fitted)", "box", c=(x, y, PCB_Z_BACK - XH_H / 2), s=(w, h, XH_H))
 for sx, nm in ((-1, "L"), (1, "R")):
     add(f"JG{nm}", f"JST-SH 4-pin gimbal {nm}", "box", c=(sx * 50.0, -59.2, PCB_Z_FRONT + 1.5), s=(7.0, 4.25, 3.0))
 
@@ -220,7 +230,7 @@ _bar = sg.box(-120.0, -130.0, 120.0, BAR_TOP)
 PCB_POLY = _stem.union(_bar).intersection(PCB_KEEPIN).intersection(sg.box(-200, -200, 200, PCB_TOP))
 for _x, _y in SNAPS:                                    # notches round the snap hooks
     PCB_POLY = PCB_POLY.difference(sg.Point(_x, _y).buffer(6.0))
-PCB_POLY = PCB_POLY.difference(sg.box(WX - WW / 2 - 0.3, WY - WR - 0.6, WX + WW / 2 + 0.6, WY + WR + 0.6))   # wheel slot
+PCB_POLY = PCB_POLY.difference(sg.box(WX - WW / 2 - 0.6, WY - WR - 0.6, WX + WW / 2 + 0.3, WY + WR + 0.6))   # wheel slot (rev H: encoder side left)
 for _s in (-1, 1):                                      # 1 mm round the gimbal frames
     PCB_POLY = PCB_POLY.difference(sg.box(_s * GX - G_W / 2 - 1.0, GY - G_H / 2 - 1.0, _s * GX + G_W / 2 + 1.0, GY + G_H / 2 + 1.0))
 PCB_POLY = PCB_POLY.difference(sg.box(3.0, PCB_TOP - 1.3, 6.0, 5.0))                                     # antenna-lead notch

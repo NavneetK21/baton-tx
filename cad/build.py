@@ -17,7 +17,6 @@ parts["power_cap"] = power_cap()
 parts["button_cap"] = btn_cap("SD")
 parts["slide_cap"] = slide_cap("SC")
 parts["antenna_paddle"] = antenna_paddle(0.0)
-parts["wheel_cradle"] = wheel_cradle()
 print("small", round(time.time() - t0, 1))
 
 # placed copies for the assembly
@@ -26,7 +25,6 @@ placed = dict(front_shell=[parts["front_shell"]], back_shell=[parts["back_shell"
 placed["button_cap"] = [btn_cap(nm) for nm, s, u, k in TOP_CTRL if k != "slide"]
 placed["slide_cap"] = [slide_cap(nm) for nm, s, u, k in TOP_CTRL if k == "slide"]
 placed["antenna_paddle"] = [parts["antenna_paddle"]]
-placed["wheel_cradle"] = [parts["wheel_cradle"]]
 placed["key_cap"] = [kc.translate(cq.Vector(0, y, 0)) for y in KEY_Y]
 tcs = []
 for tid, x, y, o in TRIMS:

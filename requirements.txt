@@ -1,8 +1,10 @@
 # enclosure CAD and fit checks (cad/)
 cadquery
 trimesh
+rtree
 manifold3d
 shapely
+svgpathtools
 numpy
 # board drawings and PCB mechanical export (cad/render/board_plan.py, pcb/export_mech.py)
 matplotlib

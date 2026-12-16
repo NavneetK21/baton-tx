@@ -57,7 +57,7 @@ def ivol(a, b, key=None):
 def main():
     global shells, parts, M, comps, CM
     shells = {k: trimesh.load(f"{OUT}/{k}.stl") for k in ("front_shell", "back_shell")}
-    parts = {k: trimesh.load(f"{OUT}/asm_{k}.stl") for k in ("battery_door", "key_cap", "trim_cap", "scroll_wheel", "lens", "button_cap", "slide_cap", "power_cap", "antenna_paddle", "wheel_cradle")}
+    parts = {k: trimesh.load(f"{OUT}/asm_{k}.stl") for k in ("battery_door", "key_cap", "trim_cap", "scroll_wheel", "lens", "button_cap", "slide_cap", "power_cap", "antenna_paddle")}
     M = {k: to_man(v) for k, v in {**shells, **parts}.items()}
     comps = {c["id"]: comp_mesh(c) for c in C}
     CM = {k: to_man(v) for k, v in comps.items()}
@@ -67,7 +67,7 @@ def main():
     pair_ok = [("PCB", "PFL"), ("PCB", "PFR"), ("PFL", "PSL"), ("PFR", "PSR"), ("WHEEL", "ENC"), ("HOLD", "B1"), ("HOLD", "B2"), ("PWRt", "PWRa"), ("JACK", "JACKb")]
     pair_ok += [(nm, nm + sfx) for nm, *_ in TOP_CTRL for sfx in ("k", "p")]
     pair_ok = {tuple(sorted(p)) for p in pair_ok}
-    expect_part = {("WHEEL", "scroll_wheel"), ("ENC", "scroll_wheel"), ("WHEEL", "wheel_cradle")} 
+    expect_part = {("WHEEL", "scroll_wheel"), ("ENC", "scroll_wheel")} 
     report = dict(component_vs_shell=[], component_vs_component=[], part_vs_shell=[], part_vs_component=[], clearance=[])
     for cid, cm in CM.items():
         for sk, sm in M.items():

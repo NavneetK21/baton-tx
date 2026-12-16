@@ -1,0 +1,56 @@
+{
+ "J8": {
+  "footprint": "Connector_JST:JST_ZH_B3B-ZR_1x03_P1.50mm_Vertical",
+  "x": 122.95,
+  "y": 65.9,
+  "rot": 0,
+  "body_w": 6.31,
+  "body_h": 3.81,
+  "moved": 0.0
+ },
+ "J9": {
+  "footprint": "Connector_JST:JST_ZH_B2B-ZR_1x02_P1.50mm_Vertical",
+  "x": 121.7,
+  "y": 72.0,
+  "rot": 0,
+  "body_w": 4.81,
+  "body_h": 3.81,
+  "moved": 0.0
+ },
+ "J10": {
+  "footprint": "Connector_JST:JST_ZH_B2B-ZR_1x02_P1.50mm_Vertical",
+  "x": 120.7,
+  "y": 77.5,
+  "rot": 90,
+  "body_w": 3.81,
+  "body_h": 4.81,
+  "moved": 13.537
+ },
+ "J11": {
+  "footprint": "Connector_JST:JST_ZH_B3B-ZR_1x03_P1.50mm_Vertical",
+  "x": 174.05,
+  "y": 65.9,
+  "rot": 0,
+  "body_w": 6.31,
+  "body_h": 3.81,
+  "moved": 0.0
+ },
+ "J12": {
+  "footprint": "Connector_JST:JST_ZH_B2B-ZR_1x02_P1.50mm_Vertical",
+  "x": 175.3,
+  "y": 72.0,
+  "rot": 0,
+  "body_w": 4.81,
+  "body_h": 3.81,
+  "moved": 0.0
+ },
+ "J13": {
+  "footprint": "Connector_JST:JST_ZH_B2B-ZR_1x02_P1.50mm_Vertical",
+  "x": 176.3,
+  "y": 77.5,
+  "rot": 90,
+  "body_w": 3.81,
+  "body_h": 4.81,
+  "moved": 13.537
+ }
+}

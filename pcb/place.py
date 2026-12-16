@@ -35,6 +35,12 @@ def rot(x, y, deg):
     return x * math.cos(a) + y * math.sin(a), -x * math.sin(a) + y * math.cos(a)
 
 
+def xf(x, y, deg, side="F"):
+    """footprint-local point -> board offset. Back parts are mirrored left/right first, then rotated
+    (apply_place.py sets orientation -deg and flips left/right, which gives exactly this)."""
+    return rot(-x if side == "B" else x, y, deg)
+
+
 def g(ref):
     return fpgeom.geom(C[ref]["footprint"])
 
@@ -47,22 +53,33 @@ def body_local(ref):
     return ((f[0] + f[2]) / 2, (f[1] + f[3]) / 2)
 
 
-def crt_box(ref, ox, oy, deg, grow):
+def crt_box(ref, ox, oy, deg, grow, side="F"):
     c = g(ref)["crtyd"]
-    pts = [rot(x, y, deg) for x, y in ((c[0], c[1]), (c[2], c[1]), (c[2], c[3]), (c[0], c[3]))]
+    pts = [xf(x, y, deg, side) for x, y in ((c[0], c[1]), (c[2], c[1]), (c[2], c[3]), (c[0], c[3]))]
     xs, ys = [p[0] + ox for p in pts], [p[1] + oy for p in pts]
     return sg.box(min(xs) - grow, min(ys) - grow, max(xs) + grow, max(ys) + grow)
 
 
-def pads_world(ref, ox, oy, deg):
+def pads_world(ref, ox, oy, deg, side="F"):
     out = []
     for p in g(ref)["pads"]:
-        x, y = rot(p["x"], p["y"], deg)
+        x, y = xf(p["x"], p["y"], deg, side)
         out.append((p["num"], ox + x, oy + y))
     return out
 
 
+def tht_rects(ref, ox, oy, deg, side, grow):
+    out = []
+    for p in g(ref)["pads"]:
+        if p["kind"] in ("thru_hole", "np_thru_hole"):
+            x, y = xf(p["x"], p["y"], deg, side)
+            w, h = (p["w"], p["h"]) if deg % 180 == 0 else (p["h"], p["w"])
+            out.append(sg.box(ox + x - w / 2 - grow, oy + y - h / 2 - grow, ox + x + w / 2 + grow, oy + y + h / 2 + grow))
+    return out
+
+
 plan, occ, occ_ref = {}, [], []
+occB = []                       # back-side occupancy (courtyards of back parts + legs of front THT parts)
 padpos = {}                     # net -> [(ref, num, x, y)]
 claimed = set()
 
@@ -70,12 +87,15 @@ claimed = set()
 def commit(ref, ox, oy, deg, side="F", kind="zone", grow=0.15, target=None):
     plan[ref] = dict(x=round(ox, 3), y=round(oy, 3), rot=deg, side=side, kind=kind,
                      target=[round(target[0], 3), round(target[1], 3)] if target else None)
+    mine, other = (occ, occB) if side == "F" else (occB, occ)
+    mine.append(crt_box(ref, ox, oy, deg, grow, side))
     if side == "F":
-        occ.append(crt_box(ref, ox, oy, deg, grow)); occ_ref.append(ref)
-        for num, x, y in pads_world(ref, ox, oy, deg):
-            n = pinnet.get((ref, num))
-            if n:
-                padpos.setdefault(n, []).append((ref, num, x, y))
+        occ_ref.append(ref)
+    other.extend(tht_rects(ref, ox, oy, deg, side, 0.35))        # through-hole legs block the other side too
+    for num, x, y in pads_world(ref, ox, oy, deg, side):
+        n = pinnet.get((ref, num))
+        if n:
+            padpos.setdefault(n, []).append((ref, num, x, y))
 
 
 # fixed parts nudged inside the +-0.2 mm tolerance (reported in placement_report.csv)
@@ -87,10 +107,7 @@ def place_fixed(ref, deg, side="F", grow=0.15):
     r = fixed[ref]
     dx, dy = NUDGE.get(ref, (0.0, 0.0))
     tx, ty = float(r["kicad_x"]) + dx, float(r["kicad_y"]) + dy
-    if side == "B":                       # back parts: apply_place.py flips and centres the body exactly
-        plan[ref] = dict(x=tx, y=ty, rot=deg, side="B", kind="fixed", target=[tx, ty])
-        return
-    bx, by = rot(*body_local(ref), deg)
+    bx, by = xf(*body_local(ref), deg, side)
     commit(ref, tx - bx, ty - by, deg, side, "fixed", grow, target=(tx, ty))
 
 
@@ -100,14 +117,15 @@ def place_at_body(ref, tx, ty, deg, grow=0.15):
 
 
 # ------------------------------------------------------------------ fixed parts
-for ref, deg in dict(SW1=0, SW2=90, SW3=0,   # SW2 turned: its gull-wing pads would hang off the stem edge
-                      SW4=0, SW5=0, SW9=0, SW10=0, SW11=0, SW12=0,
-                     SW7=90, SW8=90, SW13=90, SW14=90,              # horizontal trim pairs: pads top/bottom
-                     D5=0, D6=0, SW6=90, EN1=0, RV1=90, RV2=90,      # pots: pins toward the board centre (down)
+for ref, deg in dict(SW1=0,                                      # THT 6x6: legs left/right, LEDs above/below
+                     SW2=0, SW3=0, SW4=0, SW5=0,                  # keys: legs left/right (turned, the 6.5 mm leg rows clash at 8.5 pitch)
+                     SW9=0, SW10=0, SW11=0, SW12=0,               # vertical trim pairs: legs left/right
+                     SW7=90, SW8=90, SW13=90, SW14=90,            # horizontal trim pairs: legs top/bottom
+                     D5=0, D6=0, SW6=90, EN1=0, RV1=90, RV2=90,   # pots: pins toward the board centre (down)
                      J16=0, J5=180, J2=0, J14=90, U9=90).items():   # J5 mouth up, J2 mouth down; E28 U.FL top right
     place_fixed(ref, deg)
-for ref in ("J1", "J3", "J8", "J9", "J10", "J11", "J12", "J13"):
-    place_fixed(ref, 0, "B")
+for ref, deg in dict(J1=0, J3=180, J8=0, J9=0, J10=90, J11=0, J12=0, J13=90).items():   # J3 mating face down;
+    place_fixed(ref, deg, "B")                                                         # J10/J13 per pcb/zh_fit.py
 
 # ------------------------------------------------------------------ zone cores (hand-placed)
 place_at_body("U6", 137.8, 117.75, 0, grow=0.8)       # MCU under the display, 1 mm fan-out ring
@@ -123,19 +141,32 @@ ax0, ay0 = rot(-9.5, -9.8, 180); ax1, ay1 = rot(9.5, -30.74, 180)
 ANT = sg.box(esp["x"] + min(ax0, ax1), esp["y"] + min(ay0, ay1), esp["x"] + max(ax0, ax1), esp["y"] + max(ay0, ay1))
 forbid.append(ANT)
 forbid.append(sg.Point(148.5, 86.5).buffer(5.6))                  # light-pipe cap skirt round the power tact
-forbid.append(sg.box(169.0, 116.0, 186.0, 132.0))                 # scroll wheel, click cradle, encoder
+forbid.append(sg.box(170.0, 116.0, 190.0, 132.0))                 # scroll wheel, click tact + guides, encoder (rev H)
 forbid.append(sg.Point(214.5, 126.0).buffer(4.3))                 # ERM coin motor stuck to the board front
-for ref in ("J1", "J3", "J8", "J9", "J10", "J11", "J12", "J13"):  # through-hole pins of back parts
-    if g(ref)["tht"]:
-        r = fixed[ref]; x, y, w, h = (float(r[k]) for k in ("kicad_x", "kicad_y", "body_w", "body_h"))
-        forbid.append(sg.box(x - w / 2 - 0.5, y - h / 2 - 0.5, x + w / 2 + 0.5, y + h / 2 + 0.5))
 OLED = sg.box(148.5 - 21.5, 124.0 - 18.75, 148.5 + 21.5, 124.0 + 18.75)
 NO_OLED = {"J4", "J17", "J18"}                                    # must stay reachable / carry wires
 FORBID = unary_union(forbid)
+forbidB = [sg.Point(*h["kicad"]).buffer(h["keepout_d_back"] / 2) for h in mech["holes"] if "keepout_d_back" in h] + [ANT]
+FORBID_B = unary_union(forbidB)
+BACK_OK = ("R", "C", "TP")             # small passives and test points may go on the back (outside the holder) ...
+SUPPLY = re.compile(r"(\+3V3|VBAT|VSYS|VBUS|VEXT|BAT_|CHG_|BUCK|VCAP|OSC|PROT_)")   # ... but not caps on supplies,
 
 
-def free(box, ref):
-    if not INNER.contains(box) or box.intersects(FORBID):
+def back_allowed(ref):                                              # switching loops, VCAP or crystals
+    if not ref.startswith(BACK_OK):
+        return False
+    if ref.startswith("C"):
+        return not any(SUPPLY.search(n) for n in nets_of(ref))
+    return True
+BACK_PENALTY = 1.0                     # mm-equivalent cost of the via a back-side part needs
+
+
+def free(box, ref, side="F"):
+    if not INNER.contains(box):
+        return False
+    if side == "B":
+        return not box.intersects(FORBID_B) and not any(occB[i].intersects(box) for i in treeB.query(box))
+    if box.intersects(FORBID):
         return False
     if ref in NO_OLED and box.intersects(OLED):
         return False
@@ -161,9 +192,9 @@ def anchor_for(ref, core):
     return None
 
 
-def score(ref, ox, oy, deg, ax, ay):
-    s = 0.0
-    for num, x, y in pads_world(ref, ox, oy, deg):
+def score(ref, ox, oy, deg, ax, ay, side="F"):
+    s = BACK_PENALTY if side == "B" else 0.0
+    for num, x, y in pads_world(ref, ox, oy, deg, side):
         n = pinnet.get((ref, num))
         if not n or n == GND or n.startswith("unconnected"):
             continue
@@ -174,8 +205,9 @@ def score(ref, ox, oy, deg, ax, ay):
 
 
 def pack(ref, ax, ay, rots=(0, 90, 180, 270), grow=0.15, rmax=40.0, want=10):
-    global tree
-    tree = STRtree(occ)
+    global tree, treeB
+    tree, treeB = STRtree(occ), STRtree(occB)
+    sides = ("F", "B") if back_allowed(ref) else ("F",)
     found = []
     r = 0.0
     while r <= rmax and len(found) < want:
@@ -184,16 +216,17 @@ def pack(ref, ax, ay, rots=(0, 90, 180, 270), grow=0.15, rmax=40.0, want=10):
             a = 2 * math.pi * k / n
             x, y = ax + r * math.cos(a), ay + r * math.sin(a)
             for d in rots:
-                c = g(ref)["crtyd"]; cx, cy = rot((c[0] + c[2]) / 2, (c[1] + c[3]) / 2, d)
-                ox, oy = x - cx, y - cy
-                box = crt_box(ref, ox, oy, d, grow)
-                if free(box, ref):
-                    found.append((score(ref, ox, oy, d, ax, ay), ox, oy, d))
+                for sd in sides:
+                    c = g(ref)["crtyd"]; cx, cy = xf((c[0] + c[2]) / 2, (c[1] + c[3]) / 2, d, sd)
+                    ox, oy = x - cx, y - cy
+                    box = crt_box(ref, ox, oy, d, grow, sd)
+                    if free(box, ref, sd):
+                        found.append((score(ref, ox, oy, d, ax, ay, sd), ox, oy, d, sd))
         r += 0.3
     if not found:
         raise SystemExit(f"no room for {ref} near ({ax:.1f}, {ay:.1f})")
-    s, ox, oy, d = min(found)
-    commit(ref, ox, oy, d, grow=grow)
+    s, ox, oy, d, sd = min(found)
+    commit(ref, ox, oy, d, side=sd, grow=grow)
 
 
 GROUPS = [
@@ -228,7 +261,7 @@ GROUPS = [
     ("haptic", "J18", (214.5, 133.0, 0), ["Q3", "D8", "C67", "R52", "R53"]),
     ("charge TP", "TP5", (186.0, 136.0, 0), []),
 ]
-tree = STRtree(occ)
+tree, treeB = STRtree(occ), STRtree(occB)
 for name, core, pos, members in GROUPS:
     if pos is not None:
         x, y, d = pos

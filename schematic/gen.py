@@ -112,6 +112,9 @@ reg(SL.ic("USB_C_16P", "J", [("A4", "VBUS", "power_in"), ("A9", "VBUS", "power_i
                              ("A5", "CC1"), ("B5", "CC2"), ("A6", "D+"), ("B6", "D+"), ("A7", "D-"), ("B7", "D-"), ("A8", "SBU1"), ("B8", "SBU2")],
           [("A1", "GND", "power_in"), ("A12", "GND", "power_in"), ("B1", "GND", "power_in"), ("B12", "GND", "power_in"), None, ("SH", "SHIELD")],
           footprint="Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12", min_w=15.24))
+reg(SL.ic("USB_C_6P", "J", [("A9", "VBUS", "power_in"), ("B9", "VBUS", "power_in"), None, ("A5", "CC1"), ("B5", "CC2")],
+          [("A12", "GND", "power_in"), ("B12", "GND", "power_in"), None, ("SH", "SHIELD")],
+          footprint="Connector_USB:USB_C_Receptacle_GCT_USB4125-xx-x_6P_TopMnt_Horizontal", min_w=15.24))
 reg(SL.ic("Mouse_Encoder", "EN", [("1", "A"), ("2", "C"), ("3", "B")], [], footprint="baton:MouseEncoder_5mm_TTC"))
 
 POWER_NETS = ["GND", "+3V3", "+3V3A", "+3V3_RF", "+3V3_AUD", "VBAT", "VSYS", "VSYS_SW"]
@@ -179,9 +182,9 @@ def J(n, nets, fp, mpn="", note=""): return add(f"Conn_01x{n:02d}", mpn or f"Con
 
 def jst_sh(n): return f"Connector_JST:JST_SH_SM{n:02d}B-SRSS-TB_1x{n:02d}-1MP_P1.00mm_Horizontal"
 def jst_ph(n): return f"Connector_JST:JST_PH_S{n}B-PH-SM4-TB_1x{n:02d}-1MP_P2.00mm_Horizontal"
-def jst_xh(n): return f"Connector_JST:JST_XH_B{n}B-XH-A_1x{n:02d}_P2.50mm_Vertical"
-def tact(net, val, fp="Button_Switch_SMD:SW_SPST_PTS645Sx43SMTR92", note=""):
-    return add("SW", val, {1: net, 2: "GND"}, prefix="SW", fp=fp, mpn="6x6x5 mm SMD tact" if "PTS645" in fp else "4x4x1.5 mm SMD tact", note=note)
+def jst_zh(n): return f"Connector_JST:JST_ZH_B{n}B-ZR_1x{n:02d}_P1.50mm_Vertical"
+def tact(net, val, fp="Button_Switch_THT:SW_PUSH_6mm_H5mm", note=""):
+    return add("SW", val, {1: net, 2: "GND"}, prefix="SW", fp=fp, mpn=("6x6x4.3 mm THT tact" if "H4.3" in fp else "6x6x5 mm THT tact"), note=note)
 
 
 NC = None
@@ -203,9 +206,8 @@ add("PWR_FLAG", "PWR_FLAG", {1: "GND"}, prefix="#FLG")
 
 cur = S.block("USB-C charge port -> IP2326 2S boost charger (1.0 A, 8.4 V, cell balancing)",
               "ICHG = 90000 / RISET = 0.99 A. CON_SEL, VSET, TIME_SET, UV/OV set left open: 2S, 8.4 V, 24 h, 4.65 V / 8.75 V defaults.")
-add("USB_C_16P", "USB-C charge", {"A4": "VBUS_C", "A9": "VBUS_C", "B4": "VBUS_C", "B9": "VBUS_C", "A5": "CHG_CC1", "B5": "CHG_CC2", "A6": NC, "B6": NC,
-                                   "A7": NC, "B7": NC, "A8": NC, "B8": NC, "A1": "GND", "A12": "GND", "B1": "GND", "B12": "GND", "SH": "GND"},
-    mpn="HRO TYPE-C-31-M-12 16P top-mount", note="board bottom edge, faces down; 5.1k CC pull-downs = 5 V sink")
+add("USB_C_6P", "USB-C charge", {"A9": "VBUS_C", "B9": "VBUS_C", "A5": "CHG_CC1", "B5": "CHG_CC2", "A12": "GND", "B12": "GND", "SH": "GND"},
+    mpn="USB-C 6P power-only top-mount (GCT USB4125 land)", note="board bottom edge, faces down; 5.1k CC pull-downs = 5 V sink")
 R("5k1", "CHG_CC1", "GND"); R("5k1", "CHG_CC2", "GND")
 add("IP2326", "IP2326", {13: "VBUS_C", 12: "CHG_EN", 15: "CHG_LX", 16: "CHG_LX", 17: "CHG_LX", 14: "CHG_BST", 1: NC, 2: NC, 11: "CHG_ISET",
                          3: NC, 7: NC, 8: NC, 9: NC, 10: NC, 4: "CHG_NTC", 19: "CHG_VSYS", 20: "CHG_VSYS", 21: "VBAT", 22: "VBAT",
@@ -223,7 +225,8 @@ C("100n", "CHG_VBATM", "BAT_N", "C0603")
 R("10k", "CHG_STAT_RAW", "CHG_STAT")
 
 cur = S.block("Power path: internal pack or XT60 external battery (2S-3S), diode-OR", "SMBJ15A clamps VSYS for the 17 V bucks.")
-J(2, ["VEXT", "GND"], "baton:XT60PT-M", "Amass XT60PT-M", "board BACK, mating face through the back shell")
+J(2, ["GND", "VEXT"], "Connector_AMASS:AMASS_XT60PW-M_1x02_P7.20mm_Horizontal", "Amass XT60PW-M",
+  "rev H: right-angle on the board BACK at the bottom edge; footprint marks pad 2 = +, pad 1 = -")
 Dx("DS", "SS34", "VBAT", "VSYS", "SMA", mpn="SS34")
 Dx("DS", "SS34", "VEXT", "VSYS", "SMA", mpn="SS34")
 Dx("TVS", "SMBJ15A", "GND", "VSYS", "SMB", mpn="SMBJ15A")
@@ -238,7 +241,7 @@ PMOS("AO3407A", "PWR_GATE", "VSYS_SW", "VSYS", mpn="AO3407A", note="Vgs +-20 V (
 R("100k", "VSYS", "PWR_GATE"); C("47n", "VSYS", "PWR_GATE", note="soft start")
 NMOS("AO3400A", "PWR_HOLD", "PWR_GATE", "GND", mpn="AO3400A"); R("100k", "PWR_HOLD", "GND")
 add("BAT54C", "BAT54C", {1: "PWR_GATE", 2: "PWR_SW_N", 3: "PWR_BTN"}, mpn="BAT54C")
-add("SW", "PWR 6x6x5", {1: "PWR_BTN", 2: "GND"}, prefix="SW", fp="Button_Switch_SMD:SW_SPST_PTS645Sx43SMTR92", mpn="6x6x5 mm SMD tact (any stock part)",
+add("SW", "PWR 6x6x5", {1: "PWR_BTN", 2: "GND"}, prefix="SW", fp="Button_Switch_THT:SW_PUSH_6mm_H5mm", mpn="6x6x5 mm THT tact (any stock part)",
     note="centre of the lit power button; red + green 0805 LEDs sit 5 mm either side on the leg-free sides, under the light-pipe cap")
 R("1k", "VBUS_C", "CHG_LED_A", note="red ~3 mA from USB 5 V")
 Dx("LED", "red", "CHG_LED_A", "CHG_LED_K", "LED0805", note="power-button red = charging: IP2326 LED pin sinks while charging, off when full, flashes on fault (sink drive ASSUMED, confirm on bench)")
@@ -360,17 +363,17 @@ cur = S.block("Face pots (RK09K 10k B on the PCB front)")
 for i in (1, 2):
     add("Pot", "10k B", {1: "GND", 2: f"POT{i}", 3: "+3V3A"}, mpn="Alps RK09K 10k B, vertical")
     C("10n", f"POT{i}", "GND")
-cur = S.block("Shoulder switches: SB/SC 3-position slides, SE momentary, SA/SD/SF latching 5.8 mm push; one JST-XH each on the board back (internal MCU pull-ups)")
-J(3, ["SW_SB_H", "GND", "SW_SB_L"], jst_xh(3), "B3B-XH-A", "SB slide: throw / common / throw")
-J(2, ["SW_SE", "GND"], jst_xh(2), "B2B-XH-A", "SE momentary")
-J(2, ["SW_SA", "GND"], jst_xh(2), "B2B-XH-A", "SA latching")
-J(3, ["SW_SC_H", "GND", "SW_SC_L"], jst_xh(3), "B3B-XH-A", "SC slide: throw / common / throw")
-J(2, ["SW_SF", "GND"], jst_xh(2), "B2B-XH-A", "SF latching")
-J(2, ["SW_SD", "GND"], jst_xh(2), "B2B-XH-A", "SD latching")
+cur = S.block("Shoulder switches: SB/SC 3-position slides, SE momentary, SA/SD/SF latching 5.8 mm push; one JST-ZH (1.5 mm) each on the board back (internal MCU pull-ups)")
+J(3, ["SW_SB_H", "GND", "SW_SB_L"], jst_zh(3), "B3B-ZR", "SB slide: throw / common / throw")
+J(2, ["SW_SE", "GND"], jst_zh(2), "B2B-ZR", "SE momentary")
+J(2, ["SW_SA", "GND"], jst_zh(2), "B2B-ZR", "SA latching")
+J(3, ["SW_SC_H", "GND", "SW_SC_L"], jst_zh(3), "B3B-ZR", "SC slide: throw / common / throw")
+J(2, ["SW_SF", "GND"], jst_zh(2), "B2B-ZR", "SF latching")
+J(2, ["SW_SD", "GND"], jst_zh(2), "B2B-ZR", "SD latching")
 cur = S.block("Menu keys SYS / MDL / PAGE / RTN, scroll wheel encoder and wheel click (ENTER), all on the board front")
 for _k in ("SYS", "MDL", "PAGE", "RTN"):
     tact(f"KEY_{_k}", f"KEY {_k}")
-tact("KEY_ENTER", "WHEEL CLICK", fp="baton:SW_Tact_4x4x1.5_SMD", note="under the wheel's left axle pin (mouse-style press)")
+tact("KEY_ENTER", "WHEEL CLICK", fp="Button_Switch_THT:SW_PUSH_6mm_H4.3mm", note="6x6x4.3 THT under the wheel's right axle pin (rev H)")
 add("Mouse_Encoder", "Mouse encoder 5 mm", {"1": "ENC_A", "2": "GND", "3": "ENC_B"}, prefix="EN", mpn="TTC/Kailh 5 mm mouse encoder")
 C("10n", "ENC_A", "GND"); C("10n", "ENC_B", "GND")
 cur = S.block("Trims (8 tacts on the board front, two per rocker)")
@@ -571,9 +574,9 @@ def build_root():
                       f'  (instances (project "{PROJECT}" (path "/{ROOT_UUID}" (page "{i + 2}"))))\n)')
         sheets.append(f'(text {SL._q(sh.title)} (at {ser(x + 2.54)} {ser(yy + 10.16)} 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "{U("rt", i)}"))')
     notes = [
-        "BATON TX - MAIN BOARD (the only custom PCB in the radio). Inverted-T outline about 152 x 87 mm (pcb/board_outline.dxf). SMT on the front only; holder, XT60 and JST-XH on the back.",
+        "BATON TX - MAIN BOARD (the only custom PCB in the radio). Inverted-T outline about 152 x 87 mm (pcb/board_outline.dxf). Front: SMT plus THT 6x6 tacts and pots; back: holder, XT60 and JST-ZH only.",
         "Rails: VBAT 6.0-8.4 V (2S 18650) | VEXT 2S-3S via XT60 | VSYS = diode-OR | VSYS_SW after the soft latch | +3V3 (MCU, OLED, SD) | +3V3_RF (ESP32 + E28) | +3V3A (ADC, gimbals, pots).",
-        "One inverted-T board. Only the 2 gimbals (JST-SH) and the 6 shoulder switches (JST-XH, board back) are wired; the speaker and ERM leads solder to pads.",
+        "One inverted-T board. Only the 2 gimbals (JST-SH) and the 6 shoulder switches (JST-ZH, board back) are wired; the speaker and ERM leads solder to pads.",
         "Board-mounted: STM32H563VIT6, ESP32-WROOM-32E, E28-2G4M27SX, IP2326 charger, HY2120 + FS8205A protection, 2x TPS563201, PAM8302A, microSD, 2x RK09K pots, lit power button (6x6 tact + red/green 0805 LEDs under a light-pipe cap).",
         "Firmware note: EdgeTX does not yet ship an STM32H5 target; the H563 port is the main firmware risk (see plan doc).",
         "Assumed pinouts to confirm with parts in hand: BetaFPV gimbal lead order, OLED header order, microSD footprint pin map.",
