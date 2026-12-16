@@ -19,7 +19,7 @@ def write_pro(PRO):
     USB = ["*/USB_DP", "*/USB_DM"]
     pro["net_settings"] = {
         "classes": [nc("Default", 2147483647, 0.2, 0.15, 0.6, 0.3),
-                    nc("Power", 0, 0.8, 0.2, 0.8, 0.4),
+                    nc("Power", 0, 0.8, 0.15, 0.8, 0.4),
                     nc("Rails", 1, 0.3, 0.15, 0.6, 0.3),
                     nc("USB_90R", 2, 0.27, 0.15, 0.6, 0.3, dp_w=0.27, dp_gap=0.15)],
         "meta": {"version": 4}, "net_colors": None, "netclass_assignments": None,

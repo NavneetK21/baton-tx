@@ -29,6 +29,12 @@ for m in reversed(list(re.finditer(r"\n    \(class (\S+)(.*?)\n    \)", t, re.S)
 i = t.index("\n    (class ")
 t = t[:i] + ("\n    (class FAST " + " ".join(fast) + "\n      (circuit\n        (use_via \"Via[0-3]_600:300_um\")\n"
              "        (use_layer F.Cu B.Cu)\n      )\n      (rule\n        (width 200)\n        (clearance 150)\n      )\n    )") + t[i:]
+for arg in sys.argv:                                   # --width Power=400 : route a class narrower (widened again after import)
+    if arg.startswith("--width="):
+        cls, w = arg.split("=", 1)[1].split(":")
+        m = re.search(r"\n    \(class " + cls + r" .*?\(rule\s*\(width (\d+)", t, re.S)
+        if m:
+            t = t[:m.start(1)] + w + t[m.end(1):]; print("class", cls, "routed at width", w, "um")
 open(DSN, "w", encoding="utf-8", newline="\n").write(t)
 print("DSN ready:", len(fast), "fast nets on F.Cu/B.Cu | use_layer:", t.count("use_layer"), "| via_at_smd off:", "via_at_smd off" in t,
       "| fixed items:", t.count("(type fix)"))
