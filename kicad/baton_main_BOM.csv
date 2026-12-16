@@ -68,7 +68,7 @@ Qty,Value,MPN / description,Footprint,References
 4,10u,,Capacitor_SMD:C_0805_2012Metric,C45 C59 C60 C62
 1,blue,,LED_SMD:LED_0603_1608Metric,D7
 1,E28-2G4M27SX,E28-2G4M27SX,baton:E28-2G4M27SX,U9
-4,JST GH SM03B-GHS-TB 1.25 mm 3P right-angle SMD (BetaFPV gimbal plug),JST GH SM03B-GHS-TB 1.25 mm 3P right-angle SMD (BetaFPV gimbal plug),Connector_JST:JST_GH_SM03B-GHS-TB_1x03-1MP_P1.25mm_Horizontal,J6 J7 J18 J19
+4,Molex PicoBlade 53398-0371 1.25 mm 3P vertical SMD (BetaFPV gimbal plug),Molex PicoBlade 53398-0371 1.25 mm 3P vertical SMD (BetaFPV gimbal plug),Connector_Molex:Molex_PicoBlade_53398-0371_1x03-1MP_P1.25mm_Vertical,J6 J7 J18 J19
 9,10n,,Capacitor_SMD:C_0402_1005Metric,C51 C52 C53 C54 C55 C56 C57 C58 C64
 2,10k B,"Alps RK09K 10k B, vertical",Potentiometer_THT:Potentiometer_Alps_RK09K_Single_Vertical,RV1 RV2
 2,B3B-ZR,B3B-ZR,Connector_JST:JST_ZH_B3B-ZR_1x03_P1.50mm_Vertical,J8 J11
