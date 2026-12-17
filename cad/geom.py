@@ -1,82 +1,63 @@
 """Shared geometry for the Baton TX manufacturing CAD.
-Coordinates (mm): X right, Y up (Y=0 = top edge), Z out of the face (face Z=0, back Z=-33.5)."""
+Coordinates (mm): X right, Y up (Y=0 = top edge), Z out of the face (face Z=0, back Z=-34.5).
+Rev J ("Pebble" design): flat front and flat back, R5 rounded edges, near-straight side walls (1 deg draft each way
+from the split). Outline traced from the owner's concept drawing (156.6 mm class, Pocket-like)."""
 import math
 import numpy as np
 import shapely.geometry as sg
 from svgpathtools import parse_path
 
-PX = 3.59
-BODY_D = ("M150 98C240 90 400 90 490 98C575 106 604 146 604 240C604 320 598 380 566 408C552 420 530 424 500 424"
-          "L392 422Q362 420 338 414Q320 411 302 414Q278 420 248 422L140 424C110 424 88 420 74 408C42 380 36 320 36 240C36 146 65 106 150 98Z")
-TOP_PX = 92.0
+# concept drawing (front view) in its own pixels: 0.2677 mm/px, centre x 482.5, top edge y 152
+PX = 1.0 / 0.2677
+_R = ("M482.5 152 L727 152 C752 152 772 170 772 198 C772 250 776 300 776 360 C776 430 776 470 764 498 "
+      "C752 524 730 532 700 532 C660 532 640 528 610 520 C570 509 530 505 482.5 505")
+TOP_PX = 152.0
 WALL = 2.0
-FRONT_Z, BACK_Z = 0.0, -34.5            # rev G: +1 mm at the back for the board-mounted 18650 holder
+FRONT_Z, BACK_Z = 0.0, -34.5            # rev J: 2 x 18650 bay in the back shell, behind the board
 FRONT_IN, BACK_IN = FRONT_Z - WALL, BACK_Z + WALL
 Z_SPLIT = -16.75
 DRAFT = math.tan(math.radians(1.0))
 N_PTS = 256
+EDGE_R = 5.0                            # rounded edges where the flat front / flat back meet the side wall
 
 
 def px2mm(x, y):
-    return ((x - 320.0) / PX, -(y - TOP_PX) / PX)
+    return ((x - 482.5) / PX, -(y - TOP_PX) / PX)
 
 
 def _outline():
-    p = parse_path(BODY_D)
-    pts = []
+    p = parse_path(_R)
+    right = []
     for seg in p:
         for t in np.linspace(0, 1, 60, endpoint=False):
             z = seg.point(t)
-            pts.append(px2mm(z.real, z.imag))
-    return sg.Polygon(pts).buffer(0)
+            right.append(px2mm(z.real, z.imag))
+    right.append(px2mm(482.5, 505))
+    left = [(-x, y) for x, y in reversed(right[1:-1])]
+    return sg.Polygon(right + left).buffer(0)
 
 
-# ---- wing shoulders (rev E): a low valley in the middle for antenna / jack / USB, then each shoulder rises
-# at WING_ANG to a crest and drops at WING_TIP to the side. Controls sit on the ramps, stepping up toward the tips.
-# Pure XY change: still one Z pull per shell, all ramp openings are notches open to the split.
-WING_X0, WING_ANG, WING_X1, WING_TIP, WING_R = 20.0, 10.0, 66.0, 55.0, 4.0
+OUTLINE = _outline()
 
 
-def _top_y(poly, x):
-    inter = poly.exterior.intersection(sg.LineString([(x, 30), (x, -60)]))
-    return max(g.y for g in getattr(inter, "geoms", [inter]))
-
-
-def _wings(base):
-    y0 = _top_y(base, WING_X0)
-    xs = base.bounds[2]
-    pts = np.array(base.exterior.coords)
-    ys = float(pts[np.argmax(pts[:, 0]), 1])
-    y1 = y0 + (WING_X1 - WING_X0) * math.tan(math.radians(WING_ANG))
-    yc = y1 - (xs - WING_X1) * math.tan(math.radians(WING_TIP))
-    p = base
-    for s in (1, -1):
-        keep = sg.Polygon([(s * WING_X0, y0), (s * WING_X1, y1), (s * xs, yc), (s * xs, ys), (s * WING_X0, ys)])
-        p = p.difference(sg.box(min(s * WING_X0, s * 200), ys, max(s * WING_X0, s * 200), 200)).union(keep)
-    p = p.buffer(0)
-    r = WING_R
-    p = p.buffer(r, join_style=1, resolution=32).buffer(-r, join_style=1, resolution=32)      # round the valley
-    p = p.buffer(-r, join_style=1, resolution=32).buffer(r, join_style=1, resolution=32)      # round crest + tip
-    return p, y0, y1, xs
-
-
-OUTLINE, WING_Y0, WING_Y1, WING_XS = _wings(_outline())
-WING_DIR = (math.cos(math.radians(WING_ANG)), math.sin(math.radians(WING_ANG)))
-
-
-TIP_DIR = (math.cos(math.radians(WING_TIP)), -math.sin(math.radians(WING_TIP)))
-TIP_LEN = (WING_XS - WING_X1) / TIP_DIR[0]                       # crest corner to side corner, before rounding
-TIP_MID = 0.5 * (WING_R * math.tan(math.radians((WING_ANG + WING_TIP) / 2)) + TIP_LEN - WING_R * math.tan(math.radians((90 - WING_TIP) / 2)))
-
-
-def tip_pt(side, t):
-    """point on the outer wingtip face (the 55 deg face), t mm down from the crest corner"""
-    return (side * (WING_X1 + t * TIP_DIR[0]), WING_Y1 + t * TIP_DIR[1])
-
-
-def ramp_pt(side, u):
-    """point on the outer ramp surface, u mm up the ramp from its foot (|x| = WING_X0)"""
-    return (side * (WING_X0 + u * WING_DIR[0]), WING_Y0 + u * WING_DIR[1])
+def corner_pt(side, ang=45.0):
+    """point on the outer skin at a top corner where the outward normal points ang deg up from horizontal"""
+    ring = OUTLINE.exterior
+    best, bd = None, 1e9
+    for k in range(2000):
+        s_ = ring.length * k / 2000
+        p = np.array(ring.interpolate(s_).coords[0])
+        if p[1] < -30 or side * p[0] < 40:
+            continue
+        p2 = np.array(ring.interpolate((s_ + 0.3) % ring.length).coords[0])
+        t = p2 - p; t /= np.linalg.norm(t)
+        nrm = np.array([t[1], -t[0]])
+        if not OUTLINE.contains(sg.Point(*(p - nrm * 0.5))):
+            nrm = -nrm
+        a_ = math.degrees(math.atan2(nrm[1], side * nrm[0]))
+        if abs(a_ - ang) < bd:
+            bd, best = abs(a_ - ang), p
+    return float(best[0]), float(best[1])
 
 
 def off(d):
@@ -139,16 +120,30 @@ def inner_side_x(y, d=WALL, side=1):
     return max(xs) if side > 0 else min(xs)
 
 
-# ---- crowned side walls: a gentle barrel (R1) through the middle plus rounded shoulders (R2) toward the face and
-# the back, widest at the split. Gives a hand-filling side and natural draft both ways from the parting line.
-CROWN_R1, CROWN_R2, CROWN_H2 = 120.0, 18.0, 10.0
-CROWN_DRAFT = math.tan(math.radians(0.5))
+# ---- rev J side profile: flat front and back faces, R5 rounded edges, straight side walls with 1 deg draft each way
+# from the split. crown(z) = how far the OUTER skin is inset from the outline at height z; inner_inset(z) is the matching
+# inner skin (concentric round, so the wall stays 2.0 mm thick through the edge rounds).
+CROWN_DRAFT = DRAFT
+
+
+def _face_d(z):
+    return min(FRONT_Z - z, z - BACK_Z)
 
 
 def crown(z):
-    h = abs(z - Z_SPLIT)
-    c = h * h / (2 * CROWN_R1) + CROWN_DRAFT * h
-    if h > CROWN_H2:
-        d = h - CROWN_H2
-        c += CROWN_R2 - math.sqrt(CROWN_R2 ** 2 - d * d)
+    d = max(0.0, _face_d(z))
+    c = CROWN_DRAFT * abs(z - Z_SPLIT)
+    if d < EDGE_R:
+        c += EDGE_R - math.sqrt(max(0.0, EDGE_R ** 2 - (EDGE_R - d) ** 2))
+    return c
+
+
+def inner_inset(z):
+    d = _face_d(z)
+    c = CROWN_DRAFT * abs(z - Z_SPLIT)
+    ri = EDGE_R - WALL
+    if d < EDGE_R:
+        c += EDGE_R - math.sqrt(max(0.0, ri ** 2 - (EDGE_R - d) ** 2))
+    else:
+        c += WALL
     return c
