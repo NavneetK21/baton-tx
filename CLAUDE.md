@@ -1,8 +1,8 @@
 # Baton TX – notes for Claude Code
 
-Baton TX is a pocket-class ExpressLRS 2.4 GHz FPV transmitter (see README.md). The enclosure (rev G) and the
-main-board schematic (rev A3) are done. **The current job is the main-board PCB layout in KiCad**, made from the
-schematic in `kicad/` and fitted to the board outline and fixed part positions in `pcb/`.
+Baton TX is a pocket-class ExpressLRS 2.4 GHz FPV transmitter (see README.md). The enclosure (rev J3, branch `case/rev-j`) and the
+main-board schematic (rev B1) are done. **The current job is the main-board PCB layout in KiCad**, made from the
+schematic in `kicad/` and fitted to the rev J board in `pcb/rev_j/` (the older files directly in `pcb/` are for the rev H board).
 
 ## Ground rules
 
@@ -18,8 +18,10 @@ schematic in `kicad/` and fitted to the board outline and fixed part positions i
   - F.Cu: all parts, most signals, short power runs
   - In1.Cu: **solid GND**, no tracks, no splits
   - In2.Cu: power planes/islands (VSYS, +3V3, +3V3_RF, +3V3A) and a few signals if really needed
-  - B.Cu: signals that must cross, plus GND pour; the back carries only J1, J3 and J8–J13
+  - B.Cu: signals that must cross, plus GND pour; the back carries only U8 (ESP32) and the wire pads P1–P8
   Fab limits: 0.15 mm track/space, 0.3 mm drill / 0.6 mm via pad (no blind/buried vias).
+- Wired parts (shoulder switches, gimbals, battery, speaker) solder to marked pads, **no connectors** (owner, rev J).
+  Pad footprints: `pcb/make_wirepads.py` → `kicad/baton.pretty/WirePads_*` (net names on the silkscreen).
 - Vendor datasheets go in `docs/datasheets/` (git-ignored; the owner supplies them, e.g. the EBYTE E28 user manual).
 
 ## KiCad 10
@@ -36,30 +38,34 @@ schematic in `kicad/` and fitted to the board outline and fixed part positions i
 CAD: x right, y **up**, seen from the front; origin = top-centre of the case. KiCad: y down.
 `pcb/export_mech.py` puts the CAD origin at KiCad (148.5, 60):  `kicad_x = 148.5 + x_cad`, `kicad_y = 60 − y_cad`.
 
-## Hand-off files in `pcb/`
+## Hand-off files (rev J)
 
 | File | Use |
 |---|---|
-| `board_outline.json` | Outline polygon (~390 points) and the 6 holes, already in KiCad coordinates. Easiest way to draw Edge.Cuts. |
-| `board_outline.dxf` | Same outline + holes in CAD coordinates; import onto Edge.Cuts with offset (148.5, 60). |
-| `placement.csv` | Every board-mounted part: reference, side (F/B), KiCad x/y of the body centre, body size, `fixed` or `zone`, note. |
-| `placement_guide.dxf` | The same parts as labelled rectangles, for a User/Dwgs layer while placing. |
+| `pcb/rev_j/board_in_case.json` | Board outline and cut-outs (CAD and KiCad coordinates), wire pads P1–P8, ESP32 position and antenna keep-out. |
+| `pcb/rev_j/board_in_case.dxf` | Same outline + holes in CAD coordinates; import onto Edge.Cuts with offset (148.5, 60). |
+| `pcb/rev_j/board_front.png`, `board_back.png` | Drawings of both sides with every fixed part, pad and wire route. Made by `pcb/rev_j_board_in_case.py`. |
+| `pcb/rev_j/board_area.*` | The raw board area the shells leave (no wire room); `pcb/rev_j_area.py`. |
+| `cad/layout.py` | Fixed part positions (`C` list): keys, pots, trims, ports, E28, OLED, ESP and more. |
 
-`position = fixed` means the case is built around that spot (a key cap, port opening, boss or socket clearance sits there):
-place the footprint so the **body centre** lands on the given point, within ±0.2 mm.
-`position = zone` is a suggested area; move it if routing is better, but keep the height limits below.
+The board edge stays 1.5 mm off every wall, cage and boss, and the gimbal cut-outs are 2 mm bigger than the frames: room for the wires.
+`pcb/board_outline.*`, `pcb/placement.csv` and `pcb/placement_guide.dxf` are the rev H board and are out of date.
+
+Parts in `cad/layout.py` are case-fixed: the case is built around that spot (a key cap, port opening, boss or socket clearance sits there):
+place the footprint so the **body centre** lands on the given point, within ±0.2 mm. Everything else is free.
 
 ## Mechanical limits
 
-- **Front (component side, all SMT):** 8.2 mm from board to the front shell, but inside the OLED rectangle
-  (43 × 37.5 mm centred at KiCad (148.5, 124.0)) parts must be **≤ 3.1 mm** tall; the module sits on a 3.5 mm header spacer.
-  The MCU, microSD and ESP32 live under the display.
-- **Back:** only J1 (18650 holder, 78 × 40 × 15, centred at KiCad (148.5, 104.5)), J3 (XT60PT-M) and J8–J13 (JST-XH).
-  Nothing else on the back. Any through-hole leads under the holder must be clipped flush; avoid them there.
-- **Holes:** 4 × M2 case screws, drill 2.4 mm, keep copper and parts clear for Ø6.6 mm on the front and Ø7.0 mm on the back
+- **Front (component side):** 7.9 mm from board to the front shell, but inside the OLED rectangle
+  (43 × 37.5 mm centred at KiCad (148.5, 86.7)) parts must be **≤ 3.1 mm** tall; the module sits on a 3.5 mm header spacer.
+  The MCU (U6) and the E28 (U9) live under the display; the top USB-C (J3) sits under it too, so it must be mid-mount.
+- **Back:** only U8 (ESP32-WROOM-32E, KiCad (213.5, 140.0), antenna pointing down) and the wire pads P1–P8.
+  The 2 × 18650 cells sit in a bay in the back shell right behind the board (KiCad x 126–171, y 68–146): **nothing on the back there**,
+  about 0.6 mm of room. Through-hole leads in that area (power tact SW1, OLED header J4) must be clipped flush or the parts made SMD (open question).
+- **Holes:** 4 × M2 case screws at CAD (±26.5, −26) and (±33, −70), drill 2.4 mm, keep copper and parts clear for Ø6.6 mm on the front and Ø7.0 mm on the back
   (the shell bosses clamp the board there). 2 × locating-pin holes, drill 2.0 mm, Ø4.6 mm clear on the front.
-- The outline already contains the snap notches, gimbal cut-outs, the wheel slot and the antenna-lead notch at the top edge.
-- USB-C mouths (J5 top, J2 bottom) and the jack barrel (J16, top) sit flush with the board edge, facing outward.
+- The outline already contains the snap notches, the gimbal cut-outs and the U.FL coax notch at the top edge (x 19).
+- USB-C mouths (J3 top, J1 bottom), the microSD (J5) and the jack barrel (J6, bottom) sit flush with the board edge, facing outward.
 
 ## Footprints to create (`kicad/baton.pretty`, add it to `kicad/fp-lib-table` as `baton` → `${KIPRJMOD}/baton.pretty`)
 
@@ -68,24 +74,27 @@ Check KiCad's stock libraries first and reuse a stock footprint if one fits (the
 | Footprint | Ref | Notes |
 |---|---|---|
 | `E28-2G4M27SX` | U9 | EBYTE module, 16 × 20 × 2.9 mm, 16 pads. Pins: 1 VCC, 2/7/10/16 GND, 3 MISO, 4 MOSI, 5 SCK, 6 NSS, 8 RX_EN, 9 TX_EN, 11 NRESET, 12 BUSY, 13–15 DIO1–3. Take the pad pitch and positions from the EBYTE user manual; do not guess. Its U.FL (IPEX) is on the module; no RF trace on our board. |
-| `XT60PT-M` | J3 | Amass XT60PT-M, **through-hole**, vertical, mounted on the back. |
-| `BatteryHolder_18650x2_SMD_78x40` | J1 | 2 × 18650 SMD holder (Robu 130215 / Robocraze TIFPS0122), 78 × 40 mm. Pads: VBAT, BAT_MID (×2), BAT_N. Measure the real part. |
-| `MouseEncoder_5mm_TTC` | EN1 | TTC/Kailh 5 mm mouse encoder, 3 pins (A, C, B) + mounting legs. Shaft along x. |
-| `SW_Tact_4x4x1.5_SMD` | SW6 | 4 × 4 × 1.5 mm SMD tact (wheel click). |
-| `Jack_3.5mm_PJ-320A_SMD` | J16 | PJ-320A 3.5 mm jack, barrel to the top edge. |
+| `SW_5Way_10x10_SMD` | SW9, SW10 | 5-way trim joysticks (TL / TR), 10 × 10 × 5 mm class. Part and pinout open: symbol pins 1 UP, 2 DOWN, 3 LEFT, 4 RIGHT, 5 CENTER, 6 COM. |
+| `Pot_Dial_16mm_Flat` | RV3 | SD roller: 16 mm thumb-wheel dial pot lying flat on the front, axis in the board plane, rim out through the top-right corner. Measure the part. |
+| USB-C 16P mid-mount | J3 | Top edge, under the display (≤ 3.1 mm above the board). Pick the part, then set the footprint in `schematic/gen.py`. |
+| `Jack_3.5mm_PJ-327A0_SMD` | J6 | Exists; barrel to the bottom edge. |
+| `WirePads_*` | P1–P8 | Done: `pcb/make_wirepads.py`. |
 
 ## RF and layout notes
 
+- ESP32 (U8) is on the back in the right-hand strip beside UP/ENTER/DOWN, antenna end down to the bottom edge; the keep-out runs from the
+  antenna to the board edge (`board_in_case.json` → `esp32.antenna_keepout_cad`).
 - E28 (U9): solid ground under and around it, stitching vias, keep the 3V3_RF supply and its bulk caps close (TX peaks ~580 mA).
 - ESP32-WROOM-32E (U8): its PCB antenna end points to the board's bottom edge; keep all copper on every layer, inner layers included, out from under the antenna.
 - USB (J5): route D+/D− as a 90 Ω differential pair (width/gap from the fab calculator for this stackup) through the USBLC6 to the MCU, over unbroken In1 ground.
 - Keep the gimbal and pot ADC lines (+3V3A) away from the buck converters and the E28.
-- The battery path J1/J3 → protection FETs → VSYS carries the whole radio's current: use wide copper and short loops there.
+- The battery path P7 → protection FETs → VSYS carries the whole radio's current: use wide copper and short loops there.
 
 ## Open questions (ask the owner before deciding)
 
-- Through-hole tacts (6 × 6 DIP) instead of SMD for in-house hand assembly: discussed, not decided.
-- Confirm with parts in hand: BetaFPV gimbal lead pinout, OLED header order, microSD footprint, holder pad positions.
+- Power tact (SW1) and OLED header (J4) legs land over the battery bay: SMD versions, or clip flush? Not decided.
+- Parts still to choose: 5-way trims, SD dial pot, mid-mount USB-C, speaker location (moved off the face).
+- Confirm with parts in hand: BetaFPV gimbal lead order, OLED header order, microSD footprint.
 
 ## When the layout is done
 

@@ -2,6 +2,28 @@
 
 Branch `case/rev-j`, based on `pcb/layout-v1`. Status: **enclosure in progress**. The PCB scripts in `pcb/` still target the old rev H board.
 
+
+## Update: rev J3 case + schematic rev B1 (17 Dec 2026, later)
+The case is now **rev J3**. The sections below "What rev J is" describe the first rev J and are kept for history; `cad/layout.py` is the current truth.
+- **Case:** traced top/shoulders and bottom from the owner's drawing, 5 mm taller, curved sides, grip cut-outs, R11 back lobes,
+  no speaker grille, **no XT60**. Antenna block, pot scoops and bezel ring added.
+- **Shoulder controls (PCB-free, wired):** SE/SF 3-position toggles, SA momentary push, SB/SC latching push. SD is a 16 mm roller (dial) pot
+  lying flat on the board front.
+- **Face:** both key groups centred at x ±49. OLED 2 mm lower (OY −26.7), and the power button with it (0, −53).
+- **Board:** 148.0 × 99.1 mm, 97 cm², 1.5 mm wire room at every wall and 2 mm round each gimbal. ESP32 on the **back** at (65, −80),
+  antenna down. Every wired part uses marked solder pads P1–P8 (no connectors). See `pcb/rev_j/board_front.png` / `board_back.png`.
+- **Schematic rev B1** (`schematic/gen.py`):
+  - battery: holder → pads P7 (BAT+, BAT−) and P8 (mid tap);
+  - XT60 input, its protection and VEXT sense removed; PC3 now reads the SD pot (POT3);
+  - shoulder JST-ZH sockets → pads P1–P4; SE/SF two inputs each, SA/SB/SC one each;
+  - gimbal PicoBlade sockets → pads P5/P6;
+  - 8 trim tacts → 2 × 5-way joysticks (+ TRIM_L_C / TRIM_R_C on PB15 / PD10);
+  - encoder + wheel click → UP / ENTER / DOWN tacts (PD12 / PB9 / PD13); PAGE key renamed TELE;
+  - top USB-C must be mid-mount (part open); jack note moved to the bottom edge.
+- **Still open:** power tact and OLED header legs over the battery bay; 5-way, dial-pot and mid-mount USB-C parts; speaker location.
+- **Next:** new PCB in KiCad 10 from the schematic (F8) on the `pcb/rev_j/board_in_case.*` outline. The existing `kicad/baton_main.kicad_pcb`
+  is still the rev H layout.
+
 ## What rev J is
 The "Pebble" design from the owner's concept drawing:
 - **Body:** 157.1 x 101.7 x 34.5 mm. Flat front and flat back, R5 rounded edges, straight side walls with 1 deg draft.

@@ -16,8 +16,8 @@ parts["trim_cap"] = trim_stick_cap(0.0, 0.0)
 parts["led_pipe"] = led_pipe(0.0, 0.0)
 parts["lens"] = lens()
 parts["power_cap"] = power_cap()
-parts["button_cap"] = btn_cap("SD")
-parts["slide_cap"] = slide_cap("SC")
+parts["button_cap"] = btn_cap("SB")
+parts["bezel_ring"] = bezel_ring(0.0, 0.0)
 parts["antenna_paddle"] = antenna_paddle(0.0)
 print("small", round(time.time() - t0, 1))
 
@@ -28,8 +28,8 @@ placed = dict(front_shell=[parts["front_shell"]], back_shell=[parts["back_shell"
 placed["key_cap"] = [round_cap(x, y, KEY_R.get(kid, KEY_CAP_R), MARK.get(kid)) for kid, lab, x, y in KEYS]
 placed["trim_cap"] = [trim_stick_cap(x, y) for tid, x, y in TRIM5]
 placed["led_pipe"] = [led_pipe(x, PWR[1]) for lid, nm, x in LEDS]
-placed["button_cap"] = [btn_cap(nm) for nm, s, u, k in TOP_CTRL if k != "slide"]
-placed["slide_cap"] = [slide_cap(nm) for nm, s, u, k in TOP_CTRL if k == "slide"]
+placed["button_cap"] = [btn_cap(nm) for nm, s, u, k in TOP_CTRL if k in ("push", "latch")]
+placed["bezel_ring"] = [bezel_ring(sx * GX, GY) for sx in (-1, 1)]       # J3 raised clip-in gimbal bezels
 placed["antenna_paddle"] = [parts["antenna_paddle"]]
 fold = antenna_paddle(180.0)
 

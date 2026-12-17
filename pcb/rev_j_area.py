@@ -43,10 +43,13 @@ usable = keepin.difference(mat.buffer(CLEAR, join_style=1))
 gimb = [sg.box(s * L.GX - L.G_W / 2 - 1.0, L.GY - L.G_H / 2 - 1.0, s * L.GX + L.G_W / 2 + 1.0, L.GY + L.G_H / 2 + 1.0) for s in (-1, 1)]
 for g in gimb:
     usable = usable.difference(g)
+usable = usable.intersection(sg.box(-L.PCB_X_MAX, -200.0, L.PCB_X_MAX, 50.0))   # nothing outboard of the gimbals
 usable = usable.buffer(-0.3, join_style=1).buffer(0.3, join_style=1)
 if usable.geom_type != "Polygon":
     usable = max(usable.geoms, key=lambda g: g.area)
 usable = sg.Polygon(usable.exterior)                       # bosses become drilled holes, not islands
+for g in gimb:                                             # ...but the gimbal cut-outs stay holes in the board
+    usable = usable.difference(g)
 usable = usable.simplify(0.01)
 holes = [dict(kind="case_screw_M2", cad=xy, kicad=k(*xy), drill=2.4, keepout_d_front=6.6, keepout_d_back=7.0) for xy in L.CASE_SCREWS]
 holes += [dict(kind="locating_pin", cad=xy, kicad=k(*xy), drill=2.0, keepout_d_front=4.6, keepout_d_back=0.0) for xy in L.PCB_PINS]
@@ -64,14 +67,14 @@ zones = dict(
                           note="2 x 18650 bay walls end 0.6 mm behind the board: NO parts on the back here (tracks and vias are fine)"),
 )
 fixed = {d["id"]: d for d in L.C}
-FIXED_IDS = ["PFL", "PFR", "K1", "K2", "K3", "K4", "KU", "KE", "KD", "TL", "TR", "PWRt", "LB", "LG", "SPK", "USBT", "USBB", "USD",
-             "JACK", "XT60"]
+FIXED_IDS = ["PFL", "PFR", "K1", "K2", "K3", "K4", "KU", "KE", "KD", "TL", "TR", "PWRt", "LB", "LG", "USBT", "USBB", "USD",
+             "JACK"]
 parts = []
 for i in FIXED_IDS:
     d = fixed[i]
     w, h = (2 * d["r"], 2 * d["r"]) if d["kind"] == "cyl" else (d["s"][0], d["s"][1])
     parts.append(dict(id=i, name=d["name"], cad=[round(d["c"][0], 2), round(d["c"][1], 2)], kicad=k(d["c"][0], d["c"][1]),
-                      body=[round(w, 2), round(h, 2)], side="B" if i == "XT60" else "F"))
+                      body=[round(w, 2), round(h, 2)], side="F"))
 
 b = usable.bounds
 summary = dict(
@@ -84,6 +87,8 @@ summary = dict(
     holes=holes, zones=zones, fixed_parts=parts,
     outline_cad=[[round(x, 3), round(y, 3)] for x, y in usable.exterior.coords],
     outline_kicad=[k(x, y) for x, y in usable.exterior.coords],
+    cutouts_cad=[[[round(x, 3), round(y, 3)] for x, y in r.coords] for r in usable.interiors],
+    cutouts_kicad=[[k(x, y) for x, y in r.coords] for r in usable.interiors],
 )
 json.dump(summary, open(os.path.join(OUTD, "board_area.json"), "w"), indent=1)
 
@@ -91,6 +96,8 @@ import ezdxf
 doc = ezdxf.new("R2010", setup=True); doc.units = ezdxf.units.MM
 msp = doc.modelspace()
 msp.add_lwpolyline([(x, y) for x, y in usable.exterior.coords], close=True)
+for r in usable.interiors:
+    msp.add_lwpolyline([(x, y) for x, y in r.coords], close=True)
 for hd in holes:
     msp.add_circle(hd["cad"], hd["drill"] / 2)
 doc.saveas(os.path.join(OUTD, "board_area.dxf"))
@@ -103,6 +110,8 @@ from matplotlib.patches import Polygon as MP, Rectangle, Circle
 fig, ax = plt.subplots(figsize=(16, 11), dpi=130)
 ax.add_patch(MP(list(L.OUTLINE.exterior.coords), closed=True, fc="#f3f3f3", ec="#777", lw=1.2))
 ax.add_patch(MP(list(usable.exterior.coords), closed=True, fc="#2e7d4f", ec="#123d24", lw=1.4, alpha=0.85))
+for r in usable.interiors:
+    ax.add_patch(MP(list(r.coords), closed=True, fc="#f3f3f3", ec="#123d24", lw=1.2))
 for g in gimb:
     x0, y0, x1, y1 = g.bounds
     ax.add_patch(Rectangle((x0, y0), x1 - x0, y1 - y0, fc="none", ec="#444", ls="--", lw=1))
@@ -138,6 +147,6 @@ ax.set_aspect("equal"); ax.set_xlim(-95, 92); ax.set_ylim(-110, 12); ax.axis("of
 ax.set_title(f"Baton TX rev J - usable main-board area: {usable.area / 100:.1f} cm2, {b[2] - b[0]:.1f} x {b[3] - b[1]:.1f} mm "
              f"(front view; origin = case top centre; KiCad = (148.5 + x, 60 - y))", fontsize=11)
 ax.text(-92, -108, "green = board may go here  |  red dots = shoulder switches (cages keep the board out)  |  orange = fixed front parts  |  "
-        "blue = XT60 (back)  |  circles = M2 screws / pins with boss keep-out", fontsize=8)
+        "circles = M2 screws / pins with boss keep-out", fontsize=8)
 fig.tight_layout(); fig.savefig(os.path.join(OUTD, "board_area.png"))
 print(json.dumps({k_: summary[k_] for k_ in ("case_outline_mm", "usable_board", "gimbal_cutouts_cad", "zones")}, indent=1))

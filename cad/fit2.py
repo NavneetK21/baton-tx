@@ -14,7 +14,7 @@ def gap(name, mesh, mask_fn):
     sel = pts[mask_fn(pts)]
     d = pq.signed_distance(sel)          # >0 inside shell material
     out[name] = dict(n=int(len(sel)), min_gap=round(float(-d.max()), 3))
-for k in ("key_cap", "trim_cap", "power_cap", "scroll_wheel"):
+for k in ("key_cap", "trim_cap", "power_cap", "led_pipe"):          # rev J: no scroll wheel
     m = trimesh.load(f"out/asm_{k}.stl")
     gap(k + " (in face hole)", m, lambda p: p[:, 2] > FRONT_IN + 0.05)
 
@@ -36,6 +36,8 @@ def ring_gap(name, sol, nm):
 
 
 for nm, s_, u_, kind in TOP_CTRL:
+    if kind in ("toggle", "roller"):
+        continue
     if kind == "slide":
         for sh in (-SL_TRAVEL, 0.0, SL_TRAVEL):
             ring_gap(f"slide_cap {nm} at {sh:+.0f} mm", S.slide_cap(nm, sh), nm)

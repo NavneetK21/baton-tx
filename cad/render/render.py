@@ -16,7 +16,7 @@ sc.render.engine = "CYCLES"
 sc.cycles.device = "CPU"
 sc.cycles.samples = SAMPLES
 sc.cycles.use_adaptive_sampling = True
-sc.cycles.adaptive_threshold = 0.02
+sc.cycles.adaptive_threshold = float(os.environ.get("NOISE", "0.02"))      # NOISE=0.005 for final quality
 sc.cycles.use_denoising = True
 try:
     sc.cycles.denoiser = "OPENIMAGEDENOISE"
@@ -30,6 +30,8 @@ sc.cycles.caustics_reflective = False
 sc.cycles.caustics_refractive = False
 sc.render.threads_mode = "FIXED"; sc.render.threads = 2
 sc.render.resolution_x = int(1600 * SCALE); sc.render.resolution_y = int(1000 * SCALE)
+sc.render.image_settings.file_format = "PNG"; sc.render.image_settings.color_mode = "RGB"
+sc.render.image_settings.compression = 0                 # lossless and uncompressed: best quality, larger files
 sc.render.film_transparent = False
 sc.view_settings.exposure = float(os.environ.get("EXPO", "-1.4"))
 for vt in ("AgX", "Filmic"):
@@ -104,6 +106,8 @@ def glow_mat(name, color, strength):
 
 
 M["glow"] = glow_mat("glow", (0.15, 1.0, 0.3), 6.0)
+M["pipe_blue"] = glow_mat("pipe_blue", (0.1, 0.35, 1.0), 5.0)          # ELRS link light pipe (left of the power button)
+M["pipe_green"] = glow_mat("pipe_green", (0.15, 1.0, 0.3), 5.0)        # power/charge light pipe (right), green = on
 
 rig = bpy.data.objects.new("RIG", None); sc.collection.objects.link(rig)
 rig.scale = (0.001, 0.001, 0.001)
@@ -131,13 +135,19 @@ imp(OUT + "/back_shell.stl", "shell_back")
 imp(OUT + "/battery_door.stl", "shell_back")
 imp(OUT + "/asm_key_cap.stl", "key")
 imp(OUT + "/asm_trim_cap.stl", "key")
-imp(OUT + "/asm_scroll_wheel.stl", "accent", 20)
 imp(OUT + "/asm_button_cap.stl", "accent")
-imp(OUT + "/asm_slide_cap.stl", "accent")
+imp(OUT + "/asm_bezel_ring.stl", "accent")             # J3 raised clip-in gimbal bezels
 imp(OUT + ("/asm_antenna_paddle_folded.stl" if os.environ.get("ANT_FOLD") else "/asm_antenna_paddle.stl"), "plastic_dark")   # ANT_FOLD=1: folded
-imp(OUT + "/asm_power_cap.stl", "glow")
+imp(OUT + "/asm_power_cap.stl", "key")
+# rev J light pipes: one compound, split into its two pipes and colour each by side
+pipes = imp(OUT + "/asm_led_pipe.stl", "pipe_blue", 20)
+bpy.ops.object.mode_set(mode="EDIT"); bpy.ops.mesh.select_all(action="SELECT"); bpy.ops.mesh.separate(type="LOOSE")
+bpy.ops.object.mode_set(mode="OBJECT")
+for ob in [o for o in bpy.context.selected_objects]:
+    if sum(v.co.x for v in ob.data.vertices) / max(1, len(ob.data.vertices)) > 0:
+        ob.data.materials.clear(); ob.data.materials.append(M["pipe_green"])
 imp(OUT + "/asm_lens.stl", "lens", 10)
-for g in ("metal_dark", "rubber", "plastic_dark", "white_ink", "metal", "black", "xt60", "gold", "screw"):
+for g in ("metal_dark", "rubber", "plastic_dark", "white_ink", "metal", "black", "gold", "screw"):
     p = RD + f"/v_{g}.stl"
     if os.path.exists(p):
         imp(p, g, 30)
@@ -158,13 +168,11 @@ def text(body, size, loc, rot=(0, 0, 0), spacing=1.0, mat_="white_ink", bold=Fal
     return ob
 
 
-text("B A T O N", 4.0, (0, -39.5, 0.03))
-text("ELRS 2.4 GHz", 1.9, (0, -44.0, 0.03))
-door_y = -67.6
+text("B A T O N", 4.0, (0, -41.0, 0.03))
+text("ELRS 2.4 GHz", 1.9, (0, -45.2, 0.03))
+door_y = (Lr["DOOR_OPEN"][1] + Lr["DOOR_OPEN"][2]) / 2            # centre of the battery door on the flat back
 text("BATON TX", 4.2, (0, door_y + 3.5, Lr["BACK_Z"] - 0.03), rot=(0, math.pi, 0))
 text("Designed & made in India  ·  Elyvate", 2.3, (0, door_y - 2.2, Lr["BACK_Z"] - 0.03), rot=(0, math.pi, 0))
-for i, lab in enumerate(("MDL", "SYS", "TELE", "RTN")):
-    pass
 
 # ------------------------------------------------------------------ studio
 bpy.ops.mesh.primitive_plane_add(size=8.0, location=(0, 0, 0))
@@ -206,13 +214,39 @@ def look(cam_loc, target, up=(0, 0, 1), lens=60, fstop=None, focus=None):
         cam_d.dof.focus_distance = focus if focus else (Vector(target) - Vector(cam_loc)).length
 
 
-Z_LOW = -35.6   # lowest point (XT60 face) when lying on the back
+# rev J body centre (front view) and the lowest point when lying on the back (antenna lugs / paddle), from the meshes
+CY, CZ = Lr.get("CY", -53.4), Lr["BACK_Z"] / 2
+bpy.context.view_layer.update()
+
+
+def rest_pose():
+    """lying on its back: the support line is the lower-hull edge (side view, y-z) under the body centre.
+    Returns (tilt about x in rad, z of that line at y=0 after tilt) so the model touches the floor at both ends."""
+    pts = [(ob.matrix_local @ v.co) for ob in rig.children if ob.type == "MESH" for v in ob.data.vertices]
+    yz = sorted({(round(p.y, 1), round(p.z, 1)) for p in pts})
+    hull = []                                          # lower hull, Andrew's monotone chain
+    for q in yz:
+        while len(hull) >= 2 and ((hull[-1][0] - hull[-2][0]) * (q[1] - hull[-2][1]) - (hull[-1][1] - hull[-2][1]) * (q[0] - hull[-2][0])) <= 0:
+            hull.pop()
+        hull.append(q)
+    for (y0, z0), (y1, z1) in zip(hull, hull[1:]):
+        if y0 <= CY <= y1:
+            k = (z1 - z0) / (y1 - y0)
+            return math.atan(k), z0 - k * y0
+    return 0.0, min(p.z for p in pts)
+
+
+TILT, Z_LOW = rest_pose()
+print("rest tilt deg", round(math.degrees(TILT), 2), flush=True)
 
 
 def pose_flat(rz=0.0):
-    rig.rotation_euler = Euler((0, 0, math.radians(rz)))
-    c, s = math.cos(math.radians(rz)), math.sin(math.radians(rz))
-    rig.location = (-(0 * c - (-46) * s) * 0.001, -(0 * s + (-46) * c) * 0.001, -Z_LOW * 0.001)
+    # tilt so the support line is level (z' = z - k*y about the origin), then spin about the vertical and centre
+    rig.rotation_euler = Euler((-TILT, 0, math.radians(rz)), "XYZ")
+    rig.location = (0, 0, 0)
+    bpy.context.view_layer.update()
+    cen = rig.matrix_world @ Vector((0, CY, Z_LOW + math.tan(TILT) * CY))   # a point on the support line under the centre
+    rig.location = Vector((-cen.x, -cen.y, -cen.z))
 
 
 VIEWS = {}
@@ -236,7 +270,7 @@ def v_back():
     # centre the model at (0, 0, 0.085)
     import mathutils
     up_ant = not os.environ.get("ANT_FOLD")
-    cen = rig.matrix_world @ Vector((0, -22 if up_ant else -46, -16))
+    cen = rig.matrix_world @ Vector((0, CY + 24 if up_ant else CY, CZ))
     rig.location = Vector((0, 0, 0.085)) - (cen - rig.location)
     look((-0.16, -0.33, 0.36), (0.0, 0.0, 0.08), lens=48 if up_ant else 60, fstop=7.0)
 
@@ -246,10 +280,10 @@ def v_edge():
     rig.rotation_euler = Euler((math.radians(50), 0, math.radians(8)), "XYZ")
     rig.location = (0, 0, 0)
     bpy.context.view_layer.update()
-    cen = rig.matrix_world @ Vector((0, -46, -16))
+    cen = rig.matrix_world @ Vector((0, CY, CZ))
     rig.location = Vector((0, 0, 0.075)) - (cen - rig.location)
     bpy.context.view_layer.update()
-    top = rig.matrix_world @ Vector((0, -2, -14))
+    top = rig.matrix_world @ Vector((0, -2, CZ))
     upv = tuple(rig.matrix_world.to_3x3().normalized() @ Vector((0, 1, 0)))
     look(tuple(top + Vector((0.03, 0.05, 0.27))), tuple(top + Vector((0, -0.010, -0.004))), up=upv, lens=52, fstop=8.0)
 

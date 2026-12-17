@@ -6,13 +6,19 @@ os.chdir(CAD)
 import trimesh
 from check import comp_mesh
 from layout import C
-OUT = _os.path.join(CAD, "out", "render")
-GROUP = {"pcb": ["PCB"], "gimbal": ["GL", "GR"], "cell": ["B1", "B2"], "contact": [],
-         "display": ["OLED"], "chip": ["ESP", "E28", "MCU", "USD", "PWRZ", "AUDZ", "OLEDh"], "pot": ["PFL", "PSL", "PFR", "PSR", "ENC"],
-         "switch": ["K1", "K2", "K3", "K4", "PWRt", "PWRa", "WCLK", "TVL0", "TVL1", "THL0", "THL1", "TVR0", "TVR1", "THR0", "THR1"],
+OUT = _os.path.join(CAD, "out", "render"); os.makedirs(OUT, exist_ok=True)
+GROUP = {"pcb": ["PCB"], "gimbal": ["GL", "GR"], "cell": ["B1", "B2"],
+         "display": ["OLED"], "chip": ["E28", "MCU", "OLEDh"], "pot": ["PFL", "PSL", "PFR", "PSR"],
+         "switch": ["K1", "K2", "K3", "K4", "KU", "KE", "KD", "TL", "TLs", "TR", "TRs", "PWRt", "PWRa"],
          "topsw": [c["id"] for c in C if c["id"][:2] in ("SA", "SB", "SC", "SD", "SE", "SF")],
-         "conn": ["JACK", "JACKb", "USBT", "USBB", "XT60", "JSB", "JSE", "JSA", "JSC", "JSF", "JSD", "JGL", "JGR"], "audio": ["SPK", "ERM"], "holder": ["HOLD"], "led": ["PWRg", "PWRr"]}
+         "conn": ["JACK", "JACKb", "USBT", "USBB", "USD"], "led": ["LB", "LG"]}
+# rev J: no holder on the board (the 2 x 18650 bay is moulded in the back shell), no wheel/encoder, 5-way trims
 by = {c["id"]: c for c in C}
+grouped = {i for ids in GROUP.values() for i in ids}
+missing = sorted({i for ids in GROUP.values() for i in ids} - set(by))
+unassigned = [i for i in by if i not in grouped]
+if missing or unassigned:
+    print("WARNING ids not in layout:", missing, "| layout ids with no x-ray group:", unassigned)
 for g, ids in GROUP.items():
     ms = [comp_mesh(by[i]) for i in ids if i in by]
     trimesh.util.concatenate(ms).export(f"{OUT}/x_{g}.stl")

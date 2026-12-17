@@ -17,7 +17,7 @@ sc.render.engine = "CYCLES"
 sc.cycles.device = "CPU"
 sc.cycles.samples = SAMPLES
 sc.cycles.use_adaptive_sampling = True
-sc.cycles.adaptive_threshold = 0.03
+sc.cycles.adaptive_threshold = float(os.environ.get("NOISE", "0.03"))      # NOISE=0.005 for final quality
 sc.cycles.use_denoising = True
 sc.cycles.max_bounces = 6
 sc.cycles.diffuse_bounces = 1
@@ -26,6 +26,8 @@ sc.cycles.transmission_bounces = 2
 sc.cycles.transparent_max_bounces = 48
 sc.render.threads_mode = "FIXED"; sc.render.threads = 2
 sc.render.resolution_x = int(1600 * SCALE); sc.render.resolution_y = int(1000 * SCALE)
+sc.render.image_settings.file_format = "PNG"; sc.render.image_settings.color_mode = "RGB"
+sc.render.image_settings.compression = 0                 # lossless and uncompressed: best quality, larger files
 sc.view_settings.exposure = float(os.environ.get("EXPO", "-0.6"))
 for vt in ("AgX", "Filmic"):
     try:
@@ -105,16 +107,16 @@ def imp(path, material, smooth_deg=32):
 
 for f in ("front_shell", "back_shell", "battery_door"):
     imp(f"{OUT}/{f}.stl", "shell")
-imp(f"{OUT}/asm_power_cap.stl", "glow")
+imp(f"{OUT}/asm_power_cap.stl", "part")
 imp(f"{OUT}/asm_antenna_paddle.stl", "shell")
-for f in ("key_cap", "trim_cap", "scroll_wheel", "button_cap", "slide_cap"):
+for f in ("key_cap", "trim_cap", "led_pipe", "button_cap", "bezel_ring"):
     imp(f"{OUT}/asm_{f}.stl", "part")
 imp(f"{OUT}/asm_lens.stl", "shell")
-for g in ("pcb", "gimbal", "cell", "holder", "display", "chip", "pot", "switch", "topsw", "conn", "audio", "led"):
+for g in ("pcb", "gimbal", "cell", "display", "chip", "pot", "switch", "topsw", "conn", "audio", "led"):
     p = f"{RD}/x_{g}.stl"
     if os.path.exists(p):
         imp(p, g, 20)
-for g in ("metal_dark", "rubber", "metal", "gold", "xt60"):
+for g in ("metal_dark", "rubber", "metal", "gold"):
     p = f"{RD}/v_{g}.stl"
     if os.path.exists(p):
         imp(p, "stick", 30)
@@ -148,7 +150,7 @@ def centre(rot, at=(0, 0, 0)):
     rig.rotation_euler = rot
     rig.location = (0, 0, 0)
     bpy.context.view_layer.update()
-    cen = rig.matrix_world @ Vector((0, -44, -16))
+    cen = rig.matrix_world @ Vector((0, Lr.get("CY", -53.4), Lr["BACK_Z"] / 2))      # body centre
     rig.location = Vector(at) - (cen - rig.location)
     bpy.context.view_layer.update()
 

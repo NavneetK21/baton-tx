@@ -185,16 +185,16 @@ def _zs(z0, z1, n):
     return [z0 + (z1 - z0) * k / n for k in range(n + 1)]
 
 
-OZ = sorted(set([round(z, 4) for z in _zs(BACK_Z, BACK_Z + EDGE_R, 12) + [-27.0, -23.0, -19.0, Z_SPLIT, -14.5, -10.5, -7.0]
-                 + _zs(FRONT_Z - EDGE_R, FRONT_Z, 12)]))
+OZ = sorted(set([round(z, 4) for z in _zs(BACK_Z, BACK_Z + EDGE_RB, 16) + _zs(BACK_Z, BACK_Z + EDGE_R, 8) + [-19.0, Z_SPLIT, -14.5, -10.5, -7.0]
+                 + _zs(FRONT_Z - FRONT_R, FRONT_Z, 12)]))
 
 
 def _edge_f(z):
     return 0.0
 
 
-def outer_sections(extra=0.0):
-    return [(z, crown(z) + _edge_f(z) + extra) for z in OZ]
+def outer_sections(extra=0.0, rb=EDGE_RB):
+    return [(z, crown(z, rb) + _edge_f(z) + extra) for z in OZ]
 
 
 def flute_tool(z0, z1, depth=0.4):
@@ -207,12 +207,40 @@ def flute_tool(z0, z1, depth=0.4):
     return skin.intersect(cq.Compound.makeCompound(slabs))
 
 
-def body_solids():
-    outer = cq.Solid.makeLoft([_wire(d, z) for z, d in outer_sections()], ruled=True)
-    iz = sorted(set([round(z, 4) for z in _zs(BACK_IN, BACK_Z + EDGE_R, 8) + [-27.0, -23.0, -19.0, Z_SPLIT, -14.5, -10.5, -7.0]
-                     + _zs(FRONT_Z - EDGE_R, FRONT_IN, 8)]))
-    inner = cq.Solid.makeLoft([_wire(inner_inset(z), z) for z in iz], ruled=True)
+def body_solids(rb=EDGE_RB):
+    outer = cq.Solid.makeLoft([_wire(d, z) for z, d in outer_sections(rb=rb)], ruled=True)
+    iz = sorted(set([round(z, 4) for z in _zs(BACK_IN, BACK_Z + rb, 12) + _zs(BACK_IN, BACK_Z + EDGE_R, 6) + [-19.0, Z_SPLIT, -14.5, -10.5, -7.0]
+                     + _zs(FRONT_Z - FRONT_R, FRONT_IN, 8)]))
+    inner = cq.Solid.makeLoft([_wire(inner_inset(z, rb), z) for z in iz], ruled=True)
     return outer, inner
+
+
+def lobe_parts(o13, i13, o5, o13p):
+    """rev J2 grip lobes (|x| > SPINE_W/2): the back shell is built on the R5 body; these turn its lobes into the R13 palm
+    round. Returns (trim: R5 material outside the R13 skin, wall: the R13 wall, caps: 2 mm end walls at x = +/-hw that
+    close the step where the R5 centre strip stands proud). All booleans are local to the lobes."""
+    hw, big = SPINE_W / 2, 200.0
+    z0, z1 = BACK_Z - 2.0, Z_SPLIT - 0.01
+    trim, wall, caps = [], [], []
+    for sx in (-1, 1):
+        lobe = s_boxz(-big, -hw, -big, 50.0, z0, z1) if sx < 0 else s_boxz(hw, big, -big, 50.0, z0, z1)
+        slab = s_boxz(-hw, -hw + WALL, -big, 50.0, z0, z1) if sx < 0 else s_boxz(hw - WALL, hw, -big, 50.0, z0, z1)
+        trim.append(o5.intersect(lobe).cut(o13p.intersect(lobe)))      # o13p: 0.05 mm proud, so no coincident faces
+        lobe_w = s_boxz(-big, -hw, -big, 50.0, z0, BACK_Z + EDGE_RB) if sx < 0 else s_boxz(hw, big, -big, 50.0, z0, BACK_Z + EDGE_RB)
+        wall.append(o13.intersect(lobe_w).cut(i13.intersect(lobe_w)))  # only where R13 differs from R5
+        caps.append(o5.intersect(slab).cut(i13.intersect(slab)))
+    return trim, wall, caps
+
+
+def _step(name, shape, op, tool):
+    v0 = shape.Volume()
+    r = shape.cut(tool) if op == "cut" else shape.fuse(tool)
+    v1 = r.Volume()
+    print(f"  lobe {name}: {v0 / 1000:.2f} -> {v1 / 1000:.2f} cm3", flush=True)
+    if (op == "cut" and v1 < v0 - tool.Volume() - 50) or (op == "fuse" and v1 < v0 - 1.0) or not r.isValid():
+        FAILED.append("lobe " + name)
+        return shape
+    return r
 
 
 def grip_flutes(outer_secs_fn, z0, z1):
@@ -232,6 +260,28 @@ def grip_flutes(outer_secs_fn, z0, z1):
             slabs.append(b)
         s += 1.5
     return slabs
+
+
+def side_grip_tool():
+    """rev J2 side grips: SIDE_GRIP grooves = a thin skin under the outer surface, kept only inside one slab per groove.
+    Each slab runs from below the back face to z_top, so a groove opens out through the back edge round."""
+    g = SIDE_GRIP
+    z0, z1 = BACK_Z - 1.0, g["z_top"]
+    secs = [(z, d) for z, d in outer_sections() if z <= z1 + 2.5]
+    o = cq.Solid.makeLoft([_wire(d - 0.3, z) for z, d in secs], ruled=True)
+    i = cq.Solid.makeLoft([_wire(d + g["depth"], z) for z, d in secs], ruled=True)
+    slabs = []
+    for sx in (-1, 1):
+        for y in g["ys"]:
+            p, t, n = perim_frame(sx * 78.0, y, 0.0)
+            a = math.degrees(math.atan2(t[1], t[0]))
+            w = g["width"]
+            Lz = z1 - z0 + 6.0                                 # slanted (concept side view): tilt about the wall normal
+            slab = cq.Solid.makeBox(w, 8.0, Lz, V(-w / 2, -4.0, -Lz / 2)).rotate(V(0, 0, 0), V(0, 1, 0), sx * g.get("slant", 0.0))
+            slabs.append(slab.translate(V(0, 0, (z0 + z1) / 2)).rotate(V(0, 0, 0), V(0, 0, 1), a)
+                         .translate(V(float(p[0]), float(p[1]), 0)))
+    sl = cq.Compound.makeCompound(slabs)
+    return o.intersect(sl).cut(i.intersect(sl))            # slabs first: hollowing the whole body peaked at 5.7 GB
 
 
 def halfspace(above):
@@ -291,6 +341,11 @@ BTN_POLY = sg.Polygon(BTN_HEX)
 SL_CAP_POLY = sg.box(-SL_CAP[0] / 2, -SL_CAP[1] / 2, SL_CAP[0] / 2, SL_CAP[1] / 2).buffer(-1.0, join_style=2).buffer(1.0, join_style=3, mitre_limit=1.0)
 
 
+def placeb(shape, p, t):
+    """place a push/latch button feature (centred BTN_W0 below the split)"""
+    return place(shape, p, t).translate(V(0, 0, BTN_W0))
+
+
 def ctrl_kind(nm):
     return [k for n, s, u, k in TOP_CTRL if n == nm][0]
 
@@ -298,10 +353,25 @@ def ctrl_kind(nm):
 def ctrl_cuts(nm):
     """opening through the ramp wall; straddles the split so each shell gets a notch open to the parting line"""
     p, t, n = CTRL_FR[nm]
-    if ctrl_kind(nm) == "slide":
+    k = ctrl_kind(nm)
+    if k == "toggle":                      # M5 bushing hole + a flat spot-face for the nut on the outside
+        T = TOGGLE; wc = T["zc"] - Z_SPLIT
+        hole = uv_box(-T["bush_d"] / 2 - 0.2, T["bush_d"] / 2 + 0.2, -4.0, 3.4, wc - T["bush_d"] / 2 - 0.2, wc + T["bush_d"] / 2 + 0.2)
+        hole = place(hole, p, t)
+        face = place(uv_box(-T["nut"] / 2 - 1.0, T["nut"] / 2 + 1.0, -6.0, 0.35, wc - T["nut"] / 2 - 1.0, wc + T["nut"] / 2 + 1.0), p, t)
+        return [hole, face]
+    if k == "roller":                      # slot for the wheel rim: the wheel's own cylinder + running clearance
+        R_ = ROLLER; c = roller_centre(); cl = R_["slot_cl"]
+        slot = s_cylz(c[0], c[1], R_["zc"] - R_["t"] / 2 - cl, R_["zc"] + R_["t"] / 2 + cl, R_["d"] / 2 + cl)
+        vc = R_["d"] / 2 - R_["protrude"]; bw, bh, bt = R_["body"]
+        pocket = uv_box(-bw / 2 - 0.4, bw / 2 + 0.4, R_["wall_min"], vc + bh / 2,
+                        PCB_Z_FRONT - 0.2 - Z_SPLIT, PCB_Z_FRONT + bt + 0.3 - Z_SPLIT)      # wall thinned behind the body
+        return [slot, place(pocket, p, t)]
+    if k == "slide":
         hole = uv_prism(rr_poly(0, 0, 2 * SL_SLOT[0], 2 * SL_SLOT[1], 1.0), -4.0, SL_FL[0] + 0.15)
     else:
         hole = uv_prism(BTN_POLY.buffer(0.2, join_style=1), -4.0, BTN_FL[0] + 0.15)
+        return [placeb(hole, p, t)]
     return [place(hole, p, t)]
 
 
@@ -309,7 +379,13 @@ def ctrl_solid(nm):
     """cage material for one control (before its voids are cut; all voids are cut after every cage is fused,
     so neighbouring cages share walls instead of poking into each other's wells)"""
     p, t, n = CTRL_FR[nm]
-    if ctrl_kind(nm) == "slide":
+    k = ctrl_kind(nm)
+    if k == "toggle":                      # nut boss: thickens the wall round the bushing to a flat 'wall' (+ nut seat)
+        T = TOGGLE; wc = T["zc"] - Z_SPLIT; r = T["nut"] / 2 + 1.2
+        return place(uv_box(-r, r, 0.5, 3.0, wc - r, wc + r), p, t)
+    if k == "roller":
+        return None
+    if k == "slide":
         cu, cw, cv = SL_CHAN
         fu, fv, fw = SL_FRAME
         v_bot = SL_VFT + fv + 0.1
@@ -323,11 +399,14 @@ def ctrl_solid(nm):
         ring = uv_box(-hu - 1.0, hu + 1.0, 1.0, vf + 0.5, -hw - 1.0, hw + 1.0)
         tube = uv_box(-h - 1.2, h + 1.2, vf, vb1 + 1.0, -h - 1.2, h + 1.2)
         sol = ring.fuse(tube)
+        return placeb(sol.clean(), p, t)
     return place(sol.clean(), p, t)
 
 
 def ctrl_void(nm):
     p, t, n = CTRL_FR[nm]
+    if ctrl_kind(nm) in ("toggle", "roller"):
+        return []
     if ctrl_kind(nm) == "slide":
         cu, cw, cv = SL_CHAN
         fu, fv, fw = SL_FRAME
@@ -344,7 +423,71 @@ def ctrl_void(nm):
               uv_box(-1.7, 1.7, vf - 0.1, vb0 + 0.1, -1.7, 1.7),                             # plunger through the floor
               uv_box(-h, h, vb0, vb1, -h, h),                                                 # body + bent pins
               uv_box(-2.0, 2.0, vb1 - 0.1, vb1 + 1.2, -1.4, 1.4)]                            # wire exit
+        return [placeb(v, p, t) for v in vs]
     return [place(v, p, t) for v in vs]
+
+
+def pot_scoop(x, y):
+    """J3 pot scoop: a round recess round the pot and a V-ramp from its floor up and out through the top edge
+    (loft from the recess circle to a wide slot beyond the top edge; side walls ~45 deg, straight pull, prints face-down)"""
+    S_ = POT_SCOOP
+    rec = s_cylz(x, y, -S_["depth"], 1.0, S_["r"])
+    ty = max(c[1] for c in sg.LineString([(x, 10.0), (x, -40.0)]).intersection(OUTLINE).coords)
+    n_ = 48
+    hw, y1 = S_["top_w"] / 2, ty + 2.0
+    slot = sg.box(x - hw, y1, x + hw, y1 + 3.0)
+    circ = sg.Point(x, y).buffer(S_["r"], resolution=64)
+    def ring_pts(poly):                     # n_ points by angle about the pot centre: same order on both rings
+        out = []
+        for k in range(n_):
+            a_ = 2 * math.pi * k / n_
+            ray = sg.LineString([(x, y), (x + 200 * math.cos(a_), y + 200 * math.sin(a_))])
+            hit = ray.intersection(poly.exterior)
+            pts_ = list(getattr(hit, "geoms", [hit]))
+            q = max(pts_, key=lambda g: g.distance(sg.Point(x, y)))
+            out.append((q.x, q.y))
+        return out
+    slot_c = sg.Polygon([(x - hw, y1), (x + hw, y1), (x + hw, y1 + 3.0), (x - hw, y1 + 3.0)]).union(sg.Point(x, y).buffer(0.5))
+    slot_c = slot_c.convex_hull                  # star-shaped about the pot centre
+    p0 = ring_pts(circ); p1 = ring_pts(slot_c)
+    w0 = cq.Wire.makePolygon([V(px, py, -S_["depth"]) for px, py in p0] + [V(p0[0][0], p0[0][1], -S_["depth"])])
+    w1 = cq.Wire.makePolygon([V(px, py, S_["rise"]) for px, py in p1] + [V(p1[0][0], p1[0][1], S_["rise"])])
+    try:
+        ramp = cq.Solid.makeLoft([w0, w1], ruled=True)
+        if not ramp.isValid():
+            return [rec]
+    except Exception:
+        return [rec]
+    return [rec, ramp]
+
+
+def antenna_block():
+    """J3 tapered antenna block on the back at the top centre: loft of rounded rectangles from the back face to its top,
+    narrowing with a smooth S-blend (soft foot fillet + rounded top edge); clipped to the outline so it stays flush with
+    the top edge. Houses the antenna hinge lugs."""
+    A = ANT_BLOCK
+    secs = []
+    for k in range(7):
+        tt = k / 6.0
+        sm = tt * tt * (3 - 2 * tt)
+        w = A["w"] - (A["w"] - A["w_top"]) * sm
+        inset = (A["w"] - w) / 2
+        z = BACK_Z + 0.6 - (BACK_Z + 0.6 - A["z"]) * tt
+        poly = sg.box(-w / 2, A["y_low"] + inset, w / 2, 6.0).buffer(-A["r"]).buffer(A["r"], resolution=12)
+        pts = resample(poly, 96)
+        secs.append(cq.Wire.makePolygon([V(px, py, z) for px, py in pts] + [V(pts[0][0], pts[0][1], z)]))
+    blk = cq.Solid.makeLoft(secs, ruled=True)
+    # keep-body: flush with the top wall (1.0 in from the outline) and an R4 round along the block's back-top edge
+    r4, zs_ = 4.0, []
+    for k in range(10):
+        z = A["z"] + r4 * (1 - math.cos(math.radians(90 * k / 9)))       # dense near the back face of the block
+        zs_.append(z)
+    zs_ += [BACK_Z + 0.5, BACK_Z + 2.0]
+    def d_(z):
+        dz = z - A["z"]
+        return 1.0 + (r4 - math.sqrt(max(0.0, r4 * r4 - (r4 - dz) ** 2)) if dz < r4 else 0.0)
+    keep = cq.Solid.makeLoft([_wire(d_(z), z) for z in sorted(zs_)], ruled=True)
+    return blk.intersect(keep)
 
 
 # ------------------------------------------------------------------ FRONT SHELL
@@ -400,16 +543,17 @@ def front_shell(outer, inner):
         cuts.append(s_cylz(x, y, FRONT_IN - 1.0, 1.0, T5_HOLE_R))
         cuts.append(s_conez(x, y, -0.6, 0.05, T5_HOLE_R, T5_HOLE_R + 0.6))
 
-    # speaker: retaining ring + grille field
-    adds.append(s_poly(sg.Point(*SPK).buffer(SPK_D / 2 + 1.2, resolution=24).difference(sg.Point(*SPK).buffer(SPK_D / 2 + 0.2, resolution=24)),
+    # speaker: retaining ring + grille field (J3: off the face, SPK_ON_FACE = False)
+    if SPK_ON_FACE:
+      adds.append(s_poly(sg.Point(*SPK).buffer(SPK_D / 2 + 1.2, resolution=24).difference(sg.Point(*SPK).buffer(SPK_D / 2 + 0.2, resolution=24)),
                        FRONT_IN - 0.3 - SPK_T - 0.2, zi))
-    gw, gh, gd, gp = GRILLE
-    field = rr_poly(SPK[0], SPK[1], gw, gh, gh / 2)
-    for i in range(-12, 13):
-        for j in range(-6, 7):
-            hx, hy = SPK[0] + i * gp + (gp / 2 if j % 2 else 0.0), SPK[1] + j * gp * 0.866
-            if field.buffer(-gd / 2).contains(sg.Point(hx, hy)):
-                cuts.append(s_cylz(hx, hy, FRONT_IN - 0.1, 1.0, gd / 2))
+      gw, gh, gd, gp = GRILLE
+      field = rr_poly(SPK[0], SPK[1], gw, gh, gh / 2)
+      for i in range(-12, 13):
+          for j in range(-6, 7):
+              hx, hy = SPK[0] + i * gp + (gp / 2 if j % 2 else 0.0), SPK[1] + j * gp * 0.866
+              if field.buffer(-gd / 2).contains(sg.Point(hx, hy)):
+                  cuts.append(s_cylz(hx, hy, FRONT_IN - 0.1, 1.0, gd / 2))
 
     # display window + lens recess
     cuts.append(s_rrect(OX, OY, WIN_W, WIN_H, 1.0, FRONT_IN - 0.5, 1.0))
@@ -419,19 +563,24 @@ def front_shell(outer, inner):
     for s_ in (-1, 1):
         cuts.append(s_cylz(s_ * GX, GY, FRONT_IN - 1.0, 1.0, G_OPEN_D / 2))
         cuts.append(s_conez(s_ * GX, GY, -0.8, 0.05, G_OPEN_D / 2, G_OPEN_D / 2 + 0.85))
-        ri, ro, dep = G_BEZEL
-        cuts.append(s_poly(sg.Point(s_ * GX, GY).buffer(ro, resolution=64).difference(sg.Point(s_ * GX, GY).buffer(ri, resolution=64)), -dep, 1.0))
+        for k_ in range(3):                                # J3: peg holes for the clip-in raised bezel ring
+            a_ = math.radians(90 + 120 * k_)
+            cuts.append(s_cylz(s_ * GX + BEZEL["peg_r"] * math.cos(a_), GY + BEZEL["peg_r"] * math.sin(a_), -BEZEL["peg_h"] - 0.3, 1.0, BEZEL["peg_d"] / 2 + 0.1))
+    for gp_ in grip_line_polys():                         # styling grip lines on the lower lobes
+        cuts.append(s_poly(gp_, -GRIP_LINE["depth"], 1.0))
     for x, y in POTS:
         cuts.append(s_cylz(x, y, FRONT_IN - 1.0, 1.0, 3.5))
         cuts.append(s_conez(x, y, -0.5, 0.05, 3.5, 4.05))
+        cuts += pot_scoop(x, y)
 
     # top edge: switches in caged pockets (straddling the split); board-mounted ports open to the split
     for nm, *_ in TOP_CTRL:
         cuts += ctrl_cuts(nm) + ctrl_void(nm)
-        adds.append(ctrl_solid(nm).intersect(halfspace(True)))
+        cs_ = ctrl_solid(nm)
+        if cs_ is not None:
+            adds.append(cs_.intersect(halfspace(True)))
     for args in PORTS:
         fc, _ = port_cut(*args); cuts += fc
-    cuts.append(wall_cutter(XT_X, "bottom", XT_W + 0.6, XT_H + 0.6, XT_Z, 1.0)[0])   # XT60 edge opening, front half
 
     # snap catch windows (formed by lifters in the tool)
     for p, t, n in snap_frames():
@@ -445,6 +594,8 @@ def front_shell(outer, inner):
 
 # ------------------------------------------------------------------ BACK SHELL
 def back_shell(outer, inner):
+    o13, i13 = outer, inner                     # rev J2: R13 palm round on the grip lobes ...
+    outer, inner = body_solids(EDGE_R)          # ... the shell is built on the R5 body and the lobes reshaped at the end
     shell = outer.cut(inner)
     back = shell.intersect(halfspace(False))
     adds, cuts, late_cuts = [], [], []
@@ -475,8 +626,6 @@ def back_shell(outer, inner):
         late_cuts.append(s_cylz(x, y, BACK_Z - 1.0, PCB_Z_BACK + 0.1, 1.15))
         late_cuts.append(s_cylz(x, y, BACK_Z - 1.0, BACK_Z + 2.2, 2.15))
 
-    # XT60: right-angle on the board back at the bottom edge; edge opening straddles the split (both shells)
-    late_cuts.append(wall_cutter(XT_X, "bottom", XT_W + 0.6, XT_H + 0.6, XT_Z, 1.0)[0])
 
     # tongues that fill the front-shell port slots up to each opening
     for args in PORTS:
@@ -485,20 +634,32 @@ def back_shell(outer, inner):
     # folding antenna: clearance pocket for the knuckle and the coax hole into the case (lugs added after the clip)
     px_, py_, pz_ = ANT_PIV
     late_cuts.append(cq.Solid.makeCylinder(ANT_KN_R + 0.4, ANT_KN_L + 0.6, V(-ANT_KN_L / 2 - 0.3, py_, pz_), V(1, 0, 0)))
-    late_cuts.append(s_cylz(ANT_KN_L / 2 - 1.5, py_ - 2.6, BACK_Z - 1.0, BACK_IN + 1.0, 1.4))
+    late_cuts.append(s_cylz(ANT_KN_L / 2 - 1.5, py_ - 2.6, pz_ - 1.0, BACK_IN + 1.0, 1.4))        # coax, through the block
 
     # lower halves of the top-control cages and openings
     for nm, *_ in TOP_CTRL:
         cuts += ctrl_cuts(nm) + ctrl_void(nm)
-        adds.append(ctrl_solid(nm).intersect(halfspace(False)))
+        cs_ = ctrl_solid(nm)
+        if cs_ is not None:
+            adds.append(cs_.intersect(halfspace(False)))
 
     # snap hooks
     for p, t, n in snap_frames():
         adds += snap_hook(p, t)
 
+    # side grip grooves on the lower lobes
+    late_cuts.append(side_grip_tool())
+
     back = fuse_all(back, adds)
     back = clip(back, outer)
-    back = back.fuse(antenna_lugs()).clean()
+    back = back.fuse(antenna_block()).fuse(antenna_lugs()).clean()
+    o13p = cq.Solid.makeLoft([_wire(d, z) for z, d in outer_sections(extra=-0.05)], ruled=True)
+    trim, wall, caps = lobe_parts(o13, i13, outer, o13p)
+    for k, t_ in enumerate(trim):
+        back = _step(f"trim{k}", back, "cut", t_)
+    for k, w_ in enumerate(wall + caps):
+        back = _step(f"add{k}", back, "fuse", w_)
+    back = back.clean()
     back = cut_all(back, cuts + late_cuts)
     return back
 
@@ -610,7 +771,7 @@ def btn_cap(nm):
         pass
     flange = uv_prism(BTN_POLY.buffer(BTN_FLANGE_GROW, join_style=1), BTN_FL[0], BTN_FL[1])
     stem = uv_box(-1.3, 1.3, BTN_FL[1] - 0.01, BTN_VPT, -1.3, 1.3)
-    return place(fuse_all(body, [flange, stem]), p, t)
+    return placeb(fuse_all(body, [flange, stem]), p, t)
 
 
 def slide_cap(nm, shift=0.0):
@@ -625,6 +786,19 @@ def slide_cap(nm, shift=0.0):
     sock = uv_box(-kx / 2 - 0.25, kx / 2 + 0.25, SL_VFT - kh - 0.15, SL_FL[1] + 0.1, -kz / 2 - 0.15, kz / 2 + 0.15)
     cap = cap.cut(sock)
     return place(cap.translate(V(0, 0, shift)), p, t)
+
+
+def bezel_ring(x, y):
+    """J3 raised gimbal bezel ring (separate printed part, accent colour): sits on the face, 3 pegs into the face holes"""
+    B = BEZEL
+    ring = s_poly(sg.Point(x, y).buffer(B["ro"], resolution=96).difference(sg.Point(x, y).buffer(B["ri"], resolution=96)), 0.0, B["h"])
+    try:
+        ring = cq.Workplane().add(ring).faces(">Z").edges().chamfer(0.6).val()
+    except Exception:
+        pass
+    pegs = [s_cylz(x + B["peg_r"] * math.cos(math.radians(90 + 120 * k)), y + B["peg_r"] * math.sin(math.radians(90 + 120 * k)),
+                   -B["peg_h"], 0.05, B["peg_d"] / 2 - 0.1) for k in range(3)]
+    return fuse_all(ring, pegs)
 
 
 def power_cap():

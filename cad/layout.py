@@ -26,13 +26,17 @@ GX, GY = 52.0, -40.0
 G_W, G_H, G_D, G_FL = 42.0, 35.0, 22.0, -5.5        # flange (mounting face) at Z -5.5
 G_HOLES = [(sx * 17.5, sy * 14.0) for sx in (-1, 1) for sy in (-1, 1)]   # ASSUMED 35 x 28 pattern
 G_OPEN_D = 28.0
-G_BEZEL = (19.0, 19.8, 0.5)                          # decorative recessed ring round each stick: r in, r out, depth
+G_BEZEL = (19.0, 19.8, 0.5)                          # J2 decorative ring (J3: replaced by the raised clip-in bezel rings)
+# J3 raised bezel rings (separate printed parts, accent colour): r in, r out, height above the face; 3 pegs into the face
+BEZEL = dict(ri=15.2, ro=19.0, h=BEZEL_RAISE, peg_r=17.1, peg_d=1.8, peg_h=2.0)
+# J3 pot scoops: round recess round each pot + a V-ramp out through the top edge (owner's concept); straight pull
+POT_SCOOP = dict(r=6.5, depth=1.2, top_w=22.0, rise=0.8)
 for s, nm in ((-1, "L"), (1, "R")):
     add(f"G{nm}", f"Gimbal {nm} - BetaFPV Nano hall", "rbox", c=(s * GX, GY, G_FL - G_D / 2), s=(G_W, G_H, G_D), r=3.0,
         note="35x42 frame turned 42 wide; depth 22 below flange and hole pattern ASSUMED")
 
 # ---- display: 1.54in 128x64 OLED, SSD1309 (Waveshare-size module 43.0 x 37.5, or bare panel + adapter in the same pocket)
-OX, OY = 0.0, -23.5                       # top centre: module top 4.75 below the top edge
+OX, OY = 0.0, -26.7                       # top centre (J3: 1.2 lower, under the lower traced top edge; J3b: 2 mm lower again for MCU routing room, owner)
 O_W, O_H, O_T = 43.0, 37.5, 4.5           # module thickness ASSUMED
 O_Z0 = FRONT_IN - 0.2                     # module front face
 add("OLED", '1.54" OLED module', "box", c=(OX, OY, O_Z0 - O_T / 2), s=(O_W, O_H, O_T), note="soldered to the main board by its header on a 3.5 mm spacer; face frame locates it")
@@ -47,7 +51,7 @@ CASE_SCREWS = [(-26.5, -26.0), (26.5, -26.0), (-33.0, -70.0), (33.0, -70.0)]    
 PCB_PINS = [(-26.5, -50.0), (26.5, -50.0)]                                         # locating pins in the front shell
 
 # ---- pots above the gimbals (RK09K on the PCB front, shaft through the face)
-POTS = [(-44.5, -11.5), (44.5, -11.5)]
+POTS = [(-44.5, -13.0), (44.5, -13.0)]          # J2: 1.5 mm lower, clear of the top-edge snap hooks
 for (fx, fy), nm in zip(POTS, ("L", "R")):
     add(f"PF{nm}", f"Face pot {nm} (RK09K, on PCB front)", "box", c=(fx, fy, PCB_Z_FRONT + 3.25), s=(9.8, 11.0, 6.5))
     add(f"PS{nm}", f"Face pot shaft {nm}", "cyl", c=(fx, fy, 2.0), r=3.0, h=10.0, axis="z")
@@ -55,15 +59,21 @@ for (fx, fy), nm in zip(POTS, ("L", "R")):
 # ---- face buttons: 6x6x5 THT tacts on the PCB front, printed caps through the face
 TACT_TOP = PCB_Z_FRONT + 5.0              # actuator tip
 KEY_CAP_R = 4.0                           # 8 mm round caps (concept drawing ~8.6)
-KEYS = [("K1", "SYS", -56.0, -65.0), ("K2", "MDL", -43.5, -65.0), ("K3", "TELE", -56.0, -77.5), ("K4", "RTN", -43.5, -77.5),
-        ("KU", "UP", 49.75, -63.5), ("KE", "ENTER", 49.75, -72.0), ("KD", "DOWN", 49.75, -80.5)]
+# left menu keys: a cross (diamond) round (-51, -76), 8.5 mm from the centre: SYS up, MDL left, TELE right, RTN down
+# J3 face grid: both key groups are centred on the gimbal axes (x = +/-GX) on three shared rows, ROWS = top / middle /
+# bottom; the trims sit on the top row, the speaker grille on the middle row, the power button and LEDs on their own row.
+ROW_T, ROW_M, ROW_B = -66.0, -74.5, -83.0
+KX, KY, KP = -49.0, ROW_M, ROW_M - ROW_B                 # 8.5 mm pitch (J3b, owner: both groups 3 mm inboard, symmetric about the centre)
+KXR = -KX           # right column mirrors the left cross; at x 49 the 6x6 THT tact legs (6.5 mm apart) clear the ESP32 on the board back by 2.85 mm
+KEYS = [("K1", "SYS", KX, ROW_T), ("K2", "MDL", KX - KP, ROW_M), ("K3", "TELE", KX + KP, ROW_M), ("K4", "RTN", KX, ROW_B),
+        ("KU", "UP", KXR, ROW_T), ("KE", "ENTER", KXR, ROW_M), ("KD", "DOWN", KXR, ROW_B)]
 KEY_R = {"KE": 3.0}                       # ENTER cap is smaller (6 mm)
 for kid, lab, x, y in KEYS:
     add(kid, f"Key {lab} tact 6x6x5 THT (on board)", "box", c=(x, y, PCB_Z_FRONT + 2.5), s=(6.0, 6.0, 5.0))
 
 # ---- trims: one tiny 5-way joystick per side at the lower inner corner of each gimbal (Pocket-style)
 # SparkFun COM-10063 class (SF303GJ26-3), 10 x 10 x 9 mm SMD, stick tip 9 above the board: ASSUMED. Printed thumb cap.
-TRIM5 = [("TL", -24.6, -62.0), ("TR", 24.6, -62.0)]
+TRIM5 = [("TL", -23.5, ROW_T), ("TR", 23.5, ROW_T)]      # J3: on the top key row, 1.2 mm clear of the lower case-screw bosses
 T5_W, T5_H, T5_CAP_R, T5_HOLE_R = 10.0, 9.0, 3.0, 4.75
 for tid, x, y in TRIM5:
     add(tid, f"Trim 5-way joystick {tid} body 10x10x5 (on board)", "box", c=(x, y, PCB_Z_FRONT + 2.5), s=(T5_W, T5_W, 5.0),
@@ -71,7 +81,7 @@ for tid, x, y in TRIM5:
     add(tid + "s", f"Trim 5-way joystick {tid} stick", "cyl", c=(x, y, PCB_Z_FRONT + (5.0 + T5_H) / 2), r=1.2, h=T5_H - 5.0, axis="z")
 
 # ---- power button (plain cap) + two indicator light pipes beside it
-PWR = (0.0, -51.0)
+PWR = (0.0, -53.0)                 # J3b: 2 mm lower with the screen (its well ring cleared the moved OLED edge)
 PWR_TACT_TOP = PCB_Z_FRONT + 5.0
 add("PWRt", "Power tact 6x6x5 (PCB front): body", "box", c=(PWR[0], PWR[1], PCB_Z_FRONT + 1.75), s=(6.0, 6.0, 3.5))
 add("PWRa", "Power tact actuator dia 3.5", "cyl", c=(PWR[0], PWR[1], PCB_Z_FRONT + 4.25), r=1.75, h=1.5, axis="z")
@@ -82,9 +92,14 @@ for lid, nm, x in LEDS:
     add(lid, nm, "box", c=(x, PWR[1], PCB_Z_FRONT + 0.4), s=(2.0, 2.0, 0.8))
 
 # ---- speaker under the power button, front-firing through a grille; leads to board pads
-SPK = (0.0, -67.5); SPK_D, SPK_T = 12.0, 3.0
+# J3: no speaker grille on the face; the middle of the face/board is kept for the MCU. The speaker moves elsewhere (TBD);
+# its size stays here, and it is left out of the layout until its new place is chosen.
+SPK_ON_FACE = False
+MCU_ZONE = (-15.0, ROW_B - 4.0, 15.0, ROW_T + 4.0)       # x0, y0, x1, y1 on the board: the freed centre of the face
+SPK = (0.0, ROW_M); SPK_D, SPK_T = 12.0, 3.0
 GRILLE = (20.0, 10.0, 1.1, 2.1)          # grille field w, h; hole dia; pitch
-add("SPK", "Speaker 12 mm (front-firing, leads to board pads)", "cyl", c=(SPK[0], SPK[1], FRONT_IN - 0.3 - SPK_T / 2), r=SPK_D / 2, h=SPK_T, axis="z")
+if SPK_ON_FACE:
+  add("SPK", "Speaker 12 mm (front-firing, leads to board pads)", "cyl", c=(SPK[0], SPK[1], FRONT_IN - 0.3 - SPK_T / 2), r=SPK_D / 2, h=SPK_T, axis="z")
 
 
 # ---- top edge: six shoulder controls, each straddling the split (cap in a notch formed half by each shell, flange trapped
@@ -108,16 +123,50 @@ def add_local(id_, name, fr, u0, u1, v0, v1, z0, z1, **kw):
 
 
 _cr = corner_pt(1)
-TOP_CTRL = [("SE", -1, (-30.0, 0.0), "push"), ("SB", -1, (-54.0, 0.0), "slide"), ("SA", -1, (-_cr[0], _cr[1]), "latch"),
-            ("SF", 1, (30.0, 0.0), "latch"), ("SC", 1, (54.0, 0.0), "slide"), ("SD", 1, _cr, "latch")]
+# J3 shoulder line-up (owner): SA momentary push (left corner), SB latching push, SE 3-pos toggle | SF 3-pos toggle,
+# SC latching push, SD roller pot (right shoulder)
+TOP_CTRL = [("SE", -1, (-30.0, 0.0), "toggle"), ("SB", -1, (-54.0, 0.0), "latch"), ("SA", -1, (-68.5, -8.0), "push"),
+            ("SF", 1, (30.0, 0.0), "toggle"), ("SC", 1, (54.0, 0.0), "latch"), ("SD", 1, (67.5, -8.2), "roller")]
+# J3: SE/SF are 3-position (ON-OFF-ON) toggles, panel-mounted through the top wall with the nut on the outside, lever
+# flicking front <-> back (along z), wired to the board (3 wires each). Sub-miniature size ASSUMED: M5 bushing, 8 mm nut,
+# body (x, z, depth) 6.9 x 12.7 x 9.0 with its long side along the throw, 9 mm lever with a 3 mm ball, +/-25 deg throw.
+TOGGLE = dict(bush_d=5.0, nut=8.0, lever=9.0, ball=3.0, body=(6.9, 12.7, 9.0), throw=25.0, wall=1.6)
+# lever axis at zc: the body (+/-6.35 in z) then sits wholly below the board's back face, clear of the face pots and with no
+# board notch; the levers sit where the index fingers rest. The 8 mm nut seat straddles the parting line.
+TOGGLE["zc"] = PCB_Z_BACK - 0.15 - TOGGLE["body"][1] / 2
+# J3: SD is a roller (thumbwheel) pot: the owner's 16 mm dial pot lying FLAT on the front of the board (axis along z,
+# straight pins soldered into the board), on the top edge just inside the right shoulder (the spot where a 16 mm disc
+# clears the right gimbal and the SC slide cage by ~1.1 mm). Its knurled rim pokes ROLLER["protrude"] out of a slot in the
+# top wall (front shell) and is rolled sideways along the edge. Pin row on the body edge facing INTO the board; the body
+# overhangs the board edge ~1 mm on the wall side. Dims ASSUMED (common C10K/B10K 16 mm dial pot): measure the real part.
+# SD becomes an analogue (ADC) input.
+ROLLER = dict(d=16.0, t=2.2, protrude=1.8, body=(9.5, 9.5, 2.8), slot_cl=0.6, axis="z", wall_min=1.0)
+# the pot body is concentric with the wheel and only ~3 mm smaller in radius, so the rim can poke out 1.8 mm with the top
+# wall thinned to wall_min behind the body (pocket from inside); exposed rim ~10 mm long
+ROLLER["zc"] = PCB_Z_FRONT + ROLLER["body"][2] + ROLLER["t"] / 2          # wheel mid-plane, on top of the pot body
+
 CTRL_FR = {nm: lframe(*pos) for nm, s, pos, k in TOP_CTRL}
+
+def roller_centre():
+    p, t, n = CTRL_FR["SD"]
+    return np.array(p[:2]) + np.array(n[:2]) * (ROLLER["d"] / 2 - ROLLER["protrude"])    # n points into the case
+
+
+_rc = roller_centre()
+_vc = ROLLER["d"] / 2 - ROLLER["protrude"]                 # wheel centre, in from the outline along the frame normal
+add_local("SD", "SD roller pot body (16 mm dial pot, flat on the board front)", CTRL_FR["SD"],
+          -ROLLER["body"][0] / 2, ROLLER["body"][0] / 2, _vc - ROLLER["body"][1] / 2, _vc + ROLLER["body"][1] / 2,
+          PCB_Z_FRONT, PCB_Z_FRONT + ROLLER["body"][2])
+add("SDk", "SD roller wheel (rim through the top-wall slot)", "cyl", c=(_rc[0], _rc[1], ROLLER["zc"]), r=ROLLER["d"] / 2,
+    h=ROLLER["t"], axis="z")
 # push buttons: 5.8 x 5.8 self-locking (SA/SD/SF) or non-locking (SE) switch, 7 mm tall incl. plunger (ASSUMED)
-BTN_HEX = [(-5.25, -5.0), (-2.6, -7.5), (2.6, -7.5), (5.25, -5.0), (5.25, 5.0), (2.6, 7.5), (-2.6, 7.5), (-5.25, 5.0)]   # (u, w) cap face 10.5 x 15
+BTN_HEX = [(-5.25, -3.7), (-2.6, -5.5), (2.6, -5.5), (5.25, -3.7), (5.25, 3.7), (2.6, 5.5), (-2.6, 5.5), (-5.25, 3.7)]   # (u, w) cap face 10.5 x 11 (J3: was 15 tall)
+BTN_W0 = -1.5                              # J3: push/latch buttons centred 1.5 mm below the split (cages clear the board-level parts)
 BTN_PROUD, BTN_FL = 1.2, (2.55, 3.45)
 BTN_VPT, BTN_PL, BTN_BODY, BTN_TRAVEL = 4.0, 3.0, 4.0, 2.8
 BTN_SW = 5.8
 BTN_FLANGE_GROW = 0.7
-BTN_WELL = (5.25 + BTN_FLANGE_GROW + 0.3, 7.5 + BTN_FLANGE_GROW + 0.3, 6.5)
+BTN_WELL = (5.25 + BTN_FLANGE_GROW + 0.3, 5.5 + BTN_FLANGE_GROW + 0.3, 6.5)
 # slides: SS-13D07-type 1P3T vertical slide, 2 + 2 mm travel, turned to slide FRONT <-> BACK (along Z)
 SL_FRAME, SL_KNOB, SL_PINS, SL_TRAVEL = (4.5, 4.7, 12.7), (2.0, 4.0, 2.0), 3.3, 2.0      # (u, v, w)
 SL_CAP = (8.0, 7.0)
@@ -133,12 +182,24 @@ for nm, s, u, kind in TOP_CTRL:
         add_local(nm, f"{nm} 3-pos slide switch (front/back)", fr, -fu / 2, fu / 2, SL_VFT, SL_VFT + fv, Z_SPLIT - fw / 2, Z_SPLIT + fw / 2)
         add_local(nm + "k", f"{nm} slide knob", fr, -SL_KNOB[0] / 2, SL_KNOB[0] / 2, SL_VFT - SL_KNOB[1], SL_VFT, Z_SPLIT - SL_KNOB[2] / 2, Z_SPLIT + SL_KNOB[2] / 2)
         add_local(nm + "p", f"{nm} pins + wires", fr, -1.0, 1.0, SL_VFT + fv, SL_VFT + fv + SL_PINS, Z_SPLIT - 4.0, Z_SPLIT + 4.0)
+    elif kind == "toggle":
+        T = TOGGLE
+        bw, bz, bd = T["body"]
+        v0 = 3.2                                                       # body starts beyond the inner wall (+ the back round)
+        add_local(nm, f"{nm} 3-pos ON-OFF-ON toggle (sub-mini, panel mount)", fr, -bw / 2, bw / 2, v0, v0 + bd,
+                  T["zc"] - bz / 2, T["zc"] + bz / 2)
+        add_local(nm + "k", f"{nm} bushing M5 through the wall", fr, -T["bush_d"] / 2, T["bush_d"] / 2, -2.0, v0,
+                  T["zc"] - T["bush_d"] / 2, T["zc"] + T["bush_d"] / 2)
+        add_local(nm + "p", f"{nm} lugs + wires", fr, -bw / 2, bw / 2, v0 + bd, v0 + bd + 3.0, T["zc"] - 4.0, T["zc"] + 4.0)
+    elif kind == "roller":
+        pass                                                           # added after the board numbers below (ROLLER)
     else:
         h = BTN_SW / 2
+        zb = Z_SPLIT + BTN_W0
         add_local(nm, f"{nm} {'momentary' if kind == 'push' else 'latching'} push switch 5.8 mm", fr, -h, h,
-                  BTN_VPT + BTN_PL, BTN_VPT + BTN_PL + BTN_BODY, Z_SPLIT - h, Z_SPLIT + h)
-        add_local(nm + "k", f"{nm} plunger", fr, -1.2, 1.2, BTN_VPT, BTN_VPT + BTN_PL, Z_SPLIT - 1.2, Z_SPLIT + 1.2)
-        add_local(nm + "p", f"{nm} pins bent flat + wires", fr, -h, h, BTN_VPT + BTN_PL + BTN_BODY, BTN_VPT + BTN_PL + BTN_BODY + 1.2, Z_SPLIT - 2.5, Z_SPLIT + 2.5)
+                  BTN_VPT + BTN_PL, BTN_VPT + BTN_PL + BTN_BODY, zb - h, zb + h)
+        add_local(nm + "k", f"{nm} plunger", fr, -1.2, 1.2, BTN_VPT, BTN_VPT + BTN_PL, zb - 1.2, zb + 1.2)
+        add_local(nm + "p", f"{nm} pins bent flat + wires", fr, -h, h, BTN_VPT + BTN_PL + BTN_BODY, BTN_VPT + BTN_PL + BTN_BODY + 1.2, zb - 2.5, zb + 2.5)
 
 
 def top_seat(x, half):
@@ -150,7 +211,8 @@ def _ys(geom):
 
 
 # ---- ports. Top edge: one USB-C (data + charge), left of centre, under the display (mid-mount: <= 3.1 mm tall there).
-# Bottom edge (flat middle), left to right: XT60 (board back), charge-only USB-C, microSD (card from outside), 3.5 mm jack.
+# Bottom edge (flat middle), left to right: charge-only USB-C, microSD (card from outside), 3.5 mm jack. (J2: XT60 removed;
+# the radio runs from the 2 x 18650 bay only.)
 PCB_TOP = max(_ys(PCB_KEEPIN.exterior.intersection(sg.LineString([(0, 20), (0, -60)]))))
 UD_X = -12.0
 UT_Z = PCB_Z_FRONT + 0.9                    # mid-mount 16P USB-C (sinks into a board slot): mouth centre 0.9 above the board ASSUMED
@@ -162,11 +224,6 @@ def bot_y(x, w=0.0):
     return max(min(_ys(PCB_KEEPIN.exterior.intersection(sg.LineString([(xx, -50), (xx, -130)])))) for xx in np.linspace(x - w / 2, x + w / 2, 7))
 
 
-XT_X = -30.5
-XT_W, XT_L, XT_H = 15.5, 18.2, 8.4
-XT_Y = bot_y(XT_X, XT_W) - 0.6 + XT_L / 2
-XT_Z = PCB_Z_BACK - XT_H / 2
-add("XT60", "XT60PW-M right-angle board-mount (board back, faces down)", "box", c=(XT_X, XT_Y, XT_Z), s=(XT_W, XT_L, XT_H))
 UC_X = -11.0
 UC_Z = PCB_Z_FRONT + 1.63
 add("USBB", "USB-C charge-only 6P top-mount (on board, faces down)", "box", c=(UC_X, bot_y(UC_X, 8.94) - 0.6 + 3.4, UC_Z), s=(8.94, 6.8, 3.26))
@@ -182,7 +239,11 @@ add("JACKb", "3.5 mm jack barrel", "cyl", c=(JACK_X, bot_y(JACK_X, 6.1) - 0.3, J
 add("E28", "E28-2G4M27SX 20x16x2.9, U.FL on the module (top edge)", "box", c=(6.0, PCB_TOP - 1.5 - 8.0, PCB_Z_FRONT + 1.45), s=(20.0, 16.0, 2.9))
 UFL_XY = (12.0, PCB_TOP - 4.0)
 add("MCU", "STM32H563VIT6 LQFP-100 + decoupling (zone)", "box", c=(-6.0, -30.0, PCB_Z_FRONT + 0.8), s=(16.0, 16.0, 1.6))
-add("OLEDh", "OLED header on 3.5 mm spacer", "box", c=(0.0, -40.5, PCB_Z_FRONT + 1.75), s=(18.0, 2.6, 3.5))
+add("OLEDh", "OLED header on 3.5 mm spacer", "box", c=(0.0, OY - 15.8, PCB_Z_FRONT + 1.75), s=(18.0, 2.6, 3.5))
+# ESP32-WROOM-32E (U8, backpack) on the BACK of the board in the right-hand strip beside UP/ENTER/DOWN (owner: back side OK, PCB antenna only).
+# Long side on the board edge, antenna end (6.3 mm) pointing DOWN to the bottom-right lobe; no copper on any layer under the antenna or below it to the edge.
+ESP = dict(c=(65.0, -80.0), w=18.0, h=25.5, t=3.1, ant=6.3)
+add("ESP", "ESP32-WROOM-32E 18x25.5x3.1 (PCB back, antenna down)", "box", c=(ESP["c"][0], ESP["c"][1], PCB_Z_BACK - ESP["t"] / 2 - 0.05), s=(ESP["w"], ESP["h"], ESP["t"]))
 
 # ---- 2 x 18650 bay in the back shell, behind the board (cells along Y, side by side); spring + flat contacts slide into
 # slots in the bay end walls (Keystone 209/228 class, ASSUMED); wires to a 4-pin socket on the board back.
@@ -195,11 +256,17 @@ DOOR_OPEN = (20.6, -11.5, -82.5)                     # half-width, top, bottom (
 DOOR_RECESS = (21.8, -10.3, -83.7, 1.2)             # half-width, top, bottom, depth
 
 # ---- snaps (6) and lap joint
-SNAPS = [(-77.6, -17.5), (77.6, -17.5), (-78.2, -70.0), (78.2, -70.0), (-44.0, -100.6), (44.0, -100.6)]
+# snaps: top pair on the near-straight arched top edge between SE/SF and SB/SC (a straight hook on the corner curve swept into
+# the front shell); side pair moved up to y -48 to free
+# the lower lobes for the grip grooves
+SNAPS = [(-42.0, -1.6), (42.0, -1.6), (-78.2, -48.0), (78.2, -48.0), (-60.0, -106.6), (60.0, -106.6)]   # top pair on the top edge, bottom pair on the lobe bottoms (J3 traced bottom)
+# side grips (concept drawing): bold grooves on each lower lobe of the BACK shell, running along Z (the pull direction) and out
+# through the back edge round, so they release in the straight pull. y = where each groove meets the side wall.
+SIDE_GRIP = dict(ys=(-60.0, -67.0, -74.0, -81.0), width=2.2, depth=0.8, z_top=Z_SPLIT - 3.0, slant=10.0)   # J3: slanted (concept side view)
 LAP_IN, LAP_H, LAP_CL = 1.05, 1.5, 0.1
 
 # ---- folding T-antenna paddle, hinged at the top of the back (Pocket-style: stands up to fly, folds flat on the back)
-ANT_PIV = (0.0, -4.0, BACK_Z - 3.0)
+ANT_PIV = (0.0, -4.0, ANT_BLOCK["z"] - 4.0)     # J3: hinge behind the antenna block (the paddle swings clear of it)
 ANT_T, ANT_STEM, ANT_STEM_W, ANT_HEAD = 5.4, 24.0, 10.0, (62.0, 10.0)
 ANT_KN_R, ANT_KN_L = 3.6, 14.0
 ANT_LUG_T = 3.2
@@ -209,6 +276,8 @@ ANT_LUG_T = 3.2
 # shells to confirm it). Cut-outs: gimbal frames (+1 mm), shoulder-control cages (+0.5), snap hooks, antenna-lead notch.
 def _ctrl_keepout(nm, kind):
     p, t, n = CTRL_FR[nm]
+    if kind in ("toggle", "roller"):
+        return []                         # toggle bodies hang below the board; the roller is soldered on it
     if kind == "slide":
         boxes = [(-(SL_CHAN[0] + 1.0) - 0.5, (SL_CHAN[0] + 1.0) + 0.5, -5.0, SL_CHAN[2] + 0.5),
                  (-SL_FRAME[0] / 2 - 1.2 - 0.5, SL_FRAME[0] / 2 + 1.2 + 0.5, -5.0, SL_VFT + SL_FRAME[1] + 1.1 + 0.5)]
@@ -222,14 +291,35 @@ def _ctrl_keepout(nm, kind):
     return out
 
 
-PCB_POLY = PCB_KEEPIN
+# styling: a grip line on each lower lobe of the face (groove 7 mm in from the outline, from below the gimbal ring round the
+# corner to x = +/-22). Straight-pull A-face feature, round ends; no extra tool action.
+GRIP_LINE = dict(inset=7.0, width=1.0, depth=0.5, y_top=-58.0, x_in=22.0)
+
+
+def grip_line_polys():
+    g = GRIP_LINE
+    ring = off(g["inset"]).exterior
+    out = []
+    for s_ in (-1, 1):
+        box = sg.box(g["x_in"], -200.0, 200.0, g["y_top"]) if s_ > 0 else sg.box(-200.0, -200.0, -g["x_in"], g["y_top"])
+        seg = ring.intersection(box)
+        out.append(seg.buffer(g["width"] / 2, resolution=12))
+    return out
+
+
+PCB_X_MAX = GX + G_W / 2 + 1.0          # board ends at the outer edge of each gimbal cut-out: nothing outboard, no bridge
+PCB_POLY = PCB_KEEPIN.intersection(sg.box(-PCB_X_MAX, -200.0, PCB_X_MAX, 50.0))
 for _s in (-1, 1):
     PCB_POLY = PCB_POLY.difference(sg.box(_s * GX - G_W / 2 - 1.0, GY - G_H / 2 - 1.0, _s * GX + G_W / 2 + 1.0, GY + G_H / 2 + 1.0))
 for nm, s_, pos, kind in TOP_CTRL:
     for kp in _ctrl_keepout(nm, kind):
         PCB_POLY = PCB_POLY.difference(kp)
-for _x, _y in SNAPS:
-    PCB_POLY = PCB_POLY.difference(sg.Point(_x, _y).buffer(6.0))
+for _x, _y in SNAPS:                      # board relief for the hook arms
+    if _y > -10.0:                        # top edge: the arm's swept footprint + 0.5 mm (u +/-3.5, v 1.05..3.1 in from the wall)
+        _p, _t, _n = perim_frame(_x, _y, WALL)
+        PCB_POLY = PCB_POLY.difference(sg.Polygon([tuple(_p + _t * u + _n * v) for u, v in ((-3.5, 1.05), (3.5, 1.05), (3.5, 3.1), (-3.5, 3.1))]).buffer(0.5, join_style=1))
+    else:
+        PCB_POLY = PCB_POLY.difference(sg.Point(_x, _y).buffer(6.0))
 PCB_POLY = PCB_POLY.difference(sg.box(UFL_XY[0] - 1.5, PCB_TOP - 1.3, UFL_XY[0] + 1.5, 5.0))      # antenna-lead notch
 PCB_POLY = PCB_POLY.buffer(-0.5, join_style=1).buffer(0.5, join_style=1)
 if PCB_POLY.geom_type != "Polygon":

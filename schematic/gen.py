@@ -43,7 +43,7 @@ for k in ("R", "C", "L", "FB", "F", "D", "DS", "TVS", "LED", "X2", "SW", "TP"):
 SYM["DS"] = SYM.pop("DS"); SYM["TVS"] = SYM.pop("TVS")
 reg(SL.mosfet("NMOS", "Q")); reg(SL.mosfet("PMOS", "Q", ptype=True))
 reg(SL.bat54c()); reg(SL.crystal4()); reg(SL.pot())
-for n in (2, 3, 4, 5, 6, 7, 8, 10):
+for n in (1, 2, 3, 4, 5, 6, 7, 8, 10):
     reg(SL.conn(n, ""))
 
 # -- STM32H563VIT6 from ST's open pin data
@@ -119,7 +119,9 @@ reg(SL.ic("USB_C_16P", "J", [("A4", "VBUS", "power_in"), ("A9", "VBUS", "power_i
 reg(SL.ic("USB_C_6P", "J", [("A9", "VBUS", "power_in"), ("B9", "VBUS", "power_in"), None, ("A5", "CC1"), ("B5", "CC2")],
           [("A12", "GND", "power_in"), ("B12", "GND", "power_in"), None, ("SH", "SHIELD")],
           footprint="Connector_USB:USB_C_Receptacle_GCT_USB4125-xx-x_6P_TopMnt_Horizontal", min_w=15.24))
-reg(SL.ic("Mouse_Encoder", "EN", [("1", "A"), ("2", "C"), ("3", "B")], [], footprint="baton:MouseEncoder_TTC_H9-16"))
+# rev J: 5-way trim joystick (4 directions + centre press, one common). Pin numbers ASSUMED until the part is chosen.
+reg(SL.ic("SW_5Way", "SW", [("1", "UP"), ("2", "DOWN"), ("3", "LEFT"), ("4", "RIGHT"), ("5", "CENTER")], [("6", "COM")],
+          footprint="baton:SW_5Way_10x10_SMD"))
 
 POWER_NETS = ["GND", "+3V3", "+3V3A", "+3V3_RF", "+3V3_AUD", "VBAT", "VSYS", "VSYS_SW"]
 for n in POWER_NETS:
@@ -162,7 +164,7 @@ def nref(prefix):
 cur = None
 
 
-NOBOM_FP = ("TestPoint:", "Connector:Tag-Connect", "Connector_Wire:")   # pads only: nothing to buy or place
+NOBOM_FP = ("TestPoint:", "Connector:Tag-Connect", "Connector_Wire:", "baton:WirePads_")   # pads only: nothing to buy or place
 
 
 def add(sym, value, nets, prefix=None, fp="", mpn="", note="", dnp=False):
@@ -184,6 +186,15 @@ def PMOS(val, g, d, s, **k): return add("PMOS", val, {1: g, 3: d, 2: s}, **k)
 def J(n, nets, fp, mpn="", note=""): return add(f"Conn_01x{n:02d}", mpn or f"Conn {n}p", {i + 1: v for i, v in enumerate(nets)}, prefix="J", fp=fp, mpn=mpn, note=note)
 
 
+def PADS(ref, nets, fp, names, note=""):
+    """marked solder pads for wires (rev J, owner: no connectors). ref is fixed (P1-P8) to match the board drawing; names = silkscreen."""
+    c = add(f"Conn_01x{len(nets):02d}", "wire pads", {i + 1: v for i, v in enumerate(nets)}, prefix="P", fp=f"baton:{fp}",
+            mpn="solder pads (no part)", note=f"silkscreen: {' / '.join(names)}" + (f"; {note}" if note else ""))
+    REFS["P"] -= 1
+    c.ref = ref
+    return c
+
+
 def jst_sh(n): return f"Connector_JST:JST_SH_SM{n:02d}B-SRSS-TB_1x{n:02d}-1MP_P1.00mm_Horizontal"
 def jst_ph(n): return f"Connector_JST:JST_PH_S{n}B-PH-SM4-TB_1x{n:02d}-1MP_P2.00mm_Horizontal"
 def jst_zh(n): return f"Connector_JST:JST_ZH_B{n}B-ZR_1x{n:02d}_P1.50mm_Vertical"
@@ -196,10 +207,11 @@ NC = None
 # ------------------------------------------------------------------------------------------------ POWER
 S = Sheet("Power", "power.kicad_sch", "Power: 2S protection, IP2326 boost charger, power path, soft latch, 3V3 bucks", "A2", 560)
 SHEETS.append(S)
-cur = S.block("2S Li-ion pack (2x 18650 in a dual SMD holder on the board back) + HY2120 protection",
+cur = S.block("2S Li-ion pack (2x 18650 in the back-shell bay, spring contacts, wired to marked pads on the board back) + HY2120 protection",
+              "Rev J: no holder on the board. The cells are linked in series at the bay contacts; three wires come to the board: BAT+, BAT- and the mid tap. "
               "OD/OC drive the dual FET in the B- leg. Pack minus after the FETs is board GND.")
-J(4, ["VBAT", "BAT_MID", "BAT_MID", "BAT_NEG"], "baton:BatteryHolder_18650x2_SMD_78x40", "18650 dual SMD holder (Robu 130215 / Robocraze TIFPS0122)",
-  "board BACK; pads: cell A +/-, cell B +/-; series link and balance tap made on the board")
+PADS("P7", ["VBAT", "BAT_NEG"], "WirePads_Battery_1x02", ["BAT+", "BAT-"], "board BACK, top end of the battery bay; 20 AWG pack leads")
+PADS("P8", ["BAT_MID"], "WirePads_BatMid_1x01", ["MID"], "board BACK, bottom end of the battery bay; balance lead from the cell link")
 add("HY2120-CB", "HY2120-CB", {5: "PROT_VDD", 4: "PROT_VC", 6: "BAT_N", 1: "PROT_OD", 2: "PROT_OC", 3: "PROT_CS"}, mpn="HY2120-CB", note="LCSC C116509")
 R("330", "VBAT", "PROT_VDD"); C("100n", "PROT_VDD", "PROT_VC")
 R("330", "BAT_MID", "PROT_VC"); C("100n", "PROT_VC", "BAT_N")
@@ -228,35 +240,30 @@ R("100", "CHG_VBATM", "BAT_MID", "R1206", note="balance current limit (< 40 mA)"
 C("100n", "CHG_VBATM", "BAT_N", "C0603")
 R("10k", "CHG_STAT_RAW", "CHG_STAT")
 
-cur = S.block("Power path: internal 2S pack or XT60 external battery (2S-4S), diode-OR",
-              "XT60 -> over-voltage cut-off (see 'XT60 input protection') -> VEXT -> D2. SMBJ18A clamps VSYS for the 28 V bucks.")
-J(2, ["GND", "VEXT_IN"], "Connector_AMASS:AMASS_XT60PW-M_1x02_P7.20mm_Horizontal", "Amass XT60PW-M",
-  "rev H: right-angle on the board BACK at the bottom edge; footprint marks pad 2 = +, pad 1 = -")
+cur = S.block("Power path: internal 2S pack only (rev J: XT60 external input removed)",
+              "VBAT -> D1 -> VSYS. D1 stops the charger's VSYS side back-feeding the pack's sense path; SMBJ18A clamps transients on VSYS.")
 Dx("DS", "SS34", "VBAT", "VSYS", "SMA", mpn="SS34")
-Dx("DS", "SS34", "VEXT", "VSYS", "SMA", mpn="SS34")
-Dx("TVS", "SMBJ18A", "GND", "VSYS", "SMB", mpn="SMBJ18A", note="18 V stand-off: 4S full (16.8 V) passes")
+Dx("TVS", "SMBJ18A", "GND", "VSYS", "SMB", mpn="SMBJ18A", note="transient clamp; 2S full is 8.4 V")
 C("10u 35V", "VSYS", "GND", "C1206")
 add("PWR_FLAG", "PWR_FLAG", {1: "VSYS"}, prefix="#FLG")
 R("1M", "VBAT", "VBAT_SENSE"); R("330k", "VBAT_SENSE", "GND"); C("100n", "VBAT_SENSE", "GND")
-R("150k", "VEXT_IN", "VEXT_SENSE", note="reads the XT60 side, before the cut-off: 6S (25.2 V) -> 2.70 V, full scale 30.8 V")
-R("18k", "VEXT_SENSE", "GND"); C("100n", "VEXT_SENSE", "GND")
 
 cur = S.block("Soft power latch (power tact on the PCB front)",
               "Press: BAT54C pulls the P-FET gate low. MCU then holds PWR_HOLD high. Long press read on PWR_SW_N; MCU releases PWR_HOLD to switch off.")
-PMOS("AO3407A", "PWR_GATE_Q", "VSYS_SW", "VSYS", mpn="AO3407A", note="gate clamped to -12 V (D, R in 'XT60 input protection')")
+PMOS("AO3407A", "PWR_GATE_Q", "VSYS_SW", "VSYS", mpn="AO3407A", note="gate clamped to -12 V (see 'Soft-latch gate clamp')")
 R("100k", "VSYS", "PWR_GATE"); C("47n 50V", "VSYS", "PWR_GATE", "C0603", note="soft start")
 NMOS("AO3400A", "PWR_HOLD", "PWR_GATE", "GND", mpn="AO3400A"); R("100k", "PWR_HOLD", "GND")
 add("BAT54C", "BAT54C", {1: "PWR_GATE", 2: "PWR_SW_N", 3: "PWR_BTN"}, mpn="BAT54C")
 add("SW", "PWR 6x6x5", {1: "PWR_BTN", 2: "GND"}, prefix="SW", fp="Button_Switch_THT:SW_PUSH_6mm_H5mm", mpn="6x6x5 mm THT tact (any stock part)",
-    note="centre of the lit power button; red + green 0805 LEDs sit 5 mm either side on the leg-free sides, under the light-pipe cap")
+    note="rev J: power button at the face centre below the display (PWRt); its legs sit over the battery bay - SMD tact or flush-clipped legs, OPEN")
 R("1k", "VBUS_C", "CHG_LED_A", note="red ~3 mA from USB 5 V")
-Dx("LED", "red", "CHG_LED_A", "CHG_LED_K", "LED0805", note="power-button red = charging: IP2326 LED pin sinks while charging, off when full, flashes on fault (sink drive ASSUMED, confirm on bench)")
+Dx("LED", "red", "CHG_LED_A", "CHG_LED_K", "LED0805", note="LG light pipe, 12.5 mm right of the power button (with the green LED): red = charging; IP2326 LED pin sinks while charging, off when full, flashes on fault (sink drive ASSUMED, confirm on bench)")
 R("10k", "PWR_SW_N", "+3V3")
 C("10u 35V", "VSYS_SW", "GND", "C1206")
 add("PWR_FLAG", "PWR_FLAG", {1: "VSYS_SW"}, prefix="#FLG")
 
 cur = S.block("3V3 main rail (MCU, OLED, SD, audio)",
-              "TPS54202 (4.5-28 V). Vout = 0.596 x (1 + 100k / 22k) = 3.305 V. EN 100k/30k: on at ~5.2 V, EN < 7 V up to 30 V. L >= 12.2 uH (TI eq. 8, Vin 20 V, 1.5 A, K 0.3).")
+              "TPS54202 (4.5-28 V). Vout = 0.596 x (1 + 100k / 22k) = 3.305 V. EN 100k/30k: on at ~5.2 V. L 15 uH (TI eq. 8 gave >= 12.2 uH at the old 20 V input; fine at 8.4 V).")
 add("TPS54202", "TPS54202", {3: "VSYS_SW", 5: "BUCK1_EN", 4: "BUCK1_FB", 2: "BUCK1_SW", 6: "BUCK1_BST", 1: "GND"}, mpn="TPS54202DDCR")
 C("10u 35V", "VSYS_SW", "GND", "C1206"); C("100n 50V", "VSYS_SW", "GND", "C0603")
 R("100k", "VSYS_SW", "BUCK1_EN"); R("30k", "BUCK1_EN", "GND")
@@ -292,17 +299,17 @@ MCU_NETS = {
     10: "GND", 27: "GND", 49: "GND", 74: "GND", 99: "GND", 19: "GND", 20: "GND",
 }
 ASSIGN = {  # pin name -> net (rev H: 16 GPIO pins re-mapped to shorten routing, see pcb notes)
-    "PE5": "CHG_STAT", "PE6": "USB_VBUS_DET", "PC0": "POT1", "PC1": "POT2", "PC2": "VBAT_SENSE", "PC3": "VEXT_SENSE",
+    "PE5": "CHG_STAT", "PE6": "USB_VBUS_DET", "PC0": "POT1", "PC1": "POT2", "PC2": "VBAT_SENSE", "PC3": "POT3",
     "PA0": "STICK_LH", "PA1": "STICK_LV", "PA2": "STICK_RV", "PA3": "STICK_RH", "PA4": "AUDIO_DAC", "PA5": "OLED_SCK",
     "PA7": "OLED_MOSI", "PC4": "OLED_CS", "PC5": "OLED_DC", "PB0": "OLED_RST", "PE9": "RF_PWR_EN", "PE10": "SW_SA",
-    "PE11": "SW_SB_H", "PE12": "SW_SB_L", "PE13": "SW_SC_H", "PE14": "SW_SC_L", "PE15": "SW_SD", "PB10": "SW_SE",
-    "PD8": "AUX_TX", "PD9": "AUX_RX", "PD12": "ENC_A", "PD13": "ENC_B", "PD14": "TRIM_LH_L", "PD15": "TRIM_LH_R",
+    "PE11": "SW_SB", "PE12": "SW_SE_H", "PE13": "SW_SC", "PE14": "SW_SE_L", "PE15": "SW_SF_H", "PB10": "SW_SF_L",
+    "PD8": "AUX_TX", "PD9": "AUX_RX", "PD12": "KEY_UP", "PD13": "KEY_DOWN", "PD14": "TRIM_LH_L", "PD15": "TRIM_LH_R",
     "PB6": "TRIM_RH_R", "PC6": "TRAINER_OUT", "PC7": "TRAINER_IN", "PC8": "SD_D0", "PC9": "SD_D1", "PC10": "SD_D2",
     "PC11": "SD_D3", "PC12": "SD_CK", "PD2": "SD_CMD", "PD3": "SD_DET", "PA9": "INTMOD_TX", "PA10": "INTMOD_RX",
     "PA11": "USB_DM", "PA12": "USB_DP", "PA13": "SWDIO", "PA14": "SWCLK", "PB3": "SWO", "PB9": "KEY_ENTER",
     "PB1": "PWR_HOLD", "PE8": "PWR_SW_N", "PA8": "AUDIO_EN", "PE7": "LED_STATUS", "PE2": "INTMOD_EN",
-    "PE4": "INTMOD_BOOT", "PB2": "SW_SF", "PB13": "TRIM_LV_D", "PB12": "TRIM_LV_U", "PC13": "TRIM_RV_D",
-    "PA6": "TRIM_RV_U", "PE3": "TRIM_RH_L", "PB14": "KEY_SYS", "PA15": "KEY_PAGE", "PD0": "KEY_RTN",
+    "PE4": "INTMOD_BOOT", "PB15": "TRIM_L_C", "PD10": "TRIM_R_C", "PB13": "TRIM_LV_D", "PB12": "TRIM_LV_U", "PC13": "TRIM_RV_D",
+    "PA6": "TRIM_RV_U", "PE3": "TRIM_RH_L", "PB14": "KEY_SYS", "PA15": "KEY_TELE", "PD0": "KEY_RTN",
     "PD11": "KEY_MDL",
 }
 for num, p in pinmap.items():
@@ -310,7 +317,7 @@ for num, p in pinmap.items():
         continue
     nm = short(p[1])
     MCU_NETS[num] = ASSIGN.get(nm, NC)
-cur = S.block("STM32H563VIT6 (LQFP-100, 250 MHz Cortex-M33, 2 MB flash)", "Spare I/O left unconnected: PB15 PD10 PD1 PD4 PD5 PD6 PD7 PB4 PB5 PB7 PB8 PE0.")
+cur = S.block("STM32H563VIT6 (LQFP-100, 250 MHz Cortex-M33, 2 MB flash)", "Spare I/O left unconnected: PB2 PD1 PD4 PD5 PD6 PD7 PB4 PB5 PB7 PB8 PE0. PC3 (was VEXT_SENSE) now reads the SD roller pot.")
 add("STM32H563VIT6", "STM32H563VIT6", MCU_NETS, mpn="STM32H563VIT6")
 cur = S.block("Decoupling, VCAP, reset, boot")
 for _ in range(5):
@@ -326,11 +333,11 @@ add("Crystal", "32.768k 6pF", {1: "OSC32_IN", 2: "OSC32_OUT"}, fp="Crystal:Cryst
 C("6p8", "OSC32_IN", "GND"); C("6p8", "OSC32_OUT", "GND")
 cur = S.block("SWD (Tag-Connect TC2030 pads, no header), power-button green LED")
 add("TC2030_SWD", "TC2030", {1: "+3V3", 2: "SWDIO", 3: "NRST", 4: "SWCLK", 5: "GND", 6: "SWO"}, mpn="Tag-Connect TC2030-IDC-NL footprint")
-R("680", "LED_STATUS", "LED_STATUS_A"); Dx("LED", "green", "LED_STATUS_A", "GND", "LED0805", note="power-button green = radio on; blink patterns for low battery / alarms (PC13)")
+R("680", "LED_STATUS", "LED_STATUS_A"); Dx("LED", "green", "LED_STATUS_A", "GND", "LED0805", note="LG light pipe right of the power button (with the red LED): green = radio on; blink patterns for low battery / alarms")
 cur = S.block("USB-C data on the board's top edge - USB FS device (EdgeTX: joystick, mass storage, serial)")
 add("USB_C_16P", "USB-C data", {"A4": "VBUS_D", "A9": "VBUS_D", "B4": "VBUS_D", "B9": "VBUS_D", "A5": "USB_CC1", "B5": "USB_CC2", "A6": "USB_DP", "B6": "USB_DP",
                                "A7": "USB_DM", "B7": "USB_DM", "A8": NC, "B8": NC, "A1": "GND", "A12": "GND", "B1": "GND", "B12": "GND", "SH": "GND"},
-    mpn="HRO TYPE-C-31-M-12 16P top-mount", note="board top edge")
+    mpn="USB-C 16P MID-MOUNT receptacle (part OPEN; footprint TBD)", note="rev J: board top edge, under the display, so it must be mid-mount (<= 3.1 mm above the board)")
 add("USBLC6-2SC6", "USBLC6-2SC6", {1: "USB_DM", 6: "USB_DM", 3: "USB_DP", 4: "USB_DP", 5: "VBUS_D", 2: "GND"}, mpn="USBLC6-2SC6")
 R("5k1", "USB_CC1", "GND"); R("5k1", "USB_CC2", "GND")
 R("10k", "VBUS_D", "USB_VBUS_DET"); R("20k", "USB_VBUS_DET", "GND"); C("1u", "VBUS_D", "GND")
@@ -339,7 +346,7 @@ R("10k", "VBUS_D", "USB_VBUS_DET"); R("20k", "USB_VBUS_DET", "GND"); C("1u", "VB
 S = Sheet("RF", "rf.kicad_sch", "Internal ELRS 2.4 GHz module: ESP32-WROOM-32E + EBYTE E28-2G4M27SX (SX1281, 500 mW)", "A3", 380)
 SHEETS.append(S)
 cur = S.block("ESP32-WROOM-32E (ELRS TX firmware). CRSF on UART0 to the STM32; flashed through EdgeTX passthrough (EN/IO0 driven by the MCU)",
-              "IO12 left open (flash voltage strap). Antenna end of the module at the board edge, keep-out per Espressif.")
+              "IO12 left open (flash voltage strap). Rev J: module on the board BACK in the right-hand strip beside UP/ENTER/DOWN, antenna end pointing down to the bottom edge; no copper on any layer under the antenna or between it and the edge.")
 add("ESP32-WROOM-32E", "ESP32-WROOM-32E-N4", {2: "+3V3_RF", 3: "INTMOD_EN", 25: "INTMOD_BOOT", 24: NC, 26: "RF_DIO1", 29: "RF_NSS", 14: NC, 16: NC,
                                              13: "RF_NRESET", 23: NC, 27: NC, 28: NC, 34: "INTMOD_TX", 35: "INTMOD_RX", 1: "GND", 15: "GND", 38: "GND",
                                              39: "GND", 30: "RF_SCK", 31: "RF_MISO", 33: "RF_BUSY", 36: "ESP_LED", 37: "RF_MOSI", 10: NC, 11: "RF_TXEN",
@@ -348,7 +355,7 @@ add("ESP32-WROOM-32E", "ESP32-WROOM-32E-N4", {2: "+3V3_RF", 3: "INTMOD_EN", 25: 
 C("10u", "+3V3_RF", "GND", "C0805"); C("100n", "+3V3_RF", "GND")
 R("10k", "+3V3_RF", "INTMOD_EN"); C("1u", "INTMOD_EN", "GND")
 R("10k", "+3V3_RF", "INTMOD_BOOT")
-R("1k", "ESP_LED", "ESP_LED_A"); Dx("LED", "blue", "ESP_LED_A", "GND", "LED0603")
+R("1k", "ESP_LED", "ESP_LED_A"); Dx("LED", "blue", "ESP_LED_A", "GND", "LED0805", note="LB light pipe, 12.5 mm left of the power button: ELRS link status")
 for n in ("INTMOD_TX", "INTMOD_RX", "INTMOD_BOOT", "INTMOD_EN"):
     TP(n)
 cur = S.block("E28-2G4M27SX (SX1281 + PA/LNA). Its own IPEX (U.FL) takes the RadioMaster U.FL 2.4 GHz T-antenna (95 mm) in the folding paddle; no RF on the main board", "Bulk caps right at pin 1 for the 580 mA TX bursts.")
@@ -357,35 +364,38 @@ add("E28-2G4M27SX", "E28-2G4M27SX", {1: "+3V3_RF", 6: "RF_NSS", 5: "RF_SCK", 4: 
 C("22u", "+3V3_RF", "GND", "C0805"); C("22u", "+3V3_RF", "GND", "C0805"); C("100n", "+3V3_RF", "GND")
 
 # ------------------------------------------------------------------------------------------------ IO
-S = Sheet("IO", "io.kicad_sch", "Gimbals, pots, switches, keys, encoder, trims, OLED, microSD, trainer jack", "A2", 560)
+S = Sheet("IO", "io.kicad_sch", "Gimbals, pots, SD roller, shoulder switches, keys, 5-way trims, OLED, microSD, trainer jack", "A2", 560)
 SHEETS.append(S)
-cur = S.block("Hall gimbals (BetaFPV Nano), ratiometric to +3V3A", "1k + 10n per axis: ESD and anti-alias.")
-# rev H: BetaFPV LiteRadio Nano gimbal, POTENTIOMETER version -- two 3-wire leads per gimbal (red / yellow / brown),
-# each into a 1.25 mm 3-pin right-angle THT socket below the gimbal, mouth toward the bottom edge
-J(3, ["+3V3A", "STICK_LH_C", "GND"], "Connector_Molex:Molex_PicoBlade_53398-0371_1x03-1MP_P1.25mm_Vertical", "Molex PicoBlade 53398-0371 1.25 mm 3P vertical SMD (BetaFPV gimbal plug)", "left gimbal, horizontal axis pot (+3V3A / wiper / GND)")
-J(3, ["+3V3A", "STICK_RH_C", "GND"], "Connector_Molex:Molex_PicoBlade_53398-0371_1x03-1MP_P1.25mm_Vertical", "Molex PicoBlade 53398-0371 1.25 mm 3P vertical SMD (BetaFPV gimbal plug)", "right gimbal, horizontal axis pot (+3V3A / wiper / GND)")
+cur = S.block("Gimbals (BetaFPV Nano, potentiometer version), ratiometric to +3V3A; wires soldered to marked pads on the board back",
+              "Rev J (owner): no connectors. Each gimbal has two 3-wire pot leads (red / yellow / brown): both reds on 3V3A, both browns on GND, "
+              "yellows on X and Y. Lead order ASSUMED, confirm on the part. 1k + 10n per axis: ESD and anti-alias.")
+PADS("P5", ["+3V3A", "GND", "STICK_LH_C", "STICK_LV_C"], "WirePads_GimbalL_1x04", ["3V3A", "GND", "LX", "LY"], "board BACK, inner edge of the left gimbal cut-out")
+PADS("P6", ["+3V3A", "GND", "STICK_RH_C", "STICK_RV_C"], "WirePads_GimbalR_1x04", ["3V3A", "GND", "RX", "RY"], "board BACK, inner edge of the right gimbal cut-out")
 for a in ("LH", "LV", "RH", "RV"):
     R("1k", f"STICK_{a}_C", f"STICK_{a}"); C("10n", f"STICK_{a}", "GND")
-cur = S.block("Face pots (RK09K 10k B on the PCB front)")
+cur = S.block("Face pots (RK09K 10k B on the PCB front) and the SD roller pot (16 mm dial pot lying flat on the board front, rim through the case corner)")
 for i in (1, 2):
     add("Pot", "10k B", {1: "GND", 2: f"POT{i}", 3: "+3V3A"}, mpn="Alps RK09K 10k B, vertical")
     C("10n", f"POT{i}", "GND")
-cur = S.block("Shoulder switches: SB/SC 3-position slides, SE momentary, SA/SD/SF latching 5.8 mm push; one JST-ZH (1.5 mm) each on the board back (internal MCU pull-ups)")
-J(3, ["SW_SB_H", "GND", "SW_SB_L"], jst_zh(3), "B3B-ZR", "SB slide: throw / common / throw")
-J(2, ["SW_SE", "GND"], jst_zh(2), "B2B-ZR", "SE momentary")
-J(2, ["SW_SA", "GND"], jst_zh(2), "B2B-ZR", "SA latching")
-J(3, ["SW_SC_H", "GND", "SW_SC_L"], jst_zh(3), "B3B-ZR", "SC slide: throw / common / throw")
-J(2, ["SW_SF", "GND"], jst_zh(2), "B2B-ZR", "SF latching")
-J(2, ["SW_SD", "GND"], jst_zh(2), "B2B-ZR", "SD latching")
-cur = S.block("Menu keys SYS / MDL / PAGE / RTN, scroll wheel encoder and wheel click (ENTER), all on the board front")
-for _k in ("SYS", "MDL", "PAGE", "RTN"):
-    tact(f"KEY_{_k}", f"KEY {_k}")
-tact("KEY_ENTER", "WHEEL CLICK", fp="Button_Switch_THT:SW_PUSH_6mm_H4.3mm", note="6x6x4.3 THT under the wheel's right axle pin (rev H)")
-add("Mouse_Encoder", "Mouse encoder 5 mm", {"1": "ENC_A", "2": "GND", "3": "ENC_B"}, prefix="EN", mpn="TTC/Kailh 5 mm mouse encoder")
-C("10n", "ENC_A", "GND"); C("10n", "ENC_B", "GND")
-cur = S.block("Trims (8 tacts on the board front, two per rocker)")
-for _t in ("TRIM_LH_L", "TRIM_LH_R", "TRIM_LV_D", "TRIM_LV_U", "TRIM_RV_D", "TRIM_RV_U", "TRIM_RH_L", "TRIM_RH_R"):
-    tact(_t, _t.replace("TRIM_", "TRIM "))
+add("Pot", "10k B dial", {1: "GND", 2: "POT3", 3: "+3V3A"}, fp="baton:Pot_Dial_16mm_Flat", mpn="16 mm thumb-wheel dial pot 10k B (part OPEN; dims ASSUMED)",
+    note="SD, right top corner; axis in the board plane")
+C("10n", "POT3", "GND")
+cur = S.block("Shoulder switches (in the case top, wired): SE/SF 3-position ON-OFF-ON toggles, SA momentary push, SB/SC latching push",
+              "Rev J (owner): wires soldered to marked pads on the board back, no connectors. Switch commons to GND, internal MCU pull-ups. "
+              "SD is the roller pot (analogue, POT3).")
+PADS("P1", ["SW_SE_H", "GND", "SW_SE_L"], "WirePads_SE_1x03", ["SE1", "GND", "SE2"], "under the SE toggle")
+PADS("P2", ["SW_SA", "GND", "SW_SB", "GND"], "WirePads_SA_SB_1x04", ["SA", "GND", "SB", "GND"], "between the SA and SB switches")
+PADS("P3", ["SW_SF_H", "GND", "SW_SF_L"], "WirePads_SF_1x03", ["SF1", "GND", "SF2"], "under the SF toggle")
+PADS("P4", ["SW_SC", "GND"], "WirePads_SC_1x02", ["SC", "GND"], "beside the SC switch")
+cur = S.block("Menu keys on the board front: SYS / MDL / TELE / RTN cross under the left gimbal, UP / ENTER / DOWN column under the right gimbal",
+              "Rev J: both groups centred at x -/+49 (symmetric); 6x6x5 THT tacts. No scroll wheel or encoder.")
+for _k, _n in (("SYS", "K1"), ("MDL", "K2"), ("TELE", "K3"), ("RTN", "K4"), ("UP", "KU"), ("ENTER", "KE"), ("DOWN", "KD")):
+    tact(f"KEY_{_k}", f"KEY {_k}", note=f"case position {_n}")
+cur = S.block("Trims: one 5-way joystick per gimbal (TL / TR) on the board front",
+              "Up/down = vertical trim, left/right = horizontal trim, centre press free for a function. Common to GND, MCU pull-ups.")
+for _s, _c in (("L", "TL"), ("R", "TR")):
+    add("SW_5Way", "5-way 10x10", {"1": f"TRIM_{_s}V_U", "2": f"TRIM_{_s}V_D", "3": f"TRIM_{_s}H_L", "4": f"TRIM_{_s}H_R", "5": f"TRIM_{_s}_C", "6": "GND"},
+        prefix="SW", mpn="5-way navigation switch 10x10x5 (SF303GJ26-3 / COM-10063 class; part and pinout OPEN)", note=f"case position {_c}")
 cur = S.block("1.54 inch 128x64 OLED (Waveshare module 43 x 37.5 mm, SSD1309, 4-wire SPI)")
 J(7, ["+3V3", "GND", "OLED_MOSI", "OLED_SCK", "OLED_CS", "OLED_DC", "OLED_RST"], "Connector_PinHeader_2.54mm:PinHeader_1x07_P2.54mm_Vertical", "1x7 2.54 header",
   "OLED module soldered straight on (3.5 mm spacer): VCC GND DIN CLK CS DC RST")
@@ -398,14 +408,14 @@ R("22", "SD_CK", "SD_CLK")
 for n in ("SD_CMD", "SD_D0", "SD_D1", "SD_D2", "SD_D3"):
     R("47k", "+3V3", n)
 R("100k", "+3V3", "SD_DET"); C("10u", "+3V3", "GND", "C0805"); C("100n", "+3V3", "GND")
-cur = S.block("Trainer jack (3.5 mm, on the board's top edge)")
+cur = S.block("Trainer jack (3.5 mm, on the board's bottom edge)")
 J(5, ["JACK_TIP", "JACK_RING", "GND", NC, NC], "baton:Jack_3.5mm_PJ-327A0_SMD", "XKB PJ-327A0-SMT (LCSC C381135)",
   "3.5 mm trainer jack: tip PPM out, ring PPM in; footprint pins 1 tip / 2 ring / 3 sleeve / 4-5 tip and ring switches (XKB pins 3/2/4/5/6)")
 R("1k", "TRAINER_OUT", "JACK_TIP"); R("1k", "JACK_RING", "TRAINER_IN")
 TP("AUX_TX"); TP("AUX_RX")
 
 # ------------------------------------------------------------------------------------------------ AUDIO / HAPTIC
-S = Sheet("Audio", "audio.kicad_sch", "Audio (DAC -> PAM8302A -> 12 mm speaker); rev H: no haptic motor", "A3", 380)
+S = Sheet("Audio", "audio.kicad_sch", "Audio (DAC -> PAM8302A -> 12 mm speaker, location in the case OPEN); no haptic motor", "A3", 380)
 SHEETS.append(S)
 cur = S.block("Class-D speaker amp, off until AUDIO_EN", "DAC -> 1k/10n anti-imaging -> AC-coupled differential input.")
 add("PAM8302A", "PAM8302A", {6: "+3V3_AUD", 1: "AUDIO_EN", 3: "AUD_INP", 4: "AUD_INN", 2: NC, 5: "SPK_P", 8: "SPK_N", 7: "GND"}, mpn="PAM8302AASCR")
@@ -415,7 +425,7 @@ R("100k", "AUDIO_EN", "GND")
 R("1k", "AUDIO_DAC", "AUD_F"); C("10n", "AUD_F", "GND")
 R("10k", "AUD_F", "AUD_R1"); C("1u", "AUD_R1", "AUD_INP")
 R("10k", "GND", "AUD_R2"); C("1u", "AUD_R2", "AUD_INN")
-J(2, ["SPK_P", "SPK_N"], "Connector_Wire:SolderWire-0.25sqmm_1x02_P4.2mm_D0.65mm_OD1.7mm", "solder pads", "12 mm 8 ohm speaker leads, pads right under the speaker")
+J(2, ["SPK_P", "SPK_N"], "Connector_Wire:SolderWire-0.25sqmm_1x02_P4.2mm_D0.65mm_OD1.7mm", "solder pads", "12 mm 8 ohm speaker leads; rev J: speaker moved off the face, location OPEN")
 
 
 # =====================================================================================================  layout + serialize
@@ -558,7 +568,7 @@ def build_sheet(sh, page, global_nets):
     libs = "\n  ".join(SYM[n].sexpr() for n in sorted(used))
     paper = sh.paper if ymax < {"A3": 290, "A2": 410, "A1": 585}[sh.paper] else ("A1" if ymax < 585 else "A0")
     doc = (f'(kicad_sch (version 20230121) (generator eeschema)\n  (uuid "{sh.uuid}")\n  (paper "{paper}")\n'
-           f'  (title_block (title "Baton TX main board - {sh.name}") (date "2026-12-16") (rev "A3") (company "Elyvate Technologies Pvt. Ltd.")'
+           f'  (title_block (title "Baton TX main board - {sh.name}") (date "2026-12-17") (rev "B1") (company "Elyvate Technologies Pvt. Ltd.")'
            f' (comment 1 {SL._q(sh.title)}) (comment 2 "Generated from gen.py - edit the generator, not this file"))\n'
            f'  (lib_symbols\n  {libs}\n  )\n' + "\n".join(out) + "\n)\n")
     open(f"{OUT}/{sh.file}", "w").write(doc)
@@ -578,41 +588,36 @@ def build_root():
                       f'  (instances (project "{PROJECT}" (path "/{ROOT_UUID}" (page "{i + 2}"))))\n)')
         sheets.append(f'(text {SL._q(sh.title)} (at {ser(x + 2.54)} {ser(yy + 10.16)} 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "{U("rt", i)}"))')
     notes = [
-        "BATON TX - MAIN BOARD (the only custom PCB in the radio). Inverted-T outline about 152 x 87 mm (pcb/board_outline.dxf). Front: SMT plus THT 6x6 tacts and pots; back: holder, XT60 and JST-ZH only.",
-        "Rails: VBAT 6.0-8.4 V (2S 18650) | VEXT_IN 2S-4S via XT60, cut off above ~18-19.8 V | VSYS = diode-OR | VSYS_SW after the soft latch | +3V3 (MCU, OLED, SD) | +3V3_RF (ESP32 + E28) | +3V3A (ADC, gimbals, pots).",
-        "One inverted-T board. Only the 2 gimbals (JST-SH) and the 6 shoulder switches (JST-ZH, board back) are wired; the speaker leads solder to pads (rev H: no haptic motor).",
-        "Board-mounted: STM32H563VIT6, ESP32-WROOM-32E, E28-2G4M27SX, IP2326 charger, HY2120 + FS8205A protection, 2x TPS54202, PAM8302A, microSD, 2x RK09K pots, lit power button (6x6 tact + red/green 0805 LEDs under a light-pipe cap).",
+        "BATON TX - MAIN BOARD, rev B1 for case rev J3 (the only custom PCB in the radio). One board round both gimbals, about 148 x 99 mm (pcb/rev_j/board_in_case.*).",
+        "Front: SMD parts plus THT 6x6 tacts, RK09K pots and the SD dial pot. Back: ESP32-WROOM-32E (U8) and the marked wire pads P1-P8 only; nothing over the battery bay.",
+        "Rails: VBAT 6.0-8.4 V (2S 18650 in the back-shell bay) | VSYS via D1 | VSYS_SW after the soft latch | +3V3 (MCU, OLED, SD) | +3V3_RF (ESP32 + E28) | +3V3A (ADC, gimbals, pots). No external XT60 input (rev J).",
+        "Wired parts solder to marked pads, no connectors: P1 SE, P2 SA+SB, P3 SF, P4 SC, P5/P6 gimbals, P7 BAT+/BAT-, P8 mid tap; speaker to its own pads.",
+        "Board-mounted: STM32H563VIT6, ESP32-WROOM-32E, E28-2G4M27SX, IP2326 charger, HY2120 + FS8205A protection, 2x TPS54202, PAM8302A, microSD, 2x RK09K pots, SD dial pot, 2x 5-way trims, 7 keys.",
         "Firmware note: EdgeTX does not yet ship an STM32H5 target; the H563 port is the main firmware risk (see plan doc).",
-        "Assumed pinouts to confirm with parts in hand: BetaFPV gimbal lead order, OLED header order, microSD footprint pin map.",
+        "OPEN / to confirm with parts in hand: gimbal lead order, OLED header order, microSD pin map, 5-way trim part + pinout, SD dial pot, mid-mount USB-C part, speaker location.",
     ]
     nt = [f'(text {SL._q(n)} (at 30.48 {ser(25.4 + i * 3.81)} 0) (effects (font (size 1.6 1.6){" bold" if i == 0 else ""}) (justify left bottom)) (uuid "{U("note", i)}"))'
           for i, n in enumerate(notes)]
     doc = (f'(kicad_sch (version 20230121) (generator eeschema)\n  (uuid "{ROOT_UUID}")\n  (paper "A3")\n'
-           f'  (title_block (title "Baton TX main board") (date "2026-12-16") (rev "A3") (company "Elyvate Technologies Pvt. Ltd.") (comment 1 "Root sheet"))\n'
+           f'  (title_block (title "Baton TX main board") (date "2026-12-17") (rev "B1") (company "Elyvate Technologies Pvt. Ltd.") (comment 1 "Root sheet"))\n'
            f'  (lib_symbols)\n' + "\n".join(nt + sheets) + '\n  (sheet_instances (path "/" (page "1")))\n)\n')
     open(f"{OUT}/{PROJECT}.kicad_sch", "w").write(doc)
-    pro = {"meta": {"filename": f"{PROJECT}.kicad_pro", "version": 1}, "sheets": [[ROOT_UUID, "Root"]] + [[s.uuid, s.name] for s in SHEETS]}
-    json.dump(pro, open(f"{OUT}/{PROJECT}.kicad_pro", "w"), indent=2)
+    # keep the project file KiCad wrote (design rules, net classes, ...): only refresh its sheet list
+    pp = f"{OUT}/{PROJECT}.kicad_pro"
+    pro = json.load(open(pp)) if os.path.exists(pp) else {"meta": {"filename": f"{PROJECT}.kicad_pro", "version": 1}}
+    pro["sheets"] = [[ROOT_UUID, "Root"]] + [[s.uuid, s.name] for s in SHEETS]
+    json.dump(pro, open(pp, "w"), indent=2)
+    open(pp, "a").write("\n")
 
 
 # ------------------------------------------------------------------------------------------------ rev H additions to the power sheet
 S = SHEETS[0]
-cur = S.block("XT60 input protection: 2S-4S works, 5S/6S plugged by mistake is cut off",
-              "Q4 conducts while VEXT_IN < ~18-19.8 V (BZT52C18 +-5 % + 0.9 V); above it Q5 lifts Q4's gate and VEXT goes dead (the radio "
-              "stays on the internal pack via D1). SMBJ28CA: hot-plug spikes, bidirectional so a 6S pack (25.2 V) or reversed pack does not drive it.")
-Dx("TVS", "SMBJ28CA", "GND", "VEXT_IN", "SMB", mpn="SMBJ28CA", note="bidirectional, 28 V stand-off, at the XT60 pins")
-PMOS("Si2309CDS", "OVP_G", "VEXT", "VEXT_IN", mpn="SI2309CDS-T1-GE3", note="-60 V, Vgs +-20 V, 0.345 ohm at -10 V (Vishay)")
-R("100k", "OVP_G", "GND")
-Dx("D", "BZT52C12", "OVP_G", "VEXT_IN", "SOD123", mpn="BZT52C12", note="clamps Q4 Vgs to -12 V")
-add("PNP", "MMBT5401", {1: "OVP_B", 2: "VEXT_IN", 3: "OVP_G"}, prefix="Q", mpn="MMBT5401", note="150 V PNP")
-R("10k", "VEXT_IN", "OVP_B"); R("4.7k", "OVP_B", "OVP_Z")
-Dx("D", "BZT52C18", "GND", "OVP_Z", "SOD123", mpn="BZT52C18", note="sets the cut-off: cathode on OVP_Z")
-cur = S.block("Soft-latch gate clamp (rev H)", "Keeps Q1 Vgs at -12 V when VSYS is up to 20 V (4S) or clamped by the TVS.")
+cur = S.block("Soft-latch gate clamp (rev H)", "Keeps Q1 Vgs within -12 V under VSYS transients (TVS clamp level).")
 R("4.7k", "PWR_GATE", "PWR_GATE_Q")
 Dx("D", "BZT52C12", "PWR_GATE_Q", "VSYS", "SOD123", mpn="BZT52C12")
 C("1u", "PWR_HOLD", "GND", note="with R16 (100k) holds the power latch ~100 ms: power survives a watchdog reset")
 cur = S.block("Pack reverse-polarity protection (rev H)",
-              "N-FET in the pack's negative lead: drain on the holder (BAT_NEG), source on BAT_N, gate from VBAT. Correct pack: on (both "
+              "N-FET in the pack's negative lead: drain on the BAT- pad (BAT_NEG), source on BAT_N, gate from VBAT. Correct pack: on (both "
               "directions, so charging works). Pack reversed: off and its body diode blocks. A single cell reversed is not covered.")
 NMOS("AO3400A", "REV_G", "BAT_NEG", "BAT_N", mpn="AO3400A", note="30 V, Vgs +-12 V (2S max 8.4 V)")
 R("100k", "VBAT", "REV_G")
@@ -625,9 +630,6 @@ for _n in ("VBAT_RTC", "VBUS_C", "VBUS_D", "PROT_VDD", "BAT_N", "VCAP1", "VCAP2"
 S = SHEETS[3]
 cur = S.block("Trainer jack ESD (rev H)", "PESD5V0S2BT: bidirectional, 5 V stand-off, tip and ring to GND at the jack.")
 add("PESD5V0S2BT", "PESD5V0S2BT", {1: "JACK_TIP", 2: "JACK_RING", 3: "GND"}, prefix="D", mpn="Nexperia PESD5V0S2BT,215 (LCSC C49338)")
-cur = S.block("Gimbal vertical-axis pots (rev H, potentiometer gimbals)", "Second 3-wire lead of each gimbal; the horizontal axes are J6 / J7.")
-J(3, ["+3V3A", "STICK_LV_C", "GND"], "Connector_Molex:Molex_PicoBlade_53398-0371_1x03-1MP_P1.25mm_Vertical", "Molex PicoBlade 53398-0371 1.25 mm 3P vertical SMD (BetaFPV gimbal plug)", "left gimbal, vertical axis pot (+3V3A / wiper / GND)")
-J(3, ["+3V3A", "STICK_RV_C", "GND"], "Connector_Molex:Molex_PicoBlade_53398-0371_1x03-1MP_P1.25mm_Vertical", "Molex PicoBlade 53398-0371 1.25 mm 3P vertical SMD (BetaFPV gimbal plug)", "right gimbal, vertical axis pot (+3V3A / wiper / GND)")
 S = SHEETS[0]
 cur = S.block("Charging from the top USB-C too (rev H)",
               "Schottky from the data port's VBUS into the charger input. Either port charges; with both plugged the bottom port "

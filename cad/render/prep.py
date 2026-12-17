@@ -55,12 +55,20 @@ for (px, py) in Lr["POTS"]:
     put("plastic_dark", k)
     put("white_ink", cq.Workplane("XY").box(0.7, 3.0, 0.1).translate((px, (-py if py > 0 else py) + 2.2, 6.36)).val())
 
-# ---- top edge: board-mounted jack + data USB-C; bottom edge: charge USB-C; back: XT60PT-M mating face
+# ---- rev J ports. Top edge: data USB-C (mid-mount). Bottom edge: charge USB-C, microSD,
+#      3.5 mm jack. All mouths face outward (-Y on the bottom edge) and sit a little inside the wall openings.
 ty = {float(k): v for k, v in Lr["top_y"].items()}
 by = {float(k): v for k, v in Lr["bot_y"].items()}
-jx, jz = Lr["JACK_X"], Lr["JACK_Z"]; y0 = ty[jx]
-put("metal", cyl(3.0, 3.2, (jx, y0 - 3.0, jz), (0, 1, 0)).cut(cyl(1.8, 5.0, (jx, y0 - 4.0, jz), (0, 1, 0))))
-put("black", cyl(1.8, 0.5, (jx, y0 - 3.4, jz), (0, 1, 0)))
+comps = Lr["comps"]
+jx, jy, jz = comps["JACKb"]["c"]                         # barrel mouth (the jack body is inside the wall)
+put("metal", cyl(3.0, 3.0, (jx, jy - 0.3, jz), (0, 1, 0)).cut(cyl(1.8, 5.0, (jx, jy - 1.0, jz), (0, 1, 0))))
+put("black", cyl(1.8, 0.5, (jx, jy + 2.4, jz), (0, 1, 0)))
+
+# microSD push-push socket mouth: metal lid + dark card slot
+sx_, sy_, sz_ = comps["USD"]["c"]; sw_, sl_, sh_ = comps["USD"]["s"]
+yf = sy_ - sl_ / 2
+put("metal", cq.Workplane("XY").box(sw_ - 0.6, 0.8, sh_).translate((sx_, yf + 0.4, sz_)).val())
+put("black", cq.Workplane("XY").box(11.6, 0.5, 0.9).translate((sx_, yf + 0.1, sz_ - 0.2)).val())
 
 
 def usb_c():
@@ -83,16 +91,25 @@ def orient_bot(s, cx, cy, cz):            # mouth faces -Y
     return s.rotate(V(0, 0, 0), V(1, 0, 0), 90).translate(V(cx, cy + 7.35 / 2, cz))
 put("metal", orient_bot(sh, *c)); put("black", orient_bot(tg, *c))
 
-# XT60PT-M mating face (yellow nylon + gold pins), seen down the hole in the back
-xx, xy_, xh = Lr["XT_X"], Lr["XT_Y"], Lr["XT_H"]
-zf = Lr["PCB_Z_BACK"] - xh
-hw, hh = 15.6 / 2, 7.8 / 2
-pts = [(-hw, -hh), (hw - 2.2, -hh), (hw, -hh + 2.2), (hw, hh - 2.2), (hw - 2.2, hh), (-hw, hh)]
-house = cq.Workplane("XY").polyline(pts).close().extrude(xh).val()
-cav = cq.Workplane("XY").polyline([(x * 0.84, y * 0.74) for x, y in pts]).close().extrude(6.0).translate((0, 0, -0.01)).val()
-put("xt60", house.cut(cav).translate(V(xx, xy_, zf)))
-for dx in (-3.6, 3.6):
-    put("gold", cyl(1.75, 5.0, (xx + dx, xy_, zf + 0.5)))
+# ---- J3 shoulder hardware: SE/SF toggles (nut, bushing, lever, ball) and the SD roller wheel (knurled rim)
+import layout as LY
+for nm, s_, pos, kind in LY.TOP_CTRL:
+    if kind != "toggle":
+        continue
+    p, t, n = LY.CTRL_FR[nm]
+    no = -np.array(n[:2], float); T = LY.TOGGLE; zc = T["zc"]
+    base = np.array([p[0], p[1], zc]); d3 = (float(no[0]), float(no[1]), 0.0)
+    pl = cq.Plane(origin=V(*base), xDir=V(-no[1], no[0], 0), normal=V(*d3))
+    nut = cq.Workplane(pl).polygon(6, T["nut"] / math.cos(math.radians(30))).extrude(2.0).edges(">Z or <Z").chamfer(0.3).val()
+    put("metal", nut)
+    put("metal", cyl(T["bush_d"] / 2, 3.2, tuple(base + np.append(no, 0) * 1.9), d3))
+    put("metal", cyl(1.0, T["lever"], tuple(base + np.append(no, 0) * 4.8), d3))
+    tip = base + np.append(no, 0) * (4.8 + T["lever"])
+    put("metal", cq.Solid.makeSphere(T["ball"] / 2, V(*tip), angleDegrees1=-90, angleDegrees2=90))
+cR = LY.roller_centre(); RR = LY.ROLLER
+wheel = knurled(RR["d"] / 2, RR["t"], 72, 0.28).translate(V(cR[0], cR[1], RR["zc"] - RR["t"] / 2))
+put("black", wheel)
+put("metal", cyl(1.2, RR["t"] + 0.2, (cR[0], cR[1], RR["zc"] - RR["t"] / 2 - 0.1)))
 
 # ---- screws found by ray casting the back shell (counterbore floors)
 B = trimesh.load(_os.path.join(CAD, "out", "back_shell.stl"))
