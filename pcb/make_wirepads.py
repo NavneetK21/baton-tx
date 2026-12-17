@@ -6,7 +6,6 @@ import os, uuid
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "kicad", "baton.pretty")
 NS = uuid.UUID("0b7a1d52-8f3e-4c55-9f61-7a2b3c4d5e6f")
 SIG = dict(pitch=2.54, w=1.6, h=2.4)          # hand-solder pads for 26-30 AWG switch and gimbal wires
-BAT = dict(pitch=4.0, w=2.8, h=3.0)           # 20 AWG pack leads
 PADS = {
     "WirePads_SE_1x03": (["SE1", "GND", "SE2"], SIG, "SE 3-position toggle"),
     "WirePads_SA_SB_1x04": (["SA", "GND", "SB", "GND"], SIG, "SA momentary + SB latching push switches"),
@@ -14,8 +13,6 @@ PADS = {
     "WirePads_SC_1x02": (["SC", "GND"], SIG, "SC latching push switch"),
     "WirePads_GimbalL_1x04": (["3V3A", "GND", "LX", "LY"], SIG, "left gimbal pots (both reds on 3V3A, both browns on GND)"),
     "WirePads_GimbalR_1x04": (["3V3A", "GND", "RX", "RY"], SIG, "right gimbal pots (both reds on 3V3A, both browns on GND)"),
-    "WirePads_Battery_1x02": (["BAT+", "BAT-"], BAT, "2S pack leads from the bay contacts"),
-    "WirePads_BatMid_1x01": (["MID"], dict(BAT, w=3.0), "2S pack mid tap (balance lead)"),
 }
 
 

@@ -207,11 +207,13 @@ NC = None
 # ------------------------------------------------------------------------------------------------ POWER
 S = Sheet("Power", "power.kicad_sch", "Power: 2S protection, IP2326 boost charger, power path, soft latch, 3V3 bucks", "A2", 560)
 SHEETS.append(S)
-cur = S.block("2S Li-ion pack (2x 18650 in the back-shell bay, spring contacts, wired to marked pads on the board back) + HY2120 protection",
-              "Rev J: no holder on the board. The cells are linked in series at the bay contacts; three wires come to the board: BAT+, BAT- and the mid tap. "
+cur = S.block("2S Li-ion pack: 2x 18650 in a Keystone 1048 SMT holder on the board back, wired in series by the board + HY2120 protection",
+              "Rev J (owner): the holder sits on the board back behind the centre (cells in the back-shell pocket). Its 4 tabs: A+ = BAT+ and "
+              "B- = BAT- at the bottom end (next to the power section), A- and B+ joined at the top end = mid tap. "
               "OD/OC drive the dual FET in the B- leg. Pack minus after the FETs is board GND.")
-PADS("P7", ["VBAT", "BAT_NEG"], "WirePads_Battery_1x02", ["BAT+", "BAT-"], "board BACK, top end of the battery bay; 20 AWG pack leads")
-PADS("P8", ["BAT_MID"], "WirePads_BatMid_1x01", ["MID"], "board BACK, bottom end of the battery bay; balance lead from the cell link")
+add("Conn_01x04", "2x18650 holder", {1: "VBAT", 2: "BAT_MID", 3: "BAT_MID", 4: "BAT_NEG"}, prefix="BT",
+    fp="baton:BatteryHolder_Keystone_1048_2x18650", mpn="Keystone 1048 (dual 18650, SMT)",
+    note="board BACK, centre (CAD 0, -48): pad 1 A+, 2 A-, 3 B+, 4 B-; pegs 1.57 mm into 3.45 mm NPTH; check peg spots on Keystone CAD")
 add("HY2120-CB", "HY2120-CB", {5: "PROT_VDD", 4: "PROT_VC", 6: "BAT_N", 1: "PROT_OD", 2: "PROT_OC", 3: "PROT_CS"}, mpn="HY2120-CB", note="LCSC C116509")
 R("330", "VBAT", "PROT_VDD"); C("100n", "PROT_VDD", "PROT_VC")
 R("330", "BAT_MID", "PROT_VC"); C("100n", "PROT_VC", "BAT_N")
@@ -254,8 +256,8 @@ PMOS("AO3407A", "PWR_GATE_Q", "VSYS_SW", "VSYS", mpn="AO3407A", note="gate clamp
 R("100k", "VSYS", "PWR_GATE"); C("47n 50V", "VSYS", "PWR_GATE", "C0603", note="soft start")
 NMOS("AO3400A", "PWR_HOLD", "PWR_GATE", "GND", mpn="AO3400A"); R("100k", "PWR_HOLD", "GND")
 add("BAT54C", "BAT54C", {1: "PWR_GATE", 2: "PWR_SW_N", 3: "PWR_BTN"}, mpn="BAT54C")
-add("SW", "PWR 6x6x5", {1: "PWR_BTN", 2: "GND"}, prefix="SW", fp="Button_Switch_THT:SW_PUSH_6mm_H5mm", mpn="6x6x5 mm THT tact (any stock part)",
-    note="rev J: power button at the face centre below the display (PWRt); its legs sit over the battery bay - SMD tact or flush-clipped legs, OPEN")
+add("SW", "PWR 6x6x5 SMD", {1: "PWR_BTN", 2: "GND"}, prefix="SW", fp="Button_Switch_SMD:SW_Push_1TS009xxxx-xxxx-xxxx_6x6x5mm",
+    mpn="HYP 1TS009 6x6x5 mm SMD tact (same 5 mm height as before)", note="rev J: SMD because the battery bay is right behind it (no legs through the board)")
 R("1k", "VBUS_C", "CHG_LED_A", note="red ~3 mA from USB 5 V")
 Dx("LED", "red", "CHG_LED_A", "CHG_LED_K", "LED0805", note="LG light pipe, 12.5 mm right of the power button (with the green LED): red = charging; IP2326 LED pin sinks while charging, off when full, flashes on fault (sink drive ASSUMED, confirm on bench)")
 R("10k", "PWR_SW_N", "+3V3")
@@ -346,15 +348,20 @@ R("10k", "VBUS_D", "USB_VBUS_DET"); R("20k", "USB_VBUS_DET", "GND"); C("1u", "VB
 S = Sheet("RF", "rf.kicad_sch", "Internal ELRS 2.4 GHz module: ESP32-WROOM-32E + EBYTE E28-2G4M27SX (SX1281, 500 mW)", "A3", 380)
 SHEETS.append(S)
 cur = S.block("ESP32-WROOM-32E (ELRS TX firmware). CRSF on UART0 to the STM32; flashed through EdgeTX passthrough (EN/IO0 driven by the MCU)",
-              "IO12 left open (flash voltage strap). Rev J: module on the board BACK in the right-hand strip beside UP/ENTER/DOWN, antenna end pointing down to the bottom edge; no copper on any layer under the antenna or between it and the edge.")
-add("ESP32-WROOM-32E", "ESP32-WROOM-32E-N4", {2: "+3V3_RF", 3: "INTMOD_EN", 25: "INTMOD_BOOT", 24: NC, 26: "RF_DIO1", 29: "RF_NSS", 14: NC, 16: NC,
-                                             13: "RF_NRESET", 23: NC, 27: NC, 28: NC, 34: "INTMOD_TX", 35: "INTMOD_RX", 1: "GND", 15: "GND", 38: "GND",
-                                             39: "GND", 30: "RF_SCK", 31: "RF_MISO", 33: "RF_BUSY", 36: "ESP_LED", 37: "RF_MOSI", 10: NC, 11: "RF_TXEN",
-                                             12: "RF_RXEN", 8: NC, 9: NC, 4: NC, 5: NC, 6: NC, 7: NC, 21: NC, 22: NC, 17: NC, 18: NC, 19: NC, 20: NC, 32: NC},
+              "IO12 left open (flash voltage strap). Rev J: module on the board FRONT in the right-hand strip beside UP/ENTER/DOWN, antenna end pointing down to the bottom edge, signal pins facing the board centre; no copper on any layer under the antenna or between it and the edge.")
+# rev J (ESP on the board front, antenna down): every signal sits on pins 25-38 (inner side) or pin 16 (top end);
+# pins 1-14 face the board edge and carry only GND, 3V3 and EN. ELRS target pins: SCK 18, MISO 19, MOSI 23, NSS 5, BUSY 21,
+# DIO1 4, RST 13, TXEN 16, RXEN 17, LED 22; CRSF on UART0 (TX0 / RX0); IO0 = boot.
+add("ESP32-WROOM-32E", "ESP32-WROOM-32E-N4", {2: "+3V3_RF", 3: "INTMOD_EN", 25: "INTMOD_BOOT", 24: NC, 26: "RF_DIO1", 29: "RF_NSS", 14: NC, 16: "RF_NRESET",
+                                             13: NC, 23: NC, 27: "RF_TXEN", 28: "RF_RXEN", 34: "INTMOD_TX", 35: "INTMOD_RX", 1: "GND", 15: "GND", 38: "GND",
+                                             39: "GND", 30: "RF_SCK_E", 31: "RF_MISO", 33: "RF_BUSY", 36: "ESP_LED", 37: "RF_MOSI_E", 10: NC, 11: NC,
+                                             12: NC, 8: NC, 9: NC, 4: NC, 5: NC, 6: NC, 7: NC, 21: NC, 22: NC, 17: NC, 18: NC, 19: NC, 20: NC, 32: NC},
     mpn="ESP32-WROOM-32E-N4")
 C("10u", "+3V3_RF", "GND", "C0805"); C("100n", "+3V3_RF", "GND")
 R("10k", "+3V3_RF", "INTMOD_EN"); C("1u", "INTMOD_EN", "GND")
 R("10k", "+3V3_RF", "INTMOD_BOOT")
+R("33", "RF_SCK_E", "RF_SCK", note="at the ESP32: damps the ~110 mm SPI run to the E28 (rev J placement)")
+R("33", "RF_MOSI_E", "RF_MOSI", note="at the ESP32: damps the ~110 mm SPI run to the E28 (rev J placement)")
 R("1k", "ESP_LED", "ESP_LED_A"); Dx("LED", "blue", "ESP_LED_A", "GND", "LED0805", note="LB light pipe, 12.5 mm left of the power button: ELRS link status")
 for n in ("INTMOD_TX", "INTMOD_RX", "INTMOD_BOOT", "INTMOD_EN"):
     TP(n)
@@ -377,15 +384,15 @@ cur = S.block("Face pots (RK09K 10k B on the PCB front) and the SD roller pot (1
 for i in (1, 2):
     add("Pot", "10k B", {1: "GND", 2: f"POT{i}", 3: "+3V3A"}, mpn="Alps RK09K 10k B, vertical")
     C("10n", f"POT{i}", "GND")
-add("Pot", "10k B dial", {1: "GND", 2: "POT3", 3: "+3V3A"}, fp="baton:Pot_Dial_16mm_Flat", mpn="16 mm thumb-wheel dial pot 10k B (part OPEN; dims ASSUMED)",
+add("Pot", "10k B dial", {1: "GND", 2: "POT3", 3: "+3V3A"}, fp="baton:Pot_Dial_16mm_Flat", mpn="B103 10k 16 x 2 mm dial pot, 3 pins (Probots / Kitsguru); measure the body",
     note="SD, right top corner; axis in the board plane")
 C("10n", "POT3", "GND")
-cur = S.block("Shoulder switches (in the case top, wired): SE/SF 3-position ON-OFF-ON toggles, SA momentary push, SB/SC latching push",
+cur = S.block("Shoulder switches (in the case top, wired): SE/SF MTS-103 ON-OFF-ON toggles, SA 5.8 mm non-locking push, SB/SC 5.8 mm self-locking push",
               "Rev J (owner): wires soldered to marked pads on the board back, no connectors. Switch commons to GND, internal MCU pull-ups. "
               "SD is the roller pot (analogue, POT3).")
-PADS("P1", ["SW_SE_H", "GND", "SW_SE_L"], "WirePads_SE_1x03", ["SE1", "GND", "SE2"], "under the SE toggle")
+PADS("P1", ["SW_SE_H", "GND", "SW_SE_L"], "WirePads_SE_1x03", ["SE1", "GND", "SE2"], "beside the SE toggle (MTS-103), off its body; CAD (-22.9, -19.3)")
 PADS("P2", ["SW_SA", "GND", "SW_SB", "GND"], "WirePads_SA_SB_1x04", ["SA", "GND", "SB", "GND"], "between the SA and SB switches")
-PADS("P3", ["SW_SF_H", "GND", "SW_SF_L"], "WirePads_SF_1x03", ["SF1", "GND", "SF2"], "under the SF toggle")
+PADS("P3", ["SW_SF_H", "GND", "SW_SF_L"], "WirePads_SF_1x03", ["SF1", "GND", "SF2"], "beside the SF toggle (MTS-103), off its body; CAD (22.9, -19.3)")
 PADS("P4", ["SW_SC", "GND"], "WirePads_SC_1x02", ["SC", "GND"], "beside the SC switch")
 cur = S.block("Menu keys on the board front: SYS / MDL / TELE / RTN cross under the left gimbal, UP / ENTER / DOWN column under the right gimbal",
               "Rev J: both groups centred at x -/+49 (symmetric); 6x6x5 THT tacts. No scroll wheel or encoder.")
@@ -397,8 +404,9 @@ for _s, _c in (("L", "TL"), ("R", "TR")):
     add("SW_5Way", "5-way 10x10", {"1": f"TRIM_{_s}V_U", "2": f"TRIM_{_s}V_D", "3": f"TRIM_{_s}H_L", "4": f"TRIM_{_s}H_R", "5": f"TRIM_{_s}_C", "6": "GND"},
         prefix="SW", mpn="5-way navigation switch 10x10x5 (SF303GJ26-3 / COM-10063 class; part and pinout OPEN)", note=f"case position {_c}")
 cur = S.block("1.54 inch 128x64 OLED (Waveshare module 43 x 37.5 mm, SSD1309, 4-wire SPI)")
-J(7, ["+3V3", "GND", "OLED_MOSI", "OLED_SCK", "OLED_CS", "OLED_DC", "OLED_RST"], "Connector_PinHeader_2.54mm:PinHeader_1x07_P2.54mm_Vertical", "1x7 2.54 header",
-  "OLED module soldered straight on (3.5 mm spacer): VCC GND DIN CLK CS DC RST")
+J(7, ["+3V3", "GND", "OLED_MOSI", "OLED_SCK", "OLED_CS", "OLED_DC", "OLED_RST"], "Connector_PinHeader_2.54mm:PinHeader_1x07_P2.54mm_Vertical_SMD_Pin1Left",
+  "1x7 2.54 mm SMD male header (pin 1 left)",
+  "rev J: SMD because the battery bay is right behind it; the module's holes take the pins, soldered on the module side (3.5 mm spacer): VCC GND DIN CLK CS DC RST")
 C("10u", "+3V3", "GND", "C0805")
 cur = S.block("microSD (SDMMC1, 4-bit)", "47k pull-ups on CMD/DAT, 22R on CLK at the MCU side.")
 add("MicroSD_Socket", "microSD push-push", {4: "+3V3", 5: "SD_CLK", 3: "SD_CMD", 7: "SD_D0", 8: "SD_D1", 1: "SD_D2", 2: "SD_D3", 9: "SD_DET",
@@ -589,9 +597,9 @@ def build_root():
         sheets.append(f'(text {SL._q(sh.title)} (at {ser(x + 2.54)} {ser(yy + 10.16)} 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "{U("rt", i)}"))')
     notes = [
         "BATON TX - MAIN BOARD, rev B1 for case rev J3 (the only custom PCB in the radio). One board round both gimbals, about 148 x 99 mm (pcb/rev_j/board_in_case.*).",
-        "Front: SMD parts plus THT 6x6 tacts, RK09K pots and the SD dial pot. Back: ESP32-WROOM-32E (U8) and the marked wire pads P1-P8 only; nothing over the battery bay.",
-        "Rails: VBAT 6.0-8.4 V (2S 18650 in the back-shell bay) | VSYS via D1 | VSYS_SW after the soft latch | +3V3 (MCU, OLED, SD) | +3V3_RF (ESP32 + E28) | +3V3A (ADC, gimbals, pots). No external XT60 input (rev J).",
-        "Wired parts solder to marked pads, no connectors: P1 SE, P2 SA+SB, P3 SF, P4 SC, P5/P6 gimbals, P7 BAT+/BAT-, P8 mid tap; speaker to its own pads.",
+        "Front: all parts (SMD plus THT 6x6 tacts, RK09K pots, SD dial pot), ESP32 (U8) included. Back: the Keystone 1048 battery holder BT1 and the marked wire pads P1-P6.",
+        "Rails: VBAT 6.0-8.4 V (2S 18650 in the BT1 holder) | VSYS via D1 | VSYS_SW after the soft latch | +3V3 (MCU, OLED, SD) | +3V3_RF (ESP32 + E28) | +3V3A (ADC, gimbals, pots). No external XT60 input (rev J).",
+        "Wired parts solder to marked pads, no connectors: P1 SE, P2 SA+SB, P3 SF, P4 SC, P5/P6 gimbals; speaker to its own pads. Battery: SMT holder BT1.",
         "Board-mounted: STM32H563VIT6, ESP32-WROOM-32E, E28-2G4M27SX, IP2326 charger, HY2120 + FS8205A protection, 2x TPS54202, PAM8302A, microSD, 2x RK09K pots, SD dial pot, 2x 5-way trims, 7 keys.",
         "Firmware note: EdgeTX does not yet ship an STM32H5 target; the H563 port is the main firmware risk (see plan doc).",
         "OPEN / to confirm with parts in hand: gimbal lead order, OLED header order, microSD pin map, 5-way trim part + pinout, SD dial pot, mid-mount USB-C part, speaker location.",
@@ -617,7 +625,7 @@ R("4.7k", "PWR_GATE", "PWR_GATE_Q")
 Dx("D", "BZT52C12", "PWR_GATE_Q", "VSYS", "SOD123", mpn="BZT52C12")
 C("1u", "PWR_HOLD", "GND", note="with R16 (100k) holds the power latch ~100 ms: power survives a watchdog reset")
 cur = S.block("Pack reverse-polarity protection (rev H)",
-              "N-FET in the pack's negative lead: drain on the BAT- pad (BAT_NEG), source on BAT_N, gate from VBAT. Correct pack: on (both "
+              "N-FET in the pack's negative lead: drain on the holder's BAT- tab (BAT_NEG), source on BAT_N, gate from VBAT. Correct pack: on (both "
               "directions, so charging works). Pack reversed: off and its body diode blocks. A single cell reversed is not covered.")
 NMOS("AO3400A", "REV_G", "BAT_NEG", "BAT_N", mpn="AO3400A", note="30 V, Vgs +-12 V (2S max 8.4 V)")
 R("100k", "VBAT", "REV_G")

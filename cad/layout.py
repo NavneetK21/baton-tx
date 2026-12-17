@@ -214,9 +214,16 @@ def _ys(geom):
 # Bottom edge (flat middle), left to right: charge-only USB-C, microSD (card from outside), 3.5 mm jack. (J2: XT60 removed;
 # the radio runs from the 2 x 18650 bay only.)
 PCB_TOP = max(_ys(PCB_KEEPIN.exterior.intersection(sg.LineString([(0, 20), (0, -60)]))))
-UD_X = -12.0
+# J3b (owner, Keystone 1048 battery holder on the board back): top USB-C moved from x -12 to -21 so its board slot clears the
+# holder's top-left solder tab (x -12.7..-6.4) by 3.8 mm. Its port opening in the top wall moves with it (3D rebuild pending).
+UD_X = -21.0
 UT_Z = PCB_Z_FRONT + 0.9                    # mid-mount 16P USB-C (sinks into a board slot): mouth centre 0.9 above the board ASSUMED
-add("USBT", "USB-C data/charge 16P mid-mount (on board, top edge)", "box", c=(UD_X, PCB_TOP + 0.6 - 3.675, UT_Z), s=(8.94, 7.35, 3.26))
+_UD_DY = inner_top_y(UD_X) - inner_top_y(0.0)   # the top wall is a little lower here than at the centre
+add("USBT", "USB-C data/charge 16P mid-mount (on board, top edge)", "box", c=(UD_X, PCB_TOP + _UD_DY + 0.6 - 3.675, UT_Z), s=(8.94, 7.35, 3.26))
+# Keystone 1048 dual-18650 SMT holder on the board BACK (owner): body 77.1 x 39.78 x 14.86, tabs over 86.0, long axis along y.
+# Replaces the cell contacts in the back-shell bay (the bay becomes a pocket for holder + cells: 3D rebuild pending).
+BATT_HOLDER = dict(c=(0.0, -48.0), body=(39.78, 77.1, 14.86), tab_span=86.0, tab=(6.35, 7.34), cell_pitch=19.1,
+                   tab_x=9.55, tab_y=39.33, pegs=[(-17.5, 27.6), (17.5, -27.6)], peg_d=3.45, pol=(-17.5, -35.93), pol_d=2.39)   # (x, dy from c)
 
 
 def bot_y(x, w=0.0):
@@ -238,12 +245,15 @@ add("JACKb", "3.5 mm jack barrel", "cyl", c=(JACK_X, bot_y(JACK_X, 6.1) - 0.3, J
 # ---- board-front electronics envelopes (zones; final positions come from the PCB layout)
 add("E28", "E28-2G4M27SX 20x16x2.9, U.FL on the module (top edge)", "box", c=(6.0, PCB_TOP - 1.5 - 8.0, PCB_Z_FRONT + 1.45), s=(20.0, 16.0, 2.9))
 UFL_XY = (12.0, PCB_TOP - 4.0)
-add("MCU", "STM32H563VIT6 LQFP-100 + decoupling (zone)", "box", c=(-6.0, -30.0, PCB_Z_FRONT + 0.8), s=(16.0, 16.0, 1.6))
+# J3b placement audit: MCU in the freed centre below the power button (MCU_ZONE): ~18 % less MCU wiring than under the OLED,
+# microSD bus 486 -> 192 mm; the space under the OLED is left to the E28, USB-C, OLED header and the ESP-E28 bus vias
+add("MCU", "STM32H563VIT6 LQFP-100 + decoupling (zone)", "box", c=(0.0, -68.5, PCB_Z_FRONT + 0.8), s=(16.0, 16.0, 1.6))
 add("OLEDh", "OLED header on 3.5 mm spacer", "box", c=(0.0, OY - 15.8, PCB_Z_FRONT + 1.75), s=(18.0, 2.6, 3.5))
-# ESP32-WROOM-32E (U8, backpack) on the BACK of the board in the right-hand strip beside UP/ENTER/DOWN (owner: back side OK, PCB antenna only).
+# ESP32-WROOM-32E (U8) on the FRONT of the board in the right-hand strip beside UP/ENTER/DOWN (PCB antenna only, owner).
+# J3b (owner): moved from the back so its signal side (pins 25-38: SPI, UART, IO0, LED) faces the board centre, not the board edge.
 # Long side on the board edge, antenna end (6.3 mm) pointing DOWN to the bottom-right lobe; no copper on any layer under the antenna or below it to the edge.
-ESP = dict(c=(65.0, -80.0), w=18.0, h=25.5, t=3.1, ant=6.3)
-add("ESP", "ESP32-WROOM-32E 18x25.5x3.1 (PCB back, antenna down)", "box", c=(ESP["c"][0], ESP["c"][1], PCB_Z_BACK - ESP["t"] / 2 - 0.05), s=(ESP["w"], ESP["h"], ESP["t"]))
+ESP = dict(c=(65.0, -80.0), w=18.0, h=25.5, t=3.1, ant=6.3, side="F")
+add("ESP", "ESP32-WROOM-32E 18x25.5x3.1 (PCB front, antenna down)", "box", c=(ESP["c"][0], ESP["c"][1], PCB_Z_FRONT + ESP["t"] / 2 + 0.05), s=(ESP["w"], ESP["h"], ESP["t"]))
 
 # ---- 2 x 18650 bay in the back shell, behind the board (cells along Y, side by side); spring + flat contacts slide into
 # slots in the bay end walls (Keystone 209/228 class, ASSUMED); wires to a 4-pin socket on the board back.

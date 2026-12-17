@@ -1,6 +1,5 @@
 Qty,Value,MPN / description,Footprint,References
-1,wire pads,solder pads (no part),baton:WirePads_Battery_1x02,P7
-1,wire pads,solder pads (no part),baton:WirePads_BatMid_1x01,P8
+1,2x18650 holder,"Keystone 1048 (dual 18650, SMT)",baton:BatteryHolder_Keystone_1048_2x18650,BT1
 1,HY2120-CB,HY2120-CB,Package_TO_SOT_SMD:SOT-23-6,U1
 2,330,,Resistor_SMD:R_0402_1005Metric,R1 R2
 16,100n,,Capacitor_SMD:C_0402_1005Metric,C1 C2 C12 C21 C27 C28 C29 C30 C31 C33 C35 C38 C45 C49 C59 C68
@@ -10,14 +9,14 @@ Qty,Value,MPN / description,Footprint,References
 4,5k1,,Resistor_SMD:R_0402_1005Metric,R4 R5 R26 R27
 1,IP2326,IP2326,Package_DFN_QFN:QFN-24-1EP_4x4mm_P0.5mm_EP2.6x2.6mm,U3
 4,10u 25V,,Capacitor_SMD:C_0805_2012Metric,C3 C4 C8 C9
-8,100k,,Resistor_SMD:R_0402_1005Metric,R6 R13 R14 R17 R21 R43 R46 R51
+8,100k,,Resistor_SMD:R_0402_1005Metric,R6 R13 R14 R17 R21 R45 R48 R53
 1,2.2u >5A,"CD43-class 2.2 uH, Isat > 5 A, DCR < 20 mOhm",Inductor_SMD:L_Bourns-SRN4018,L1
 4,100n,,Capacitor_SMD:C_0603_1608Metric,C5 C10 C17 C24
 2,22u 25V,,Capacitor_SMD:C_0805_2012Metric,C6 C7
 1,91k 1%,,Resistor_SMD:R_0402_1005Metric,R7
 1,51k,,Resistor_SMD:R_0402_1005Metric,R8
 1,100,,Resistor_SMD:R_1206_3216Metric,R9
-8,10k,,Resistor_SMD:R_0402_1005Metric,R10 R16 R24 R28 R30 R31 R48 R49
+8,10k,,Resistor_SMD:R_0402_1005Metric,R10 R16 R24 R28 R30 R31 R50 R51
 1,SS34,SS34,Diode_SMD:D_SMA,D1
 1,SMBJ18A,SMBJ18A,Diode_SMD:D_SMB,D2
 4,10u 35V,,Capacitor_SMD:C_1206_3216Metric,C11 C14 C15 C22
@@ -27,8 +26,8 @@ Qty,Value,MPN / description,Footprint,References
 1,47n 50V,,Capacitor_SMD:C_0603_1608Metric,C13
 2,AO3400A,AO3400A,Package_TO_SOT_SMD:SOT-23,Q2 Q3
 1,BAT54C,BAT54C,Package_TO_SOT_SMD:SOT-23,D3
-1,PWR 6x6x5,6x6x5 mm THT tact (any stock part),Button_Switch_THT:SW_PUSH_6mm_H5mm,SW1
-9,1k,,Resistor_SMD:R_0402_1005Metric,R15 R32 R33 R34 R35 R36 R44 R45 R47
+1,PWR 6x6x5 SMD,HYP 1TS009 6x6x5 mm SMD tact (same 5 mm height as before),Button_Switch_SMD:SW_Push_1TS009xxxx-xxxx-xxxx_6x6x5mm,SW1
+9,1k,,Resistor_SMD:R_0402_1005Metric,R15 R34 R35 R36 R37 R38 R46 R47 R49
 1,red,,LED_SMD:LED_0805_2012Metric,D4
 2,TPS54202,TPS54202DDCR,Package_TO_SOT_SMD:SOT-23-6,U4 U5
 2,100n 50V,,Capacitor_SMD:C_0603_1608Metric,C16 C23
@@ -40,7 +39,7 @@ Qty,Value,MPN / description,Footprint,References
 2,BLM18PG221,BLM18PG221SN1D,Inductor_SMD:L_0603_1608Metric,FB1 FB2
 9,1u,,Capacitor_SMD:C_0402_1005Metric,C20 C34 C43 C46 C61 C63 C64 C65 C67
 12,Test point,,TestPoint:TestPoint_Pad_D1.0mm,TP1 TP2 TP3 TP4 TP5 TP6 TP7 TP8 TP9 TP10 TP11 TP12
-1,4.7k,,Resistor_SMD:R_0402_1005Metric,R50
+1,4.7k,,Resistor_SMD:R_0402_1005Metric,R52
 1,BZT52C12,BZT52C12,Diode_SMD:D_SOD-123,D7
 1,HT7533-1,"Holtek HT7533-1 SOT-89 (LCSC C14289: 1 GND, 2 VIN, 3 VOUT)",Package_TO_SOT_SMD:SOT-89-3,U11
 1,1u 25V,,Capacitor_SMD:C_0603_1608Metric,C66
@@ -60,13 +59,14 @@ Qty,Value,MPN / description,Footprint,References
 1,20k,,Resistor_SMD:R_0402_1005Metric,R29
 1,ESP32-WROOM-32E-N4,ESP32-WROOM-32E-N4,baton:ESP32-WROOM-32E,U8
 4,10u,,Capacitor_SMD:C_0805_2012Metric,C44 C57 C58 C60
+2,33,,Resistor_SMD:R_0402_1005Metric,R32 R33
 1,blue,,LED_SMD:LED_0805_2012Metric,D6
 1,E28-2G4M27SX,E28-2G4M27SX,baton:E28-2G4M27SX,U9
 1,wire pads,solder pads (no part),baton:WirePads_GimbalL_1x04,P5
 1,wire pads,solder pads (no part),baton:WirePads_GimbalR_1x04,P6
 8,10n,,Capacitor_SMD:C_0402_1005Metric,C50 C51 C52 C53 C54 C55 C56 C62
 2,10k B,"Alps RK09K 10k B, vertical",Potentiometer_THT:Potentiometer_Alps_RK09K_Single_Vertical,RV1 RV2
-1,10k B dial,16 mm thumb-wheel dial pot 10k B (part OPEN; dims ASSUMED),baton:Pot_Dial_16mm_Flat,RV3
+1,10k B dial,"B103 10k 16 x 2 mm dial pot, 3 pins (Probots / Kitsguru); measure the body",baton:Pot_Dial_16mm_Flat,RV3
 1,wire pads,solder pads (no part),baton:WirePads_SE_1x03,P1
 1,wire pads,solder pads (no part),baton:WirePads_SA_SB_1x04,P2
 1,wire pads,solder pads (no part),baton:WirePads_SF_1x03,P3
@@ -79,10 +79,10 @@ Qty,Value,MPN / description,Footprint,References
 1,KEY ENTER,6x6x5 mm THT tact,Button_Switch_THT:SW_PUSH_6mm_H5mm,SW7
 1,KEY DOWN,6x6x5 mm THT tact,Button_Switch_THT:SW_PUSH_6mm_H5mm,SW8
 2,5-way 10x10,5-way navigation switch 10x10x5 (SF303GJ26-3 / COM-10063 class; part and pinout OPEN),baton:SW_5Way_10x10_SMD,SW9 SW10
-1,1x7 2.54 header,1x7 2.54 header,Connector_PinHeader_2.54mm:PinHeader_1x07_P2.54mm_Vertical,J4
+1,1x7 2.54 mm SMD male header (pin 1 left),1x7 2.54 mm SMD male header (pin 1 left),Connector_PinHeader_2.54mm:PinHeader_1x07_P2.54mm_Vertical_SMD_Pin1Left,J4
 1,microSD push-push,Korean Hroparts TF-01A (LCSC C91145),baton:microSD_TF-01A,J5
-1,22,,Resistor_SMD:R_0402_1005Metric,R37
-5,47k,,Resistor_SMD:R_0402_1005Metric,R38 R39 R40 R41 R42
+1,22,,Resistor_SMD:R_0402_1005Metric,R39
+5,47k,,Resistor_SMD:R_0402_1005Metric,R40 R41 R42 R43 R44
 1,XKB PJ-327A0-SMT (LCSC C381135),XKB PJ-327A0-SMT (LCSC C381135),baton:Jack_3.5mm_PJ-327A0_SMD,J6
 1,PESD5V0S2BT,"Nexperia PESD5V0S2BT,215 (LCSC C49338)",Package_TO_SOT_SMD:SOT-23,D8
 1,PAM8302A,PAM8302AASCR,Package_SO:MSOP-8_3x3mm_P0.65mm,U10

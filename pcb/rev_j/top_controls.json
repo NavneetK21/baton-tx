@@ -1,0 +1,336 @@
+{
+ "parts": {
+  "toggle": {
+   "name": "MTS-103 mini toggle, ON-OFF-ON",
+   "shop": "Robu / Flyrobo / Robocraze",
+   "price": "Rs 20-35",
+   "body": [
+    7.9,
+    10.0,
+    13.2
+   ],
+   "bush_d": 6.0,
+   "bush_l": 9.0,
+   "nut_af": 8.0,
+   "nut_t": 2.0,
+   "lever": 9.5,
+   "lever_d": 3.0,
+   "lug": 4.5,
+   "panel": 5.0,
+   "throw": 25.0
+  },
+  "latch": {
+   "name": "5.8 x 5.8 mm 6-pin self-locking push switch",
+   "shop": "Hubtronics / Robu",
+   "price": "Rs 5",
+   "body": 5.8,
+   "total": 10.3,
+   "plunger": 3.0,
+   "pins": 4.0,
+   "pins_bent": 1.5
+  },
+  "push": {
+   "name": "5.8 x 5.8 mm 6-pin non-locking push switch",
+   "shop": "Rajiv Electronics / Robu",
+   "price": "Rs 5-10",
+   "body": 5.8,
+   "total": 8.0,
+   "plunger": 3.0,
+   "pins": 4.0,
+   "pins_bent": 1.5
+  },
+  "roller": {
+   "name": "B103 10k 16 x 2 mm dial potentiometer, 3 pins",
+   "shop": "Probots / Kitsguru",
+   "price": "Rs 39",
+   "wheel_d": 16.0,
+   "wheel_t": 2.0,
+   "height": 6.0,
+   "body": [
+    12.0,
+    10.0
+   ],
+   "pins_span": 10.8
+  }
+ },
+ "toggle_zc": -18.9,
+ "button_zc": -18.25,
+ "gap_min": 0.5,
+ "gaps": [
+  {
+   "ctrl": "SE",
+   "piece": "body",
+   "against": "board",
+   "mm": 0.5
+  },
+  {
+   "ctrl": "SE",
+   "piece": "body",
+   "against": "pads P1 (+ solder)",
+   "mm": 0.71
+  },
+  {
+   "ctrl": "SE",
+   "piece": "lugs",
+   "against": "gimbal L body",
+   "mm": 2.24
+  },
+  {
+   "ctrl": "SE",
+   "piece": "lugs",
+   "against": "board",
+   "mm": 1.2
+  },
+  {
+   "ctrl": "SE",
+   "piece": "lugs",
+   "against": "pads P1 (+ solder)",
+   "mm": 2.83
+  },
+  {
+   "ctrl": "SE",
+   "piece": "wire exit (toward the centre)",
+   "against": "gimbal L body",
+   "mm": 0.34
+  },
+  {
+   "ctrl": "SE",
+   "piece": "wire exit (toward the centre)",
+   "against": "board",
+   "mm": 1.2
+  },
+  {
+   "ctrl": "SB",
+   "piece": "plunger",
+   "against": "PFL legs under the board",
+   "mm": 3.78
+  },
+  {
+   "ctrl": "SB",
+   "piece": "body",
+   "against": "PFL legs under the board",
+   "mm": 2.05
+  },
+  {
+   "ctrl": "SB",
+   "piece": "body",
+   "against": "board",
+   "mm": 3.55
+  },
+  {
+   "ctrl": "SB",
+   "piece": "body",
+   "against": "pads P2 (+ solder)",
+   "mm": 2.56
+  },
+  {
+   "ctrl": "SB",
+   "piece": "pins bent 90 + wires",
+   "against": "gimbal L body",
+   "mm": 1.01
+  },
+  {
+   "ctrl": "SB",
+   "piece": "pins bent 90 + wires",
+   "against": "PFL legs under the board",
+   "mm": 1.55
+  },
+  {
+   "ctrl": "SB",
+   "piece": "pins bent 90 + wires",
+   "against": "board",
+   "mm": 3.05
+  },
+  {
+   "ctrl": "SB",
+   "piece": "pins bent 90 + wires",
+   "against": "pads P2 (+ solder)",
+   "mm": 2.05
+  },
+  {
+   "ctrl": "SA",
+   "piece": "body",
+   "against": "gimbal L body",
+   "mm": 1.69
+  },
+  {
+   "ctrl": "SA",
+   "piece": "body",
+   "against": "board",
+   "mm": 3.55
+  },
+  {
+   "ctrl": "SA",
+   "piece": "body",
+   "against": "pads P2 (+ solder)",
+   "mm": 2.55
+  },
+  {
+   "ctrl": "SA",
+   "piece": "pins bent sideways + wires",
+   "against": "gimbal L body",
+   "mm": 3.16
+  },
+  {
+   "ctrl": "SA",
+   "piece": "pins bent sideways + wires",
+   "against": "board",
+   "mm": 3.05
+  },
+  {
+   "ctrl": "SA",
+   "piece": "pins bent sideways + wires",
+   "against": "pads P2 (+ solder)",
+   "mm": 2.05
+  },
+  {
+   "ctrl": "SF",
+   "piece": "body",
+   "against": "board",
+   "mm": 0.5
+  },
+  {
+   "ctrl": "SF",
+   "piece": "body",
+   "against": "pads P3 (+ solder)",
+   "mm": 0.71
+  },
+  {
+   "ctrl": "SF",
+   "piece": "lugs",
+   "against": "gimbal R body",
+   "mm": 2.24
+  },
+  {
+   "ctrl": "SF",
+   "piece": "lugs",
+   "against": "board",
+   "mm": 1.2
+  },
+  {
+   "ctrl": "SF",
+   "piece": "lugs",
+   "against": "pads P3 (+ solder)",
+   "mm": 2.83
+  },
+  {
+   "ctrl": "SF",
+   "piece": "wire exit (toward the centre)",
+   "against": "gimbal R body",
+   "mm": 0.34
+  },
+  {
+   "ctrl": "SF",
+   "piece": "wire exit (toward the centre)",
+   "against": "board",
+   "mm": 1.2
+  },
+  {
+   "ctrl": "SC",
+   "piece": "plunger",
+   "against": "PFR legs under the board",
+   "mm": 3.78
+  },
+  {
+   "ctrl": "SC",
+   "piece": "body",
+   "against": "PFR legs under the board",
+   "mm": 2.05
+  },
+  {
+   "ctrl": "SC",
+   "piece": "body",
+   "against": "board",
+   "mm": 3.55
+  },
+  {
+   "ctrl": "SC",
+   "piece": "body",
+   "against": "pads P4 (+ solder)",
+   "mm": 3.07
+  },
+  {
+   "ctrl": "SC",
+   "piece": "pins bent 90 + wires",
+   "against": "gimbal R body",
+   "mm": 1.01
+  },
+  {
+   "ctrl": "SC",
+   "piece": "pins bent 90 + wires",
+   "against": "PFR legs under the board",
+   "mm": 1.55
+  },
+  {
+   "ctrl": "SC",
+   "piece": "pins bent 90 + wires",
+   "against": "board",
+   "mm": 3.05
+  },
+  {
+   "ctrl": "SC",
+   "piece": "pins bent 90 + wires",
+   "against": "pads P4 (+ solder)",
+   "mm": 2.59
+  },
+  {
+   "ctrl": "SD",
+   "piece": "wheel",
+   "against": "gimbal R body",
+   "mm": 0.42
+  },
+  {
+   "ctrl": "SD",
+   "piece": "body (on the board front)",
+   "against": "gimbal R body",
+   "mm": 1.71
+  },
+  {
+   "ctrl": "SE",
+   "piece": "body seat",
+   "against": "inner wall (v)",
+   "mm": 2.42
+  },
+  {
+   "ctrl": "SE",
+   "piece": "body bottom",
+   "against": "back inner face (z)",
+   "mm": 7.0
+  },
+  {
+   "ctrl": "SF",
+   "piece": "body seat",
+   "against": "inner wall (v)",
+   "mm": 2.42
+  },
+  {
+   "ctrl": "SF",
+   "piece": "body bottom",
+   "against": "back inner face (z)",
+   "mm": 7.0
+  },
+  {
+   "ctrl": "SD",
+   "piece": "wheel top",
+   "against": "front shell ceiling (z)",
+   "mm": 1.9
+  },
+  {
+   "ctrl": "SD",
+   "piece": "body edge (12 x 10 ASSUMED)",
+   "against": "wall pocket at wall_min (v)",
+   "mm": -0.3
+  },
+  {
+   "ctrl": "SD",
+   "piece": "body overhang past the board edge",
+   "against": "(info, mm)",
+   "mm": 2.45
+  }
+ ],
+ "problems": [
+  "SE wire exit (toward the centre) vs gimbal L body: 0.34 mm",
+  "SF wire exit (toward the centre) vs gimbal R body: 0.34 mm",
+  "SD wheel vs gimbal R body: 0.42 mm"
+ ]
+}

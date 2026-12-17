@@ -88,16 +88,16 @@
    "name": "SE toggle pads (3)",
    "side": "B",
    "cad": [
-    -28.941268619003893,
-    -18.3
+    -22.9,
+    -19.3
    ],
    "kicad": [
-    119.559,
-    78.3
+    125.6,
+    79.3
    ],
    "size": [
-    7.62,
-    2.6
+    2.6,
+    7.62
    ],
    "nets": "SE: up, common, down",
    "silkscreen": [
@@ -135,16 +135,16 @@
    "name": "SF toggle pads (3)",
    "side": "B",
    "cad": [
-    28.94126861900388,
-    -18.3
+    22.9,
+    -19.3
    ],
    "kicad": [
-    177.441,
-    78.3
+    171.4,
+    79.3
    ],
    "size": [
-    7.62,
-    2.6
+    2.6,
+    7.62
    ],
    "nets": "SF: up, common, down",
    "silkscreen": [
@@ -174,54 +174,124 @@
     "SC",
     "GND"
    ]
-  },
-  {
-   "id": "P7",
-   "name": "battery top pads (2)",
-   "side": "B",
-   "cad": [
-    -1.5,
-    -5.8
-   ],
-   "kicad": [
-    147.0,
-    65.8
-   ],
-   "size": [
-    8.0,
-    3.0
-   ],
-   "nets": "BAT+, BAT-",
-   "silkscreen": [
-    "BAT+",
-    "BAT-"
-   ]
-  },
-  {
-   "id": "P8",
-   "name": "battery mid-tap pad",
-   "side": "B",
-   "cad": [
-    0.0,
-    -88.0
-   ],
-   "kicad": [
-    148.5,
-    148.0
-   ],
-   "size": [
-    4.0,
-    3.0
-   ],
-   "nets": "BAT mid (balance)",
-   "silkscreen": [
-    "MID"
-   ]
   }
  ],
+ "battery_holder": {
+  "ref": "BT1",
+  "part": "Keystone 1048",
+  "side": "B",
+  "body_cad": [
+   -19.89,
+   -86.55,
+   19.89,
+   -9.45
+  ],
+  "tabs": [
+   {
+    "pad": "1",
+    "net": "A+  BAT+",
+    "cad": [
+     -9.55,
+     -87.33
+    ],
+    "kicad": [
+     138.95,
+     147.33
+    ],
+    "size": [
+     6.35,
+     7.34
+    ]
+   },
+   {
+    "pad": "2",
+    "net": "A-  MID",
+    "cad": [
+     -9.55,
+     -8.67
+    ],
+    "kicad": [
+     138.95,
+     68.67
+    ],
+    "size": [
+     6.35,
+     7.34
+    ]
+   },
+   {
+    "pad": "3",
+    "net": "B+  MID",
+    "cad": [
+     9.55,
+     -8.67
+    ],
+    "kicad": [
+     158.05,
+     68.67
+    ],
+    "size": [
+     6.35,
+     7.34
+    ]
+   },
+   {
+    "pad": "4",
+    "net": "B-  BAT-",
+    "cad": [
+     9.55,
+     -87.33
+    ],
+    "kicad": [
+     158.05,
+     147.33
+    ],
+    "size": [
+     6.35,
+     7.34
+    ]
+   }
+  ],
+  "npth": [
+   {
+    "cad": [
+     -17.5,
+     -20.4
+    ],
+    "kicad": [
+     131.0,
+     80.4
+    ],
+    "d": 3.45
+   },
+   {
+    "cad": [
+     17.5,
+     -75.6
+    ],
+    "kicad": [
+     166.0,
+     135.6
+    ],
+    "d": 3.45
+   },
+   {
+    "cad": [
+     -17.5,
+     -83.93
+    ],
+    "kicad": [
+     131.0,
+     143.93
+    ],
+    "d": 2.39
+   }
+  ]
+ },
  "esp32": {
   "ref": "U8",
-  "side": "B",
+  "side": "F",
+  "signal_side": "pins 25-38 face the board centre",
   "cad": [
    65.0,
    -80.0
@@ -242,6 +312,172 @@
    -86.45
   ]
  },
+ "front_zones": [
+  {
+   "name": "MCU",
+   "rect_cad": [
+    -12.0,
+    -78.5,
+    12.0,
+    -58.5
+   ],
+   "kicad": [
+    [
+     136.5,
+     118.5
+    ],
+    [
+     160.5,
+     138.5
+    ]
+   ],
+   "contents": "MCU U6 block: decoupling, HSE/LSE crystals, SWD pads, ADC RCs"
+  },
+  {
+   "name": "POWER",
+   "rect_cad": [
+    -45.0,
+    -95.0,
+    -19.5,
+    -79.0
+   ],
+   "kicad": [
+    [
+     103.5,
+     139.0
+    ],
+    [
+     129.0,
+     155.0
+    ]
+   ],
+   "contents": "POWER: charger U3 + L1, protection U1/U2/Q, soft latch, D1/TVS, 3V3 buck U4 + L2"
+  },
+  {
+   "name": "RFBUCK",
+   "rect_cad": [
+    21.5,
+    -20.0,
+    35.5,
+    -6.0
+   ],
+   "kicad": [
+    [
+     170.0,
+     66.0
+    ],
+    [
+     184.0,
+     80.0
+    ]
+   ],
+   "contents": "3V3_RF buck U5 + L3"
+  },
+  {
+   "name": "AUDIO",
+   "rect_cad": [
+    26.0,
+    -95.0,
+    44.0,
+    -75.0
+   ],
+   "kicad": [
+    [
+     174.5,
+     135.0
+    ],
+    [
+     192.5,
+     155.0
+    ]
+   ],
+   "contents": "AUDIO: amp U10, speaker pads J7"
+  },
+  {
+   "name": "ESPSUP",
+   "rect_cad": [
+    56.5,
+    -67.2,
+    73.5,
+    -60.3
+   ],
+   "kicad": [
+    [
+     205.0,
+     120.3
+    ],
+    [
+     222.0,
+     127.2
+    ]
+   ],
+   "contents": "ESP32 parts: caps, EN/BOOT RC, 33R"
+  },
+  {
+   "name": "UNDEROLED",
+   "rect_cad": [
+    -21.5,
+    -40.0,
+    -5.5,
+    -22.0
+   ],
+   "kicad": [
+    [
+     127.0,
+     82.0
+    ],
+    [
+     143.0,
+     100.0
+    ]
+   ],
+   "contents": "<= 3.1 mm: USB ESD U7, CC/VBUS parts, E28 bulk caps"
+  }
+ ],
+ "mcu_cad": [
+  0.0,
+  -68.5
+ ],
+ "esp_bus_back_cad": [
+  [
+   54.8,
+   -80.0
+  ],
+  [
+   54.8,
+   -89.0
+  ],
+  [
+   15.8,
+   -89.0
+  ],
+  [
+   15.8,
+   -80.0
+  ],
+  [
+   3.0,
+   -78.0
+  ],
+  [
+   3.0,
+   -15.5
+  ],
+  [
+   6.0,
+   -15.5
+  ]
+ ],
+ "esp_bus_branch_to_mcu_cad": [
+  [
+   3.0,
+   -68.5
+  ],
+  [
+   0.0,
+   -68.5
+  ]
+ ],
  "problems": [],
  "outline_cad": [
   [
