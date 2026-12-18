@@ -161,6 +161,15 @@ bus via column x 54, gimbal cut-out 1 mm (not 2) on its top side so the RK09K po
   lifted with the same blend; the gimbal cut-outs did not move. `pcb/rev_j/board_in_case.*` and `board_area.*` are therefore STALE
   (they slice the built shells): after the final case rebuild, re-run `pcb/rev_j_area.py` and `pcb/rev_j_board_in_case.py` and compare
   their outline with the board's Edge.Cuts before ordering. Do not re-run `pcb/build_board_rev_j.py` (it wipes the hand placement).
+- DRC clean-up (J3d, 18 Dec 2026), board only unless noted; carry into the case at the rebuild:
+  - J6 jack 2.25 mm right (CAD x 25.25, `layout.JACK_X` updated): its mechanical pad 5 sat on the holder's front peg hole. D8 moved with it.
+  - Wire pads P3 (SF) 2.05 mm right and P6 (gimbal R) 1.1 mm right: clear of the holder courtyard (wire_pads list in
+    `pcb/rev_j_board_in_case.py` NOT updated).
+  - U9 (E28) 0.145 mm down, RV1 0.25 mm down, RV3 0.2 mm: pads now 0.325 mm from the edge (rule 0.3). `layout.py` NOT updated (sub-mm).
+  - ESP32 antenna keep-out: no longer forbids footprints (the module itself sits in it); still no tracks, vias or pours.
+  - DRC exclusions (in `baton_main.kicad_pro`, with a comment): SW1 legs and J1 shell legs inside the BT1 courtyard, by design
+    (legs trimmed flush on the back).
+  - Lower case screws: H3 CAD (−67.5, −92.5) below D1, H4 (49, −90.5) below the DOWN key (`layout.CASE_SCREWS` updated).
 
 ## Placement / routing status (J3d, 18 Dec 2026)
 

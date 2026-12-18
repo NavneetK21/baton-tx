@@ -245,7 +245,7 @@ add("USBB", "USB-C charge-only 6P top-mount (on board, faces down)", "box", c=(U
 SD_X = 4.5
 SD_Z = PCB_Z_FRONT + 0.93
 add("USD", "microSD push-push TF-01A (card from outside through the bottom wall)", "box", c=(SD_X, bot_y(SD_X, 14.74) + 0.3 + 7.25, SD_Z), s=(14.74, 14.5, 1.85))
-JACK_X, JACK_D = 23.0, 6.2          # J3c board build: 21.5 -> 23 so the body clears the holder's polarity-peg hole by 1 mm
+JACK_X, JACK_D = 25.25, 6.2         # J3c board build: 21.5 -> 23 so the body clears the holder's polarity-peg hole by 1 mm; J3d: 25.25 so its mech pad 5 clears the peg hole + keep-out
 JACK_Z = PCB_Z_FRONT + 2.25                 # XKB PJ-327A0-SMT, barrel centre 2.25 above the board
 add("JACK", "3.5 mm jack XKB PJ-327A0-SMT (on board, bottom edge)", "box", c=(JACK_X, bot_y(JACK_X, 6.1) - 0.3 + 7.025, JACK_Z), s=(6.1, 14.05, 4.5))
 add("JACKb", "3.5 mm jack barrel", "cyl", c=(JACK_X, bot_y(JACK_X, 6.1) - 0.3, JACK_Z), r=2.5, h=0.6, axis="y")
