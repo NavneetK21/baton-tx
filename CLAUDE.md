@@ -59,8 +59,8 @@ place the footprint so the **body centre** lands on the given point, within ±0.
 ## Mechanical limits
 
 - **Front (component side):** 7.9 mm from board to the front shell, but inside the OLED rectangle
-  (43 × 37.5 mm centred at KiCad (148.5, 86.7)) parts must be **≤ 3.3 mm** tall. The display module carries a **female header that plugs onto
-  the board's male header J4** (owner), so it sits higher than the old 3.5 mm spacer: the exact stack height depends on the headers bought
+  (43 × 37.5 mm centred at KiCad (148.5, 86.7)) parts must be **≤ 3.3 mm** tall. The display module has **normal 2.54 mm header pins**; the board keeps the
+  **SMD 2.54 mm header J4** (owner), so the display sits higher than the old 3.5 mm spacer: the exact stack height depends on the headers used
   (3D pending: the front shell / display window must follow it). The E28 (U9, 2.9 mm) and the top USB-C J3 (top-mount, 3.26 mm) live under it.
 - **Back:** only the battery holder BT1 and the wire pads P1–P6. (U8, the ESP32, is on the front at KiCad (212.65, 140.0), antenna pointing down.)
   **BT1 = 2×18650 SMD/SMT dual holder, Keystone-1048 style** (Robocraze ₹82, owner; footprint drawn from the Keystone 1048: **measure the bought part's tabs, pegs and body**), centred at CAD (0, −48) = KiCad (148.5, 108), long axis along y:
@@ -123,7 +123,7 @@ Zones are in `pcb/rev_j/board_in_case.json` → `front_zones`, drawn in `board_f
 - **Buy two of each and measure before the PCB is ordered** (the 5.8 mm switch heights differ by maker: 8 / 10.2 / 10.3 / 13 mm).
 - **3D pending (owner asked for 2D only for now):** update `TOGGLE` (M6, 13.2 × 7.9 × 10, z −18.9, 5 mm panel boss), `BTN_*` (body depth 7.3),
   `ROLLER` (height 6), the toggle bodies 1.5 mm under the board (z −19.9), the port openings moved in J3c (top USB-C x −25.5, bottom USB-C x −18.5,
-  jack x 23; the outline still has the old 0.43 mm port recesses until the shells are rebuilt) and the battery pocket for the Keystone 1048, the display height on its female/male header stack in `cad/layout.py` / `shells.py`, then rebuild.
+  jack x 23; the outline still has the old 0.43 mm port recesses until the shells are rebuilt) and the battery pocket for the Keystone 1048, the display height on its 2.54 mm header stack in `cad/layout.py` / `shells.py`, then rebuild.
 
 ## RF and layout notes
 
@@ -137,7 +137,7 @@ Zones are in `pcb/rev_j/board_in_case.json` → `front_zones`, drawn in `board_f
 
 ## Open questions (ask the owner before deciding)
 
-- Parts still to choose: speaker location (moved off the face). Display header heights (female on the module, male J4) → display height in the case.
+- Parts still to choose: speaker location (moved off the face). Display header height (2.54 mm pins on the module, SMD 2.54 mm header J4) → display height in the case.
 - Measure samples before ordering boards: top controls (above), the B103 dial pot (RV3 footprint is provisional), the 5-way trims.
 - Confirm with parts in hand: BetaFPV gimbal lead order, OLED header order, microSD footprint.
 
@@ -172,7 +172,7 @@ Placement (first pass only, by `pcb/build_board_rev_j.py`):
 Mechanical items to settle before ordering boards (not before placement):
 - Measure: the Robocraze holder (tab span, pegs, body), RV3 dial pot (footprint PROVISIONAL, a tab crosses the board edge),
   the 5-way trims, the 5.8 mm push switches, the MTS-103 toggles, the gimbals (mount holes ASSUMED 35 × 28, depth 22, lead order),
-  the OLED header order and the female/male header stack height (display height in the case).
+  the OLED header order and the 2.54 mm header stack height (display height in the case).
 - Gimbals: BetaFPV LiteRadio Nano gimbal (35 × 42); the official store says it can't ship to India: find a seller or forwarder.
 - Speaker location in the case (J7 pads sit by the amp, bottom right).
 - Optional: case 5 mm taller in Y (owner offered) would relax the face-pot strip, J3 vs the SE toggle and the MCU block.

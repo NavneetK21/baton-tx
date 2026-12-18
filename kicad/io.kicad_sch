@@ -853,7 +853,7 @@
   (property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x07_P2.54mm_Vertical_SMD_Pin1Left" (at 27.94 210.82 0) (effects (font (size 1.27 1.27)) hide))
   (property "Datasheet" "~" (at 27.94 210.82 0) (effects (font (size 1.27 1.27)) hide))
   (property "MPN" "1x7 2.54 mm SMD male header (pin 1 left)" (at 27.94 210.82 0) (effects (font (size 1.27 1.27)) hide))
-  (property "Note" "rev J (owner): the display module has a FEMALE header that plugs onto this male header (removable); SMD because the battery holder is behind it: VCC GND DIN CLK CS DC RST" (at 27.94 210.82 0) (effects (font (size 1.27 1.27)) hide))
+  (property "Note" "rev J (owner): the display module has normal 2.54 mm header pins; keep this SMD 2.54 mm header (SMD because the battery holder is behind it): VCC GND DIN CLK CS DC RST" (at 27.94 210.82 0) (effects (font (size 1.27 1.27)) hide))
   (pin "1" (uuid "9fe58a5c-b1d1-5f43-afd8-cd9b23a1f151"))
   (pin "2" (uuid "03dfc167-2694-579a-aa75-0e1f3514135a"))
   (pin "3" (uuid "fe28763a-dc8a-5aff-9a8a-5f7b5e513715"))

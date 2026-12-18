@@ -339,7 +339,7 @@ R("680", "LED_STATUS", "LED_STATUS_A"); Dx("LED", "green", "LED_STATUS_A", "GND"
 cur = S.block("USB-C data on the board's top edge - USB FS device (EdgeTX: joystick, mass storage, serial)")
 add("USB_C_16P", "USB-C data", {"A4": "VBUS_D", "A9": "VBUS_D", "B4": "VBUS_D", "B9": "VBUS_D", "A5": "USB_CC1", "B5": "USB_CC2", "A6": "USB_DP", "B6": "USB_DP",
                                "A7": "USB_DM", "B7": "USB_DM", "A8": NC, "B8": NC, "A1": "GND", "A12": "GND", "B1": "GND", "B12": "GND", "S1": "GND"},
-    mpn="TYPE-C-31-M-12 16P top-mount (Hubtronics / Evelta; LCSC C165948)", note="rev J: board top edge under the display; the display plugs onto J4 with a female header, so there is room for the normal top-mount part")
+    mpn="TYPE-C-31-M-12 16P top-mount (Hubtronics / Evelta; LCSC C165948)", note="rev J: board top edge under the display; the display sits on its 2.54 mm header pins at J4, so there is room for the normal top-mount part")
 add("USBLC6-2SC6", "USBLC6-2SC6", {1: "USB_DM", 6: "USB_DM", 3: "USB_DP", 4: "USB_DP", 5: "VBUS_D", 2: "GND"}, mpn="USBLC6-2SC6")
 R("5k1", "USB_CC1", "GND"); R("5k1", "USB_CC2", "GND")
 R("10k", "VBUS_D", "USB_VBUS_DET"); R("20k", "USB_VBUS_DET", "GND"); C("1u", "VBUS_D", "GND")
@@ -406,7 +406,7 @@ for _s, _c in (("L", "TL"), ("R", "TR")):
 cur = S.block("1.54 inch 128x64 OLED (Waveshare module 43 x 37.5 mm, SSD1309, 4-wire SPI)")
 J(7, ["+3V3", "GND", "OLED_MOSI", "OLED_SCK", "OLED_CS", "OLED_DC", "OLED_RST"], "Connector_PinHeader_2.54mm:PinHeader_1x07_P2.54mm_Vertical_SMD_Pin1Left",
   "1x7 2.54 mm SMD male header (pin 1 left)",
-  "rev J (owner): the display module has a FEMALE header that plugs onto this male header (removable); SMD because the battery holder is behind it: VCC GND DIN CLK CS DC RST")
+  "rev J (owner): the display module has normal 2.54 mm header pins; keep this SMD 2.54 mm header (SMD because the battery holder is behind it): VCC GND DIN CLK CS DC RST")
 C("10u", "+3V3", "GND", "C0805")
 cur = S.block("microSD (SDMMC1, 4-bit)", "47k pull-ups on CMD/DAT, 22R on CLK at the MCU side.")
 add("MicroSD_Socket", "microSD push-push", {4: "+3V3", 5: "SD_CLK", 3: "SD_CMD", 7: "SD_D0", 8: "SD_D1", 1: "SD_D2", 2: "SD_D3", 9: "SD_DET",

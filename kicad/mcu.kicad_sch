@@ -1002,7 +1002,7 @@
   (property "Footprint" "Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12" (at 50.8 325.12 0) (effects (font (size 1.27 1.27)) hide))
   (property "Datasheet" "~" (at 50.8 325.12 0) (effects (font (size 1.27 1.27)) hide))
   (property "MPN" "TYPE-C-31-M-12 16P top-mount (Hubtronics / Evelta; LCSC C165948)" (at 50.8 325.12 0) (effects (font (size 1.27 1.27)) hide))
-  (property "Note" "rev J: board top edge under the display; the display plugs onto J4 with a female header, so there is room for the normal top-mount part" (at 50.8 325.12 0) (effects (font (size 1.27 1.27)) hide))
+  (property "Note" "rev J: board top edge under the display; the display sits on its 2.54 mm header pins at J4, so there is room for the normal top-mount part" (at 50.8 325.12 0) (effects (font (size 1.27 1.27)) hide))
   (pin "A4" (uuid "17b9614b-56dc-5763-87dc-5ce85f4d74bd"))
   (pin "A9" (uuid "ef789bd6-0086-5500-8d11-d6023e27978d"))
   (pin "B4" (uuid "6ed920cf-10f1-5155-8cf1-e4197733403e"))
