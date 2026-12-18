@@ -10,7 +10,7 @@ SW9,TL,F,fixed,125.0,126.0,-23.5,-66.0,10.0,10.0,,left 5-way trim
 SW10,TR,F,fixed,172.0,126.0,23.5,-66.0,10.0,10.0,,right 5-way trim (footprint still to make)
 RV1,PFL,F,fixed,104.0,73.0,-44.5,-13.0,9.8,11.0,,left face pot RK09K
 RV2,PFR,F,fixed,193.0,73.0,44.5,-13.0,9.8,11.0,,right face pot RK09K
-RV3,SD,F,fixed,213.922,74.081,65.422,-14.081,9.5,9.5,,"SD dial pot, wheel rim out through the top-right corner"
+RV3,SD,F,fixed,213.922,72.081,65.422,-12.081,9.5,9.5,,"SD dial pot, wheel rim out through the top-right corner"
 SW1,PWRt,F,fixed,148.5,113.0,0.0,-53.0,6.0,6.0,,power tact 6x6x5 SMD under the lit cap
 D6,LB,F,fixed,136.0,113.0,-12.5,-53.0,2.0,2.0,,blue 0805 under the LB light pipe
 J3,USBT,F,fixed,123.0,66.762,-25.5,-6.762,8.94,7.35,,"top USB-C data/charge, HRO TYPE-C-31-M-12 top-mount, mouth flush with the board edge"

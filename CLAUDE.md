@@ -69,7 +69,7 @@ place the footprint so the **body centre** lands on the given point, within ±0.
   Check the peg positions against Keystone's CAD model before ordering boards. Tracks under the holder are fine.
   No through-hole part sits under the holder (SW1 and J4 are SMD for that reason; J2 TC2030 sits outside it). The USB-C shell legs (J1, J3) are
   through-hole: J3's legs run 0.44 mm beside the holder body and under the SE toggle, so **trim J3's legs to ≤ 1.0 mm** on the back after soldering. The back-shell bay becomes a pocket for holder + cells (3D pending).
-- **Holes:** 4 × M2 case screws at CAD (±26.5, −26) and (±33, −70), drill 2.4 mm, keep copper and parts clear for Ø6.6 mm on the front and Ø7.0 mm on the back
+- **Holes:** 4 × M2 case screws at CAD (±26.5, −30) (J3d: 4 mm lower for routing room, owner) and (±33, −70), drill 2.4 mm, keep copper and parts clear for Ø6.6 mm on the front and Ø7.0 mm on the back
   (the shell bosses clamp the board there). 2 × locating-pin holes, drill 2.0 mm, Ø4.6 mm clear on the front.
 - The outline already contains the snap notches, the gimbal cut-outs and the U.FL coax notch at the top edge (x 19).
 - USB-C mouths (J3 top at CAD x −25.5, J1 bottom at x −18.5: their through-hole shell legs clear the holder body and its BAT− tab), the microSD (J5) and the jack barrel (J6, bottom) sit flush with the board edge, facing outward.
@@ -152,6 +152,16 @@ J3c moves made by the board build (all in `cad/layout.py` / `pcb/rev_j_board_in_
 and 0.52 mm in, E28 x 6 → 4.5, jack x 21.5 → 23, ESP32 x 65 → 64.15, holder tabs/pegs mirrored to the real front view, ESP bus riser x 22,
 bus via column x 54, gimbal cut-out 1 mm (not 2) on its top side so the RK09K pots' pads fit (pots now at 125° / 55°).
 
+## J3d changes made on the board WITHOUT a case rebuild (owner: no case rebuild until the PCB is complete)
+
+- `cad/layout.py` / `cad/geom.py` hold the change (source of truth): upper case screws H1/H2 at CAD y −30 (were −26); shoulders lifted
+  `geom.SHOULDER_LIFT` = 2 mm from |x| 50 outward (smooth blend from |x| 35; SE/SF at ±30 unchanged), SA/SD follow it up, so the SD
+  roller and RV3 sit 2 mm higher (RV3's +3V3A pin is now on the board). Board 97.9 → 99.1 cm².
+- On the board, H1/H2 + their boss keep-outs were moved, RV3 moved (from `pcb/rev_j_placement.py`), and the Edge.Cuts top-edge vertices
+  lifted with the same blend; the gimbal cut-outs did not move. `pcb/rev_j/board_in_case.*` and `board_area.*` are therefore STALE
+  (they slice the built shells): after the final case rebuild, re-run `pcb/rev_j_area.py` and `pcb/rev_j_board_in_case.py` and compare
+  their outline with the board's Edge.Cuts before ordering. Do not re-run `pcb/build_board_rev_j.py` (it wipes the hand placement).
+
 ## Before and during the KiCad 10 placement/routing session (open items, J3c)
 
 Do first in KiCad 10 (owner, GUI):
@@ -174,7 +184,8 @@ decoupling caps on their own IC pins, inductors / crystals next to their IC; re-
 - Free space: the area under the OLED right of J4 and the strip between the MCU and SW10 are empty: use them if a block is cramped.
 
 Mechanical items to settle before ordering boards (not before placement):
-- Measure: the Robocraze holder (tab span, pegs, body), RV3 dial pot (footprint PROVISIONAL, a tab crosses the board edge),
+- Measure: the Robocraze holder (tab span, pegs, body), RV3 dial pot (footprint PROVISIONAL; after the J3d lift its left tab is 0.12 mm
+  from the edge, 0.3 needed; the web gives only the 16 x 2 mm wheel and a 10.8 mm 3-pin span),
   the 5-way trims, the 5.8 mm push switches, the MTS-103 toggles, the gimbals (mount holes ASSUMED 35 × 28, depth 22, lead order),
   the OLED header order and the 2.54 mm header stack height (display height in the case).
 - Gimbals: BetaFPV LiteRadio Nano gimbal (35 × 42); the official store says it can't ship to India: find a seller or forwarder.

@@ -47,7 +47,7 @@ LENS_W, LENS_H, LENS_T = 42.0, 27.0, 1.0
 PCB_Z_FRONT, PCB_T = -10.2, 1.6
 PCB_Z_BACK = PCB_Z_FRONT - PCB_T
 PCB_KEEPIN = off(WALL + crown(PCB_Z_FRONT - PCB_T / 2) + 0.6)
-CASE_SCREWS = [(-26.5, -26.0), (26.5, -26.0), (-33.0, -70.0), (33.0, -70.0)]     # M2 from the back, through the board
+CASE_SCREWS = [(-26.5, -30.0), (26.5, -30.0), (-33.0, -70.0), (33.0, -70.0)]     # M2 from the back, through the board (upper pair 4 mm lower, owner: routing room)
 PCB_PINS = [(-26.5, -50.0), (26.5, -50.0)]                                         # locating pins in the front shell
 
 # ---- pots above the gimbals (RK09K on the PCB front, shaft through the face)
@@ -125,8 +125,9 @@ def add_local(id_, name, fr, u0, u1, v0, v1, z0, z1, **kw):
 _cr = corner_pt(1)
 # J3 shoulder line-up (owner): SA momentary push (left corner), SB latching push, SE 3-pos toggle | SF 3-pos toggle,
 # SC latching push, SD roller pot (right shoulder)
-TOP_CTRL = [("SE", -1, (-30.0, 0.0), "toggle"), ("SB", -1, (-54.0, 0.0), "latch"), ("SA", -1, (-68.5, -8.0), "push"),
-            ("SF", 1, (30.0, 0.0), "toggle"), ("SC", 1, (54.0, 0.0), "latch"), ("SD", 1, (67.5, -8.2), "roller")]
+TOP_CTRL = [("SE", -1, (-30.0, 0.0), "toggle"), ("SB", -1, (-54.0, 0.0), "latch"), ("SA", -1, (-68.5, -8.0 + SHOULDER_LIFT), "push"),
+            ("SF", 1, (30.0, 0.0), "toggle"), ("SC", 1, (54.0, 0.0), "latch"), ("SD", 1, (67.5, -8.2 + SHOULDER_LIFT), "roller")]
+# J3d: the corner controls (SA, SD) follow the shoulder lift (geom.SHOULDER_LIFT) straight up
 # J3: SE/SF are 3-position (ON-OFF-ON) toggles, panel-mounted through the top wall with the nut on the outside, lever
 # flicking front <-> back (along z), wired to the board (3 wires each). Sub-miniature size ASSUMED: M5 bushing, 8 mm nut,
 # body (x, z, depth) 6.9 x 12.7 x 9.0 with its long side along the throw, 9 mm lever with a 3 mm ball, +/-25 deg throw.

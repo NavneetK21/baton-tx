@@ -25,6 +25,17 @@ _K = 78.58 / 77.5
 BOTTOM_MM = [(x * _K, LOBE_Y + h * _K) for x, h in reversed(_BOT)]      # side -> centre
 _TOP = _json.load(open(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "design_ref", "top_trace_mm.json")))["pts"]
 TOP_MM = [(x * _K, -d * _K) for x, d in _TOP]                             # centre -> side
+# J3d (owner): shoulders lifted SHOULDER_LIFT mm from x = +/-50 outward (smooth blend from +/-35, so SE/SF at +/-30 stay):
+# more board above the SD roller pot (its +3V3A pin was off the board, into the gimbal cut-out) and the SA corner (mirrored)
+SHOULDER_LIFT, LIFT_X0, LIFT_X1 = 2.0, 35.0, 50.0
+
+
+def _lift(x):
+    t = min(1.0, max(0.0, (abs(x) - LIFT_X0) / (LIFT_X1 - LIFT_X0)))
+    return SHOULDER_LIFT * t * t * (3 - 2 * t)
+
+
+TOP_MM = [(x, y + _lift(x)) for x, y in TOP_MM]
 # J3 sides: a gentle outward bulge through the grip zone (peak SIDE_BULGE beyond the 78.58 side at y = SIDE_PEAK_Y), joined
 # tangent to the traced shoulder above and the traced lower corner below (x as a cubic spline of y, clamped slopes).
 SIDE_BULGE, SIDE_PEAK_Y = 1.2, -62.0
