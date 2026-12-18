@@ -83,11 +83,11 @@
       ],
       "drc_exclusions": [
         [
-          "pth_inside_courtyard|134320000|150149000|b1397306-4941-44f4-9076-28f8dd6ce4c0|1869f1a3-5c5a-4ea3-8768-6257ce053b3d",
+          "pth_inside_courtyard|134320000|152149000|b1397306-4941-44f4-9076-28f8dd6ce4c0|1869f1a3-5c5a-4ea3-8768-6257ce053b3d",
           "J3d (owner): through-hole legs under the battery holder are trimmed flush on the back"
         ],
         [
-          "pth_inside_courtyard|134320000|153949000|c68fa2c6-bc4f-4628-bfc1-b240f1d36830|1869f1a3-5c5a-4ea3-8768-6257ce053b3d",
+          "pth_inside_courtyard|134320000|155949000|c68fa2c6-bc4f-4628-bfc1-b240f1d36830|1869f1a3-5c5a-4ea3-8768-6257ce053b3d",
           "J3d (owner): through-hole legs under the battery holder are trimmed flush on the back"
         ],
         [

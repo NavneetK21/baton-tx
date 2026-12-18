@@ -71,7 +71,7 @@ place the footprint so the **body centre** lands on the given point, within ±0.
   No through-hole part sits under the holder (SW1 and J4 are SMD for that reason; J2 TC2030 sits outside it). The USB-C shell legs (J1, J3) are
   through-hole: J3's legs run 0.44 mm beside the holder body and under the SE toggle, so **trim J3's legs to ≤ 1.0 mm** on the back after soldering. The back-shell bay becomes a pocket for holder + cells (3D pending).
 - **Holes:** 4 × M2 case screws at CAD (±31, −16.5) (J3d, owner: between the face pots and J3 / the RF buck; the RF buck group U5/L3/C15/C22/C24/R22/R23 turned 180° and moved 6.25 mm left, 3.5 mm down as one block to make room) and (−67.5, −92.5) / (49, −90.5) (J3d, owner: H3 below D1, H4 below the DOWN key; case not yet rebuilt for these), drill 2.4 mm, keep copper and parts clear for Ø6.6 mm on the front and Ø7.0 mm on the back
-  (the shell bosses clamp the board there). 2 × locating-pin holes, drill 2.0 mm, Ø4.6 mm clear on the front.
+  (the shell bosses clamp the board there). The 2 locating-pin holes H5/H6 were removed (J3d, owner; `layout.PCB_PINS` still lists them: drop at the case rebuild).
 - The outline already contains the snap notches, the gimbal cut-outs and the U.FL coax notch at the top edge (x 19).
 - USB-C mouths (J3 top at CAD x −25.5, J1 bottom at x −18.5: their through-hole shell legs clear the holder body and its BAT− tab), the microSD (J5) and the jack barrel (J6, bottom) sit flush with the board edge, facing outward.
 
@@ -173,6 +173,15 @@ bus via column x 54, gimbal cut-out 1 mm (not 2) on its top side so the RK09K po
   - Lower case screws: H3 CAD (−67.5, −92.5) below D1, H4 (49, −90.5) below the DOWN key (`layout.CASE_SCREWS` updated).
   - Upper case screws: H1/H2 CAD (±31, −16.5) between the face pots and J3 / the RF buck (`layout.CASE_SCREWS` updated); In2 islands
     regenerated after the move (11 islands).
+  - **Board 2 mm taller below the gimbals** (owner): a 2 mm strip inserted at KiCad y 119.5 (CAD y −59.5, the bottom of the gimbal
+    cut-outs). Everything below that line moved 2 mm down: the outline (side edges lengthened, bottom edge lowered), every front part
+    whose centre was below the line (MCU block, power block, keys, trims, J1, J5, J6, ESP32 + antenna keep-out, H3/H4 + keep-outs),
+    the USB pair's lower end, and the GND pours. **BT1 and its 3 peg keep-outs moved 2 mm down too** (its pegs/tabs are in the lower
+    half; it now sits at KiCad (148.5, 110) = CAD (0, −50)). Board 99.1 -> 102.1 cm², 148.0 x 101.1 mm. In2 islands regenerated (8).
+    **NOT in `cad/layout.py` / `cad/geom.py` yet**: at the case rebuild apply the same rule (every CAD y < −59.5 moves −2, including
+    BOTTOM_MM/SIDE_MM below that line, ROW_T/M/B, MCU_ZONE, TRIM5, JACK, USB-B/USD, ESP, the lower CASE_SCREWS, and the holder to y −50).
+  - Space round the MCU: R16, R40, R42, R45 (pull-ups) and C32, C58 (+3V3 bulk) stepped back; U6 now has 2.8 mm clear above it and
+    ~1 mm on the other sides, where only pin-bound parts (VCAP1, ADC filter, crystal, decoupling) remain.
 
 ## Placement / routing status (J3d, 18 Dec 2026)
 
