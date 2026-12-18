@@ -56,7 +56,9 @@ COMPS = []
 for c in kids(one(N, "components"), "comp"):
     sp = one(c, "sheetpath")
     COMPS.append(dict(ref=one(c, "ref")[1], value=one(c, "value")[1], fp=one(c, "footprint")[1],
-                      path=one(sp, "tstamps")[1] + one(c, "tstamps")[1], sheet=one(sp, "names")[1]))
+                      path=one(sp, "tstamps")[1] + one(c, "tstamps")[1], sheet=one(sp, "names")[1],
+                      fields={one(fl, "name")[1]: fl[2] for fl in kids(one(c, "fields", []), "field")
+                              if len(fl) > 2 and one(fl, "name")[1] in ("MPN", "Note")}))
 SHEET = {c["ref"]: c["sheet"] for c in COMPS}
 NETS = {}
 for n in kids(one(N, "nets"), "net"):
@@ -194,6 +196,9 @@ LIBPADS = {}                     # ref -> [(number, local x, local y)] from the 
 for c in COMPS:
     f = load(c["fp"])
     f.SetReference(c["ref"]); f.SetValue(c["value"]); f.SetPath(pcbnew.KIID_PATH(c["path"]))
+    for k, v in c["fields"].items():          # MPN / Note, so Update PCB from Schematic finds nothing to add
+        f.SetField(k, v)
+        f.GetField(k).SetVisible(False); f.GetField(k).SetLayer(pcbnew.F_Fab)
     for p in f.Pads():
         n = PADNET.get((c["ref"], p.GetNumber()))
         if n:
@@ -427,13 +432,15 @@ ns = pro.setdefault("net_settings", {})
 base = dict(bus_width=12, clearance=0.15, diff_pair_gap=0.15, diff_pair_via_gap=0.25, diff_pair_width=0.2, line_style=0,
             microvia_diameter=0.3, microvia_drill=0.1, pcb_color="rgba(0, 0, 0, 0.000)", schematic_color="rgba(0, 0, 0, 0.000)",
             track_width=0.2, via_diameter=0.6, via_drill=0.3, wire_width=6)
+# Battery clearance 0.2 mm, not 0.3: VBAT <= 8.4 V, and the IP2326 (U3) / FS8205A (U2) pins are 0.225-0.25 mm apart
 ns["classes"] = [
     dict(base, name="Default"),
-    dict(base, name="Battery", track_width=1.5, clearance=0.3, via_diameter=0.8, via_drill=0.4),
+    dict(base, name="Battery", track_width=1.5, clearance=0.2, via_diameter=0.8, via_drill=0.4),
     dict(base, name="Power", track_width=0.6, clearance=0.2, via_diameter=0.8, via_drill=0.4),
     dict(base, name="RF_supply", track_width=0.8, clearance=0.2, via_diameter=0.8, via_drill=0.4),
-    # 90 ohm diff pair on F.Cu over In1 GND (7628 prepreg 0.2104 mm): CHECK width/gap with the JLC impedance calculator
-    dict(base, name="USB_90R", track_width=0.2, diff_pair_width=0.2, diff_pair_gap=0.15),
+    # 90 ohm diff pair on F.Cu over In1 GND (7628 prepreg 0.2104 mm, er 4.4, 35 um Cu): 0.30 / 0.15 mm, ESTIMATED
+    # (Kirschning-Jansen: 92.3 ohm bare, ~89-90 ohm under solder mask); replace with the JLC impedance calculator's values
+    dict(base, name="USB_90R", track_width=0.3, diff_pair_width=0.3, diff_pair_gap=0.15),
 ]
 ns["netclass_patterns"] = [dict(netclass="Battery", pattern=p) for p in ("VBAT", "*BAT_NEG", "*BAT_N", "*BAT_MID", "VSYS_SW")] + \
     [dict(netclass="Power", pattern=p) for p in ("VSYS", "*VBUS_C", "VBUS_D", "*CHG_VSYS", "*CHG_VBATM", "+3V3")] + \
