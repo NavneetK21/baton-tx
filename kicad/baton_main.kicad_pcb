@@ -817,7 +817,7 @@
 			(size 1.6 0.3)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "INTMOD_EN")
+			(net "TRIM_LV_U")
 			(uuid "81393c1e-bd98-4c94-b100-8883805d969a")
 		)
 		(pad "2" smd roundrect
@@ -825,7 +825,7 @@
 			(size 1.6 0.3)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "TRIM_RH_L")
+			(net "KEY_SYS")
 			(uuid "b33cefdd-c50e-4967-9a30-46ee3c559a02")
 		)
 		(pad "3" smd roundrect
@@ -833,7 +833,7 @@
 			(size 1.6 0.3)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "INTMOD_BOOT")
+			(net "KEY_MDL")
 			(uuid "2a40dc1d-3e39-4b1a-ad21-fa67b0b964ba")
 		)
 		(pad "4" smd roundrect
@@ -841,7 +841,7 @@
 			(size 1.6 0.3)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "CHG_STAT")
+			(net "TRIM_LH_L")
 			(uuid "0042103c-0d6f-45ea-935b-7e4839fc9170")
 		)
 		(pad "5" smd roundrect
@@ -849,7 +849,7 @@
 			(size 1.6 0.3)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "/MCU/USB_VBUS_DET")
+			(net "TRIM_LV_D")
 			(uuid "f729a37e-495d-403c-b3fb-a0733127b80c")
 		)
 		(pad "6" smd roundrect
@@ -865,7 +865,7 @@
 			(size 1.6 0.3)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "TRIM_RV_D")
+			(net "TRIM_LH_R")
 			(uuid "84ab54df-349c-4d78-aebe-a1b9d76f5dec")
 		)
 		(pad "8" smd roundrect
@@ -1057,7 +1057,7 @@
 			(size 0.3 1.6)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "TRIM_RV_U")
+			(net "KEY_TELE")
 			(uuid "ded53f57-ddc1-496e-a529-ff6e0ff812dc")
 		)
 		(pad "32" smd roundrect
@@ -1073,7 +1073,7 @@
 			(size 0.3 1.6)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "OLED_CS")
+			(net "KEY_RTN")
 			(uuid "a31d487b-64ef-4cbd-80cd-7c37d6c09caf")
 		)
 		(pad "34" smd roundrect
@@ -1081,7 +1081,7 @@
 			(size 0.3 1.6)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "OLED_DC")
+			(net "CHG_STAT")
 			(uuid "fad680fb-e7ef-4e62-ad89-60fb536b9551")
 		)
 		(pad "35" smd roundrect
@@ -1089,7 +1089,7 @@
 			(size 0.3 1.6)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "OLED_RST")
+			(net "SD_DET")
 			(uuid "ff043c2d-cc30-497c-b64d-07349e6794be")
 		)
 		(pad "36" smd roundrect
@@ -1113,7 +1113,7 @@
 			(size 0.3 1.6)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "/MCU/LED_STATUS")
+			(net "unconnected-(U6-PE7-Pad38)")
 			(uuid "859e942e-5681-4f20-ad39-391b93962dbf")
 		)
 		(pad "39" smd roundrect
@@ -1129,7 +1129,7 @@
 			(size 0.3 1.6)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "RF_PWR_EN")
+			(net "unconnected-(U6-PE9-Pad40)")
 			(uuid "de442fb3-7541-4ed6-b7d0-e2d960f5296e")
 		)
 		(pad "41" smd roundrect
@@ -1137,7 +1137,7 @@
 			(size 0.3 1.6)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "SW_SA")
+			(net "unconnected-(U6-PE10-Pad41)")
 			(uuid "77ac4f21-c31c-4678-865b-000605da4fd3")
 		)
 		(pad "42" smd roundrect
@@ -1145,7 +1145,7 @@
 			(size 0.3 1.6)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "SW_SB")
+			(net "unconnected-(U6-PE11-Pad42)")
 			(uuid "c18d5437-8468-468f-8700-a3ba28337d6c")
 		)
 		(pad "43" smd roundrect
@@ -1153,7 +1153,7 @@
 			(size 0.3 1.6)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "SW_SE_H")
+			(net "unconnected-(U6-PE12-Pad43)")
 			(uuid "036e6f47-5f52-49dd-93f2-ce4f3004f390")
 		)
 		(pad "44" smd roundrect
@@ -1161,7 +1161,7 @@
 			(size 0.3 1.6)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "SW_SC")
+			(net "unconnected-(U6-PE13-Pad44)")
 			(uuid "49c23ea8-826a-48a2-840b-e6d30f1ec357")
 		)
 		(pad "45" smd roundrect
@@ -1169,7 +1169,7 @@
 			(size 0.3 1.6)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "SW_SE_L")
+			(net "unconnected-(U6-PE14-Pad45)")
 			(uuid "7b33ecbc-a627-43c2-8e9a-e8a2c16cc3ff")
 		)
 		(pad "46" smd roundrect
@@ -1177,7 +1177,7 @@
 			(size 0.3 1.6)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "SW_SF_H")
+			(net "unconnected-(U6-PE15-Pad46)")
 			(uuid "75480c10-1d19-4c9f-9549-b938a1fd82c6")
 		)
 		(pad "47" smd roundrect
@@ -1185,7 +1185,7 @@
 			(size 0.3 1.6)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "SW_SF_L")
+			(net "unconnected-(U6-PB10-Pad47)")
 			(uuid "c0e937e5-2b23-4c18-91cb-ca61ab6e157d")
 		)
 		(pad "48" smd roundrect
@@ -1217,7 +1217,7 @@
 			(size 1.6 0.3)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "TRIM_LV_U")
+			(net "AUDIO_EN")
 			(uuid "2fe0ad89-bce5-48ed-b650-54141f17fd74")
 		)
 		(pad "52" smd roundrect
@@ -1225,7 +1225,7 @@
 			(size 1.6 0.3)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "TRIM_LV_D")
+			(net "KEY_DOWN")
 			(uuid "f10024e1-4f94-41aa-be9a-e24167e0d023")
 		)
 		(pad "53" smd roundrect
@@ -1233,7 +1233,7 @@
 			(size 1.6 0.3)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "KEY_SYS")
+			(net "INTMOD_EN")
 			(uuid "9c5f79bf-c27e-4eba-ad53-dfa09c536aa2")
 		)
 		(pad "54" smd roundrect
@@ -1241,7 +1241,7 @@
 			(size 1.6 0.3)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "TRIM_L_C")
+			(net "KEY_ENTER")
 			(uuid "7e49e404-2ee6-43ad-b1b1-a3a3343b9430")
 		)
 		(pad "55" smd roundrect
@@ -1265,7 +1265,7 @@
 			(size 1.6 0.3)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "TRIM_R_C")
+			(net "TRIM_RV_D")
 			(uuid "71d07425-a173-40ba-80ce-ebbb326780f7")
 		)
 		(pad "58" smd roundrect
@@ -1273,7 +1273,7 @@
 			(size 1.6 0.3)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "KEY_MDL")
+			(net "TRIM_RH_L")
 			(uuid "442582cb-5c6b-4bec-9061-07fa8cfb6673")
 		)
 		(pad "59" smd roundrect
@@ -1281,7 +1281,7 @@
 			(size 1.6 0.3)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "KEY_UP")
+			(net "TRIM_RH_R")
 			(uuid "470ea771-99de-4a15-a6e3-3eea64f32de4")
 		)
 		(pad "60" smd roundrect
@@ -1289,7 +1289,7 @@
 			(size 1.6 0.3)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "KEY_DOWN")
+			(net "INTMOD_BOOT")
 			(uuid "b2192633-9c71-4569-a5d1-10e00af9886b")
 		)
 		(pad "61" smd roundrect
@@ -1297,7 +1297,7 @@
 			(size 1.6 0.3)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "TRIM_LH_L")
+			(net "KEY_UP")
 			(uuid "aa72a2a6-12ea-4d75-9975-174889e22420")
 		)
 		(pad "62" smd roundrect
@@ -1305,7 +1305,7 @@
 			(size 1.6 0.3)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "TRIM_LH_R")
+			(net "TRIM_RV_U")
 			(uuid "b96a8e1f-6c8e-437e-b499-0a7840fac94f")
 		)
 		(pad "63" smd roundrect
@@ -1345,7 +1345,7 @@
 			(size 1.6 0.3)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "AUDIO_EN")
+			(net "/MCU/LED_STATUS")
 			(uuid "5708e6eb-30da-44c5-857d-250e512e1e5a")
 		)
 		(pad "68" smd roundrect
@@ -1425,7 +1425,7 @@
 			(size 0.3 1.6)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "KEY_TELE")
+			(net "TRIM_R_C")
 			(uuid "9ed1084d-005c-4587-9406-50410792bdbd")
 		)
 		(pad "78" smd roundrect
@@ -1457,7 +1457,7 @@
 			(size 0.3 1.6)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "KEY_RTN")
+			(net "SW_SC")
 			(uuid "e03dacd4-8f82-452a-aa1f-3ab7e2792073")
 		)
 		(pad "82" smd roundrect
@@ -1465,7 +1465,7 @@
 			(size 0.3 1.6)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "unconnected-(U6-PD1-Pad82)")
+			(net "RF_PWR_EN")
 			(uuid "88f58c40-63cf-4ae8-92fe-297220fbe679")
 		)
 		(pad "83" smd roundrect
@@ -1481,7 +1481,7 @@
 			(size 0.3 1.6)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "SD_DET")
+			(net "SW_SF_L")
 			(uuid "ab0b6fc3-8695-4a2f-9681-075404cb101f")
 		)
 		(pad "85" smd roundrect
@@ -1489,7 +1489,7 @@
 			(size 0.3 1.6)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "unconnected-(U6-PD4-Pad85)")
+			(net "SW_SF_H")
 			(uuid "a646beff-92a7-42dc-ab24-ce330599a112")
 		)
 		(pad "86" smd roundrect
@@ -1497,7 +1497,7 @@
 			(size 0.3 1.6)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "unconnected-(U6-PD5-Pad86)")
+			(net "OLED_RST")
 			(uuid "e156d83b-8e1b-46a1-a1b3-dabcd2ddc879")
 		)
 		(pad "87" smd roundrect
@@ -1505,7 +1505,7 @@
 			(size 0.3 1.6)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "unconnected-(U6-PD6-Pad87)")
+			(net "OLED_DC")
 			(uuid "678e4a88-cb83-4674-85d6-07ca2b7ed8c3")
 		)
 		(pad "88" smd roundrect
@@ -1513,7 +1513,7 @@
 			(size 0.3 1.6)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "unconnected-(U6-PD7-Pad88)")
+			(net "OLED_CS")
 			(uuid "c5d1b8fe-593c-4a4e-bd89-194d5344baf8")
 		)
 		(pad "89" smd roundrect
@@ -1537,7 +1537,7 @@
 			(size 0.3 1.6)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "unconnected-(U6-PB5-Pad91)")
+			(net "SW_SE_H")
 			(uuid "4050adb7-8242-4fa2-90c1-e495a7ad29a1")
 		)
 		(pad "92" smd roundrect
@@ -1545,7 +1545,7 @@
 			(size 0.3 1.6)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "TRIM_RH_R")
+			(net "SW_SE_L")
 			(uuid "d19a0194-0a04-4c38-9dba-461c085d1e42")
 		)
 		(pad "93" smd roundrect
@@ -1553,7 +1553,7 @@
 			(size 0.3 1.6)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "unconnected-(U6-PB7-Pad93)")
+			(net "/MCU/USB_VBUS_DET")
 			(uuid "d6999b96-caac-403d-9441-cbf38a255e8a")
 		)
 		(pad "94" smd roundrect
@@ -1569,7 +1569,7 @@
 			(size 0.3 1.6)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "unconnected-(U6-PB8-Pad95)")
+			(net "SW_SB")
 			(uuid "6330fa79-1f66-4d7f-b137-4341f0c11e38")
 		)
 		(pad "96" smd roundrect
@@ -1577,7 +1577,7 @@
 			(size 0.3 1.6)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "KEY_ENTER")
+			(net "SW_SA")
 			(uuid "ed65f7a6-de1b-4925-a72f-247039390656")
 		)
 		(pad "97" smd roundrect
@@ -1585,7 +1585,7 @@
 			(size 0.3 1.6)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net "unconnected-(U6-PE0-Pad97)")
+			(net "TRIM_L_C")
 			(uuid "a2818ab8-6f00-477b-8ada-9046e81e2925")
 		)
 		(pad "98" smd roundrect
