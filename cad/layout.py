@@ -210,20 +210,23 @@ def _ys(geom):
     return [g.y for g in getattr(geom, "geoms", [geom])]
 
 
-# ---- ports. Top edge: one USB-C (data + charge), left of centre, under the display (mid-mount: <= 3.1 mm tall there).
+# ---- ports. Top edge: one USB-C (data + charge), left of centre, under the display (top-mount 3.26 mm: the display plugs on headers above it).
 # Bottom edge (flat middle), left to right: charge-only USB-C, microSD (card from outside), 3.5 mm jack. (J2: XT60 removed;
 # the radio runs from the 2 x 18650 bay only.)
 PCB_TOP = max(_ys(PCB_KEEPIN.exterior.intersection(sg.LineString([(0, 20), (0, -60)]))))
 # J3b (owner, Keystone 1048 battery holder on the board back): top USB-C moved from x -12 to -21 so its board slot clears the
 # holder's top-left solder tab (x -12.7..-6.4) by 3.8 mm. Its port opening in the top wall moves with it (3D rebuild pending).
-UD_X = -21.0
-UT_Z = PCB_Z_FRONT + 0.9                    # mid-mount 16P USB-C (sinks into a board slot): mouth centre 0.9 above the board ASSUMED
+UD_X = -25.5   # J3c board build: -21 -> -25.5 so the top-mount USB-C's through-hole shell legs clear the holder body (back)
+UT_Z = PCB_Z_FRONT + 1.63                   # top-mount 16P USB-C HRO TYPE-C-31-M-12 (owner): mouth centre 1.63 above the board
 _UD_DY = inner_top_y(UD_X) - inner_top_y(0.0)   # the top wall is a little lower here than at the centre
-add("USBT", "USB-C data/charge 16P mid-mount (on board, top edge)", "box", c=(UD_X, PCB_TOP + _UD_DY + 0.6 - 3.675, UT_Z), s=(8.94, 7.35, 3.26))
+# J3c: mouth 0.25 past the edge (was 0.6) for 0.3 mm leg-to-edge copper clearance
+add("USBT", "USB-C data/charge 16P top-mount (on board, top edge)", "box", c=(UD_X, PCB_TOP + _UD_DY + 0.25 - 3.675, UT_Z), s=(8.94, 7.35, 3.26))
 # Keystone 1048 dual-18650 SMT holder on the board BACK (owner): body 77.1 x 39.78 x 14.86, tabs over 86.0, long axis along y.
 # Replaces the cell contacts in the back-shell bay (the bay becomes a pocket for holder + cells: 3D rebuild pending).
 BATT_HOLDER = dict(c=(0.0, -48.0), body=(39.78, 77.1, 14.86), tab_span=86.0, tab=(6.35, 7.34), cell_pitch=19.1,
-                   tab_x=9.55, tab_y=39.33, pegs=[(-17.5, 27.6), (17.5, -27.6)], peg_d=3.45, pol=(-17.5, -35.93), pol_d=2.39)   # (x, dy from c)
+                   tab_x=9.55, tab_y=39.33, pegs=[(-17.5, -27.6), (17.5, 27.6)], peg_d=3.45, pol=(17.5, -35.93), pol_d=2.39)   # (x, dy from c)
+# Seen from the FRONT (the holder is on the back, so its top-view drawing is mirrored): A+ (BAT+) bottom RIGHT, B- (BAT-) bottom
+# left, A- top right, B+ top left; polarity peg bottom right. (Fixed in the board build: the first rev J3b set was not mirrored.)
 
 
 def bot_y(x, w=0.0):
@@ -231,19 +234,21 @@ def bot_y(x, w=0.0):
     return max(min(_ys(PCB_KEEPIN.exterior.intersection(sg.LineString([(xx, -50), (xx, -130)])))) for xx in np.linspace(x - w / 2, x + w / 2, 7))
 
 
-UC_X = -11.0
+UC_X = -18.5   # J3c board build: -11 -> -18.5 so its through-hole shell legs miss the holder's BAT- tab on the back
 UC_Z = PCB_Z_FRONT + 1.63
-add("USBB", "USB-C charge-only 6P top-mount (on board, faces down)", "box", c=(UC_X, bot_y(UC_X, 8.94) - 0.6 + 3.4, UC_Z), s=(8.94, 6.8, 3.26))
+# J3c: 0.52 mm further in than before (was - 0.6) so the GCT USB4125 front shell legs keep 0.3 mm copper-to-edge
+add("USBB", "USB-C charge-only 6P top-mount (on board, faces down)", "box", c=(UC_X, bot_y(UC_X, 8.94) - 0.08 + 3.4, UC_Z), s=(8.94, 6.8, 3.26))
 SD_X = 4.5
 SD_Z = PCB_Z_FRONT + 0.93
 add("USD", "microSD push-push TF-01A (card from outside through the bottom wall)", "box", c=(SD_X, bot_y(SD_X, 14.74) + 0.3 + 7.25, SD_Z), s=(14.74, 14.5, 1.85))
-JACK_X, JACK_D = 21.5, 6.2
+JACK_X, JACK_D = 23.0, 6.2          # J3c board build: 21.5 -> 23 so the body clears the holder's polarity-peg hole by 1 mm
 JACK_Z = PCB_Z_FRONT + 2.25                 # XKB PJ-327A0-SMT, barrel centre 2.25 above the board
 add("JACK", "3.5 mm jack XKB PJ-327A0-SMT (on board, bottom edge)", "box", c=(JACK_X, bot_y(JACK_X, 6.1) - 0.3 + 7.025, JACK_Z), s=(6.1, 14.05, 4.5))
 add("JACKb", "3.5 mm jack barrel", "cyl", c=(JACK_X, bot_y(JACK_X, 6.1) - 0.3, JACK_Z), r=2.5, h=0.6, axis="y")
 
 # ---- board-front electronics envelopes (zones; final positions come from the PCB layout)
-add("E28", "E28-2G4M27SX 20x16x2.9, U.FL on the module (top edge)", "box", c=(6.0, PCB_TOP - 1.5 - 8.0, PCB_Z_FRONT + 1.45), s=(20.0, 16.0, 2.9))
+# J3c board build: E28 x 6 -> 4.5 so it clears the holder peg hole at (17.5, -20.4) by 1 mm
+add("E28", "E28-2G4M27SX 20x16x2.9, U.FL on the module (top edge)", "box", c=(4.5, PCB_TOP - 1.5 - 8.0, PCB_Z_FRONT + 1.45), s=(20.0, 16.0, 2.9))
 UFL_XY = (12.0, PCB_TOP - 4.0)
 # J3b placement audit: MCU in the freed centre below the power button (MCU_ZONE): ~18 % less MCU wiring than under the OLED,
 # microSD bus 486 -> 192 mm; the space under the OLED is left to the E28, USB-C, OLED header and the ESP-E28 bus vias
@@ -252,7 +257,8 @@ add("OLEDh", "OLED header on 3.5 mm spacer", "box", c=(0.0, OY - 15.8, PCB_Z_FRO
 # ESP32-WROOM-32E (U8) on the FRONT of the board in the right-hand strip beside UP/ENTER/DOWN (PCB antenna only, owner).
 # J3b (owner): moved from the back so its signal side (pins 25-38: SPI, UART, IO0, LED) faces the board centre, not the board edge.
 # Long side on the board edge, antenna end (6.3 mm) pointing DOWN to the bottom-right lobe; no copper on any layer under the antenna or below it to the edge.
-ESP = dict(c=(65.0, -80.0), w=18.0, h=25.5, t=3.1, ant=6.3, side="F")
+# J3c board build: x 65 -> 64.15 so the edge pads (pins 1-14) keep 0.3 mm copper-to-edge
+ESP = dict(c=(64.15, -80.0), w=18.0, h=25.5, t=3.1, ant=6.3, side="F")
 add("ESP", "ESP32-WROOM-32E 18x25.5x3.1 (PCB front, antenna down)", "box", c=(ESP["c"][0], ESP["c"][1], PCB_Z_FRONT + ESP["t"] / 2 + 0.05), s=(ESP["w"], ESP["h"], ESP["t"]))
 
 # ---- 2 x 18650 bay in the back shell, behind the board (cells along Y, side by side); spring + flat contacts slide into

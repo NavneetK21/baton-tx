@@ -8,7 +8,8 @@ schematic in `kicad/` and fitted to the rev J board in `pcb/rev_j/` (the older f
 
 - `cad/layout.py` is the source of truth for every mechanical position. The PCB must match it.
   If a case-fixed part has to move, change `cad/layout.py`, re-run `cd cad && python3 build.py && python3 check.py && python3 fit2.py`
-  (needs CadQuery) and `python3 pcb/export_mech.py`, and say so in the commit message. Never move one silently.
+  (needs CadQuery), then `python3 pcb/rev_j_area.py && python3 pcb/rev_j_board_in_case.py && python3 pcb/rev_j_placement.py`,
+  and say so in the commit message. Never move one silently. (`pcb/export_mech.py` is the rev H board.)
 - The schematic is generated. Edit `schematic/gen.py`, then:
   `python3 schematic/gen.py && kicad-cli sch export netlist -o kicad/net.net kicad/baton_main.kicad_sch && python3 schematic/verify.py`
   and keep "mismatches: 0". Symbol UUIDs are deterministic, so regenerating keeps the PCB's link to the schematic.
@@ -46,6 +47,7 @@ CAD: x right, y **up**, seen from the front; origin = top-centre of the case. Ki
 | `pcb/rev_j/board_in_case.dxf` | Same outline + holes in CAD coordinates; import onto Edge.Cuts with offset (148.5, 60). |
 | `pcb/rev_j/board_front.png`, `board_back.png` | Drawings of both sides with every fixed part, pad and wire route. Made by `pcb/rev_j_board_in_case.py`. |
 | `pcb/rev_j/board_area.*` | The raw board area the shells leave (no wire room); `pcb/rev_j_area.py`. |
+| `pcb/rev_j/placement.csv` | **Placement list**: every case-fixed part with its schematic ref, side, KiCad x/y, body size, rotation hint (`pcb/rev_j_placement.py`; refs found from the nets). |
 | `cad/layout.py` | Fixed part positions (`C` list): keys, pots, trims, ports, E28, OLED, ESP and more. |
 
 The board edge stays 1.5 mm off every wall, cage and boss, and the gimbal cut-outs are 2 mm bigger than the frames: room for the wires.
@@ -57,18 +59,20 @@ place the footprint so the **body centre** lands on the given point, within ±0.
 ## Mechanical limits
 
 - **Front (component side):** 7.9 mm from board to the front shell, but inside the OLED rectangle
-  (43 × 37.5 mm centred at KiCad (148.5, 86.7)) parts must be **≤ 3.1 mm** tall; the module sits on a 3.5 mm header spacer.
-  The E28 (U9) lives under the display; the top USB-C (J3) sits under it too, so it must be mid-mount.
-- **Back:** only the battery holder BT1 and the wire pads P1–P6. (U8, the ESP32, is on the front at KiCad (213.5, 140.0), antenna pointing down.)
-  **BT1 = Keystone 1048** dual-18650 SMT holder (owner), centred at CAD (0, −48) = KiCad (148.5, 108), long axis along y:
+  (43 × 37.5 mm centred at KiCad (148.5, 86.7)) parts must be **≤ 3.3 mm** tall. The display module carries a **female header that plugs onto
+  the board's male header J4** (owner), so it sits higher than the old 3.5 mm spacer: the exact stack height depends on the headers bought
+  (3D pending: the front shell / display window must follow it). The E28 (U9, 2.9 mm) and the top USB-C J3 (top-mount, 3.26 mm) live under it.
+- **Back:** only the battery holder BT1 and the wire pads P1–P6. (U8, the ESP32, is on the front at KiCad (212.65, 140.0), antenna pointing down.)
+  **BT1 = 2×18650 SMD/SMT dual holder, Keystone-1048 style** (Robocraze ₹82, owner; footprint drawn from the Keystone 1048: **measure the bought part's tabs, pegs and body**), centred at CAD (0, −48) = KiCad (148.5, 108), long axis along y:
   body 77.1 × 39.78 × 14.86 mm, tabs 7.34 × 6.35 over 86.0 mm, A+ (BAT+) and B− (BAT−) at the bottom end, A− and B+ (mid tap)
-  at the top. Its 2 locating pegs and polarity peg need NPTH holes (`board_in_case.json` → `battery_holder`): keep front parts 1 mm off them.
+  at the top. Seen from the front the holder is mirrored: **A+ (BAT+) is bottom right, B− (BAT−) bottom left**, polarity peg bottom right. Its 2 locating pegs and polarity peg need NPTH holes (`board_in_case.json` → `battery_holder`): keep front parts 1 mm off them.
   Check the peg positions against Keystone's CAD model before ordering boards. Tracks under the holder are fine.
-  No through-hole part sits under the holder (SW1 and J4 are SMD for that reason). The back-shell bay becomes a pocket for holder + cells (3D pending).
+  No through-hole part sits under the holder (SW1 and J4 are SMD for that reason; J2 TC2030 sits outside it). The USB-C shell legs (J1, J3) are
+  through-hole: J3's legs run 0.44 mm beside the holder body and under the SE toggle, so **trim J3's legs to ≤ 1.0 mm** on the back after soldering. The back-shell bay becomes a pocket for holder + cells (3D pending).
 - **Holes:** 4 × M2 case screws at CAD (±26.5, −26) and (±33, −70), drill 2.4 mm, keep copper and parts clear for Ø6.6 mm on the front and Ø7.0 mm on the back
   (the shell bosses clamp the board there). 2 × locating-pin holes, drill 2.0 mm, Ø4.6 mm clear on the front.
 - The outline already contains the snap notches, the gimbal cut-outs and the U.FL coax notch at the top edge (x 19).
-- USB-C mouths (J3 top, at CAD x −21 so its slot clears the holder tab; J1 bottom), the microSD (J5) and the jack barrel (J6, bottom) sit flush with the board edge, facing outward.
+- USB-C mouths (J3 top at CAD x −25.5, J1 bottom at x −18.5: their through-hole shell legs clear the holder body and its BAT− tab), the microSD (J5) and the jack barrel (J6, bottom) sit flush with the board edge, facing outward.
 
 ## Footprints to create (`kicad/baton.pretty`, add it to `kicad/fp-lib-table` as `baton` → `${KIPRJMOD}/baton.pretty`)
 
@@ -77,9 +81,9 @@ Check KiCad's stock libraries first and reuse a stock footprint if one fits (the
 | Footprint | Ref | Notes |
 |---|---|---|
 | `E28-2G4M27SX` | U9 | EBYTE module, 16 × 20 × 2.9 mm, 16 pads. Pins: 1 VCC, 2/7/10/16 GND, 3 MISO, 4 MOSI, 5 SCK, 6 NSS, 8 RX_EN, 9 TX_EN, 11 NRESET, 12 BUSY, 13–15 DIO1–3. Take the pad pitch and positions from the EBYTE user manual; do not guess. Its U.FL (IPEX) is on the module; no RF trace on our board. |
-| `SW_5Way_10x10_SMD` | SW9, SW10 | 5-way trim joysticks (TL / TR), 10 × 10 × 5 mm class. Part and pinout open: symbol pins 1 UP, 2 DOWN, 3 LEFT, 4 RIGHT, 5 CENTER, 6 COM. |
-| `Pot_Dial_16mm_Flat` | RV3 | SD roller: 16 mm thumb-wheel dial pot lying flat on the front, axis in the board plane, rim out through the top-right corner. Measure the part. |
-| USB-C 16P mid-mount | J3 | Top edge, under the display (≤ 3.1 mm above the board). Pick the part, then set the footprint in `schematic/gen.py`. |
+| `SW_5Way_10x10_SMD` | SW9, SW10 | **Done** (`pcb/make_5way.py`): Korean Hroparts K1-1504SA-06 (Robu ₹89, LCSC C136712). Pins as on the part: 1 COM, 2 UP, 3 CENTER, 4 RIGHT, 5 DOWN, 6 LEFT. |
+| `Pot_Dial_16mm_Flat` | RV3 | **Provisional** (`pcb/make_dialpot.py`): B103 16 × 2 mm dial pot (Probots ₹39). Only the 3-pin span (10.8 mm) is published; body 12 × 10, pin row offset and tab positions are assumed. **Measure a part and fix the footprint before ordering.** |
+| (stock) `USB_C_Receptacle_HRO_TYPE-C-31-M-12` | J3 | Top-mount 16P data USB-C (3.26 mm tall), OK under the display now that it plugs on headers (owner). J1 (bottom) is the 6P charge-only port. |
 | `Jack_3.5mm_PJ-327A0_SMD` | J6 | Exists; barrel to the bottom edge. |
 | `WirePads_*` | P1–P6 | Done: `pcb/make_wirepads.py`. |
 | `BatteryHolder_Keystone_1048_2x18650` | BT1 | Done: `pcb/make_battery_holder.py` (from the stock Keystone 1042 footprint + 1048 drawing; verify pegs). |
@@ -89,18 +93,18 @@ Check KiCad's stock libraries first and reuse a stock footprint if one fits (the
 Zones are in `pcb/rev_j/board_in_case.json` → `front_zones`, drawn in `board_front.png`.
 - **Battery:** Keystone 1048 holder (BT1) on the back, vertical, behind the centre (a horizontal layout needs the case 3–5 mm taller,
   both lower case screws and the left key cross moved). BAT+/BAT− tabs at the **bottom** end next to the power section; mid tap at the top.
-- **MCU (U6):** centre, below the power button, at CAD (0, −68.5) (`MCU_ZONE`). About 18 % less MCU wiring than under the OLED;
+- **MCU (U6): STM32H563VGT6** (owner, final: 1 MB flash, 640 KB RAM, LQFP-100; same pinout as the H563VIT6; EdgeTX supports the H562/563 family from v2.11). Centre, below the power button, at CAD (0, −68.5) (`MCU_ZONE`). About 18 % less MCU wiring than under the OLED;
   microSD bus 486 → 192 mm. Crystals, decoupling, SWD pads and ADC RCs in its block (CAD x ±12, y −58.5…−78.5).
 - **Power section:** bottom-left, next to the charge USB-C J1 and the holder's BAT+/BAT− tabs: charger U3 + L1, protection U1/U2/Q, soft latch, D1/TVS, 3V3 buck U4.
 - **3V3_RF buck (U5 + L3):** beside the E28, CAD x 21.5…35.5, y −20…−6 (its 4.5 mm inductor can't go under the OLED).
 - **Audio:** amp U10 and speaker pads J7, bottom-right next to the jack.
-- **Under the OLED (≤ 3.1 mm):** E28, J3 + USB ESD U7, CC/VBUS parts, OLED header J4, E28 bulk caps.
+- **Under the OLED (≤ 3.3 mm):** E28, J3 + USB ESD U7, CC/VBUS parts, OLED header J4, E28 bulk caps.
 - **ESP32 (U8)** on the FRONT, bottom-right beside UP/ENTER/DOWN, antenna down, rotated so pins 25–38 (all SPI/UART/IO0/LED signals)
   face the board centre and pins 1–14 (only GND, 3V3, EN: vias under the module) face the edge. TXEN/RXEN/RST were moved to IO16/IO17/IO13
   for this (ELRS target pins are listed in `schematic/gen.py`). Its caps, EN/BOOT RC and 33 Ω resistors go just above it (zone `ESPSUP`).
 - **ESP bus:** the 9 SPI lines to the E28, the 4 UART/EN/BOOT lines to the MCU and the blue-LED line leave the ESP's inner side,
   drop through vias in the gap to the keys (CAD x ≈ 55) and run as one bundle (~4.5 mm wide) on the BACK: along the bottom edge below KD,
-  past the BAT− tab, then up the middle of the holder (CAD x ≈ 3, between its tab columns) to vias under the E28; the MCU branch drops
+  rising at CAD x 22 (right of the holder's polarity-peg hole), then up the middle of the holder (CAD x ≈ 3, between its tab columns) to vias under the E28; the MCU branch drops
   straight up to it at y −68.5 (`esp_bus_back_cad`). In1 GND stays solid under it.
 
 ## Top (shoulder) controls: real parts (2D check `pcb/rev_j_top_controls.py` → `pcb/rev_j/top_controls_2d.png`, `top_controls.json`)
@@ -112,13 +116,14 @@ Zones are in `pcb/rev_j/board_in_case.json` → `front_zones`, drawn in `board_f
 | SA | 5.8 × 5.8 mm 6-pin non-locking push (Rajiv Electronics, Robu) | ~8 tall; pins bent SIDEWAYS (the gimbal is 1–2 mm away straight in) |
 | SD | B103 10 kΩ 16 × 2 mm dial pot, 3 pins (Probots ₹39, Kitsguru) | wheel Ø16 × 2, ~6 tall; body size unknown (12 × 10 assumed) |
 
-- All switch bodies sit behind the board: toggles with the body top 0.5 mm under the board back (z centre −18.9), 5 mm panel
+- All switch bodies sit behind the board: toggles with the body top 1.5 mm under the board back (z centre −19.9, J3c: clears J3's trimmed legs), 5 mm panel
   (2 mm wall + inner boss) so only the nut, ~2 mm of thread and the lever show outside. Toggle wires leave toward the board centre to P1/P3.
 - Results: no clash with the board or the face pots. Tight: SE/SF wire exit 0.34 mm and SD wheel 0.42 mm to the gimbals' box envelopes
   (the real gimbal corners are rounded); the SD body, if 12 × 10, overhangs the board edge 2.45 mm and needs 0.3 mm more wall pocket.
 - **Buy two of each and measure before the PCB is ordered** (the 5.8 mm switch heights differ by maker: 8 / 10.2 / 10.3 / 13 mm).
 - **3D pending (owner asked for 2D only for now):** update `TOGGLE` (M6, 13.2 × 7.9 × 10, z −18.9, 5 mm panel boss), `BTN_*` (body depth 7.3),
-  `ROLLER` (height 6), the top USB-C port at x −21 and the battery pocket for the Keystone 1048 in `cad/layout.py` / `shells.py`, then rebuild.
+  `ROLLER` (height 6), the toggle bodies 1.5 mm under the board (z −19.9), the port openings moved in J3c (top USB-C x −25.5, bottom USB-C x −18.5,
+  jack x 23; the outline still has the old 0.43 mm port recesses until the shells are rebuilt) and the battery pocket for the Keystone 1048, the display height on its female/male header stack in `cad/layout.py` / `shells.py`, then rebuild.
 
 ## RF and layout notes
 
@@ -132,8 +137,46 @@ Zones are in `pcb/rev_j/board_in_case.json` → `front_zones`, drawn in `board_f
 
 ## Open questions (ask the owner before deciding)
 
-- Parts still to choose: 5-way trims, mid-mount USB-C, speaker location (moved off the face). Top controls chosen (above): measure samples.
+- Parts still to choose: speaker location (moved off the face). Display header heights (female on the module, male J4) → display height in the case.
+- Measure samples before ordering boards: top controls (above), the B103 dial pot (RV3 footprint is provisional), the 5-way trims.
 - Confirm with parts in hand: BetaFPV gimbal lead order, OLED header order, microSD footprint.
+
+## Board file (J3c)
+
+`pcb/build_board_rev_j.py` builds `kicad/baton_main.kicad_pcb` headlessly from `kicad/net.net` (4 layers, JLC04161H-7628 stackup, rules,
+net classes, outline, holes H1–H6, keep-outs, every footprint with its schematic path) and places the case-fixed parts from
+`pcb/rev_j/placement.csv` plus a **first-pass** placement of the rest near their ICs (check list: `pcb/rev_j/placement_check.txt`).
+Re-running it **overwrites the board** (and any hand placement): once routing starts, edit the board in KiCad instead.
+With KiCad 7's pcbnew run `python3 pcb/fp_downgrade.py kicad/baton.pretty /tmp/k7/baton.pretty` and set `BATON_PRETTY=/tmp/k7/baton.pretty`.
+J3c moves made by the board build (all in `cad/layout.py` / `pcb/rev_j_board_in_case.py`): J3 x −21 → −25.5 and 0.35 mm in, J1 x −11 → −18.5
+and 0.52 mm in, E28 x 6 → 4.5, jack x 21.5 → 23, ESP32 x 65 → 64.15, holder tabs/pegs mirrored to the real front view, ESP bus riser x 22,
+bus via column x 54, gimbal cut-out 1 mm (not 2) on its top side so the RK09K pots' pads fit (pots now at 125° / 55°).
+
+## Before and during the KiCad 10 placement/routing session (open items, J3c)
+
+Do first in KiCad 10 (owner, GUI):
+1. Open `kicad/baton_main.kicad_pro`, save (upgrades the KiCad 7 files), then Update PCB from Schematic (F8): it should report no changes.
+2. Run ERC (never run yet: this workspace only has KiCad 7's CLI) and DRC; fix or waive what they find.
+3. Set the USB_90R net class width/gap from JLCPCB's impedance calculator for JLC04161H-7628 (0.20/0.15 mm is a placeholder).
+
+Placement (first pass only, by `pcb/build_board_rev_j.py`):
+- The case-fixed parts are locked; everything else is a rough cluster next to the IC it connects to. Tidy every block by hand:
+  MCU decoupling one cap per VDD pin, crystals Y1/Y2 hard against their pins, the 47k SD pull-ups and 22 Ω CLK resistor by J5,
+  bucks U4/L2 and U5/L3 with tight input-cap/switch-node loops, USB ESD U7 between J3 and the MCU.
+- **BAT+ is at the bottom RIGHT** (holder mirrored, J3c) while the power section is bottom-left: VBAT has to cross ~25 mm to the
+  charger/protection. Either route it as a wide In2 or B.Cu strip (Battery net class, 1.5 mm) or shift the protection FETs/charger
+  toward the middle. BAT− (bottom left) is already next to the power section.
+- ESP bus: the via column sits at CAD x 54 between the keys' THT pads and the ESP's inner pads (~1.4 mm gap): stagger the vias.
+- Free space: the area under the OLED right of J4 and the strip between the MCU and SW10 are empty: use them if a block is cramped.
+
+Mechanical items to settle before ordering boards (not before placement):
+- Measure: the Robocraze holder (tab span, pegs, body), RV3 dial pot (footprint PROVISIONAL, a tab crosses the board edge),
+  the 5-way trims, the 5.8 mm push switches, the MTS-103 toggles, the gimbals (mount holes ASSUMED 35 × 28, depth 22, lead order),
+  the OLED header order and the female/male header stack height (display height in the case).
+- Gimbals: BetaFPV LiteRadio Nano gimbal (35 × 42); the official store says it can't ship to India: find a seller or forwarder.
+- Speaker location in the case (J7 pads sit by the amp, bottom right).
+- Optional: case 5 mm taller in Y (owner offered) would relax the face-pot strip, J3 vs the SE toggle and the MCU block.
+- 3D case rebuild list (above) before printing; the board outline keeps the old port recesses until then.
 
 ## When the layout is done
 

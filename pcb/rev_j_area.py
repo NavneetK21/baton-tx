@@ -61,7 +61,7 @@ bay = sg.box(-hwo, L.BAY_Y1 - 1.6, hwo, L.BAY_Y0 + 1.6)
 zones = dict(
     front_general_max_height_mm=round(L.FRONT_IN - L.PCB_Z_FRONT - 0.3, 2),
     front_under_oled=dict(box_cad=[round(v, 2) for v in oled.bounds], max_height_mm=round((L.O_Z0 - L.O_T) - L.PCB_Z_FRONT - 0.4, 2),
-                          note="MCU, microSD, ESP32, E28, top USB-C (mid-mount) live here"),
+                          note="MCU, microSD, ESP32, E28, top USB-C live here"),
     back_general_max_height_mm=round(L.PCB_Z_BACK - L.BACK_IN - 0.5, 2),
     back_battery_bay=dict(box_cad=[round(v, 2) for v in bay.bounds], max_height_mm=0.0,
                           note="2 x 18650 bay walls end 0.6 mm behind the board: NO parts on the back here (tracks and vias are fine)"),

@@ -137,7 +137,7 @@
     -7.65
    ],
    "max_height_mm": 3.1,
-   "note": "MCU, microSD, ESP32, E28, top USB-C (mid-mount) live here"
+   "note": "MCU, microSD, ESP32, E28, top USB-C live here"
   },
   "back_general_max_height_mm": 20.2,
   "back_battery_bay": {
@@ -392,14 +392,14 @@
   },
   {
    "id": "USBT",
-   "name": "USB-C data/charge 16P mid-mount (on board, top edge)",
+   "name": "USB-C data/charge 16P top-mount (on board, top edge)",
    "cad": [
-    -12.0,
-    -5.78
+    -25.5,
+    -6.76
    ],
    "kicad": [
-    136.5,
-    65.775
+    123.0,
+    66.762
    ],
    "body": [
     8.94,
@@ -411,12 +411,12 @@
    "id": "USBB",
    "name": "USB-C charge-only 6P top-mount (on board, faces down)",
    "cad": [
-    -11.0,
-    -93.67
+    -18.5,
+    -93.15
    ],
    "kicad": [
-    137.5,
-    153.669
+    130.0,
+    153.149
    ],
    "body": [
     8.94,
@@ -445,11 +445,11 @@
    "id": "JACK",
    "name": "3.5 mm jack XKB PJ-327A0-SMT (on board, bottom edge)",
    "cad": [
-    21.5,
+    23.0,
     -89.74
    ],
    "kicad": [
-    170.0,
+    171.5,
     149.744
    ],
    "body": [

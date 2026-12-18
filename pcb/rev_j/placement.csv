@@ -1,0 +1,32 @@
+ref,layout_id,side,position,kicad_x,kicad_y,cad_x,cad_y,body_w,body_h,rot_hint,note
+SW2,K1,F,fixed,99.5,126.0,-49.0,-66.0,6.0,6.0,,SYS key 6x6x5 THT
+SW3,K2,F,fixed,91.0,134.5,-57.5,-74.5,6.0,6.0,,MDL key
+SW4,K3,F,fixed,108.0,134.5,-40.5,-74.5,6.0,6.0,,TELE key
+SW5,K4,F,fixed,99.5,143.0,-49.0,-83.0,6.0,6.0,,RTN key
+SW6,KU,F,fixed,197.5,126.0,49.0,-66.0,6.0,6.0,,UP key
+SW7,KE,F,fixed,197.5,134.5,49.0,-74.5,6.0,6.0,,ENTER key
+SW8,KD,F,fixed,197.5,143.0,49.0,-83.0,6.0,6.0,,DOWN key
+SW9,TL,F,fixed,125.0,126.0,-23.5,-66.0,10.0,10.0,,left 5-way trim
+SW10,TR,F,fixed,172.0,126.0,23.5,-66.0,10.0,10.0,,right 5-way trim (footprint still to make)
+RV1,PFL,F,fixed,104.0,73.0,-44.5,-13.0,9.8,11.0,,left face pot RK09K
+RV2,PFR,F,fixed,193.0,73.0,44.5,-13.0,9.8,11.0,,right face pot RK09K
+RV3,SD,F,fixed,213.922,74.081,65.422,-14.081,9.5,9.5,,"SD dial pot, wheel rim out through the top-right corner"
+SW1,PWRt,F,fixed,148.5,113.0,0.0,-53.0,6.0,6.0,,power tact 6x6x5 SMD under the lit cap
+D6,LB,F,fixed,136.0,113.0,-12.5,-53.0,2.0,2.0,,blue 0805 under the LB light pipe
+J3,USBT,F,fixed,123.0,66.762,-25.5,-6.762,8.94,7.35,,"top USB-C data/charge, HRO TYPE-C-31-M-12 top-mount, mouth flush with the board edge"
+J1,USBB,F,fixed,130.0,153.149,-18.5,-93.149,8.94,6.8,,"bottom USB-C charge-only, mouth flush with the board edge"
+J5,USD,F,fixed,153.0,148.919,4.5,-88.919,14.74,14.5,,"microSD TF-01A, card slot to the bottom edge"
+J6,JACK,F,fixed,171.5,149.744,23.0,-89.744,6.1,14.05,,"3.5 mm jack PJ-327A0, barrel to the bottom edge"
+U9,E28,F,fixed,153.0,72.2,4.5,-12.2,20.0,16.0,,"E28 radio module, U.FL toward the coax notch"
+U6,MCU,F,zone,148.5,128.5,0.0,-68.5,16.0,16.0,,STM32H563 (zone centre; not case-fixed)
+J4,OLEDh,F,fixed,148.5,102.5,0.0,-42.5,18.0,2.6,,OLED 1x7 SMD header
+U8,ESP,F,fixed,212.65,140.0,64.15,-80.0,18.0,25.5,180,"ESP32 antenna DOWN, pins 25-38 toward the board centre"
+D4,LG,F,fixed,160.1,113.0,11.6,-53.0,0.8,1.6,90,red 0805 (charging) under the LG pipe
+D5,LG,F,fixed,161.9,113.0,13.4,-53.0,0.8,1.6,90,green 0805 (on) under the LG pipe
+BT1,BATT_HOLDER,B,fixed,148.5,108.0,0.0,-48.0,39.78,77.1,90,Keystone 1048; A+/B- (BAT+/BAT-) tabs at the bottom end; check pegs vs Keystone CAD
+P5,pads,B,fixed,123.9,100.0,-24.6,-40.0,2.6,10.16,,"gimbal L pads (4): 3V3A, GND, LX, LY"
+P6,pads,B,fixed,173.1,100.0,24.6,-40.0,2.6,10.16,,"gimbal R pads (4): 3V3A, GND, RX, RY"
+P1,pads,B,fixed,125.6,79.3,-22.9,-19.3,2.6,7.62,,"SE toggle pads (3): SE1, GND, SE2"
+P2,pads,B,fixed,90.0,79.3,-58.5,-19.3,10.16,2.6,,"SA + SB pads (4): SA, GND, SB, GND"
+P3,pads,B,fixed,171.4,79.3,22.9,-19.3,2.6,7.62,,"SF toggle pads (3): SF1, GND, SF2"
+P4,pads,B,fixed,206.0,79.3,57.5,-19.3,5.08,2.6,,"SC pads (2): SC, GND"

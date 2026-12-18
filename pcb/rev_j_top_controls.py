@@ -44,7 +44,7 @@ FRONT_CEIL = BOARD_FRONT + 7.9
 
 # toggle: body top 0.5 below the board back; bushing seat at v = panel (wall 2.0 + inner boss to 5 mm panel)
 T = PARTS["toggle"]
-T_ZC = BOARD_BACK - 0.5 - T["body"][2] / 2
+T_ZC = BOARD_BACK - 1.5 - T["body"][2] / 2   # J3c: body top 1.5 mm under the board back (was 0.5) so J3's trimmed shell legs clear SE
 BTN_ZC = L.Z_SPLIT + L.BTN_W0
 
 
@@ -114,6 +114,9 @@ for pid in ("PFL", "PFR"):
     OBST.append((f"{pid} pot", sg.box(x - w / 2, y - h / 2, x + w / 2, y + h / 2), z - t / 2, z + t / 2))
     OBST.append((f"{pid} legs under the board", sg.box(x - w / 2, y - h / 2, x + w / 2, y + h / 2), BOARD_BACK - 1.5, BOARD_BACK))
 OBST.append(("board", board, BOARD_BACK, BOARD_FRONT))
+# top USB-C J3 (HRO TYPE-C-31-M-12, top-mount): 4 through-hole shell legs, TRIMMED to <= 1.0 mm out of the board back (incl. solder)
+d = C["USBT"]; (x, y, z), (w, h, t) = d["c"], d["s"]
+OBST.append(("J3 USB-C shell legs under the board", sg.box(x - 4.9, y - 2.8, x + 4.9, y + 1.6), BOARD_BACK - 1.0, BOARD_BACK))
 for pd in B["wire_pads"]:
     (x, y), (w, h) = pd["cad"], pd["size"]
     OBST.append((f"pads {pd['id']} (+ solder)", sg.box(x - w / 2, y - h / 2, x + w / 2, y + h / 2), BOARD_BACK - 1.0, BOARD_BACK))
@@ -252,7 +255,7 @@ def section(axs, nm, kind, title):
     axs.grid(alpha=0.25)
 
 
-s1 = fig.add_axes([0.03, 0.04, 0.24, 0.34]); section(s1, "SE", "toggle", "SE / SF section: MTS-103 toggle, body top 0.5 under the board\n5 mm panel (2 mm wall + inner boss), nut + 4 mm thread + 9.5 mm lever outside")
+s1 = fig.add_axes([0.03, 0.04, 0.24, 0.34]); section(s1, "SE", "toggle", "SE / SF section: MTS-103 toggle, body top 1.5 under the board\n5 mm panel (2 mm wall + inner boss), nut + 4 mm thread + 9.5 mm lever outside")
 s2 = fig.add_axes([0.29, 0.04, 0.22, 0.34]); section(s2, "SB", "latch", "SB / SC section: 5.8 mm self-locking switch (10.3 tall)\nSA: same body, non-locking (8 tall)")
 s3 = fig.add_axes([0.53, 0.04, 0.22, 0.34]); section(s3, "SD", "roller", "SD section: 16 x 2 mm dial pot (6 tall) on the board front")
 txt = "Clearances (mm, worst case):\n" + "\n".join(f"{a}: {b} vs {c}: {d}" for a, b, c, d in sorted(rows, key=lambda r: r[3])[:14])

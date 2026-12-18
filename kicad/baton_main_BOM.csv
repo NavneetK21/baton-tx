@@ -1,5 +1,5 @@
 Qty,Value,MPN / description,Footprint,References
-1,2x18650 holder,"Keystone 1048 (dual 18650, SMT)",baton:BatteryHolder_Keystone_1048_2x18650,BT1
+1,2x18650 holder,"2x18650 SMD/SMT dual holder, Keystone-1048 style (Robocraze); MEASURE tabs and pegs against the footprint",baton:BatteryHolder_Keystone_1048_2x18650,BT1
 1,HY2120-CB,HY2120-CB,Package_TO_SOT_SMD:SOT-23-6,U1
 2,330,,Resistor_SMD:R_0402_1005Metric,R1 R2
 16,100n,,Capacitor_SMD:C_0402_1005Metric,C1 C2 C12 C21 C27 C28 C29 C30 C31 C33 C35 C38 C45 C49 C59 C68
@@ -44,7 +44,7 @@ Qty,Value,MPN / description,Footprint,References
 1,HT7533-1,"Holtek HT7533-1 SOT-89 (LCSC C14289: 1 GND, 2 VIN, 3 VOUT)",Package_TO_SOT_SMD:SOT-89-3,U11
 1,1u 25V,,Capacitor_SMD:C_0603_1608Metric,C66
 1,SS54,"SS54 (5 A Schottky, SMA)",Diode_SMD:D_SMA,D9
-1,STM32H563VIT6,STM32H563VIT6,Package_QFP:LQFP-100_14x14mm_P0.5mm,U6
+1,STM32H563VGT6,"STM32H563VGT6 (tray for prototypes, STM32H563VGT6TR for machine assembly; DigiKey India)",Package_QFP:LQFP-100_14x14mm_P0.5mm,U6
 1,4u7,,Capacitor_SMD:C_0603_1608Metric,C32
 2,2u2,,Capacitor_SMD:C_0603_1608Metric,C36 C37
 1,8MHz 10pF,"8 MHz 3225 crystal, CL 10 pF",Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm,Y1
@@ -54,7 +54,7 @@ Qty,Value,MPN / description,Footprint,References
 1,TC2030,Tag-Connect TC2030-IDC-NL footprint,Connector:Tag-Connect_TC2030-IDC-NL_2x03_P1.27mm_Vertical,J2
 1,680,,Resistor_SMD:R_0402_1005Metric,R25
 1,green,,LED_SMD:LED_0805_2012Metric,D5
-1,USB-C data,USB-C 16P MID-MOUNT receptacle (part OPEN; footprint TBD),Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12,J3
+1,USB-C data,TYPE-C-31-M-12 16P top-mount (Hubtronics / Evelta; LCSC C165948),Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12,J3
 1,USBLC6-2SC6,USBLC6-2SC6,Package_TO_SOT_SMD:SOT-23-6,U7
 1,20k,,Resistor_SMD:R_0402_1005Metric,R29
 1,ESP32-WROOM-32E-N4,ESP32-WROOM-32E-N4,baton:ESP32-WROOM-32E,U8
@@ -78,7 +78,7 @@ Qty,Value,MPN / description,Footprint,References
 1,KEY UP,6x6x5 mm THT tact,Button_Switch_THT:SW_PUSH_6mm_H5mm,SW6
 1,KEY ENTER,6x6x5 mm THT tact,Button_Switch_THT:SW_PUSH_6mm_H5mm,SW7
 1,KEY DOWN,6x6x5 mm THT tact,Button_Switch_THT:SW_PUSH_6mm_H5mm,SW8
-2,5-way 10x10,5-way navigation switch 10x10x5 (SF303GJ26-3 / COM-10063 class; part and pinout OPEN),baton:SW_5Way_10x10_SMD,SW9 SW10
+2,5-way 10x10,Korean Hroparts K1-1504SA-06 5-way SMD 10x10 (Robu Rs 89; LCSC C136712),baton:SW_5Way_10x10_SMD,SW9 SW10
 1,1x7 2.54 mm SMD male header (pin 1 left),1x7 2.54 mm SMD male header (pin 1 left),Connector_PinHeader_2.54mm:PinHeader_1x07_P2.54mm_Vertical_SMD_Pin1Left,J4
 1,microSD push-push,Korean Hroparts TF-01A (LCSC C91145),baton:microSD_TF-01A,J5
 1,22,,Resistor_SMD:R_0402_1005Metric,R39

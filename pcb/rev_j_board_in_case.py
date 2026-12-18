@@ -22,6 +22,7 @@ OUTD = os.path.join(HERE, "rev_j"); os.makedirs(OUTD, exist_ok=True)
 ORIGIN_X, ORIGIN_Y = 148.5, 60.0
 WIRE_EDGE = 1.5            # board edge to any wall / cage / boss (was 0.5 with no wires)
 GIMBAL_LEAD = 2.0          # extra gap round each gimbal frame for its lead
+GIMBAL_LEAD_TOP = 1.0      # J3c: 1 mm on the top side only (no lead exits there) so the RK09K face-pot pads fit the strip above
 COAX_NOTCH = (19.0, 3.4, 5.0)   # x centre, width, depth: U.FL coax from the E28 to the antenna hinge behind the board
 
 
@@ -45,7 +46,7 @@ inner_wall = L.off(L.WALL + L.crown(L.PCB_Z_FRONT - L.PCB_T / 2))
 keepin = inner_wall.buffer(-WIRE_EDGE)
 board = keepin.difference(mat.buffer(WIRE_EDGE, join_style=1))
 gimb = [sg.box(s * L.GX - L.G_W / 2 - GIMBAL_LEAD, L.GY - L.G_H / 2 - GIMBAL_LEAD,
-               s * L.GX + L.G_W / 2 + GIMBAL_LEAD, L.GY + L.G_H / 2 + GIMBAL_LEAD).buffer(-1.5).buffer(1.5) for s in (-1, 1)]
+               s * L.GX + L.G_W / 2 + GIMBAL_LEAD, L.GY + L.G_H / 2 + GIMBAL_LEAD_TOP).buffer(-1.5).buffer(1.5) for s in (-1, 1)]
 board = board.intersection(sg.box(-L.PCB_X_MAX, -200.0, L.PCB_X_MAX, 50.0))
 board = board.buffer(-0.4, join_style=1).buffer(0.4, join_style=1)
 if board.geom_type != "Polygon":
@@ -64,7 +65,7 @@ board = board.simplify(0.02)
 hwo = L.DOOR_OPEN[0] + 1.4
 bay = sg.box(-hwo, L.BAY_Y1 - 1.6, hwo, L.BAY_Y0 + 1.6)
 c_ = {d["id"]: d for d in L.C}
-gtop = L.GY + L.G_H / 2 + GIMBAL_LEAD
+gtop = L.GY + L.G_H / 2 + GIMBAL_LEAD_TOP
 PAD_Y = gtop + 2.2                                             # pad rows just above the gimbal cut-outs, below the switches
 # J3b: P1 / P3 vertical at (-/+22.9, -19.3): off the MTS-103 toggle body (0.5 mm under the board back), 1.7 mm off the holder, clear of the screw boss
 PITCH = 2.54                                                   # hand-solder wire pads, 1.6 x 2.4 mm, 2.54 mm pitch, net name on the silkscreen
@@ -90,8 +91,9 @@ for nm, jid in (("SE", "P1"), ("SA", "P2"), ("SB", "P2"), ("SF", "P3"), ("SC", "
 # J3b: Keystone 1048 holder BT1 on the back (cad/layout.py BATT_HOLDER); tabs: A+ / B- at the bottom end, A- / B+ (mid tap) at the top
 BH = L.BATT_HOLDER
 bhx, bhy = BH["c"]
-BH_TABS = [("1", -BH["tab_x"], bhy - BH["tab_y"], "A+  BAT+"), ("2", -BH["tab_x"], bhy + BH["tab_y"], "A-  MID"),
-           ("3", BH["tab_x"], bhy + BH["tab_y"], "B+  MID"), ("4", BH["tab_x"], bhy - BH["tab_y"], "B-  BAT-")]
+# seen from the front (mirrored top view, holder on the back): A+ bottom right, B- bottom left
+BH_TABS = [("1", BH["tab_x"], bhy - BH["tab_y"], "A+  BAT+"), ("2", BH["tab_x"], bhy + BH["tab_y"], "A-  MID"),
+           ("3", -BH["tab_x"], bhy + BH["tab_y"], "B+  MID"), ("4", -BH["tab_x"], bhy - BH["tab_y"], "B-  BAT-")]
 BH_HOLES = [(px, bhy + dy, BH["peg_d"]) for px, dy in BH["pegs"]] + [(BH["pol"][0], bhy + BH["pol"][1], BH["pol_d"])]
 e28 = c_["E28"]["c"]
 ufl = (e28[0] + 10.0 - 2.0, e28[1] + 8.0 - 2.0)                 # U.FL near the module's top-right corner (ASSUMED)
@@ -99,7 +101,8 @@ hinge_hole = (L.ANT_KN_L / 2 - 1.5, L.ANT_PIV[1] - 2.6)
 ROUTES.append(("U.FL coax", "#7d3c98", [ufl, (cx_, top_at - 1.0), (cx_, top_at - cd_ / 2), hinge_hole]))
 # ESP32 -> E28 SPI (9 lines) + ESP32 -> MCU UART/EN/BOOT (4) + blue LED: one bundle on the BACK, under the empty battery bay
 # vias at the ESP's inner side; on the back below KD, past the BAT- tab, then up the middle of the holder between its tab columns
-BUS = [(54.8, -80.0), (54.8, -89.0), (15.8, -89.0), (15.8, -80.0), (3.0, -78.0), (3.0, -15.5), (6.0, -15.5)]
+# J3c: rises at x 22 (right of the holder's polarity-peg hole, which is bottom right once the holder is mirrored)
+BUS = [(54.0, -80.0), (54.0, -89.0), (22.0, -89.0), (22.0, -79.0), (3.0, -77.0), (3.0, -15.5), (6.0, -15.5)]
 BUS_HALF_W = 2.25                                   # ~14 tracks at 0.15 / 0.15 mm
 BUS_MCU = [(3.0, -68.5), (0.0, -68.5)]          # the MCU is right above on the front: vias
 # front-side placement zones (J3b placement audit); keys: name, rect (x0, y0, x1, y1), colour, label

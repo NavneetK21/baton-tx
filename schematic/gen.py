@@ -46,7 +46,7 @@ reg(SL.bat54c()); reg(SL.crystal4()); reg(SL.pot())
 for n in (1, 2, 3, 4, 5, 6, 7, 8, 10):
     reg(SL.conn(n, ""))
 
-# -- STM32H563VIT6 from ST's open pin data
+# -- STM32H563VGT6 (1 MB flash; same die and LQFP-100 pinout as the H563VIT6, so the VIT6 pin data is used) from ST's open pin data
 pins = json.load(open(os.path.join(HERE, "lib", "stm32h563vit_pins.json")))
 pinmap = {p[0]: p for p in pins}
 
@@ -76,7 +76,7 @@ left = [mpin(n) for n in (11, 28, 50, 75, 100, 73, 6, 22, 21, 48, 98)] + [None] 
        [mpin(n) for n in (10, 27, 49, 74, 99, 19, 20)] + [None] + [mpin(p[0]) for p in port_pins("A")] + [None] + [mpin(p[0]) for p in port_pins("B")]
 right = [mpin(p[0]) for p in port_pins("C")] + [None] + [mpin(p[0]) for p in port_pins("D")] + [None] + [mpin(p[0]) for p in port_pins("E")]
 assert len([p for p in left + right if p]) == 100, len([p for p in left + right if p])
-reg(SL.ic("STM32H563VIT6", "U", left, right, footprint="Package_QFP:LQFP-100_14x14mm_P0.5mm", min_w=25.4))
+reg(SL.ic("STM32H563VGT6", "U", left, right, footprint="Package_QFP:LQFP-100_14x14mm_P0.5mm", min_w=25.4))
 
 reg(SL.ic("ESP32-WROOM-32E", "U",
           [(2, "3V3", "power_in"), (3, "EN", "input"), None, (25, "IO0"), (24, "IO2"), (26, "IO4"), (29, "IO5"), (14, "IO12"), (16, "IO13"),
@@ -114,13 +114,13 @@ reg(SL.ic("TC2030_SWD", "J", [(1, "VCC"), (2, "SWDIO"), (3, "NRST")], [(4, "SWCL
 
 reg(SL.ic("USB_C_16P", "J", [("A4", "VBUS", "power_in"), ("A9", "VBUS", "power_in"), ("B4", "VBUS", "power_in"), ("B9", "VBUS", "power_in"), None,
                              ("A5", "CC1"), ("B5", "CC2"), ("A6", "D+"), ("B6", "D+"), ("A7", "D-"), ("B7", "D-"), ("A8", "SBU1"), ("B8", "SBU2")],
-          [("A1", "GND", "power_in"), ("A12", "GND", "power_in"), ("B1", "GND", "power_in"), ("B12", "GND", "power_in"), None, ("SH", "SHIELD")],
+          [("A1", "GND", "power_in"), ("A12", "GND", "power_in"), ("B1", "GND", "power_in"), ("B12", "GND", "power_in"), None, ("S1", "SHIELD")],
           footprint="Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12", min_w=15.24))
 reg(SL.ic("USB_C_6P", "J", [("A9", "VBUS", "power_in"), ("B9", "VBUS", "power_in"), None, ("A5", "CC1"), ("B5", "CC2")],
-          [("A12", "GND", "power_in"), ("B12", "GND", "power_in"), None, ("SH", "SHIELD")],
+          [("A12", "GND", "power_in"), ("B12", "GND", "power_in"), None, ("S1", "SHIELD")],
           footprint="Connector_USB:USB_C_Receptacle_GCT_USB4125-xx-x_6P_TopMnt_Horizontal", min_w=15.24))
-# rev J: 5-way trim joystick (4 directions + centre press, one common). Pin numbers ASSUMED until the part is chosen.
-reg(SL.ic("SW_5Way", "SW", [("1", "UP"), ("2", "DOWN"), ("3", "LEFT"), ("4", "RIGHT"), ("5", "CENTER")], [("6", "COM")],
+# rev J: 5-way trim joystick K1-1504SA-06 (Robu / LCSC C136712): pin numbers are the part's own (maker's truth table)
+reg(SL.ic("SW_5Way", "SW", [("2", "UP"), ("5", "DOWN"), ("6", "LEFT"), ("4", "RIGHT"), ("3", "CENTER")], [("1", "COM")],
           footprint="baton:SW_5Way_10x10_SMD"))
 
 POWER_NETS = ["GND", "+3V3", "+3V3A", "+3V3_RF", "+3V3_AUD", "VBAT", "VSYS", "VSYS_SW"]
@@ -212,7 +212,7 @@ cur = S.block("2S Li-ion pack: 2x 18650 in a Keystone 1048 SMT holder on the boa
               "B- = BAT- at the bottom end (next to the power section), A- and B+ joined at the top end = mid tap. "
               "OD/OC drive the dual FET in the B- leg. Pack minus after the FETs is board GND.")
 add("Conn_01x04", "2x18650 holder", {1: "VBAT", 2: "BAT_MID", 3: "BAT_MID", 4: "BAT_NEG"}, prefix="BT",
-    fp="baton:BatteryHolder_Keystone_1048_2x18650", mpn="Keystone 1048 (dual 18650, SMT)",
+    fp="baton:BatteryHolder_Keystone_1048_2x18650", mpn="2x18650 SMD/SMT dual holder, Keystone-1048 style (Robocraze); MEASURE tabs and pegs against the footprint",
     note="board BACK, centre (CAD 0, -48): pad 1 A+, 2 A-, 3 B+, 4 B-; pegs 1.57 mm into 3.45 mm NPTH; check peg spots on Keystone CAD")
 add("HY2120-CB", "HY2120-CB", {5: "PROT_VDD", 4: "PROT_VC", 6: "BAT_N", 1: "PROT_OD", 2: "PROT_OC", 3: "PROT_CS"}, mpn="HY2120-CB", note="LCSC C116509")
 R("330", "VBAT", "PROT_VDD"); C("100n", "PROT_VDD", "PROT_VC")
@@ -224,7 +224,7 @@ add("PWR_FLAG", "PWR_FLAG", {1: "GND"}, prefix="#FLG")
 
 cur = S.block("USB-C charge port -> IP2326 2S boost charger (1.0 A, 8.4 V, cell balancing)",
               "ICHG = 90000 / RISET = 0.99 A. CON_SEL, VSET, TIME_SET, UV/OV set left open: 2S, 8.4 V, 24 h, 4.65 V / 8.75 V defaults.")
-add("USB_C_6P", "USB-C charge", {"A9": "VBUS_C", "B9": "VBUS_C", "A5": "CHG_CC1", "B5": "CHG_CC2", "A12": "GND", "B12": "GND", "SH": "GND"},
+add("USB_C_6P", "USB-C charge", {"A9": "VBUS_C", "B9": "VBUS_C", "A5": "CHG_CC1", "B5": "CHG_CC2", "A12": "GND", "B12": "GND", "S1": "GND"},
     mpn="USB-C 6P power-only top-mount (GCT USB4125 land)", note="board bottom edge, faces down; 5.1k CC pull-downs = 5 V sink")
 R("5k1", "CHG_CC1", "GND"); R("5k1", "CHG_CC2", "GND")
 add("IP2326", "IP2326", {13: "VBUS_C", 12: "CHG_EN", 15: "CHG_LX", 16: "CHG_LX", 17: "CHG_LX", 14: "CHG_BST", 1: NC, 2: NC, 11: "CHG_ISET",
@@ -293,7 +293,7 @@ for n in ("VBAT", "VSYS_SW", "+3V3", "+3V3_RF", "GND"):
     TP(n)
 
 # ------------------------------------------------------------------------------------------------ MCU
-S = Sheet("MCU", "mcu.kicad_sch", "STM32H563VIT6, clocks, SWD, USB", "A2", 560)
+S = Sheet("MCU", "mcu.kicad_sch", "STM32H563VGT6, clocks, SWD, USB", "A2", 560)
 SHEETS.append(S)
 MCU_NETS = {
     11: "+3V3", 28: "+3V3", 50: "+3V3", 75: "+3V3", 100: "+3V3", 73: "+3V3", 6: "VBAT_RTC", 22: "+3V3A", 21: "+3V3A", 48: "VCAP1", 98: "VCAP2",
@@ -319,8 +319,8 @@ for num, p in pinmap.items():
         continue
     nm = short(p[1])
     MCU_NETS[num] = ASSIGN.get(nm, NC)
-cur = S.block("STM32H563VIT6 (LQFP-100, 250 MHz Cortex-M33, 2 MB flash)", "Spare I/O left unconnected: PB2 PD1 PD4 PD5 PD6 PD7 PB4 PB5 PB7 PB8 PE0. PC3 (was VEXT_SENSE) now reads the SD roller pot.")
-add("STM32H563VIT6", "STM32H563VIT6", MCU_NETS, mpn="STM32H563VIT6")
+cur = S.block("STM32H563VGT6 (LQFP-100, 250 MHz Cortex-M33, 1 MB flash, 640 KB RAM; the VIT6 (2 MB) fits the same footprint)", "Spare I/O left unconnected: PB2 PD1 PD4 PD5 PD6 PD7 PB4 PB5 PB7 PB8 PE0. PC3 (was VEXT_SENSE) now reads the SD roller pot.")
+add("STM32H563VGT6", "STM32H563VGT6", MCU_NETS, mpn="STM32H563VGT6 (tray for prototypes, STM32H563VGT6TR for machine assembly; DigiKey India)")
 cur = S.block("Decoupling, VCAP, reset, boot")
 for _ in range(5):
     C("100n", "+3V3", "GND")
@@ -338,8 +338,8 @@ add("TC2030_SWD", "TC2030", {1: "+3V3", 2: "SWDIO", 3: "NRST", 4: "SWCLK", 5: "G
 R("680", "LED_STATUS", "LED_STATUS_A"); Dx("LED", "green", "LED_STATUS_A", "GND", "LED0805", note="LG light pipe right of the power button (with the red LED): green = radio on; blink patterns for low battery / alarms")
 cur = S.block("USB-C data on the board's top edge - USB FS device (EdgeTX: joystick, mass storage, serial)")
 add("USB_C_16P", "USB-C data", {"A4": "VBUS_D", "A9": "VBUS_D", "B4": "VBUS_D", "B9": "VBUS_D", "A5": "USB_CC1", "B5": "USB_CC2", "A6": "USB_DP", "B6": "USB_DP",
-                               "A7": "USB_DM", "B7": "USB_DM", "A8": NC, "B8": NC, "A1": "GND", "A12": "GND", "B1": "GND", "B12": "GND", "SH": "GND"},
-    mpn="USB-C 16P MID-MOUNT receptacle (part OPEN; footprint TBD)", note="rev J: board top edge, under the display, so it must be mid-mount (<= 3.1 mm above the board)")
+                               "A7": "USB_DM", "B7": "USB_DM", "A8": NC, "B8": NC, "A1": "GND", "A12": "GND", "B1": "GND", "B12": "GND", "S1": "GND"},
+    mpn="TYPE-C-31-M-12 16P top-mount (Hubtronics / Evelta; LCSC C165948)", note="rev J: board top edge under the display; the display plugs onto J4 with a female header, so there is room for the normal top-mount part")
 add("USBLC6-2SC6", "USBLC6-2SC6", {1: "USB_DM", 6: "USB_DM", 3: "USB_DP", 4: "USB_DP", 5: "VBUS_D", 2: "GND"}, mpn="USBLC6-2SC6")
 R("5k1", "USB_CC1", "GND"); R("5k1", "USB_CC2", "GND")
 R("10k", "VBUS_D", "USB_VBUS_DET"); R("20k", "USB_VBUS_DET", "GND"); C("1u", "VBUS_D", "GND")
@@ -401,12 +401,12 @@ for _k, _n in (("SYS", "K1"), ("MDL", "K2"), ("TELE", "K3"), ("RTN", "K4"), ("UP
 cur = S.block("Trims: one 5-way joystick per gimbal (TL / TR) on the board front",
               "Up/down = vertical trim, left/right = horizontal trim, centre press free for a function. Common to GND, MCU pull-ups.")
 for _s, _c in (("L", "TL"), ("R", "TR")):
-    add("SW_5Way", "5-way 10x10", {"1": f"TRIM_{_s}V_U", "2": f"TRIM_{_s}V_D", "3": f"TRIM_{_s}H_L", "4": f"TRIM_{_s}H_R", "5": f"TRIM_{_s}_C", "6": "GND"},
-        prefix="SW", mpn="5-way navigation switch 10x10x5 (SF303GJ26-3 / COM-10063 class; part and pinout OPEN)", note=f"case position {_c}")
+    add("SW_5Way", "5-way 10x10", {"2": f"TRIM_{_s}V_U", "5": f"TRIM_{_s}V_D", "6": f"TRIM_{_s}H_L", "4": f"TRIM_{_s}H_R", "3": f"TRIM_{_s}_C", "1": "GND"},
+        prefix="SW", mpn="Korean Hroparts K1-1504SA-06 5-way SMD 10x10 (Robu Rs 89; LCSC C136712)", note=f"case position {_c}; UP toward the top edge")
 cur = S.block("1.54 inch 128x64 OLED (Waveshare module 43 x 37.5 mm, SSD1309, 4-wire SPI)")
 J(7, ["+3V3", "GND", "OLED_MOSI", "OLED_SCK", "OLED_CS", "OLED_DC", "OLED_RST"], "Connector_PinHeader_2.54mm:PinHeader_1x07_P2.54mm_Vertical_SMD_Pin1Left",
   "1x7 2.54 mm SMD male header (pin 1 left)",
-  "rev J: SMD because the battery bay is right behind it; the module's holes take the pins, soldered on the module side (3.5 mm spacer): VCC GND DIN CLK CS DC RST")
+  "rev J (owner): the display module has a FEMALE header that plugs onto this male header (removable); SMD because the battery holder is behind it: VCC GND DIN CLK CS DC RST")
 C("10u", "+3V3", "GND", "C0805")
 cur = S.block("microSD (SDMMC1, 4-bit)", "47k pull-ups on CMD/DAT, 22R on CLK at the MCU side.")
 add("MicroSD_Socket", "microSD push-push", {4: "+3V3", 5: "SD_CLK", 3: "SD_CMD", 7: "SD_D0", 8: "SD_D1", 1: "SD_D2", 2: "SD_D3", 9: "SD_DET",
@@ -600,9 +600,9 @@ def build_root():
         "Front: all parts (SMD plus THT 6x6 tacts, RK09K pots, SD dial pot), ESP32 (U8) included. Back: the Keystone 1048 battery holder BT1 and the marked wire pads P1-P6.",
         "Rails: VBAT 6.0-8.4 V (2S 18650 in the BT1 holder) | VSYS via D1 | VSYS_SW after the soft latch | +3V3 (MCU, OLED, SD) | +3V3_RF (ESP32 + E28) | +3V3A (ADC, gimbals, pots). No external XT60 input (rev J).",
         "Wired parts solder to marked pads, no connectors: P1 SE, P2 SA+SB, P3 SF, P4 SC, P5/P6 gimbals; speaker to its own pads. Battery: SMT holder BT1.",
-        "Board-mounted: STM32H563VIT6, ESP32-WROOM-32E, E28-2G4M27SX, IP2326 charger, HY2120 + FS8205A protection, 2x TPS54202, PAM8302A, microSD, 2x RK09K pots, SD dial pot, 2x 5-way trims, 7 keys.",
-        "Firmware note: EdgeTX does not yet ship an STM32H5 target; the H563 port is the main firmware risk (see plan doc).",
-        "OPEN / to confirm with parts in hand: gimbal lead order, OLED header order, microSD pin map, 5-way trim part + pinout, SD dial pot, mid-mount USB-C part, speaker location.",
+        "Board-mounted: STM32H563VGT6, ESP32-WROOM-32E, E28-2G4M27SX, IP2326 charger, HY2120 + FS8205A protection, 2x TPS54202, PAM8302A, microSD, 2x RK09K pots, SD dial pot, 2x 5-way trims, 7 keys.",
+        "Firmware note: EdgeTX supports the STM32H562/563 family from v2.11 (radio hardware spec); Baton still needs its own board target (pins, keys, ADC map).",
+        "OPEN / to confirm with parts in hand: gimbal lead order, OLED header order, microSD pin map, SD dial pot body, speaker location.",
     ]
     nt = [f'(text {SL._q(n)} (at 30.48 {ser(25.4 + i * 3.81)} 0) (effects (font (size 1.6 1.6){" bold" if i == 0 else ""}) (justify left bottom)) (uuid "{U("note", i)}"))'
           for i, n in enumerate(notes)]

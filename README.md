@@ -12,7 +12,7 @@ Target cost about ₹5,000 per unit in a 100-unit batch.
 | Enclosure CAD | rev G | Fit-checked: no part overlaps; folding antenna clears both shells and the door from 0° to 180° |
 | Main board schematic | rev A3 | 195 parts, 143 nets; KiCad's netlist matches the intended netlist (0 mismatches) |
 | Main board PCB | – | **Next step** (see [CLAUDE.md](CLAUDE.md)) |
-| Firmware | – | EdgeTX port to STM32H563 + ExpressLRS on the ESP32/E28 |
+| Firmware | – | EdgeTX board target on the STM32H563 (EdgeTX supports H562/563 from v2.11) + ExpressLRS on the ESP32/E28 |
 
 The renders in `docs/images` were made before the rename, so the face and door still read "GARUD".
 They will be redone once the PCB is laid out.
@@ -22,7 +22,7 @@ They will be redone once the PCB is laid out.
 - **One custom 4-layer PCB**, an inverted T about 152 × 87 mm (76 cm²). The stem runs between the gimbals, the bar under them.
   - Front (all SMT): 1.54" OLED on a header, 4 menu keys, scroll wheel encoder with a mouse-style click (ENTER),
     8 trim tacts, 2 pots, lit power button (red/green LED under a light-pipe cap), top USB-C (data) and 3.5 mm trainer jack,
-    bottom USB-C (charge, faces down), STM32H563VIT6, ESP32-WROOM-32E, E28-2G4M27SX, microSD, charger and power.
+    bottom USB-C (charge, faces down), STM32H563VGT6, ESP32-WROOM-32E, E28-2G4M27SX, microSD, charger and power.
   - Back: 18650 dual SMD holder, XT60PT-M (through a hole in the back shell), 6 JST-XH sockets for the shoulder switches.
 - **Wired to the board:** 2 BetaFPV hall gimbals (JST-SH) and 6 shoulder switches (2 slides, 4 push; JST-XH).
 - **Antenna:** RadioMaster U.FL 2.4 GHz T-antenna (95 mm lead) plugged straight into the E28, inside a printed T-paddle

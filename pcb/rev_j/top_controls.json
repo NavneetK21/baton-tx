@@ -53,7 +53,7 @@
    "pins_span": 10.8
   }
  },
- "toggle_zc": -18.9,
+ "toggle_zc": -19.9,
  "button_zc": -18.25,
  "gap_min": 0.5,
  "gaps": [
@@ -61,13 +61,19 @@
    "ctrl": "SE",
    "piece": "body",
    "against": "board",
+   "mm": 1.5
+  },
+  {
+   "ctrl": "SE",
+   "piece": "body",
+   "against": "J3 USB-C shell legs under the board",
    "mm": 0.5
   },
   {
    "ctrl": "SE",
    "piece": "body",
    "against": "pads P1 (+ solder)",
-   "mm": 0.71
+   "mm": 0.87
   },
   {
    "ctrl": "SE",
@@ -79,13 +85,13 @@
    "ctrl": "SE",
    "piece": "lugs",
    "against": "board",
-   "mm": 1.2
+   "mm": 2.2
   },
   {
    "ctrl": "SE",
    "piece": "lugs",
    "against": "pads P1 (+ solder)",
-   "mm": 2.83
+   "mm": 3.07
   },
   {
    "ctrl": "SE",
@@ -97,7 +103,7 @@
    "ctrl": "SE",
    "piece": "wire exit (toward the centre)",
    "against": "board",
-   "mm": 1.2
+   "mm": 2.2
   },
   {
    "ctrl": "SB",
@@ -121,7 +127,7 @@
    "ctrl": "SB",
    "piece": "body",
    "against": "pads P2 (+ solder)",
-   "mm": 2.56
+   "mm": 2.59
   },
   {
    "ctrl": "SB",
@@ -187,13 +193,13 @@
    "ctrl": "SF",
    "piece": "body",
    "against": "board",
-   "mm": 0.5
+   "mm": 1.5
   },
   {
    "ctrl": "SF",
    "piece": "body",
    "against": "pads P3 (+ solder)",
-   "mm": 0.71
+   "mm": 0.87
   },
   {
    "ctrl": "SF",
@@ -205,13 +211,13 @@
    "ctrl": "SF",
    "piece": "lugs",
    "against": "board",
-   "mm": 1.2
+   "mm": 2.2
   },
   {
    "ctrl": "SF",
    "piece": "lugs",
    "against": "pads P3 (+ solder)",
-   "mm": 2.83
+   "mm": 3.07
   },
   {
    "ctrl": "SF",
@@ -223,7 +229,7 @@
    "ctrl": "SF",
    "piece": "wire exit (toward the centre)",
    "against": "board",
-   "mm": 1.2
+   "mm": 2.2
   },
   {
    "ctrl": "SC",
@@ -247,7 +253,7 @@
    "ctrl": "SC",
    "piece": "body",
    "against": "pads P4 (+ solder)",
-   "mm": 3.07
+   "mm": 3.2
   },
   {
    "ctrl": "SC",
@@ -289,25 +295,25 @@
    "ctrl": "SE",
    "piece": "body seat",
    "against": "inner wall (v)",
-   "mm": 2.42
+   "mm": 2.11
   },
   {
    "ctrl": "SE",
    "piece": "body bottom",
    "against": "back inner face (z)",
-   "mm": 7.0
+   "mm": 6.0
   },
   {
    "ctrl": "SF",
    "piece": "body seat",
    "against": "inner wall (v)",
-   "mm": 2.42
+   "mm": 2.11
   },
   {
    "ctrl": "SF",
    "piece": "body bottom",
    "against": "back inner face (z)",
-   "mm": 7.0
+   "mm": 6.0
   },
   {
    "ctrl": "SD",
