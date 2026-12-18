@@ -162,6 +162,19 @@ bus via column x 54, gimbal cut-out 1 mm (not 2) on its top side so the RK09K po
   (they slice the built shells): after the final case rebuild, re-run `pcb/rev_j_area.py` and `pcb/rev_j_board_in_case.py` and compare
   their outline with the board's Edge.Cuts before ordering. Do not re-run `pcb/build_board_rev_j.py` (it wipes the hand placement).
 
+## Placement / routing status (J3d, 18 Dec 2026)
+
+- **MCU pins re-mapped for routing** (`schematic/gen.py` ASSIGN, `kicad/stm32_pinmap.csv`): 35 plain-GPIO nets (keys, trims, shoulder
+  switches, enables, OLED CS/DC/RST, LED, detect lines) moved to the U6 side facing their far end (route length −38 %). ADC, USB, SWD,
+  SDMMC, OSC, DAC, UART, trainer, SPI and power-latch pins unchanged. Spares: PB2 PB4 PB10 PE7 PE9–PE15. Firmware: SW_SB (PB8) shares
+  EXTI8 with PWR_SW_N (PE8): keep the power button the only EXTI8 interrupt.
+- **MCU block tidied**: crystals hand-placed left of U6 (Y2 3.0–3.2 mm, Y1 3.1 / 5.4 mm from their pins) with their load caps, VDDA,
+  VBAT_RTC and NRST caps; a 0.9 mm fan-out ring kept clear round U6. C28 (pin 11) sits above the crystal cluster (the two oscillator
+  pairs leave on either side of pin 11): **give pin 11 a via straight to the In2 +3V3 island**.
+- **USB routed** (the only copper so far): J3 → U7 (USBLC6, now next to J3, flow-through) → U6 PA12/PA11, F.Cu, 0.30/0.15 mm, D+ bridged
+  above J3's pad row, D− below it. U7's VBUS pin escapes by a via (VBUS_D still to route). C25/C26 (E28 bulk) moved by the E28's VCC pin.
+- Owner-placed parts are kept as placed (see the git log); do not re-run a global placer over them.
+
 ## Before and during the KiCad 10 placement/routing session (open items, J3c)
 
 Do first in KiCad 10 (owner, GUI):
