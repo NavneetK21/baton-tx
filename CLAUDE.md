@@ -69,7 +69,7 @@ place the footprint so the **body centre** lands on the given point, within ±0.
   Check the peg positions against Keystone's CAD model before ordering boards. Tracks under the holder are fine.
   No through-hole part sits under the holder (SW1 and J4 are SMD for that reason; J2 TC2030 sits outside it). The USB-C shell legs (J1, J3) are
   through-hole: J3's legs run 0.44 mm beside the holder body and under the SE toggle, so **trim J3's legs to ≤ 1.0 mm** on the back after soldering. The back-shell bay becomes a pocket for holder + cells (3D pending).
-- **Holes:** 4 × M2 case screws at CAD (±26.5, −30) (J3d: 4 mm lower for routing room, owner) and (±33, −70), drill 2.4 mm, keep copper and parts clear for Ø6.6 mm on the front and Ø7.0 mm on the back
+- **Holes:** 4 × M2 case screws at CAD (±26.5, −30) (J3d: 4 mm lower for routing room, owner) and (−67.5, −92.5) / (49, −90.5) (J3d, owner: H3 below D1, H4 below the DOWN key; case not yet rebuilt for these), drill 2.4 mm, keep copper and parts clear for Ø6.6 mm on the front and Ø7.0 mm on the back
   (the shell bosses clamp the board there). 2 × locating-pin holes, drill 2.0 mm, Ø4.6 mm clear on the front.
 - The outline already contains the snap notches, the gimbal cut-outs and the U.FL coax notch at the top edge (x 19).
 - USB-C mouths (J3 top at CAD x −25.5, J1 bottom at x −18.5: their through-hole shell legs clear the holder body and its BAT− tab), the microSD (J5) and the jack barrel (J6, bottom) sit flush with the board edge, facing outward.

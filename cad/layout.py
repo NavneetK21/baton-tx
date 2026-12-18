@@ -47,7 +47,7 @@ LENS_W, LENS_H, LENS_T = 42.0, 27.0, 1.0
 PCB_Z_FRONT, PCB_T = -10.2, 1.6
 PCB_Z_BACK = PCB_Z_FRONT - PCB_T
 PCB_KEEPIN = off(WALL + crown(PCB_Z_FRONT - PCB_T / 2) + 0.6)
-CASE_SCREWS = [(-26.5, -30.0), (26.5, -30.0), (-33.0, -70.0), (33.0, -70.0)]     # M2 from the back, through the board (upper pair 4 mm lower, owner: routing room)
+CASE_SCREWS = [(-26.5, -30.0), (26.5, -30.0), (-67.5, -92.5), (49.0, -90.5)]     # M2 from the back, through the board (upper pair 4 mm lower, owner: routing room; J3d lower pair, owner: H3 below D1, H4 below the DOWN key)
 PCB_PINS = [(-26.5, -50.0), (26.5, -50.0)]                                         # locating pins in the front shell
 
 # ---- pots above the gimbals (RK09K on the PCB front, shaft through the face)
