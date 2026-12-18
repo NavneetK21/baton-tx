@@ -5408,101 +5408,6 @@
 			)
 		)
 	)
-	(footprint "TestPoint:TestPoint_Pad_D1.0mm"
-		(layer "F.Cu")
-		(uuid "170f7df0-83b3-4063-8b7b-e17ebd4ba9a8")
-		(at 141.5 113.75)
-		(descr "SMD pad as test Point, diameter 1.0mm")
-		(tags "test point SMD pad")
-		(property "Reference" "TP6"
-			(at 0 -1.448 0)
-			(layer "F.SilkS")
-			(uuid "33896a90-9c55-4727-b978-4477aa93ecab")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Value" "BOOT0"
-			(at 0 1.55 0)
-			(layer "F.Fab")
-			(uuid "493eefdd-086b-4335-a10e-2bb8a721a625")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "0e971fd3-5488-4a74-84d6-372456ddd6c3")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "0a4ddc8f-40f6-4bb0-832e-8aeb19914c5e")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(path "/0486e58f-273a-56a3-9135-c20d9aacb9c5/97bd6218-e2b6-5a8b-a1b9-b4d7517ed3e5")
-		(attr exclude_from_pos_files exclude_from_bom)
-		(duplicate_pad_numbers_are_jumpers no)
-		(fp_circle
-			(center 0 0)
-			(end 0 0.7)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(fill no)
-			(layer "F.SilkS")
-			(uuid "f3bebe97-f3fc-4446-82e2-d0688f77e8b7")
-		)
-		(fp_circle
-			(center 0 0)
-			(end 1 0)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(fill no)
-			(layer "F.CrtYd")
-			(uuid "c329cfe2-ebef-4a44-b36a-f8fb9d97dbb6")
-		)
-		(fp_text user "${REFERENCE}"
-			(at 0 -1.45 0)
-			(layer "F.Fab")
-			(uuid "73c93aca-8d1e-44cb-ba25-f9ce95f22d8b")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(pad "1" smd circle
-			(at 0 0)
-			(size 1 1)
-			(layers "F.Cu" "F.Mask")
-			(net "/MCU/BOOT0")
-			(uuid "d8c4661c-be18-4e86-ba7e-a75dbc3250c6")
-		)
-		(embedded_fonts no)
-	)
 	(footprint "Potentiometer_THT:Potentiometer_Alps_RK09K_Single_Vertical"
 		(locked yes)
 		(layer "F.Cu")
@@ -9446,101 +9351,6 @@
 				(xyz 0 0 0)
 			)
 		)
-	)
-	(footprint "TestPoint:TestPoint_Pad_D1.0mm"
-		(layer "F.Cu")
-		(uuid "2ed47647-937c-42a3-8e37-b45ed753d74a")
-		(at 137.5 146.15 -90)
-		(descr "SMD pad as test Point, diameter 1.0mm")
-		(tags "test point SMD pad")
-		(property "Reference" "TP2"
-			(at 0 -1.448 270)
-			(layer "F.SilkS")
-			(uuid "0a0b0cbc-86a5-44f8-9971-b715c298ff62")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Value" "VSYS_SW"
-			(at 0 1.55 270)
-			(layer "F.Fab")
-			(uuid "12f9ecc0-dd80-4a34-aad9-7e4c1e8eb32e")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 0 0 270)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "cb979173-0632-48ef-a232-5c589a62b6ee")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 0 0 270)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "a6078375-d900-425a-b8d0-89415370cd52")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(path "/d30dacf5-a973-53ba-ba9d-5336a6c7dcce/a7e14837-4a35-5440-8d98-69924042c9e5")
-		(attr exclude_from_pos_files exclude_from_bom)
-		(duplicate_pad_numbers_are_jumpers no)
-		(fp_circle
-			(center 0 0)
-			(end 0 0.7)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(fill no)
-			(layer "F.SilkS")
-			(uuid "caa4841f-b9e6-4c93-837a-5ff6a621ec66")
-		)
-		(fp_circle
-			(center 0 0)
-			(end 1 0)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(fill no)
-			(layer "F.CrtYd")
-			(uuid "6d283528-0e75-4afe-b78a-2f211ef54362")
-		)
-		(fp_text user "${REFERENCE}"
-			(at 0 -1.45 270)
-			(layer "F.Fab")
-			(uuid "4f9cd538-6110-4908-8bc5-38eb7a22c425")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(pad "1" smd circle
-			(at 0 0 270)
-			(size 1 1)
-			(layers "F.Cu" "F.Mask")
-			(net "VSYS_SW")
-			(uuid "6188dfa5-1b59-4145-afd8-c78002002fd1")
-		)
-		(embedded_fonts no)
 	)
 	(footprint "Capacitor_SMD:C_0402_1005Metric"
 		(layer "F.Cu")
@@ -15380,101 +15190,6 @@
 				(xyz 0 0 0)
 			)
 		)
-	)
-	(footprint "TestPoint:TestPoint_Pad_D1.0mm"
-		(layer "F.Cu")
-		(uuid "593eecd0-fe7a-428c-a614-606acd3b07bf")
-		(at 215.25 120.75 -90)
-		(descr "SMD pad as test Point, diameter 1.0mm")
-		(tags "test point SMD pad")
-		(property "Reference" "TP9"
-			(at 0 -1.448 270)
-			(layer "F.SilkS")
-			(uuid "fb3fb415-50d8-461a-ab2a-aff16a9d37fa")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Value" "INTMOD_BOOT"
-			(at 0 -0.15 270)
-			(layer "F.Fab")
-			(uuid "d9ca0c1e-9958-47fd-b06c-5364abc567a0")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 0 0 270)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "c92d74cb-8f3d-42f5-a3fc-d210b05ee90d")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 0 0 270)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "1e937a3b-edcf-4b3c-94c1-fe4844bf2a00")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(path "/dabe32b0-ac65-5681-8a4b-30f6328d319f/2fc922fc-4086-5809-af78-b422877254b0")
-		(attr exclude_from_pos_files exclude_from_bom)
-		(duplicate_pad_numbers_are_jumpers no)
-		(fp_circle
-			(center 0 0)
-			(end 0 0.7)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(fill no)
-			(layer "F.SilkS")
-			(uuid "45804105-8256-4431-92a5-e9929a4f9ff5")
-		)
-		(fp_circle
-			(center 0 0)
-			(end 1 0)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(fill no)
-			(layer "F.CrtYd")
-			(uuid "2f72c726-9ada-43ce-8793-c74ca439d007")
-		)
-		(fp_text user "${REFERENCE}"
-			(at 0 -1.45 270)
-			(layer "F.Fab")
-			(uuid "b11809cf-4ffc-4c9f-a43b-068331a04e1a")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(pad "1" smd circle
-			(at 0 0 270)
-			(size 1 1)
-			(layers "F.Cu" "F.Mask")
-			(net "INTMOD_BOOT")
-			(uuid "3756f72e-e113-41d9-af52-5896ed44adc2")
-		)
-		(embedded_fonts no)
 	)
 	(footprint "Resistor_SMD:R_0402_1005Metric"
 		(layer "F.Cu")
@@ -21914,101 +21629,6 @@
 			)
 		)
 	)
-	(footprint "TestPoint:TestPoint_Pad_D1.0mm"
-		(layer "F.Cu")
-		(uuid "8fce3f2c-3706-4dc9-b194-2e4a8e79d935")
-		(at 219.25 120.75)
-		(descr "SMD pad as test Point, diameter 1.0mm")
-		(tags "test point SMD pad")
-		(property "Reference" "TP4"
-			(at 0 -1.448 0)
-			(layer "F.SilkS")
-			(uuid "db0781b4-120a-4443-b247-0b5caf3ddc23")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Value" "+3V3_RF"
-			(at 0 1.55 0)
-			(layer "F.Fab")
-			(uuid "d47cfb24-f8d3-480a-8539-4e648f825d84")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "8ea818c8-f52b-4957-8173-3228c22a0170")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "de8d5b1b-ebf9-4879-b078-0fd29fb710fd")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(path "/d30dacf5-a973-53ba-ba9d-5336a6c7dcce/12701a14-8db4-5ccb-bea0-224df42075ee")
-		(attr exclude_from_pos_files exclude_from_bom)
-		(duplicate_pad_numbers_are_jumpers no)
-		(fp_circle
-			(center 0 0)
-			(end 0 0.7)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(fill no)
-			(layer "F.SilkS")
-			(uuid "028e267d-e344-4eb2-a88b-ad054928b7a7")
-		)
-		(fp_circle
-			(center 0 0)
-			(end 1 0)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(fill no)
-			(layer "F.CrtYd")
-			(uuid "cd0070c4-e8bb-4597-9c2b-cc2626569479")
-		)
-		(fp_text user "${REFERENCE}"
-			(at 0 -1.45 0)
-			(layer "F.Fab")
-			(uuid "c2f87afa-d71d-46fd-b5ab-13075ef0b54a")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(pad "1" smd circle
-			(at 0 0)
-			(size 1 1)
-			(layers "F.Cu" "F.Mask")
-			(net "+3V3_RF")
-			(uuid "0edcc5d3-0ad7-41db-aadd-514d21b703a7")
-		)
-		(embedded_fonts no)
-	)
 	(footprint "baton:NPTH_2.4mm"
 		(locked yes)
 		(layer "F.Cu")
@@ -28149,101 +27769,6 @@
 			)
 		)
 	)
-	(footprint "TestPoint:TestPoint_Pad_D1.0mm"
-		(layer "F.Cu")
-		(uuid "b3c4b7fd-6cdf-4564-8c92-02c8f07077f7")
-		(at 117.5 123.65 -90)
-		(descr "SMD pad as test Point, diameter 1.0mm")
-		(tags "test point SMD pad")
-		(property "Reference" "TP1"
-			(at 0 -1.448 270)
-			(layer "F.SilkS")
-			(uuid "9cbe087d-ff5d-44b6-92c7-14309ac1a218")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Value" "VBAT"
-			(at 0 1.55 270)
-			(layer "F.Fab")
-			(uuid "50ca96e0-cb41-4daf-b680-cdc35c4060c2")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 0 0 270)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "7f1c88b7-d6ba-4e56-a960-c5e450275515")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 0 0 270)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "05966d0e-2fdc-483d-b61c-c06d4e6c5443")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(path "/d30dacf5-a973-53ba-ba9d-5336a6c7dcce/426c6f73-7e5a-5d7c-a03b-c32ef6599f97")
-		(attr exclude_from_pos_files exclude_from_bom)
-		(duplicate_pad_numbers_are_jumpers no)
-		(fp_circle
-			(center 0 0)
-			(end 0 0.7)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(fill no)
-			(layer "F.SilkS")
-			(uuid "c31d1fd5-c317-40f6-9123-446dfef9ecea")
-		)
-		(fp_circle
-			(center 0 0)
-			(end 1 0)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(fill no)
-			(layer "F.CrtYd")
-			(uuid "a88f7879-dc46-44e8-ae7e-4de8611f74fa")
-		)
-		(fp_text user "${REFERENCE}"
-			(at 0 -1.45 270)
-			(layer "F.Fab")
-			(uuid "26745e0e-c8a9-49b3-a0e9-bcc13a4bf1c3")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(pad "1" smd circle
-			(at 0 0 270)
-			(size 1 1)
-			(layers "F.Cu" "F.Mask")
-			(net "VBAT")
-			(uuid "3d72ae2e-882e-4ae1-875d-bf8f3fc5ce1e")
-		)
-		(embedded_fonts no)
-	)
 	(footprint "Package_TO_SOT_SMD:SOT-23"
 		(layer "F.Cu")
 		(uuid "b5c8ea2b-11cf-45f8-a10e-18af9c361f85")
@@ -29199,291 +28724,6 @@
 				(xyz 0 0 0)
 			)
 		)
-	)
-	(footprint "TestPoint:TestPoint_Pad_D1.0mm"
-		(layer "F.Cu")
-		(uuid "bb1b9374-2235-4bdf-9ac6-bcb3c2f853aa")
-		(at 217.25 120.75 -90)
-		(descr "SMD pad as test Point, diameter 1.0mm")
-		(tags "test point SMD pad")
-		(property "Reference" "TP3"
-			(at 0 -1.448 270)
-			(layer "F.SilkS")
-			(uuid "202057ec-c214-4b55-8d93-98f891ff595e")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Value" "+3V3"
-			(at 0 1.55 270)
-			(layer "F.Fab")
-			(uuid "d832f18b-8c67-434b-b33a-580794e649e4")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 0 0 270)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "81853180-bb40-4574-844c-7e1c5fc7d5c4")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 0 0 270)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "86d5fecb-c1d7-4846-aae3-45dc02cd039b")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(path "/d30dacf5-a973-53ba-ba9d-5336a6c7dcce/00e9eeeb-40e7-56e1-9ee3-d25a3d3c3371")
-		(attr exclude_from_pos_files exclude_from_bom)
-		(duplicate_pad_numbers_are_jumpers no)
-		(fp_circle
-			(center 0 0)
-			(end 0 0.7)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(fill no)
-			(layer "F.SilkS")
-			(uuid "17a61111-6f35-4bda-b0a2-00c98dc2091b")
-		)
-		(fp_circle
-			(center 0 0)
-			(end 1 0)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(fill no)
-			(layer "F.CrtYd")
-			(uuid "f6342f01-270c-478e-9ce5-7fffae67cb97")
-		)
-		(fp_text user "${REFERENCE}"
-			(at 0 -1.45 270)
-			(layer "F.Fab")
-			(uuid "05ee8970-2311-48e1-bf8c-a7dc8802b7aa")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(pad "1" smd circle
-			(at 0 0 270)
-			(size 1 1)
-			(layers "F.Cu" "F.Mask")
-			(net "+3V3")
-			(uuid "63d8345e-893d-430c-981e-06a947772986")
-		)
-		(embedded_fonts no)
-	)
-	(footprint "TestPoint:TestPoint_Pad_D1.0mm"
-		(layer "F.Cu")
-		(uuid "bf5f1470-b7d9-4f15-8f58-b4155b41050d")
-		(at 162.5 132.05 -90)
-		(descr "SMD pad as test Point, diameter 1.0mm")
-		(tags "test point SMD pad")
-		(property "Reference" "TP12"
-			(at 0 -1.448 270)
-			(layer "F.SilkS")
-			(uuid "3d8b938f-e355-456d-879c-5a96390ebb26")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Value" "AUX_RX"
-			(at 0 1.55 270)
-			(layer "F.Fab")
-			(uuid "8b64d769-816b-499b-8cb4-7f745ceae142")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 0 0 270)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "36651733-6607-4621-be2a-e106182a27e3")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 0 0 270)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "966fc345-24dc-4992-91e7-e9b334f8fb82")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(path "/c19c3275-f45e-547b-9922-773e05024cff/688c73ac-6147-507f-a27a-73825b754571")
-		(attr exclude_from_pos_files exclude_from_bom)
-		(duplicate_pad_numbers_are_jumpers no)
-		(fp_circle
-			(center 0 0)
-			(end 0 0.7)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(fill no)
-			(layer "F.SilkS")
-			(uuid "3be501ad-4051-4ea9-b6bc-4edae3d0b123")
-		)
-		(fp_circle
-			(center 0 0)
-			(end 1 0)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(fill no)
-			(layer "F.CrtYd")
-			(uuid "006dd62e-2daf-4500-bea3-95039bd0095e")
-		)
-		(fp_text user "${REFERENCE}"
-			(at 0 -1.45 270)
-			(layer "F.Fab")
-			(uuid "ff892244-5431-4da4-80f6-8f8e0c3f6671")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(pad "1" smd circle
-			(at 0 0 270)
-			(size 1 1)
-			(layers "F.Cu" "F.Mask")
-			(net "AUX_RX")
-			(uuid "6edc7565-937f-4bd2-b68b-03d997c6e9f9")
-		)
-		(embedded_fonts no)
-	)
-	(footprint "TestPoint:TestPoint_Pad_D1.0mm"
-		(layer "F.Cu")
-		(uuid "bf80f4f2-ed43-41e0-a00b-2a74575cae3d")
-		(at 221.25 120.75)
-		(descr "SMD pad as test Point, diameter 1.0mm")
-		(tags "test point SMD pad")
-		(property "Reference" "TP5"
-			(at 0 -1.448 0)
-			(layer "F.SilkS")
-			(uuid "7257564a-7441-4ca5-bedc-8d4d0ecb7e04")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 0 1.55 0)
-			(layer "F.Fab")
-			(uuid "e63edc7f-e5e9-4f7b-b6e1-cfdf628c907f")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "9c9af84a-8e79-480f-9fa2-3f4e53f7f24f")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 0 0 0)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "18a2db13-5a08-48a3-bcaa-bf37e514a2ea")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(path "/d30dacf5-a973-53ba-ba9d-5336a6c7dcce/e14db314-8009-5365-9089-131efba20934")
-		(attr exclude_from_pos_files exclude_from_bom)
-		(duplicate_pad_numbers_are_jumpers no)
-		(fp_circle
-			(center 0 0)
-			(end 0 0.7)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(fill no)
-			(layer "F.SilkS")
-			(uuid "bdbf9899-5862-4918-98fe-965101e16490")
-		)
-		(fp_circle
-			(center 0 0)
-			(end 1 0)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(fill no)
-			(layer "F.CrtYd")
-			(uuid "17c09dd5-f5f3-415e-ab69-d120d830c6c1")
-		)
-		(fp_text user "${REFERENCE}"
-			(at 0 -1.45 0)
-			(layer "F.Fab")
-			(uuid "25f030f0-9aaa-4ae8-9928-2962bf3f5bd9")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(pad "1" smd circle
-			(at 0 0)
-			(size 1 1)
-			(layers "F.Cu" "F.Mask")
-			(net "GND")
-			(uuid "fa58ad6f-22c0-42b5-b15f-ab355ed1370f")
-		)
-		(embedded_fonts no)
 	)
 	(footprint "Connector_PinHeader_2.54mm:PinHeader_1x07_P2.54mm_Vertical_SMD_Pin1Left"
 		(locked yes)
@@ -31173,101 +30413,6 @@
 			(drill 2.4)
 			(layers "*.Cu" "*.Mask")
 			(uuid "815e57bf-6f33-4702-b322-cf86b9415458")
-		)
-		(embedded_fonts no)
-	)
-	(footprint "TestPoint:TestPoint_Pad_D1.0mm"
-		(layer "F.Cu")
-		(uuid "c4e62a8c-42a9-4407-a482-a0ba75b772f2")
-		(at 178.3 135 90)
-		(descr "SMD pad as test Point, diameter 1.0mm")
-		(tags "test point SMD pad")
-		(property "Reference" "TP7"
-			(at 0 -1.448 90)
-			(layer "F.SilkS")
-			(uuid "5d9e5d71-db70-4682-af4d-57be4be142b0")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Value" "INTMOD_TX"
-			(at 0 1.55 90)
-			(layer "F.Fab")
-			(uuid "41736559-24ef-4382-a29a-2dec0bd889b4")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 0 0 90)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "7a72cd0c-b662-426c-b4be-d7cabda000c8")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 0 0 90)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "22ee3da0-0ab9-4d23-9ace-edfee5311bc0")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(path "/dabe32b0-ac65-5681-8a4b-30f6328d319f/b353b901-9f34-5fe1-877d-8875d183007b")
-		(attr exclude_from_pos_files exclude_from_bom)
-		(duplicate_pad_numbers_are_jumpers no)
-		(fp_circle
-			(center 0 0)
-			(end 0 0.7)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(fill no)
-			(layer "F.SilkS")
-			(uuid "f5008149-4cfe-4c95-b276-ff09bb3a3416")
-		)
-		(fp_circle
-			(center 0 0)
-			(end 1 0)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(fill no)
-			(layer "F.CrtYd")
-			(uuid "8b01e2e2-f6b7-471e-960a-29c5d6ce736d")
-		)
-		(fp_text user "${REFERENCE}"
-			(at 0 -1.45 90)
-			(layer "F.Fab")
-			(uuid "031e8795-9665-4327-81cc-bd5879fd9833")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(pad "1" smd circle
-			(at 0 0 90)
-			(size 1 1)
-			(layers "F.Cu" "F.Mask")
-			(net "INTMOD_TX")
-			(uuid "fe238213-8525-47a0-83d0-0e5a1925f12d")
 		)
 		(embedded_fonts no)
 	)
@@ -33287,101 +32432,6 @@
 			)
 		)
 	)
-	(footprint "TestPoint:TestPoint_Pad_D1.0mm"
-		(layer "F.Cu")
-		(uuid "d108a2c6-0cf1-4515-a5e2-d2e5b3db414c")
-		(at 160.25 130.5 90)
-		(descr "SMD pad as test Point, diameter 1.0mm")
-		(tags "test point SMD pad")
-		(property "Reference" "TP11"
-			(at 0 -1.448 90)
-			(layer "F.SilkS")
-			(uuid "d8de117a-9eb8-42e6-b0a1-9502d8354ffb")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Value" "AUX_TX"
-			(at 0 1.55 90)
-			(layer "F.Fab")
-			(uuid "42a2e0f5-17c4-496d-8857-30f5a83ae793")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 0 0 90)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "dd19414e-a5d2-416e-bb61-234b642c9ac5")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 0 0 90)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "07ea8c53-ee0a-440c-a21b-b680673e6066")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(path "/c19c3275-f45e-547b-9922-773e05024cff/6f3cd9ca-d0d0-5689-a590-8d41dfa38180")
-		(attr exclude_from_pos_files exclude_from_bom)
-		(duplicate_pad_numbers_are_jumpers no)
-		(fp_circle
-			(center 0 0)
-			(end 0 0.7)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(fill no)
-			(layer "F.SilkS")
-			(uuid "d5bd78f8-bb9f-473f-b739-8b897213f1e2")
-		)
-		(fp_circle
-			(center 0 0)
-			(end 1 0)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(fill no)
-			(layer "F.CrtYd")
-			(uuid "d9131263-c283-4c0a-9c1b-20f0bbad0bf1")
-		)
-		(fp_text user "${REFERENCE}"
-			(at 0 -1.45 90)
-			(layer "F.Fab")
-			(uuid "b0558cd8-76b5-462b-8380-3671eac518a7")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(pad "1" smd circle
-			(at 0 0 90)
-			(size 1 1)
-			(layers "F.Cu" "F.Mask")
-			(net "AUX_TX")
-			(uuid "8d37f6a7-f14d-412e-81bc-cf38146b6470")
-		)
-		(embedded_fonts no)
-	)
 	(footprint "Inductor_SMD:L_0603_1608Metric"
 		(layer "F.Cu")
 		(uuid "d150e350-88e8-4548-86c9-040ddf8e8daf")
@@ -34058,101 +33108,6 @@
 				(xyz 0 0 0)
 			)
 		)
-	)
-	(footprint "TestPoint:TestPoint_Pad_D1.0mm"
-		(layer "F.Cu")
-		(uuid "d4e134cb-649d-4af9-9e0c-9b1aa3d951e1")
-		(at 181.7 137.1 90)
-		(descr "SMD pad as test Point, diameter 1.0mm")
-		(tags "test point SMD pad")
-		(property "Reference" "TP8"
-			(at 0 -1.448 90)
-			(layer "F.SilkS")
-			(uuid "b901ae6f-f4a4-45a0-92d6-1d5feba7e5bd")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Value" "INTMOD_RX"
-			(at 0 1.55 90)
-			(layer "F.Fab")
-			(uuid "b9cbf9ef-5597-463c-ac21-7cbcb55bf208")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 0 0 90)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "91743230-0624-4fb3-9666-f8b3be2188ca")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 0 0 90)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "74c9daab-8c25-4f4d-a9a2-3c547dc1c9c5")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(path "/dabe32b0-ac65-5681-8a4b-30f6328d319f/2bb65046-72e7-5886-b8e9-e7a62053c0b0")
-		(attr exclude_from_pos_files exclude_from_bom)
-		(duplicate_pad_numbers_are_jumpers no)
-		(fp_circle
-			(center 0 0)
-			(end 0 0.7)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(fill no)
-			(layer "F.SilkS")
-			(uuid "3fbac44d-b1c7-419c-92e3-34b14cbbd21a")
-		)
-		(fp_circle
-			(center 0 0)
-			(end 1 0)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(fill no)
-			(layer "F.CrtYd")
-			(uuid "7ce7b2cc-02ef-4159-add4-0e68a87e65a3")
-		)
-		(fp_text user "${REFERENCE}"
-			(at 0 -1.45 90)
-			(layer "F.Fab")
-			(uuid "3310709e-c4f5-475e-bc13-37b2b3adde9d")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(pad "1" smd circle
-			(at 0 0 90)
-			(size 1 1)
-			(layers "F.Cu" "F.Mask")
-			(net "INTMOD_RX")
-			(uuid "8b2588fe-2745-4d36-9317-888d1222ba30")
-		)
-		(embedded_fonts no)
 	)
 	(footprint "Inductor_SMD:L_Bourns_SRN6045TA"
 		(layer "F.Cu")
@@ -39878,101 +38833,6 @@
 			)
 		)
 	)
-	(footprint "TestPoint:TestPoint_Pad_D1.0mm"
-		(layer "F.Cu")
-		(uuid "f5668b91-03b8-4db3-bb0b-aa5862995963")
-		(at 189.1 136.25 180)
-		(descr "SMD pad as test Point, diameter 1.0mm")
-		(tags "test point SMD pad")
-		(property "Reference" "TP10"
-			(at 0 -1.448 180)
-			(layer "F.SilkS")
-			(uuid "00267e11-9d40-40be-8bd7-219d4303ea2f")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Value" "INTMOD_EN"
-			(at 0 1.55 180)
-			(layer "F.Fab")
-			(uuid "cbd46020-1879-454b-8385-a62331bb1c80")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 0 0 180)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "bebaebde-2e80-4e6d-a421-5e5d944ca202")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 0 0 180)
-			(layer "F.Fab")
-			(hide yes)
-			(uuid "f6f88136-875c-4393-8d7b-2f9a6a7eca1c")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(path "/dabe32b0-ac65-5681-8a4b-30f6328d319f/84a7c34a-928c-55a0-bd75-a328e2bb6e5d")
-		(attr exclude_from_pos_files exclude_from_bom)
-		(duplicate_pad_numbers_are_jumpers no)
-		(fp_circle
-			(center 0 0)
-			(end 0 0.7)
-			(stroke
-				(width 0.12)
-				(type solid)
-			)
-			(fill no)
-			(layer "F.SilkS")
-			(uuid "ab52392a-e682-4b8f-b820-8a4694d96963")
-		)
-		(fp_circle
-			(center 0 0)
-			(end 1 0)
-			(stroke
-				(width 0.05)
-				(type solid)
-			)
-			(fill no)
-			(layer "F.CrtYd")
-			(uuid "d58bedc3-bef7-48de-8d44-b34c82dc6e5c")
-		)
-		(fp_text user "${REFERENCE}"
-			(at 0 -1.45 180)
-			(layer "F.Fab")
-			(uuid "d26edded-1e6e-47c9-a6ac-79b9b0932887")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-			)
-		)
-		(pad "1" smd circle
-			(at 0 0 180)
-			(size 1 1)
-			(layers "F.Cu" "F.Mask")
-			(net "INTMOD_EN")
-			(uuid "f3014d09-3e76-4013-9c68-3a329fd3998c")
-		)
-		(embedded_fonts no)
-	)
 	(footprint "Capacitor_SMD:C_1206_3216Metric"
 		(layer "F.Cu")
 		(uuid "f5802195-0bd2-424c-8b84-75d3fc98722d")
@@ -40915,6 +39775,106 @@
 			)
 		)
 	)
+	(footprint "TestPoint:TestPoint_Pad_D1.0mm"
+		(layer "B.Cu")
+		(uuid "170f7df0-83b3-4063-8b7b-e17ebd4ba9a8")
+		(at 141.5 113.75 180)
+		(descr "SMD pad as test Point, diameter 1.0mm")
+		(tags "test point SMD pad")
+		(property "Reference" "TP6"
+			(at 0 1.448 0)
+			(layer "B.SilkS")
+			(uuid "33896a90-9c55-4727-b978-4477aa93ecab")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Value" "BOOT0"
+			(at 0 -1.55 0)
+			(layer "B.Fab")
+			(uuid "493eefdd-086b-4335-a10e-2bb8a721a625")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "0e971fd3-5488-4a74-84d6-372456ddd6c3")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "0a4ddc8f-40f6-4bb0-832e-8aeb19914c5e")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(path "/0486e58f-273a-56a3-9135-c20d9aacb9c5/97bd6218-e2b6-5a8b-a1b9-b4d7517ed3e5")
+		(attr exclude_from_pos_files exclude_from_bom)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_circle
+			(center 0 0)
+			(end 0 -0.7)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(fill no)
+			(layer "B.SilkS")
+			(uuid "f3bebe97-f3fc-4446-82e2-d0688f77e8b7")
+		)
+		(fp_circle
+			(center 0 0)
+			(end 1 0)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "B.CrtYd")
+			(uuid "c329cfe2-ebef-4a44-b36a-f8fb9d97dbb6")
+		)
+		(fp_text user "${REFERENCE}"
+			(at 0 1.45 0)
+			(layer "B.Fab")
+			(uuid "73c93aca-8d1e-44cb-ba25-f9ce95f22d8b")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(pad "1" smd circle
+			(at 0 0 180)
+			(size 1 1)
+			(layers "B.Cu" "B.Mask")
+			(net "/MCU/BOOT0")
+			(uuid "d8c4661c-be18-4e86-ba7e-a75dbc3250c6")
+		)
+		(embedded_fonts no)
+	)
 	(footprint "baton:BatteryHolder_Keystone_1048_2x18650"
 		(locked yes)
 		(layer "B.Cu")
@@ -41337,6 +40297,106 @@
 		)
 		(embedded_fonts no)
 	)
+	(footprint "TestPoint:TestPoint_Pad_D1.0mm"
+		(layer "B.Cu")
+		(uuid "2ed47647-937c-42a3-8e37-b45ed753d74a")
+		(at 137.5 146.15 -90)
+		(descr "SMD pad as test Point, diameter 1.0mm")
+		(tags "test point SMD pad")
+		(property "Reference" "TP2"
+			(at 0 1.448 90)
+			(layer "B.SilkS")
+			(uuid "0a0b0cbc-86a5-44f8-9971-b715c298ff62")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Value" "VSYS_SW"
+			(at 0 -1.55 90)
+			(layer "B.Fab")
+			(uuid "12f9ecc0-dd80-4a34-aad9-7e4c1e8eb32e")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 90)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "cb979173-0632-48ef-a232-5c589a62b6ee")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 90)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "a6078375-d900-425a-b8d0-89415370cd52")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(path "/d30dacf5-a973-53ba-ba9d-5336a6c7dcce/a7e14837-4a35-5440-8d98-69924042c9e5")
+		(attr exclude_from_pos_files exclude_from_bom)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_circle
+			(center 0 0)
+			(end 0 -0.7)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(fill no)
+			(layer "B.SilkS")
+			(uuid "caa4841f-b9e6-4c93-837a-5ff6a621ec66")
+		)
+		(fp_circle
+			(center 0 0)
+			(end 1 0)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "B.CrtYd")
+			(uuid "6d283528-0e75-4afe-b78a-2f211ef54362")
+		)
+		(fp_text user "${REFERENCE}"
+			(at 0 1.45 90)
+			(layer "B.Fab")
+			(uuid "4f9cd538-6110-4908-8bc5-38eb7a22c425")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(pad "1" smd circle
+			(at 0 0 270)
+			(size 1 1)
+			(layers "B.Cu" "B.Mask")
+			(net "VSYS_SW")
+			(uuid "6188dfa5-1b59-4145-afd8-c78002002fd1")
+		)
+		(embedded_fonts no)
+	)
 	(footprint "baton:WirePads_SA_SB_1x04"
 		(locked yes)
 		(layer "B.Cu")
@@ -41518,6 +40578,106 @@
 			(roundrect_rratio 0.15)
 			(net "GND")
 			(uuid "cf11ef77-daae-480d-ae63-ba3b7bf5e09b")
+		)
+		(embedded_fonts no)
+	)
+	(footprint "TestPoint:TestPoint_Pad_D1.0mm"
+		(layer "B.Cu")
+		(uuid "593eecd0-fe7a-428c-a614-606acd3b07bf")
+		(at 215.25 120.75 -90)
+		(descr "SMD pad as test Point, diameter 1.0mm")
+		(tags "test point SMD pad")
+		(property "Reference" "TP9"
+			(at 0 1.448 90)
+			(layer "B.SilkS")
+			(uuid "fb3fb415-50d8-461a-ab2a-aff16a9d37fa")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Value" "INTMOD_BOOT"
+			(at 0 0.15 90)
+			(layer "B.Fab")
+			(uuid "d9ca0c1e-9958-47fd-b06c-5364abc567a0")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 90)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "c92d74cb-8f3d-42f5-a3fc-d210b05ee90d")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 90)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "1e937a3b-edcf-4b3c-94c1-fe4844bf2a00")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(path "/dabe32b0-ac65-5681-8a4b-30f6328d319f/2fc922fc-4086-5809-af78-b422877254b0")
+		(attr exclude_from_pos_files exclude_from_bom)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_circle
+			(center 0 0)
+			(end 0 -0.7)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(fill no)
+			(layer "B.SilkS")
+			(uuid "45804105-8256-4431-92a5-e9929a4f9ff5")
+		)
+		(fp_circle
+			(center 0 0)
+			(end 1 0)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "B.CrtYd")
+			(uuid "2f72c726-9ada-43ce-8793-c74ca439d007")
+		)
+		(fp_text user "${REFERENCE}"
+			(at 0 1.45 90)
+			(layer "B.Fab")
+			(uuid "b11809cf-4ffc-4c9f-a43b-068331a04e1a")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(pad "1" smd circle
+			(at 0 0 270)
+			(size 1 1)
+			(layers "B.Cu" "B.Mask")
+			(net "INTMOD_BOOT")
+			(uuid "3756f72e-e113-41d9-af52-5896ed44adc2")
 		)
 		(embedded_fonts no)
 	)
@@ -41705,6 +40865,106 @@
 		)
 		(embedded_fonts no)
 	)
+	(footprint "TestPoint:TestPoint_Pad_D1.0mm"
+		(layer "B.Cu")
+		(uuid "8fce3f2c-3706-4dc9-b194-2e4a8e79d935")
+		(at 219.25 120.75 180)
+		(descr "SMD pad as test Point, diameter 1.0mm")
+		(tags "test point SMD pad")
+		(property "Reference" "TP4"
+			(at 0 1.448 0)
+			(layer "B.SilkS")
+			(uuid "db0781b4-120a-4443-b247-0b5caf3ddc23")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Value" "+3V3_RF"
+			(at 0 -1.55 0)
+			(layer "B.Fab")
+			(uuid "d47cfb24-f8d3-480a-8539-4e648f825d84")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "8ea818c8-f52b-4957-8173-3228c22a0170")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "de8d5b1b-ebf9-4879-b078-0fd29fb710fd")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(path "/d30dacf5-a973-53ba-ba9d-5336a6c7dcce/12701a14-8db4-5ccb-bea0-224df42075ee")
+		(attr exclude_from_pos_files exclude_from_bom)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_circle
+			(center 0 0)
+			(end 0 -0.7)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(fill no)
+			(layer "B.SilkS")
+			(uuid "028e267d-e344-4eb2-a88b-ad054928b7a7")
+		)
+		(fp_circle
+			(center 0 0)
+			(end 1 0)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "B.CrtYd")
+			(uuid "cd0070c4-e8bb-4597-9c2b-cc2626569479")
+		)
+		(fp_text user "${REFERENCE}"
+			(at 0 1.45 0)
+			(layer "B.Fab")
+			(uuid "c2f87afa-d71d-46fd-b5ab-13075ef0b54a")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(pad "1" smd circle
+			(at 0 0 180)
+			(size 1 1)
+			(layers "B.Cu" "B.Mask")
+			(net "+3V3_RF")
+			(uuid "0edcc5d3-0ad7-41db-aadd-514d21b703a7")
+		)
+		(embedded_fonts no)
+	)
 	(footprint "baton:WirePads_SC_1x02"
 		(locked yes)
 		(layer "B.Cu")
@@ -41846,6 +41106,406 @@
 			(roundrect_rratio 0.15)
 			(net "GND")
 			(uuid "a8441a46-0bd6-40d7-b14d-3c367a33f741")
+		)
+		(embedded_fonts no)
+	)
+	(footprint "TestPoint:TestPoint_Pad_D1.0mm"
+		(layer "B.Cu")
+		(uuid "b3c4b7fd-6cdf-4564-8c92-02c8f07077f7")
+		(at 117.5 123.65 -90)
+		(descr "SMD pad as test Point, diameter 1.0mm")
+		(tags "test point SMD pad")
+		(property "Reference" "TP1"
+			(at 0 1.448 90)
+			(layer "B.SilkS")
+			(uuid "9cbe087d-ff5d-44b6-92c7-14309ac1a218")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Value" "VBAT"
+			(at 0 -1.55 90)
+			(layer "B.Fab")
+			(uuid "50ca96e0-cb41-4daf-b680-cdc35c4060c2")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 90)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "7f1c88b7-d6ba-4e56-a960-c5e450275515")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 90)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "05966d0e-2fdc-483d-b61c-c06d4e6c5443")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(path "/d30dacf5-a973-53ba-ba9d-5336a6c7dcce/426c6f73-7e5a-5d7c-a03b-c32ef6599f97")
+		(attr exclude_from_pos_files exclude_from_bom)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_circle
+			(center 0 0)
+			(end 0 -0.7)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(fill no)
+			(layer "B.SilkS")
+			(uuid "c31d1fd5-c317-40f6-9123-446dfef9ecea")
+		)
+		(fp_circle
+			(center 0 0)
+			(end 1 0)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "B.CrtYd")
+			(uuid "a88f7879-dc46-44e8-ae7e-4de8611f74fa")
+		)
+		(fp_text user "${REFERENCE}"
+			(at 0 1.45 90)
+			(layer "B.Fab")
+			(uuid "26745e0e-c8a9-49b3-a0e9-bcc13a4bf1c3")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(pad "1" smd circle
+			(at 0 0 270)
+			(size 1 1)
+			(layers "B.Cu" "B.Mask")
+			(net "VBAT")
+			(uuid "3d72ae2e-882e-4ae1-875d-bf8f3fc5ce1e")
+		)
+		(embedded_fonts no)
+	)
+	(footprint "TestPoint:TestPoint_Pad_D1.0mm"
+		(layer "B.Cu")
+		(uuid "bb1b9374-2235-4bdf-9ac6-bcb3c2f853aa")
+		(at 217.25 120.75 -90)
+		(descr "SMD pad as test Point, diameter 1.0mm")
+		(tags "test point SMD pad")
+		(property "Reference" "TP3"
+			(at 0 1.448 90)
+			(layer "B.SilkS")
+			(uuid "202057ec-c214-4b55-8d93-98f891ff595e")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Value" "+3V3"
+			(at 0 -1.55 90)
+			(layer "B.Fab")
+			(uuid "d832f18b-8c67-434b-b33a-580794e649e4")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 90)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "81853180-bb40-4574-844c-7e1c5fc7d5c4")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 90)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "86d5fecb-c1d7-4846-aae3-45dc02cd039b")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(path "/d30dacf5-a973-53ba-ba9d-5336a6c7dcce/00e9eeeb-40e7-56e1-9ee3-d25a3d3c3371")
+		(attr exclude_from_pos_files exclude_from_bom)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_circle
+			(center 0 0)
+			(end 0 -0.7)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(fill no)
+			(layer "B.SilkS")
+			(uuid "17a61111-6f35-4bda-b0a2-00c98dc2091b")
+		)
+		(fp_circle
+			(center 0 0)
+			(end 1 0)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "B.CrtYd")
+			(uuid "f6342f01-270c-478e-9ce5-7fffae67cb97")
+		)
+		(fp_text user "${REFERENCE}"
+			(at 0 1.45 90)
+			(layer "B.Fab")
+			(uuid "05ee8970-2311-48e1-bf8c-a7dc8802b7aa")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(pad "1" smd circle
+			(at 0 0 270)
+			(size 1 1)
+			(layers "B.Cu" "B.Mask")
+			(net "+3V3")
+			(uuid "63d8345e-893d-430c-981e-06a947772986")
+		)
+		(embedded_fonts no)
+	)
+	(footprint "TestPoint:TestPoint_Pad_D1.0mm"
+		(layer "B.Cu")
+		(uuid "bf5f1470-b7d9-4f15-8f58-b4155b41050d")
+		(at 162.5 132.05 -90)
+		(descr "SMD pad as test Point, diameter 1.0mm")
+		(tags "test point SMD pad")
+		(property "Reference" "TP12"
+			(at 0 1.448 90)
+			(layer "B.SilkS")
+			(uuid "3d8b938f-e355-456d-879c-5a96390ebb26")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Value" "AUX_RX"
+			(at 0 -1.55 90)
+			(layer "B.Fab")
+			(uuid "8b64d769-816b-499b-8cb4-7f745ceae142")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 90)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "36651733-6607-4621-be2a-e106182a27e3")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 90)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "966fc345-24dc-4992-91e7-e9b334f8fb82")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(path "/c19c3275-f45e-547b-9922-773e05024cff/688c73ac-6147-507f-a27a-73825b754571")
+		(attr exclude_from_pos_files exclude_from_bom)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_circle
+			(center 0 0)
+			(end 0 -0.7)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(fill no)
+			(layer "B.SilkS")
+			(uuid "3be501ad-4051-4ea9-b6bc-4edae3d0b123")
+		)
+		(fp_circle
+			(center 0 0)
+			(end 1 0)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "B.CrtYd")
+			(uuid "006dd62e-2daf-4500-bea3-95039bd0095e")
+		)
+		(fp_text user "${REFERENCE}"
+			(at 0 1.45 90)
+			(layer "B.Fab")
+			(uuid "ff892244-5431-4da4-80f6-8f8e0c3f6671")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(pad "1" smd circle
+			(at 0 0 270)
+			(size 1 1)
+			(layers "B.Cu" "B.Mask")
+			(net "AUX_RX")
+			(uuid "6edc7565-937f-4bd2-b68b-03d997c6e9f9")
+		)
+		(embedded_fonts no)
+	)
+	(footprint "TestPoint:TestPoint_Pad_D1.0mm"
+		(layer "B.Cu")
+		(uuid "bf80f4f2-ed43-41e0-a00b-2a74575cae3d")
+		(at 221.25 120.75 180)
+		(descr "SMD pad as test Point, diameter 1.0mm")
+		(tags "test point SMD pad")
+		(property "Reference" "TP5"
+			(at 0 1.448 0)
+			(layer "B.SilkS")
+			(uuid "7257564a-7441-4ca5-bedc-8d4d0ecb7e04")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Value" "GND"
+			(at 0 -1.55 0)
+			(layer "B.Fab")
+			(uuid "e63edc7f-e5e9-4f7b-b6e1-cfdf628c907f")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "9c9af84a-8e79-480f-9fa2-3f4e53f7f24f")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "18a2db13-5a08-48a3-bcaa-bf37e514a2ea")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(path "/d30dacf5-a973-53ba-ba9d-5336a6c7dcce/e14db314-8009-5365-9089-131efba20934")
+		(attr exclude_from_pos_files exclude_from_bom)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_circle
+			(center 0 0)
+			(end 0 -0.7)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(fill no)
+			(layer "B.SilkS")
+			(uuid "bdbf9899-5862-4918-98fe-965101e16490")
+		)
+		(fp_circle
+			(center 0 0)
+			(end 1 0)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "B.CrtYd")
+			(uuid "17c09dd5-f5f3-415e-ab69-d120d830c6c1")
+		)
+		(fp_text user "${REFERENCE}"
+			(at 0 1.45 0)
+			(layer "B.Fab")
+			(uuid "25f030f0-9aaa-4ae8-9928-2962bf3f5bd9")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(pad "1" smd circle
+			(at 0 0 180)
+			(size 1 1)
+			(layers "B.Cu" "B.Mask")
+			(net "GND")
+			(uuid "fa58ad6f-22c0-42b5-b15f-ab355ed1370f")
 		)
 		(embedded_fonts no)
 	)
@@ -42033,6 +41693,306 @@
 		)
 		(embedded_fonts no)
 	)
+	(footprint "TestPoint:TestPoint_Pad_D1.0mm"
+		(layer "B.Cu")
+		(uuid "c4e62a8c-42a9-4407-a482-a0ba75b772f2")
+		(at 178.3 135 90)
+		(descr "SMD pad as test Point, diameter 1.0mm")
+		(tags "test point SMD pad")
+		(property "Reference" "TP7"
+			(at 0 1.448 90)
+			(layer "B.SilkS")
+			(uuid "5d9e5d71-db70-4682-af4d-57be4be142b0")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Value" "INTMOD_TX"
+			(at 0 -1.55 90)
+			(layer "B.Fab")
+			(uuid "41736559-24ef-4382-a29a-2dec0bd889b4")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 90)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "7a72cd0c-b662-426c-b4be-d7cabda000c8")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 90)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "22ee3da0-0ab9-4d23-9ace-edfee5311bc0")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(path "/dabe32b0-ac65-5681-8a4b-30f6328d319f/b353b901-9f34-5fe1-877d-8875d183007b")
+		(attr exclude_from_pos_files exclude_from_bom)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_circle
+			(center 0 0)
+			(end 0 -0.7)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(fill no)
+			(layer "B.SilkS")
+			(uuid "f5008149-4cfe-4c95-b276-ff09bb3a3416")
+		)
+		(fp_circle
+			(center 0 0)
+			(end 1 0)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "B.CrtYd")
+			(uuid "8b01e2e2-f6b7-471e-960a-29c5d6ce736d")
+		)
+		(fp_text user "${REFERENCE}"
+			(at 0 1.45 90)
+			(layer "B.Fab")
+			(uuid "031e8795-9665-4327-81cc-bd5879fd9833")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(pad "1" smd circle
+			(at 0 0 90)
+			(size 1 1)
+			(layers "B.Cu" "B.Mask")
+			(net "INTMOD_TX")
+			(uuid "fe238213-8525-47a0-83d0-0e5a1925f12d")
+		)
+		(embedded_fonts no)
+	)
+	(footprint "TestPoint:TestPoint_Pad_D1.0mm"
+		(layer "B.Cu")
+		(uuid "d108a2c6-0cf1-4515-a5e2-d2e5b3db414c")
+		(at 160.25 130.5 90)
+		(descr "SMD pad as test Point, diameter 1.0mm")
+		(tags "test point SMD pad")
+		(property "Reference" "TP11"
+			(at 0 1.448 90)
+			(layer "B.SilkS")
+			(uuid "d8de117a-9eb8-42e6-b0a1-9502d8354ffb")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Value" "AUX_TX"
+			(at 0 -1.55 90)
+			(layer "B.Fab")
+			(uuid "42a2e0f5-17c4-496d-8857-30f5a83ae793")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 90)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "dd19414e-a5d2-416e-bb61-234b642c9ac5")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 90)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "07ea8c53-ee0a-440c-a21b-b680673e6066")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(path "/c19c3275-f45e-547b-9922-773e05024cff/6f3cd9ca-d0d0-5689-a590-8d41dfa38180")
+		(attr exclude_from_pos_files exclude_from_bom)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_circle
+			(center 0 0)
+			(end 0 -0.7)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(fill no)
+			(layer "B.SilkS")
+			(uuid "d5bd78f8-bb9f-473f-b739-8b897213f1e2")
+		)
+		(fp_circle
+			(center 0 0)
+			(end 1 0)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "B.CrtYd")
+			(uuid "d9131263-c283-4c0a-9c1b-20f0bbad0bf1")
+		)
+		(fp_text user "${REFERENCE}"
+			(at 0 1.45 90)
+			(layer "B.Fab")
+			(uuid "b0558cd8-76b5-462b-8380-3671eac518a7")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(pad "1" smd circle
+			(at 0 0 90)
+			(size 1 1)
+			(layers "B.Cu" "B.Mask")
+			(net "AUX_TX")
+			(uuid "8d37f6a7-f14d-412e-81bc-cf38146b6470")
+		)
+		(embedded_fonts no)
+	)
+	(footprint "TestPoint:TestPoint_Pad_D1.0mm"
+		(layer "B.Cu")
+		(uuid "d4e134cb-649d-4af9-9e0c-9b1aa3d951e1")
+		(at 181.7 137.1 90)
+		(descr "SMD pad as test Point, diameter 1.0mm")
+		(tags "test point SMD pad")
+		(property "Reference" "TP8"
+			(at 0 1.448 90)
+			(layer "B.SilkS")
+			(uuid "b901ae6f-f4a4-45a0-92d6-1d5feba7e5bd")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Value" "INTMOD_RX"
+			(at 0 -1.55 90)
+			(layer "B.Fab")
+			(uuid "b9cbf9ef-5597-463c-ac21-7cbcb55bf208")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 90)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "91743230-0624-4fb3-9666-f8b3be2188ca")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 90)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "74c9daab-8c25-4f4d-a9a2-3c547dc1c9c5")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(path "/dabe32b0-ac65-5681-8a4b-30f6328d319f/2bb65046-72e7-5886-b8e9-e7a62053c0b0")
+		(attr exclude_from_pos_files exclude_from_bom)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_circle
+			(center 0 0)
+			(end 0 -0.7)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(fill no)
+			(layer "B.SilkS")
+			(uuid "3fbac44d-b1c7-419c-92e3-34b14cbbd21a")
+		)
+		(fp_circle
+			(center 0 0)
+			(end 1 0)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "B.CrtYd")
+			(uuid "7ce7b2cc-02ef-4159-add4-0e68a87e65a3")
+		)
+		(fp_text user "${REFERENCE}"
+			(at 0 1.45 90)
+			(layer "B.Fab")
+			(uuid "3310709e-c4f5-475e-bc13-37b2b3adde9d")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(pad "1" smd circle
+			(at 0 0 90)
+			(size 1 1)
+			(layers "B.Cu" "B.Mask")
+			(net "INTMOD_RX")
+			(uuid "8b2588fe-2745-4d36-9317-888d1222ba30")
+		)
+		(embedded_fonts no)
+	)
 	(footprint "baton:WirePads_SE_1x03"
 		(locked yes)
 		(layer "B.Cu")
@@ -42194,6 +42154,106 @@
 			(roundrect_rratio 0.15)
 			(net "SW_SE_L")
 			(uuid "8710a2ee-09fd-4880-b7f5-d22fa7017081")
+		)
+		(embedded_fonts no)
+	)
+	(footprint "TestPoint:TestPoint_Pad_D1.0mm"
+		(layer "B.Cu")
+		(uuid "f5668b91-03b8-4db3-bb0b-aa5862995963")
+		(at 189.1 136.25)
+		(descr "SMD pad as test Point, diameter 1.0mm")
+		(tags "test point SMD pad")
+		(property "Reference" "TP10"
+			(at 0 1.448 0)
+			(layer "B.SilkS")
+			(uuid "00267e11-9d40-40be-8bd7-219d4303ea2f")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Value" "INTMOD_EN"
+			(at 0 -1.55 0)
+			(layer "B.Fab")
+			(uuid "cbd46020-1879-454b-8385-a62331bb1c80")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "bebaebde-2e80-4e6d-a421-5e5d944ca202")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "f6f88136-875c-4393-8d7b-2f9a6a7eca1c")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(path "/dabe32b0-ac65-5681-8a4b-30f6328d319f/84a7c34a-928c-55a0-bd75-a328e2bb6e5d")
+		(attr exclude_from_pos_files exclude_from_bom)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_circle
+			(center 0 0)
+			(end 0 -0.7)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(fill no)
+			(layer "B.SilkS")
+			(uuid "ab52392a-e682-4b8f-b820-8a4694d96963")
+		)
+		(fp_circle
+			(center 0 0)
+			(end 1 0)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "B.CrtYd")
+			(uuid "d58bedc3-bef7-48de-8d44-b34c82dc6e5c")
+		)
+		(fp_text user "${REFERENCE}"
+			(at 0 1.45 0)
+			(layer "B.Fab")
+			(uuid "d26edded-1e6e-47c9-a6ac-79b9b0932887")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(pad "1" smd circle
+			(at 0 0)
+			(size 1 1)
+			(layers "B.Cu" "B.Mask")
+			(net "INTMOD_EN")
+			(uuid "f3014d09-3e76-4013-9c68-3a329fd3998c")
 		)
 		(embedded_fonts no)
 	)
