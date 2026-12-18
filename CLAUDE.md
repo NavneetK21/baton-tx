@@ -156,11 +156,15 @@ bus via column x 54, gimbal cut-out 1 mm (not 2) on its top side so the RK09K po
 
 Do first in KiCad 10 (owner, GUI):
 1. Open `kicad/baton_main.kicad_pro`, save (upgrades the KiCad 7 files), then Update PCB from Schematic (F8): it should report no changes.
-2. Run ERC (never run yet: this workspace only has KiCad 7's CLI) and DRC; fix or waive what they find.
-3. Set the USB_90R net class width/gap from JLCPCB's impedance calculator for JLC04161H-7628 (0.20/0.15 mm is a placeholder).
+2. ERC is clean (0 violations, KiCad 10.0.6 CLI; gen.py now writes `kicad/baton.kicad_sym` + `sym-lib-table`). DRC: only unrouted nets
+   and the locked-part items below (RV1/RV2/RV3 pads near the edge, U9 pads 0.18 mm from the top edge, J6 pad 5 on a holder peg hole,
+   P1/P3 in the back screw-boss keep-outs, SW4 in a front one, BT1 vs P3/P6 courtyards, D4/D5 courtyards, U8's antenna in its own keep-out).
+3. USB_90R is 0.30 / 0.15 mm, ESTIMATED (Kirschning-Jansen, 92 ohm bare, ~89-90 ohm under mask): confirm with JLCPCB's calculator for
+   JLC04161H-7628. Battery class clearance is 0.2 mm (0.3 could not be met between the IP2326 / FS8205A pins).
 
-Placement (first pass only, by `pcb/build_board_rev_j.py`):
-- The case-fixed parts are locked; everything else is a rough cluster next to the IC it connects to. Tidy every block by hand:
+Placement (first pass by `pcb/build_board_rev_j.py`, then spread over the board for routing room, Dec 2026; parts >= 0.8 mm apart,
+decoupling caps on their own IC pins, inductors / crystals next to their IC; re-running the build script undoes this):
+- The case-fixed parts are locked; everything else is placed but not tidied. Tidy every block by hand:
   MCU decoupling one cap per VDD pin, crystals Y1/Y2 hard against their pins, the 47k SD pull-ups and 22 Ω CLK resistor by J5,
   bucks U4/L2 and U5/L3 with tight input-cap/switch-node loops, USB ESD U7 between J3 and the MCU.
 - **BAT+ is at the bottom RIGHT** (holder mirrored, J3c) while the power section is bottom-left: VBAT has to cross ~25 mm to the
