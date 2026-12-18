@@ -1,0 +1,110 @@
+{
+ "TP6": {
+  "x": 176.0,
+  "y": 116.25,
+  "rot": 180.0,
+  "side": "B",
+  "value": "BOOT0",
+  "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+  "net": "/MCU/BOOT0"
+ },
+ "TP2": {
+  "x": 139.05,
+  "y": 152.7,
+  "rot": -90.0,
+  "side": "B",
+  "value": "VSYS_SW",
+  "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+  "net": "VSYS_SW"
+ },
+ "TP9": {
+  "x": 219.25,
+  "y": 120.75,
+  "rot": -90.0,
+  "side": "B",
+  "value": "INTMOD_BOOT",
+  "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+  "net": "INTMOD_BOOT"
+ },
+ "TP4": {
+  "x": 221.25,
+  "y": 120.75,
+  "rot": 180.0,
+  "side": "B",
+  "value": "+3V3_RF",
+  "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+  "net": "+3V3_RF"
+ },
+ "TP1": {
+  "x": 76.5,
+  "y": 120.75,
+  "rot": -90.0,
+  "side": "B",
+  "value": "VBAT",
+  "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+  "net": "VBAT"
+ },
+ "TP3": {
+  "x": 78.5,
+  "y": 120.75,
+  "rot": -90.0,
+  "side": "B",
+  "value": "+3V3",
+  "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+  "net": "+3V3"
+ },
+ "TP12": {
+  "x": 211.25,
+  "y": 120.75,
+  "rot": -90.0,
+  "side": "B",
+  "value": "AUX_RX",
+  "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+  "net": "AUX_RX"
+ },
+ "TP5": {
+  "x": 80.5,
+  "y": 120.75,
+  "rot": 180.0,
+  "side": "B",
+  "value": "GND",
+  "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+  "net": "GND"
+ },
+ "TP7": {
+  "x": 213.25,
+  "y": 120.75,
+  "rot": 90.0,
+  "side": "B",
+  "value": "INTMOD_TX",
+  "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+  "net": "INTMOD_TX"
+ },
+ "TP11": {
+  "x": 209.25,
+  "y": 120.75,
+  "rot": 90.0,
+  "side": "B",
+  "value": "AUX_TX",
+  "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+  "net": "AUX_TX"
+ },
+ "TP8": {
+  "x": 215.25,
+  "y": 120.75,
+  "rot": 90.0,
+  "side": "B",
+  "value": "INTMOD_RX",
+  "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+  "net": "INTMOD_RX"
+ },
+ "TP10": {
+  "x": 217.25,
+  "y": 120.75,
+  "rot": 0.0,
+  "side": "B",
+  "value": "INTMOD_EN",
+  "footprint": "TestPoint:TestPoint_Pad_D1.0mm",
+  "net": "INTMOD_EN"
+ }
+}
