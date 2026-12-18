@@ -82,7 +82,8 @@ Qty,Value,MPN / description,Footprint,References
 1,1x7 2.54 mm SMD male header (pin 1 left),1x7 2.54 mm SMD male header (pin 1 left),Connector_PinHeader_2.54mm:PinHeader_1x07_P2.54mm_Vertical_SMD_Pin1Left,J4
 1,microSD push-push,Korean Hroparts TF-01A (LCSC C91145),baton:microSD_TF-01A,J5
 1,22,,Resistor_SMD:R_0402_1005Metric,R39
-5,47k,,Resistor_SMD:R_0402_1005Metric,R40 R41 R42 R43 R44
+1,4x47k,4x47k 0603 convex array (Yageo YC164-JR-0747KL / Bourns CAY16-473J4),Resistor_SMD:R_Array_Convex_4x0603,RN1
+1,47k,,Resistor_SMD:R_0402_1005Metric,R44
 1,XKB PJ-327A0-SMT (LCSC C381135),XKB PJ-327A0-SMT (LCSC C381135),baton:Jack_3.5mm_PJ-327A0_SMD,J6
 1,PESD5V0S2BT,"Nexperia PESD5V0S2BT,215 (LCSC C49338)",Package_TO_SOT_SMD:SOT-23,D8
 1,PAM8302A,PAM8302AASCR,Package_SO:MSOP-8_3x3mm_P0.65mm,U10

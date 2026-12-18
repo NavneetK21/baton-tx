@@ -43,6 +43,9 @@ for k in ("R", "C", "L", "FB", "F", "D", "DS", "TVS", "LED", "X2", "SW", "TP"):
 SYM["DS"] = SYM.pop("DS"); SYM["TVS"] = SYM.pop("TVS")
 reg(SL.mosfet("NMOS", "Q")); reg(SL.mosfet("PMOS", "Q", ptype=True))
 reg(SL.bat54c()); reg(SL.crystal4()); reg(SL.pot())
+# J3d (owner): resistor arrays (convex 0603 packs, e.g. Yageo YC164 / YC124, Bourns CAY16): element k between pin k and pin (2n+1-k)
+reg(SL.ic("R_Pack04", "RN", [(1, "1"), (2, "2"), (3, "3"), (4, "4")], [(8, "8"), (7, "7"), (6, "6"), (5, "5")], footprint="Resistor_SMD:R_Array_Convex_4x0603"))
+reg(SL.ic("R_Pack02", "RN", [(1, "1"), (2, "2")], [(4, "4"), (3, "3")], footprint="Resistor_SMD:R_Array_Convex_2x0603"))
 for n in (1, 2, 3, 4, 5, 6, 7, 8, 10):
     reg(SL.conn(n, ""))
 
@@ -412,8 +415,11 @@ add("MicroSD_Socket", "microSD push-push", {4: "+3V3", 5: "SD_CLK", 3: "SD_CMD",
                                            6: "GND", "SH": "GND"},
     mpn="Korean Hroparts TF-01A (LCSC C91145)", note="card detect switches to the shell (GND) -- confirm polarity on the part")
 R("22", "SD_CK", "SD_CLK")
-for n in ("SD_CMD", "SD_D0", "SD_D1", "SD_D2", "SD_D3"):
-    R("47k", "+3V3", n)
+for n in ("SD_CMD", "SD_D0", "SD_D1", "SD_D2"):      # J3d: four 47k pull-ups became one 4x47k array; R40-R43 kept free
+    nref("R")
+add("R_Pack04", "4x47k", {1: "+3V3", 2: "+3V3", 3: "+3V3", 4: "+3V3", 8: "SD_CMD", 7: "SD_D0", 6: "SD_D1", 5: "SD_D2"}, prefix="RN",
+    mpn="4x47k 0603 convex array (Yageo YC164-JR-0747KL / Bourns CAY16-473J4)", note="SD CMD/DAT0-2 pull-ups")
+R("47k", "+3V3", "SD_D3")
 R("100k", "+3V3", "SD_DET"); C("10u", "+3V3", "GND", "C0805"); C("100n", "+3V3", "GND")
 cur = S.block("Trainer jack (3.5 mm, on the board's bottom edge)")
 J(5, ["JACK_TIP", "JACK_RING", "GND", NC, NC], "baton:Jack_3.5mm_PJ-327A0_SMD", "XKB PJ-327A0-SMT (LCSC C381135)",
