@@ -180,6 +180,13 @@ bus via column x 54, gimbal cut-out 1 mm (not 2) on its top side so the RK09K po
     half; it now sits at KiCad (148.5, 110) = CAD (0, −50)). Board 99.1 -> 102.1 cm², 148.0 x 101.1 mm. In2 islands regenerated (8).
     **NOT in `cad/layout.py` / `cad/geom.py` yet**: at the case rebuild apply the same rule (every CAD y < −59.5 moves −2, including
     BOTTOM_MM/SIDE_MM below that line, ROW_T/M/B, MCU_ZONE, TRIM5, JACK, USB-B/USD, ESP, the lower CASE_SCREWS, and the holder to y −50).
+  - **Board 152.0 x 106.1 mm (J3d, owner, 19 Dec 2026): +5 mm tall, +4 mm wide round the MCU** (was 148.0 x 101.1):
+    +2.5 mm strip at KiCad y 119.75 (board-wide); +2.5 mm strip below the MCU at y 142.3 for x 136.0..162.75 only (the power
+    block and both key crosses are not split; the bottom-edge parts J1, J5, J6, H3, H4 and the antenna keep-out moved with the
+    edge); +2 mm each side at x 132.5 (above y 140) / 136.0 (below) on the left and x 162.75 on the right (everything outboard
+    moved out: gimbal cut-outs, face pots, keys, J3/U7, power block, ESP32, H1-H4). BT1 moved 2.5 mm down (KiCad (150, 111.6)).
+    Then 49 loose parts spread to >= 0.5 mm gaps and 23 passives rotated (ratsnest crossings 713 -> 701).
+    **The case must follow at the rebuild** (layout.py/geom.py NOT updated): same strips, gimbals 4 mm further apart.
   - Space round the MCU: R16, R40, R42, R45 (pull-ups) and C32, C58 (+3V3 bulk) stepped back; U6 now has 2.8 mm clear above it and
     ~1 mm on the other sides, where only pin-bound parts (VCAP1, ADC filter, crystal, decoupling) remain.
 
