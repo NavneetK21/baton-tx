@@ -5411,7 +5411,7 @@
 	(footprint "TestPoint:TestPoint_Pad_D1.0mm"
 		(layer "F.Cu")
 		(uuid "170f7df0-83b3-4063-8b7b-e17ebd4ba9a8")
-		(at 143.25 109.75)
+		(at 141.5 113.75)
 		(descr "SMD pad as test Point, diameter 1.0mm")
 		(tags "test point SMD pad")
 		(property "Reference" "TP6"
