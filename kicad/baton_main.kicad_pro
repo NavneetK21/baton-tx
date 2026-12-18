@@ -349,7 +349,7 @@
     "pinned_symbol_libs": []
   },
   "meta": {
-    "filename": "o2.kicad_pro",
+    "filename": "baton_main.kicad_pro",
     "version": 3
   },
   "net_settings": {
@@ -387,6 +387,25 @@
         "priority": 0,
         "schematic_color": "rgba(0, 0, 0, 0.000)",
         "track_width": 1.5,
+        "tuning_profile": "",
+        "via_diameter": 0.8,
+        "via_drill": 0.4,
+        "wire_width": 6
+      },
+      {
+        "bus_width": 12,
+        "clearance": 0.2,
+        "diff_pair_gap": 0.16,
+        "diff_pair_via_gap": 0.25,
+        "diff_pair_width": 0.2,
+        "line_style": 0,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "name": "HighCurrent",
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "priority": 0,
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "track_width": 1.0,
         "tuning_profile": "",
         "via_diameter": 0.8,
         "via_drill": 0.4,
@@ -478,15 +497,7 @@
       },
       {
         "netclass": "Power",
-        "pattern": "*VBUS_C"
-      },
-      {
-        "netclass": "Power",
         "pattern": "VBUS_D"
-      },
-      {
-        "netclass": "Power",
-        "pattern": "*CHG_VSYS"
       },
       {
         "netclass": "Power",
@@ -507,6 +518,26 @@
       {
         "netclass": "USB_90R",
         "pattern": "*USB_DM"
+      },
+      {
+        "netclass": "HighCurrent",
+        "pattern": "*CHG_LX"
+      },
+      {
+        "netclass": "HighCurrent",
+        "pattern": "*BUCK1_SW"
+      },
+      {
+        "netclass": "HighCurrent",
+        "pattern": "*BUCK2_SW"
+      },
+      {
+        "netclass": "HighCurrent",
+        "pattern": "*VBUS_C"
+      },
+      {
+        "netclass": "HighCurrent",
+        "pattern": "*CHG_VSYS"
       }
     ]
   },

@@ -206,6 +206,8 @@ bus via column x 54, gimbal cut-out 1 mm (not 2) on its top side so the RK09K po
 - 4 rounds of part moves + loosening (>= 0.4 mm) + passive rotation, then rigid block shifts: ratsnest 5149 -> 4488 mm
   (signal 4170 -> 3468), signal crossings 622 -> 486 vs the previous layout. Pin-bound parts re-checked after (charger
   BST/VSYS caps, buck FB dividers, ADC filter caps re-placed at their re-mapped pins).
+- Net class **HighCurrent** (1.0 mm track, 0.2 gap, 0.8/0.4 vias): CHG_LX, BUCK1_SW, BUCK2_SW, VBUS_C, CHG_VSYS (were 0.2 / 0.6 mm).
+  Power pads get a via + stub straight into their In2 island / B.Cu pour where there is room (scratch script); the rest by Freerouting.
 - **Case must follow at the rebuild**: horizontal battery pocket, ESP32 antenna area plastic-only, keys 5 mm out, J1/J6 ports
   swapped, display/button unchanged.
 
