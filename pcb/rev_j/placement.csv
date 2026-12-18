@@ -11,8 +11,10 @@ SW10,TR,F,fixed,172.0,126.0,23.5,-66.0,10.0,10.0,,right 5-way trim (footprint st
 RV1,PFL,F,fixed,104.0,73.0,-44.5,-13.0,9.8,11.0,,left face pot RK09K
 RV2,PFR,F,fixed,193.0,73.0,44.5,-13.0,9.8,11.0,,right face pot RK09K
 RV3,SD,F,fixed,213.922,72.081,65.422,-12.081,9.5,9.5,,"SD dial pot, wheel rim out through the top-right corner"
-SW1,PWRt,F,fixed,148.5,113.0,0.0,-53.0,6.0,6.0,,power tact 6x6x5 SMD under the lit cap
-D6,LB,F,fixed,136.0,113.0,-12.5,-53.0,2.0,2.0,,blue 0805 under the LB light pipe
+SW1,PWRt,F,fixed,148.5,115.0,0.0,-55.0,6.0,6.0,,power tact 6x6x5 THT (legs trimmed flush on the back)
+D6,LB,F,fixed,142.5,107.4,-6.0,-47.4,2.0,2.0,0,"blue 0805 (ELRS), left light hole above the power button"
+D5,LG,F,fixed,148.5,107.4,0.0,-47.4,2.0,2.0,0,"green 0805 (on), middle light hole above the power button"
+D4,LR,F,fixed,154.5,107.4,6.0,-47.4,2.0,2.0,0,"red 0805 (charging), right light hole above the power button"
 J3,USBT,F,fixed,123.0,66.762,-25.5,-6.762,8.94,7.35,,"top USB-C data/charge, HRO TYPE-C-31-M-12 top-mount, mouth flush with the board edge"
 J1,USBB,F,fixed,130.0,153.149,-18.5,-93.149,8.94,6.8,,"bottom USB-C charge-only, mouth flush with the board edge"
 J5,USD,F,fixed,153.0,148.919,4.5,-88.919,14.74,14.5,,"microSD TF-01A, card slot to the bottom edge"
@@ -21,8 +23,6 @@ U9,E28,F,fixed,153.0,72.2,4.5,-12.2,20.0,16.0,,"E28 radio module, U.FL toward th
 U6,MCU,F,zone,148.5,128.5,0.0,-68.5,16.0,16.0,,STM32H563 (zone centre; not case-fixed)
 J4,OLEDh,F,fixed,148.5,102.5,0.0,-42.5,18.0,2.6,,OLED 1x7 SMD header
 U8,ESP,F,fixed,212.65,140.0,64.15,-80.0,18.0,25.5,180,"ESP32 antenna DOWN, pins 25-38 toward the board centre"
-D4,LG,F,fixed,160.1,113.0,11.6,-53.0,0.8,1.6,90,red 0805 (charging) under the LG pipe
-D5,LG,F,fixed,161.9,113.0,13.4,-53.0,0.8,1.6,90,green 0805 (on) under the LG pipe
 BT1,BATT_HOLDER,B,fixed,148.5,108.0,0.0,-48.0,39.78,77.1,90,Keystone 1048; A+/B- (BAT+/BAT-) tabs at the bottom end; check pegs vs Keystone CAD
 P5,pads,B,fixed,123.9,100.0,-24.6,-40.0,2.6,10.16,,"gimbal L pads (4): 3V3A, GND, LX, LY"
 P6,pads,B,fixed,173.1,100.0,24.6,-40.0,2.6,10.16,,"gimbal R pads (4): 3V3A, GND, RX, RY"

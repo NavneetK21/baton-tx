@@ -34,8 +34,10 @@ MAP = [
     ("TL", "TRIM_L_C", "SW", "", "left 5-way trim"), ("TR", "TRIM_R_C", "SW", "", "right 5-way trim (footprint still to make)"),
     ("PFL", "POT1", "RV", "", "left face pot RK09K"), ("PFR", "POT2", "RV", "", "right face pot RK09K"),
     ("SD", "POT3", "RV", "", "SD dial pot, wheel rim out through the top-right corner"),
-    ("PWRt", "PWR_BTN", "SW", "", "power tact 6x6x5 SMD under the lit cap"),
-    ("LB", "ESP_LED_A", "D", "", "blue 0805 under the LB light pipe"),
+    ("PWRt", "PWR_BTN", "SW", "", "power tact 6x6x5 THT (legs trimmed flush on the back)"),
+    ("LB", "ESP_LED_A", "D", "0", "blue 0805 (ELRS), left light hole above the power button"),
+    ("LG", "LED_STATUS_A", "D", "0", "green 0805 (on), middle light hole above the power button"),
+    ("LR", "CHG_LED_A", "D", "0", "red 0805 (charging), right light hole above the power button"),
     ("USBT", "VBUS_D", "J", "", "top USB-C data/charge, HRO TYPE-C-31-M-12 top-mount, mouth flush with the board edge"),
     ("USBB", "VBUS_C", "J", "", "bottom USB-C charge-only, mouth flush with the board edge"),
     ("USD", "SD_DET", "J", "", "microSD TF-01A, card slot to the bottom edge"),
@@ -53,14 +55,6 @@ for lid, net, pre, rot, note in MAP:
     x, y = d["c"][0], d["c"][1]
     w, h = (d["s"][0], d["s"][1]) if "s" in d else (2 * d["r"], 2 * d["r"])
     rows.append([ref, lid, "F", FIXED.get(lid, "fixed"), *k(x, y), round(x, 3), round(y, 3), round(w, 2), round(h, 2), rot, note])
-# LG light pipe: red (charging) and green (on) 0805s side by side under one pipe
-lg = C["LG"]["c"]
-for net, dx, note in (("CHG_LED_A", -0.9, "red 0805 (charging) under the LG pipe"), ("LED_STATUS_A", 0.9, "green 0805 (on) under the LG pipe")):
-    try:
-        ref = ref_on(net, "D")
-    except (SystemExit, KeyError):
-        ref = "?"
-    rows.append([ref, "LG", "F", "fixed", *k(lg[0] + dx, lg[1]), lg[0] + dx, lg[1], 0.8, 1.6, "90", note])
 # battery holder and wire pads (back side)
 bh = B["battery_holder"]
 x0, y0, x1, y1 = bh["body_cad"]

@@ -141,7 +141,7 @@ ant_keep = board.intersection(sg.box(ex - E["w"] / 2 - 1.0, edge_y - 5, ex + E["
 if not board.buffer(0.01).contains(esp_r): probs.append("ESP not fully on the board")
 if esp_r.intersects(bay): probs.append("ESP over the battery bay")
 THT = ["K1", "K2", "K3", "K4", "KU", "KE", "KD", "PFL", "PFR", "SD"]
-FRONT_PARTS_FOR_HOLES = ["E28", "USBT", "MCU", "TL", "TR", "USD", "USBB", "JACK", "PWRt", "OLEDh", "LB", "LG"]   # J3b: power tact and OLED header are SMD (bay behind them)
+FRONT_PARTS_FOR_HOLES = ["E28", "USBT", "MCU", "TL", "TR", "USD", "USBB", "JACK", "PWRt", "OLEDh", "LB", "LG", "LR"]   # J3b: power tact and OLED header are SMD (bay behind them)
 def legs(i):   # where a through-hole part's legs and solder joints are on the back
     d = c_[i]; x, y = d["c"][:2]
     if i[0] == "K" or i == "PWRt":
@@ -254,7 +254,7 @@ GLOSS = [
     ("3V3A", "clean 3.3 V supply for the analogue inputs"),
     ("THT / SMD", "through-hole part (legs through the board) / surface-mount"),
 ]
-FRONT = ["OLEDh", "PFL", "PFR", "K1", "K2", "K3", "K4", "KU", "KE", "KD", "TL", "TR", "PWRt", "LB", "LG", "USBT", "USBB", "USD", "JACK", "E28", "MCU", "SD"]
+FRONT = ["OLEDh", "PFL", "PFR", "K1", "K2", "K3", "K4", "KU", "KE", "KD", "TL", "TR", "PWRt", "LB", "LG", "LR", "USBT", "USBB", "USD", "JACK", "E28", "MCU", "SD"]
 
 def draw_esp(ax, rect, lab, P, front):
     """ESP32 U8 is on the FRONT (signal pins 25-38 face the board centre); its antenna keep-out goes through every layer."""

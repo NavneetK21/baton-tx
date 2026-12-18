@@ -359,7 +359,7 @@
   (property "Value" "blue" (at 86.36 116.3 0) (effects (font (size 1.27 1.27))))
   (property "Footprint" "LED_SMD:LED_0805_2012Metric" (at 86.36 114.3 0) (effects (font (size 1.27 1.27)) hide))
   (property "Datasheet" "~" (at 86.36 114.3 0) (effects (font (size 1.27 1.27)) hide))
-  (property "Note" "LB light pipe, 12.5 mm left of the power button: ELRS link status" (at 86.36 114.3 0) (effects (font (size 1.27 1.27)) hide))
+  (property "Note" "left of the three LEDs in the row above the power button (own light hole): ELRS link status" (at 86.36 114.3 0) (effects (font (size 1.27 1.27)) hide))
   (pin "1" (uuid "88b28b59-66e1-5ff2-b484-97b240f23098"))
   (pin "2" (uuid "cddb66c8-8029-546a-917b-19b505507e73"))
   (instances (project "baton_main" (path "/39692dcd-1984-5c4c-b16f-97eb2676a742/dabe32b0-ac65-5681-8a4b-30f6328d319f" (reference "D6") (unit 1))))

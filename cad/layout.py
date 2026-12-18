@@ -80,16 +80,19 @@ for tid, x, y in TRIM5:
         note="SF303GJ26-3 / COM-10063 class; body height and stick diameter ASSUMED")
     add(tid + "s", f"Trim 5-way joystick {tid} stick", "cyl", c=(x, y, PCB_Z_FRONT + (5.0 + T5_H) / 2), r=1.2, h=T5_H - 5.0, axis="z")
 
-# ---- power button (plain cap) + two indicator light pipes beside it
-PWR = (0.0, -53.0)                 # J3b: 2 mm lower with the screen (its well ring cleared the moved OLED edge)
+# ---- power button (plain cap) + three indicator LEDs in a row above it
+PWR = (0.0, -55.0)                 # J3d (owner): 2 mm lower again so three LED holes fit between it and the OLED; 6x6x5 THT tact
 PWR_TACT_TOP = PCB_Z_FRONT + 5.0
 add("PWRt", "Power tact 6x6x5 (PCB front): body", "box", c=(PWR[0], PWR[1], PCB_Z_FRONT + 1.75), s=(6.0, 6.0, 3.5))
 add("PWRa", "Power tact actuator dia 3.5", "cyl", c=(PWR[0], PWR[1], PCB_Z_FRONT + 4.25), r=1.75, h=1.5, axis="z")
 PWR_CAP_R = 4.0
-LEDS = [("LB", "ELRS status LED blue 0805", -12.5), ("LG", "Power/charge LEDs red + green 0805 (under one pipe)", 12.5)]
+# J3d (owner): three LEDs in one row above the power button, symmetric about the centre line, each under its own light hole
+# (acrylic rod). Row y: rod edge 0.3 mm below the OLED module's bottom edge. CASE NOT YET UPDATED (shells.py still uses PWR[1]).
+LED_Y = -47.4
+LEDS = [("LB", "ELRS status LED blue 0805", -6.0), ("LG", "Power/status LED green 0805", 0.0), ("LR", "Charging LED red 0805", 6.0)]
 LED_PIPE_R = 1.6                          # 3.2 mm clear light pipe (printed clear PETG / cut acrylic rod)
 for lid, nm, x in LEDS:
-    add(lid, nm, "box", c=(x, PWR[1], PCB_Z_FRONT + 0.4), s=(2.0, 2.0, 0.8))
+    add(lid, nm, "box", c=(x, LED_Y, PCB_Z_FRONT + 0.4), s=(2.0, 2.0, 0.8))
 
 # ---- speaker under the power button, front-firing through a grille; leads to board pads
 # J3: no speaker grille on the face; the middle of the face/board is kept for the MCU. The speaker moves elsewhere (TBD);

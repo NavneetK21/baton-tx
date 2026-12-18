@@ -979,7 +979,7 @@
   (property "Value" "green" (at 147.32 276.32 0) (effects (font (size 1.27 1.27))))
   (property "Footprint" "LED_SMD:LED_0805_2012Metric" (at 147.32 274.32 0) (effects (font (size 1.27 1.27)) hide))
   (property "Datasheet" "~" (at 147.32 274.32 0) (effects (font (size 1.27 1.27)) hide))
-  (property "Note" "LG light pipe right of the power button (with the red LED): green = radio on; blink patterns for low battery / alarms" (at 147.32 274.32 0) (effects (font (size 1.27 1.27)) hide))
+  (property "Note" "middle of the three LEDs in the row above the power button (own light hole): green = radio on; blink patterns for low battery / alarms" (at 147.32 274.32 0) (effects (font (size 1.27 1.27)) hide))
   (pin "1" (uuid "b2ef3263-1cf0-5b57-89d4-8b099713992a"))
   (pin "2" (uuid "7bcab721-78bb-5db5-97f1-8aa5fdda1d00"))
   (instances (project "baton_main" (path "/39692dcd-1984-5c4c-b16f-97eb2676a742/0486e58f-273a-56a3-9135-c20d9aacb9c5" (reference "D5") (unit 1))))

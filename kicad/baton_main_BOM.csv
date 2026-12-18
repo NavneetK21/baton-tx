@@ -26,7 +26,7 @@ Qty,Value,MPN / description,Footprint,References
 1,47n 50V,,Capacitor_SMD:C_0603_1608Metric,C13
 2,AO3400A,AO3400A,Package_TO_SOT_SMD:SOT-23,Q2 Q3
 1,BAT54C,BAT54C,Package_TO_SOT_SMD:SOT-23,D3
-1,PWR 6x6x5 SMD,HYP 1TS009 6x6x5 mm SMD tact (same 5 mm height as before),Button_Switch_SMD:SW_Push_1TS009xxxx-xxxx-xxxx_6x6x5mm,SW1
+1,PWR 6x6x5 THT,6x6x5 mm THT tact (same part as the face keys),Button_Switch_THT:SW_PUSH_6mm_H5mm,SW1
 9,1k,,Resistor_SMD:R_0402_1005Metric,R15 R34 R35 R36 R37 R38 R46 R47 R49
 1,red,,LED_SMD:LED_0805_2012Metric,D4
 2,TPS54202,TPS54202DDCR,Package_TO_SOT_SMD:SOT-23-6,U4 U5

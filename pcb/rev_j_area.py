@@ -67,7 +67,7 @@ zones = dict(
                           note="2 x 18650 bay walls end 0.6 mm behind the board: NO parts on the back here (tracks and vias are fine)"),
 )
 fixed = {d["id"]: d for d in L.C}
-FIXED_IDS = ["PFL", "PFR", "K1", "K2", "K3", "K4", "KU", "KE", "KD", "TL", "TR", "PWRt", "LB", "LG", "USBT", "USBB", "USD",
+FIXED_IDS = ["PFL", "PFR", "K1", "K2", "K3", "K4", "KU", "KE", "KD", "TL", "TR", "PWRt", "LB", "LG", "LR", "USBT", "USBB", "USD",
              "JACK"]
 parts = []
 for i in FIXED_IDS:

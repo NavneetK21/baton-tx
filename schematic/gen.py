@@ -256,10 +256,10 @@ PMOS("AO3407A", "PWR_GATE_Q", "VSYS_SW", "VSYS", mpn="AO3407A", note="gate clamp
 R("100k", "VSYS", "PWR_GATE"); C("47n 50V", "VSYS", "PWR_GATE", "C0603", note="soft start")
 NMOS("AO3400A", "PWR_HOLD", "PWR_GATE", "GND", mpn="AO3400A"); R("100k", "PWR_HOLD", "GND")
 add("BAT54C", "BAT54C", {1: "PWR_GATE", 2: "PWR_SW_N", 3: "PWR_BTN"}, mpn="BAT54C")
-add("SW", "PWR 6x6x5 SMD", {1: "PWR_BTN", 2: "GND"}, prefix="SW", fp="Button_Switch_SMD:SW_Push_1TS009xxxx-xxxx-xxxx_6x6x5mm",
-    mpn="HYP 1TS009 6x6x5 mm SMD tact (same 5 mm height as before)", note="rev J: SMD because the battery bay is right behind it (no legs through the board)")
+add("SW", "PWR 6x6x5 THT", {1: "PWR_BTN", 2: "GND"}, prefix="SW", fp="Button_Switch_THT:SW_PUSH_6mm_H5mm",
+    mpn="6x6x5 mm THT tact (same part as the face keys)", note="J3d (owner): THT like the face keys; legs trimmed flush on the back so they clear the battery holder")
 R("1k", "VBUS_C", "CHG_LED_A", note="red ~3 mA from USB 5 V")
-Dx("LED", "red", "CHG_LED_A", "CHG_LED_K", "LED0805", note="LG light pipe, 12.5 mm right of the power button (with the green LED): red = charging; IP2326 LED pin sinks while charging, off when full, flashes on fault (sink drive ASSUMED, confirm on bench)")
+Dx("LED", "red", "CHG_LED_A", "CHG_LED_K", "LED0805", note="right of the three LEDs in the row above the power button (own light hole): red = charging; IP2326 LED pin sinks while charging, off when full, flashes on fault (sink drive ASSUMED, confirm on bench)")
 R("10k", "PWR_SW_N", "+3V3")
 C("10u 35V", "VSYS_SW", "GND", "C1206")
 add("PWR_FLAG", "PWR_FLAG", {1: "VSYS_SW"}, prefix="#FLG")
@@ -334,7 +334,7 @@ add("Crystal", "32.768k 6pF", {1: "OSC32_IN", 2: "OSC32_OUT"}, fp="Crystal:Cryst
 C("6p8", "OSC32_IN", "GND"); C("6p8", "OSC32_OUT", "GND")
 cur = S.block("SWD (Tag-Connect TC2030 pads, no header), power-button green LED")
 add("TC2030_SWD", "TC2030", {1: "+3V3", 2: "SWDIO", 3: "NRST", 4: "SWCLK", 5: "GND", 6: "SWO"}, mpn="Tag-Connect TC2030-IDC-NL footprint")
-R("680", "LED_STATUS", "LED_STATUS_A"); Dx("LED", "green", "LED_STATUS_A", "GND", "LED0805", note="LG light pipe right of the power button (with the red LED): green = radio on; blink patterns for low battery / alarms")
+R("680", "LED_STATUS", "LED_STATUS_A"); Dx("LED", "green", "LED_STATUS_A", "GND", "LED0805", note="middle of the three LEDs in the row above the power button (own light hole): green = radio on; blink patterns for low battery / alarms")
 cur = S.block("USB-C data on the board's top edge - USB FS device (EdgeTX: joystick, mass storage, serial)")
 add("USB_C_16P", "USB-C data", {"A4": "VBUS_D", "A9": "VBUS_D", "B4": "VBUS_D", "B9": "VBUS_D", "A5": "USB_CC1", "B5": "USB_CC2", "A6": "USB_DP", "B6": "USB_DP",
                                "A7": "USB_DM", "B7": "USB_DM", "A8": NC, "B8": NC, "A1": "GND", "A12": "GND", "B1": "GND", "B12": "GND", "S1": "GND"},
@@ -361,7 +361,7 @@ R("10k", "+3V3_RF", "INTMOD_EN"); C("1u", "INTMOD_EN", "GND")
 R("10k", "+3V3_RF", "INTMOD_BOOT")
 R("33", "RF_SCK_E", "RF_SCK", note="at the ESP32: damps the ~110 mm SPI run to the E28 (rev J placement)")
 R("33", "RF_MOSI_E", "RF_MOSI", note="at the ESP32: damps the ~110 mm SPI run to the E28 (rev J placement)")
-R("1k", "ESP_LED", "ESP_LED_A"); Dx("LED", "blue", "ESP_LED_A", "GND", "LED0805", note="LB light pipe, 12.5 mm left of the power button: ELRS link status")
+R("1k", "ESP_LED", "ESP_LED_A"); Dx("LED", "blue", "ESP_LED_A", "GND", "LED0805", note="left of the three LEDs in the row above the power button (own light hole): ELRS link status")
 for n in ("INTMOD_TX", "INTMOD_RX", "INTMOD_BOOT", "INTMOD_EN"):
     TP(n)
 cur = S.block("E28-2G4M27SX (SX1281 + PA/LNA). Its own IPEX (U.FL) takes the RadioMaster U.FL 2.4 GHz T-antenna (95 mm) in the folding paddle; no RF on the main board", "Bulk caps right at pin 1 for the 580 mA TX bursts.")
