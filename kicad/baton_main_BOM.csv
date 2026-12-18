@@ -1,5 +1,5 @@
 Qty,Value,MPN / description,Footprint,References
-1,2x18650 holder,"2x18650 SMD/SMT dual holder, Keystone-1048 style (Robocraze); MEASURE tabs and pegs against the footprint",baton:BatteryHolder_Keystone_1048_2x18650,BT1
+1,2x18650 holder,"2x18650 SMD dual holder, Blossom Electronics BLM style (Robocraze); footprint from the vendor STEP: 4 solder feet, one d1.5 locating peg at the A+ corner",baton:BatteryHolder_BLM_2x18650_SMD,BT1
 1,HY2120-CB,HY2120-CB,Package_TO_SOT_SMD:SOT-23-6,U1
 2,330,,Resistor_SMD:R_0402_1005Metric,R1 R2
 16,100n,,Capacitor_SMD:C_0402_1005Metric,C1 C2 C12 C21 C27 C28 C29 C30 C31 C33 C35 C38 C45 C49 C59 C68

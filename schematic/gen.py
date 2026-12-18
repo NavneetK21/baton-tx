@@ -207,13 +207,13 @@ NC = None
 # ------------------------------------------------------------------------------------------------ POWER
 S = Sheet("Power", "power.kicad_sch", "Power: 2S protection, IP2326 boost charger, power path, soft latch, 3V3 bucks", "A2", 560)
 SHEETS.append(S)
-cur = S.block("2S Li-ion pack: 2x 18650 in a Keystone 1048 SMT holder on the board back, wired in series by the board + HY2120 protection",
+cur = S.block("2S Li-ion pack: 2x 18650 in a Blossom BLM SMD holder on the board back, wired in series by the board + HY2120 protection",
               "Rev J (owner): the holder sits on the board back behind the centre (cells in the back-shell pocket). Its 4 tabs: A+ = BAT+ and "
               "B- = BAT- at the bottom end (next to the power section), A- and B+ joined at the top end = mid tap. "
               "OD/OC drive the dual FET in the B- leg. Pack minus after the FETs is board GND.")
 add("Conn_01x04", "2x18650 holder", {1: "VBAT", 2: "BAT_MID", 3: "BAT_MID", 4: "BAT_NEG"}, prefix="BT",
-    fp="baton:BatteryHolder_Keystone_1048_2x18650", mpn="2x18650 SMD/SMT dual holder, Keystone-1048 style (Robocraze); MEASURE tabs and pegs against the footprint",
-    note="board BACK, centre (CAD 0, -48): pad 1 A+, 2 A-, 3 B+, 4 B-; pegs 1.57 mm into 3.45 mm NPTH; check peg spots on Keystone CAD")
+    fp="baton:BatteryHolder_BLM_2x18650_SMD", mpn="2x18650 SMD dual holder, Blossom Electronics BLM style (Robocraze); footprint from the vendor STEP: 4 solder feet, one d1.5 locating peg at the A+ corner",
+    note="board BACK, centre (CAD 0, -50): pad 1 A+, 2 A-, 3 B+, 4 B-; production part (owner): Blossom BLM holder, one d1.5 peg into a 1.9 mm NPTH at the A+ (BAT+) corner")
 add("HY2120-CB", "HY2120-CB", {5: "PROT_VDD", 4: "PROT_VC", 6: "BAT_N", 1: "PROT_OD", 2: "PROT_OC", 3: "PROT_CS"}, mpn="HY2120-CB", note="LCSC C116509")
 R("330", "VBAT", "PROT_VDD"); C("100n", "PROT_VDD", "PROT_VC")
 R("330", "BAT_MID", "PROT_VC"); C("100n", "PROT_VC", "BAT_N")
@@ -596,7 +596,7 @@ def build_root():
         sheets.append(f'(text {SL._q(sh.title)} (at {ser(x + 2.54)} {ser(yy + 10.16)} 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "{U("rt", i)}"))')
     notes = [
         "BATON TX - MAIN BOARD, rev B1 for case rev J3 (the only custom PCB in the radio). One board round both gimbals, about 148 x 99 mm (pcb/rev_j/board_in_case.*).",
-        "Front: all parts (SMD plus THT 6x6 tacts, RK09K pots, SD dial pot), ESP32 (U8) included. Back: the Keystone 1048 battery holder BT1 and the marked wire pads P1-P6.",
+        "Front: all parts (SMD plus THT 6x6 tacts, RK09K pots, SD dial pot), ESP32 (U8) included. Back: the BLM dual-18650 SMD battery holder BT1 and the marked wire pads P1-P6.",
         "Rails: VBAT 6.0-8.4 V (2S 18650 in the BT1 holder) | VSYS via D1 | VSYS_SW after the soft latch | +3V3 (MCU, OLED, SD) | +3V3_RF (ESP32 + E28) | +3V3A (ADC, gimbals, pots). No external XT60 input (rev J).",
         "Wired parts solder to marked pads, no connectors: P1 SE, P2 SA+SB, P3 SF, P4 SC, P5/P6 gimbals; speaker to its own pads. Battery: SMT holder BT1.",
         "Board-mounted: STM32H563VGT6, ESP32-WROOM-32E, E28-2G4M27SX, IP2326 charger, HY2120 + FS8205A protection, 2x TPS54202, PAM8302A, microSD, 2x RK09K pots, SD dial pot, 2x 5-way trims, 7 keys.",
