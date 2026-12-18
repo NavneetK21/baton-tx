@@ -18,7 +18,8 @@ schematic in `kicad/` and fitted to the rev J board in `pcb/rev_j/` (the older f
   and its impedance calculator:
   - F.Cu: all parts, most signals, short power runs
   - In1.Cu: **solid GND**, no tracks, no splits
-  - In2.Cu: power planes/islands (VSYS, +3V3, +3V3_RF, +3V3A) and a few signals if really needed
+  - In2.Cu: power planes/islands (VSYS, +3V3, +3V3_RF, +3V3A) and a few signals if really needed. J3d: 13 islands drawn
+    (+ VSYS_SW, the long Q1 -> both bucks feed), corridors along a min-spanning tree of each net's pads; layer type `mixed`
   - B.Cu: signals that must cross (the ESP bus), plus GND pour; the back carries only the battery holder BT1 and the wire pads P1–P6
   Fab limits: 0.15 mm track/space, 0.3 mm drill / 0.6 mm via pad (no blind/buried vias).
 - Wired parts (shoulder switches, gimbals, speaker) solder to marked pads, **no connectors** (owner, rev J).
