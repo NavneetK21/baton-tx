@@ -39778,7 +39778,7 @@
 	(footprint "TestPoint:TestPoint_Pad_D1.0mm"
 		(layer "B.Cu")
 		(uuid "170f7df0-83b3-4063-8b7b-e17ebd4ba9a8")
-		(at 141.5 113.75 180)
+		(at 176 116.25 180)
 		(descr "SMD pad as test Point, diameter 1.0mm")
 		(tags "test point SMD pad")
 		(property "Reference" "TP6"
@@ -40584,7 +40584,7 @@
 	(footprint "TestPoint:TestPoint_Pad_D1.0mm"
 		(layer "B.Cu")
 		(uuid "593eecd0-fe7a-428c-a614-606acd3b07bf")
-		(at 215.25 120.75 -90)
+		(at 219.25 120.75 -90)
 		(descr "SMD pad as test Point, diameter 1.0mm")
 		(tags "test point SMD pad")
 		(property "Reference" "TP9"
@@ -40868,13 +40868,13 @@
 	(footprint "TestPoint:TestPoint_Pad_D1.0mm"
 		(layer "B.Cu")
 		(uuid "8fce3f2c-3706-4dc9-b194-2e4a8e79d935")
-		(at 219.25 120.75 180)
+		(at 221.25 120.75 180)
 		(descr "SMD pad as test Point, diameter 1.0mm")
 		(tags "test point SMD pad")
 		(property "Reference" "TP4"
 			(at 0 1.448 0)
 			(layer "B.SilkS")
-			(uuid "db0781b4-120a-4443-b247-0b5caf3ddc23")
+			(uuid "920eb610-3217-4a64-8447-101269fde295")
 			(effects
 				(font
 					(size 1 1)
@@ -40886,7 +40886,7 @@
 		(property "Value" "+3V3_RF"
 			(at 0 -1.55 0)
 			(layer "B.Fab")
-			(uuid "d47cfb24-f8d3-480a-8539-4e648f825d84")
+			(uuid "36c350c8-2e7e-4473-a13b-69388cc1fce5")
 			(effects
 				(font
 					(size 1 1)
@@ -40899,7 +40899,7 @@
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
-			(uuid "8ea818c8-f52b-4957-8173-3228c22a0170")
+			(uuid "64a14b91-45ea-4e2c-afb0-1571de22e35d")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -40911,7 +40911,7 @@
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
-			(uuid "de8d5b1b-ebf9-4879-b078-0fd29fb710fd")
+			(uuid "397bf225-f512-4974-a740-30357cb4ca17")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -41112,7 +41112,7 @@
 	(footprint "TestPoint:TestPoint_Pad_D1.0mm"
 		(layer "B.Cu")
 		(uuid "b3c4b7fd-6cdf-4564-8c92-02c8f07077f7")
-		(at 117.5 123.65 -90)
+		(at 76.5 120.75 -90)
 		(descr "SMD pad as test Point, diameter 1.0mm")
 		(tags "test point SMD pad")
 		(property "Reference" "TP1"
@@ -41212,7 +41212,7 @@
 	(footprint "TestPoint:TestPoint_Pad_D1.0mm"
 		(layer "B.Cu")
 		(uuid "bb1b9374-2235-4bdf-9ac6-bcb3c2f853aa")
-		(at 217.25 120.75 -90)
+		(at 78.5 120.75 -90)
 		(descr "SMD pad as test Point, diameter 1.0mm")
 		(tags "test point SMD pad")
 		(property "Reference" "TP3"
@@ -41312,7 +41312,7 @@
 	(footprint "TestPoint:TestPoint_Pad_D1.0mm"
 		(layer "B.Cu")
 		(uuid "bf5f1470-b7d9-4f15-8f58-b4155b41050d")
-		(at 162.5 132.05 -90)
+		(at 211.25 120.75 -90)
 		(descr "SMD pad as test Point, diameter 1.0mm")
 		(tags "test point SMD pad")
 		(property "Reference" "TP12"
@@ -41412,7 +41412,7 @@
 	(footprint "TestPoint:TestPoint_Pad_D1.0mm"
 		(layer "B.Cu")
 		(uuid "bf80f4f2-ed43-41e0-a00b-2a74575cae3d")
-		(at 221.25 120.75 180)
+		(at 80.5 120.75 180)
 		(descr "SMD pad as test Point, diameter 1.0mm")
 		(tags "test point SMD pad")
 		(property "Reference" "TP5"
@@ -41696,7 +41696,7 @@
 	(footprint "TestPoint:TestPoint_Pad_D1.0mm"
 		(layer "B.Cu")
 		(uuid "c4e62a8c-42a9-4407-a482-a0ba75b772f2")
-		(at 178.3 135 90)
+		(at 213.25 120.75 90)
 		(descr "SMD pad as test Point, diameter 1.0mm")
 		(tags "test point SMD pad")
 		(property "Reference" "TP7"
@@ -41796,7 +41796,7 @@
 	(footprint "TestPoint:TestPoint_Pad_D1.0mm"
 		(layer "B.Cu")
 		(uuid "d108a2c6-0cf1-4515-a5e2-d2e5b3db414c")
-		(at 160.25 130.5 90)
+		(at 209.25 120.75 90)
 		(descr "SMD pad as test Point, diameter 1.0mm")
 		(tags "test point SMD pad")
 		(property "Reference" "TP11"
@@ -41896,7 +41896,7 @@
 	(footprint "TestPoint:TestPoint_Pad_D1.0mm"
 		(layer "B.Cu")
 		(uuid "d4e134cb-649d-4af9-9e0c-9b1aa3d951e1")
-		(at 181.7 137.1 90)
+		(at 215.25 120.75 90)
 		(descr "SMD pad as test Point, diameter 1.0mm")
 		(tags "test point SMD pad")
 		(property "Reference" "TP8"
@@ -42160,7 +42160,7 @@
 	(footprint "TestPoint:TestPoint_Pad_D1.0mm"
 		(layer "B.Cu")
 		(uuid "f5668b91-03b8-4db3-bb0b-aa5862995963")
-		(at 189.1 136.25)
+		(at 217.25 120.75)
 		(descr "SMD pad as test Point, diameter 1.0mm")
 		(tags "test point SMD pad")
 		(property "Reference" "TP10"
