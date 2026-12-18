@@ -83,36 +83,52 @@
       ],
       "drc_exclusions": [
         [
-          "pth_inside_courtyard|134320000|152149000|b1397306-4941-44f4-9076-28f8dd6ce4c0|882ce351-5bc9-4d0c-9b53-99b9ded5923a",
-          "J3d (owner): through-hole legs under the battery holder are trimmed flush on the back"
+          "npth_inside_courtyard|125200000|128300000|20d96172-e1d0-4098-9da1-06efd79a2ef4|882ce351-5bc9-4d0c-9b53-99b9ded5923a",
+          "J3d option 1 (owner): battery holder horizontal on the back; locating pegs (trims, microSD, jack) are shorter than the board and J1 shell legs are trimmed flush"
         ],
         [
-          "pth_inside_courtyard|134320000|155949000|c68fa2c6-bc4f-4628-bfc1-b240f1d36830|882ce351-5bc9-4d0c-9b53-99b9ded5923a",
-          "J3d (owner): through-hole legs under the battery holder are trimmed flush on the back"
+          "npth_inside_courtyard|125200000|132700000|6c7a365d-0dd6-4245-8256-67d59d2e9784|882ce351-5bc9-4d0c-9b53-99b9ded5923a",
+          "J3d option 1 (owner): battery holder horizontal on the back; locating pegs (trims, microSD, jack) are shorter than the board and J1 shell legs are trimmed flush"
         ],
         [
-          "pth_inside_courtyard|145250000|112750000|2a30f3f8-c9d4-41bf-9ccd-7f177703fd6e|882ce351-5bc9-4d0c-9b53-99b9ded5923a",
-          "J3d (owner): through-hole legs under the battery holder are trimmed flush on the back"
+          "npth_inside_courtyard|128050001|152704000|58f5ef56-fdc9-43cd-9865-ac256bc0c44a|882ce351-5bc9-4d0c-9b53-99b9ded5923a",
+          "J3d option 1 (owner): battery holder horizontal on the back; locating pegs (trims, microSD, jack) are shorter than the board and J1 shell legs are trimmed flush"
         ],
         [
-          "pth_inside_courtyard|145250000|117250000|744e04df-1b74-48f5-a7b1-c27ecbf52410|882ce351-5bc9-4d0c-9b53-99b9ded5923a",
-          "J3d (owner): through-hole legs under the battery holder are trimmed flush on the back"
+          "npth_inside_courtyard|128050001|158704000|220cff33-ea9b-480d-a45a-49c3dcce5d15|882ce351-5bc9-4d0c-9b53-99b9ded5923a",
+          "J3d option 1 (owner): battery holder horizontal on the back; locating pegs (trims, microSD, jack) are shorter than the board and J1 shell legs are trimmed flush"
         ],
         [
-          "pth_inside_courtyard|151750000|112750000|ca49b5be-3b82-444d-ace3-7018ed70b109|882ce351-5bc9-4d0c-9b53-99b9ded5923a",
-          "J3d (owner): through-hole legs under the battery holder are trimmed flush on the back"
+          "npth_inside_courtyard|148050000|159164000|ff4fa1b6-b6f2-4c84-806a-f2446e1703ad|882ce351-5bc9-4d0c-9b53-99b9ded5923a",
+          "J3d option 1 (owner): battery holder horizontal on the back; locating pegs (trims, microSD, jack) are shorter than the board and J1 shell legs are trimmed flush"
         ],
         [
-          "pth_inside_courtyard|151750000|117250000|f539a142-e8d3-4dbf-8d7f-7288ffee3565|882ce351-5bc9-4d0c-9b53-99b9ded5923a",
-          "J3d (owner): through-hole legs under the battery holder are trimmed flush on the back"
+          "npth_inside_courtyard|156050000|159164000|54cbdbd6-a78b-4eb1-bb23-a84edd623f1d|882ce351-5bc9-4d0c-9b53-99b9ded5923a",
+          "J3d option 1 (owner): battery holder horizontal on the back; locating pegs (trims, microSD, jack) are shorter than the board and J1 shell legs are trimmed flush"
         ],
         [
-          "npth_inside_courtyard|148050000|154164000|ff4fa1b6-b6f2-4c84-806a-f2446e1703ad|882ce351-5bc9-4d0c-9b53-99b9ded5923a",
-          "J3d (owner): J5 microSD locating pegs are shorter than the board; the BLM holder feet keep 0.4 mm off their holes"
+          "npth_inside_courtyard|176200000|128300000|5b11e6d2-5b0d-48de-8f8c-4195d8a162ce|882ce351-5bc9-4d0c-9b53-99b9ded5923a",
+          "J3d option 1 (owner): battery holder horizontal on the back; locating pegs (trims, microSD, jack) are shorter than the board and J1 shell legs are trimmed flush"
         ],
         [
-          "npth_inside_courtyard|156050000|154164000|54cbdbd6-a78b-4eb1-bb23-a84edd623f1d|882ce351-5bc9-4d0c-9b53-99b9ded5923a",
-          "J3d (owner): J5 microSD locating pegs are shorter than the board; the BLM holder feet keep 0.4 mm off their holes"
+          "npth_inside_courtyard|176200000|132700000|c228a327-9de2-41bd-aa53-e336b554778f|882ce351-5bc9-4d0c-9b53-99b9ded5923a",
+          "J3d option 1 (owner): battery holder horizontal on the back; locating pegs (trims, microSD, jack) are shorter than the board and J1 shell legs are trimmed flush"
+        ],
+        [
+          "pth_inside_courtyard|171379999|157149000|b8e6d05c-3d9e-40d5-a058-b56c9bd7b35b|882ce351-5bc9-4d0c-9b53-99b9ded5923a",
+          "J3d option 1 (owner): battery holder horizontal on the back; locating pegs (trims, microSD, jack) are shorter than the board and J1 shell legs are trimmed flush"
+        ],
+        [
+          "pth_inside_courtyard|171379999|160949000|1ac93f31-706d-40ed-b66a-71797a5c6c1f|882ce351-5bc9-4d0c-9b53-99b9ded5923a",
+          "J3d option 1 (owner): battery holder horizontal on the back; locating pegs (trims, microSD, jack) are shorter than the board and J1 shell legs are trimmed flush"
+        ],
+        [
+          "pth_inside_courtyard|180019999|157149000|b1397306-4941-44f4-9076-28f8dd6ce4c0|882ce351-5bc9-4d0c-9b53-99b9ded5923a",
+          "J3d option 1 (owner): battery holder horizontal on the back; locating pegs (trims, microSD, jack) are shorter than the board and J1 shell legs are trimmed flush"
+        ],
+        [
+          "pth_inside_courtyard|180019999|160949000|c68fa2c6-bc4f-4628-bfc1-b240f1d36830|882ce351-5bc9-4d0c-9b53-99b9ded5923a",
+          "J3d option 1 (owner): battery holder horizontal on the back; locating pegs (trims, microSD, jack) are shorter than the board and J1 shell legs are trimmed flush"
         ]
       ],
       "meta": {
@@ -333,7 +349,7 @@
     "pinned_symbol_libs": []
   },
   "meta": {
-    "filename": "baton_main.kicad_pro",
+    "filename": "o2.kicad_pro",
     "version": 3
   },
   "net_settings": {

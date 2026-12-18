@@ -190,6 +190,25 @@ bus via column x 54, gimbal cut-out 1 mm (not 2) on its top side so the RK09K po
   - Space round the MCU: R16, R40, R42, R45 (pull-ups) and C32, C58 (+3V3 bulk) stepped back; U6 now has 2.8 mm clear above it and
     ~1 mm on the other sides, where only pin-bound parts (VCAP1, ADC filter, crystal, decoupling) remain.
 
+## Option 1 layout (J3d, owner, 19 Dec 2026) -- current placement, NOT routed yet
+- **Battery holder BT1 horizontal on the BACK**, under the MCU column (KiCad (151.25, 141.0), rot 180): pack end (BAT+ pad 1,
+  BAT- pad 4) at the right, mid tap at the left. Locating pegs of SW9/SW10/J5/J6 and J1's trimmed shell legs sit under it
+  (DRC exclusions with a note in `baton_main.kicad_pro`).
+- **ESP32 (U8) on the BACK** below the display header (courtyard ~x 116.5..143.3, y 100.6..120.2), antenna pointing LEFT into
+  the left gimbal bay; new all-layer copper keep-out "ESP32 antenna keep-out" from the bay edge to the end of its pads.
+  P5 (left gimbal pads) moved up to (123.5, 92); J2 (TC2030) to (165, 110) so its guide pins clear the back parts.
+- **Keys**: left 4-key cross 5 mm left, right UP/ENTER/DOWN 5 mm right.
+- **USB-C J1 (charge) and jack J6 swapped** (J1 now bottom right at x 175.7, J6 at x 128); charger core (U3, L1, caps),
+  protection (U1/U2), reverse FET Q3 and VBUS/CC parts moved right next to J1 and the pack terminals; audio block and the 3V3
+  buck moved bottom-left; power path / latch stay left (moving them right split VSYS and was worse).
+- MCU pins re-mapped again for this layout (27 nets, `gen.py` ASSIGN; spares PB13 PB14 PD13 PE7 PE9-PE15). Firmware: KEY_SYS
+  (PE4) and KEY_MDL (PC4) share EXTI4 (keys are polled). A further re-map gained < 1 % and was not applied.
+- 4 rounds of part moves + loosening (>= 0.4 mm) + passive rotation, then rigid block shifts: ratsnest 5149 -> 4488 mm
+  (signal 4170 -> 3468), signal crossings 622 -> 486 vs the previous layout. Pin-bound parts re-checked after (charger
+  BST/VSYS caps, buck FB dividers, ADC filter caps re-placed at their re-mapped pins).
+- **Case must follow at the rebuild**: horizontal battery pocket, ESP32 antenna area plastic-only, keys 5 mm out, J1/J6 ports
+  swapped, display/button unchanged.
+
 ## Placement / routing status (J3d, 18 Dec 2026)
 
 - **MCU pins re-mapped for routing** (`schematic/gen.py` ASSIGN, `kicad/stm32_pinmap.csv`): 35 plain-GPIO nets (keys, trims, shoulder

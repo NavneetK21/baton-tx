@@ -304,16 +304,16 @@ MCU_NETS = {
     10: "GND", 27: "GND", 49: "GND", 74: "GND", 99: "GND", 19: "GND", 20: "GND",
 }
 ASSIGN = {  # pin name -> net (J3d: 34 plain-GPIO nets re-mapped by route length to their far ends; ADC/AF pins unchanged)
-    "PA0": "STICK_LH", "PA1": "STICK_LV", "PA2": "STICK_RV", "PA3": "STICK_RH", "PA4": "AUDIO_DAC", "PA5": "OLED_SCK",
-    "PA6": "KEY_TELE", "PA7": "OLED_MOSI", "PA8": "LED_STATUS", "PA9": "INTMOD_TX", "PA10": "INTMOD_RX", "PA11": "USB_DM",
-    "PA12": "USB_DP", "PA13": "SWDIO", "PA14": "SWCLK", "PA15": "TRIM_R_C", "PB0": "SD_DET", "PB1": "PWR_HOLD", "PB3": "SWO",
-    "PB5": "SW_SE_H", "PB6": "SW_SE_L", "PB7": "USB_VBUS_DET", "PB8": "SW_SB", "PB9": "SW_SA", "PB12": "AUDIO_EN",
-    "PB13": "KEY_DOWN", "PB14": "INTMOD_EN", "PB15": "KEY_ENTER", "PC0": "POT1", "PC1": "POT2", "PC2": "VBAT_SENSE",
-    "PC3": "POT3", "PC4": "KEY_RTN", "PC5": "CHG_STAT", "PC6": "TRAINER_OUT", "PC7": "TRAINER_IN", "PC8": "SD_D0",
-    "PC9": "SD_D1", "PC10": "SD_D2", "PC11": "SD_D3", "PC12": "SD_CK", "PC13": "TRIM_LH_R", "PD0": "SW_SC", "PD1": "RF_PWR_EN",
-    "PD2": "SD_CMD", "PD3": "SW_SF_L", "PD4": "SW_SF_H", "PD5": "OLED_RST", "PD6": "OLED_DC", "PD7": "OLED_CS",
-    "PD8": "AUX_TX", "PD9": "AUX_RX", "PD10": "TRIM_RV_D", "PD11": "TRIM_RH_L", "PD12": "TRIM_RH_R", "PD13": "INTMOD_BOOT",
-    "PD14": "KEY_UP", "PD15": "TRIM_RV_U", "PE0": "TRIM_L_C", "PE2": "TRIM_LV_U", "PE3": "KEY_SYS", "PE4": "KEY_MDL",
+    "PA0": "STICK_LH", "PA1": "STICK_LV", "PC2": "STICK_RV", "PC0": "STICK_RH", "PA4": "AUDIO_DAC", "PA5": "OLED_SCK",
+    "PA6": "KEY_TELE", "PA7": "OLED_MOSI", "PD7": "LED_STATUS", "PA9": "INTMOD_TX", "PA10": "INTMOD_RX", "PA11": "USB_DM",
+    "PA12": "USB_DP", "PA13": "SWDIO", "PA14": "SWCLK", "PA8": "TRIM_R_C", "PB2": "SD_DET", "PB1": "PWR_HOLD", "PB3": "SWO",
+    "PB4": "SW_SE_H", "PB5": "SW_SE_L", "PB6": "USB_VBUS_DET", "PB8": "SW_SB", "PE0": "SW_SA", "PB0": "AUDIO_EN",
+    "PB12": "KEY_DOWN", "PB7": "INTMOD_EN", "PB15": "KEY_ENTER", "PA2": "POT1", "PC1": "POT2", "PA3": "VBAT_SENSE",
+    "PC3": "POT3", "PC5": "KEY_RTN", "PB10": "CHG_STAT", "PC6": "TRAINER_OUT", "PC7": "TRAINER_IN", "PC8": "SD_D0",
+    "PC9": "SD_D1", "PC10": "SD_D2", "PC11": "SD_D3", "PC12": "SD_CK", "PC13": "TRIM_LH_R", "PA15": "SW_SC", "PD3": "RF_PWR_EN",
+    "PD2": "SD_CMD", "PD0": "SW_SF_L", "PD1": "SW_SF_H", "PD4": "OLED_RST", "PD5": "OLED_DC", "PD6": "OLED_CS",
+    "PD8": "AUX_TX", "PD9": "AUX_RX", "PD10": "TRIM_RV_D", "PD11": "TRIM_RH_L", "PD12": "TRIM_RH_R", "PB9": "INTMOD_BOOT",
+    "PD14": "KEY_UP", "PD15": "TRIM_RV_U", "PE3": "TRIM_L_C", "PE2": "TRIM_LV_U", "PE4": "KEY_SYS", "PC4": "KEY_MDL",
     "PE5": "TRIM_LH_L", "PE6": "TRIM_LV_D", "PE8": "PWR_SW_N"
 }
 for num, p in pinmap.items():
@@ -321,7 +321,7 @@ for num, p in pinmap.items():
         continue
     nm = short(p[1])
     MCU_NETS[num] = ASSIGN.get(nm, NC)
-cur = S.block("STM32H563VGT6 (LQFP-100, 250 MHz Cortex-M33, 1 MB flash, 640 KB RAM; the VIT6 (2 MB) fits the same footprint)", "Spare I/O left unconnected: PB2 PB4 PB10 PE7 PE9 PE10 PE11 PE12 PE13 PE14 PE15. PC3 (was VEXT_SENSE) now reads the SD roller pot.")
+cur = S.block("STM32H563VGT6 (LQFP-100, 250 MHz Cortex-M33, 1 MB flash, 640 KB RAM; the VIT6 (2 MB) fits the same footprint)", "Spare I/O left unconnected: PB13 PB14 PD13 PE7 PE9 PE10 PE11 PE12 PE13 PE14 PE15. (J3d option 1: 27 nets re-mapped again for the horizontal-battery layout.) PC3 (was VEXT_SENSE) now reads the SD roller pot.")
 add("STM32H563VGT6", "STM32H563VGT6", MCU_NETS, mpn="STM32H563VGT6 (tray for prototypes, STM32H563VGT6TR for machine assembly; DigiKey India)")
 cur = S.block("Decoupling, VCAP, reset, boot")
 for _ in range(5):
