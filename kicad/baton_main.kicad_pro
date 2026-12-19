@@ -91,11 +91,11 @@
           "J3d option 1 (owner): battery holder horizontal on the back; locating pegs (trims, microSD, jack) are shorter than the board and J1 shell legs are trimmed flush"
         ],
         [
-          "npth_inside_courtyard|128050001|152704000|58f5ef56-fdc9-43cd-9865-ac256bc0c44a|882ce351-5bc9-4d0c-9b53-99b9ded5923a",
+          "npth_inside_courtyard|128000001|152694000|58f5ef56-fdc9-43cd-9865-ac256bc0c44a|882ce351-5bc9-4d0c-9b53-99b9ded5923a",
           "J3d option 1 (owner): battery holder horizontal on the back; locating pegs (trims, microSD, jack) are shorter than the board and J1 shell legs are trimmed flush"
         ],
         [
-          "npth_inside_courtyard|128050001|158704000|220cff33-ea9b-480d-a45a-49c3dcce5d15|882ce351-5bc9-4d0c-9b53-99b9ded5923a",
+          "npth_inside_courtyard|128000001|158854000|220cff33-ea9b-480d-a45a-49c3dcce5d15|882ce351-5bc9-4d0c-9b53-99b9ded5923a",
           "J3d option 1 (owner): battery holder horizontal on the back; locating pegs (trims, microSD, jack) are shorter than the board and J1 shell legs are trimmed flush"
         ],
         [
@@ -349,7 +349,7 @@
     "pinned_symbol_libs": []
   },
   "meta": {
-    "filename": "q.kicad_pro",
+    "filename": "baton_main.kicad_pro",
     "version": 3
   },
   "net_settings": {
@@ -386,7 +386,7 @@
         "pcb_color": "rgba(0, 0, 0, 0.000)",
         "priority": 0,
         "schematic_color": "rgba(0, 0, 0, 0.000)",
-        "track_width": 0.6,
+        "track_width": 1.5,
         "tuning_profile": "",
         "via_diameter": 0.8,
         "via_drill": 0.4,
@@ -405,7 +405,7 @@
         "pcb_color": "rgba(0, 0, 0, 0.000)",
         "priority": 0,
         "schematic_color": "rgba(0, 0, 0, 0.000)",
-        "track_width": 0.6,
+        "track_width": 1.0,
         "tuning_profile": "",
         "via_diameter": 0.8,
         "via_drill": 0.4,
@@ -439,68 +439,11 @@
         "line_style": 0,
         "microvia_diameter": 0.3,
         "microvia_drill": 0.1,
-        "name": "Power3V3",
-        "pcb_color": "rgba(0, 0, 0, 0.000)",
-        "priority": 1,
-        "schematic_color": "rgba(0, 0, 0, 0.000)",
-        "track_width": 0.3,
-        "tuning_profile": "",
-        "via_diameter": 0.7,
-        "via_drill": 0.35,
-        "wire_width": 6
-      },
-      {
-        "bus_width": 12,
-        "clearance": 0.2,
-        "diff_pair_gap": 0.16,
-        "diff_pair_via_gap": 0.25,
-        "diff_pair_width": 0.2,
-        "line_style": 0,
-        "microvia_diameter": 0.3,
-        "microvia_drill": 0.1,
         "name": "RF_supply",
         "pcb_color": "rgba(0, 0, 0, 0.000)",
         "priority": 2,
         "schematic_color": "rgba(0, 0, 0, 0.000)",
-        "track_width": 0.5,
-        "tuning_profile": "",
-        "via_diameter": 0.8,
-        "via_drill": 0.4,
-        "wire_width": 6
-      },
-      {
-        "bus_width": 12,
-        "clearance": 0.2,
-        "diff_pair_gap": 0.16,
-        "diff_pair_via_gap": 0.25,
-        "diff_pair_width": 0.2,
-        "line_style": 0,
-        "microvia_diameter": 0.3,
-        "microvia_drill": 0.1,
-        "name": "Rail",
-        "pcb_color": "rgba(0, 0, 0, 0.000)",
-        "priority": 0,
-        "schematic_color": "rgba(0, 0, 0, 0.000)",
-        "track_width": 0.4,
-        "tuning_profile": "",
-        "via_diameter": 0.8,
-        "via_drill": 0.4,
-        "wire_width": 6
-      },
-      {
-        "bus_width": 12,
-        "clearance": 0.2,
-        "diff_pair_gap": 0.16,
-        "diff_pair_via_gap": 0.25,
-        "diff_pair_width": 0.2,
-        "line_style": 0,
-        "microvia_diameter": 0.3,
-        "microvia_drill": 0.1,
-        "name": "Switch",
-        "pcb_color": "rgba(0, 0, 0, 0.000)",
-        "priority": 0,
-        "schematic_color": "rgba(0, 0, 0, 0.000)",
-        "track_width": 0.5,
+        "track_width": 0.8,
         "tuning_profile": "",
         "via_diameter": 0.8,
         "via_drill": 0.4,
@@ -545,8 +488,24 @@
         "pattern": "*BAT_N"
       },
       {
+        "netclass": "Battery",
+        "pattern": "VSYS_SW"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "VSYS"
+      },
+      {
         "netclass": "Power",
         "pattern": "VBUS_D"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "*CHG_VBATM"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "+3V3"
       },
       {
         "netclass": "RF_supply",
@@ -566,31 +525,19 @@
       },
       {
         "netclass": "HighCurrent",
+        "pattern": "*BUCK1_SW"
+      },
+      {
+        "netclass": "HighCurrent",
+        "pattern": "*BUCK2_SW"
+      },
+      {
+        "netclass": "HighCurrent",
         "pattern": "*VBUS_C"
       },
       {
         "netclass": "HighCurrent",
         "pattern": "*CHG_VSYS"
-      },
-      {
-        "netclass": "Power3V3",
-        "pattern": "+3V3"
-      },
-      {
-        "netclass": "Rail",
-        "pattern": "VSYS"
-      },
-      {
-        "netclass": "Rail",
-        "pattern": "VSYS_SW"
-      },
-      {
-        "netclass": "Switch",
-        "pattern": "*BUCK1_SW"
-      },
-      {
-        "netclass": "Switch",
-        "pattern": "*BUCK2_SW"
       }
     ]
   },

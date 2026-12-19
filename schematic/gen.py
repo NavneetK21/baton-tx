@@ -214,9 +214,11 @@ cur = S.block("2S Li-ion pack: 2x 18650 in a Blossom BLM SMD holder on the board
               "Rev J (owner): the holder sits on the board back behind the centre (cells in the back-shell pocket). Its 4 tabs: A+ = BAT+ and "
               "B- = BAT- at the bottom end (next to the power section), A- and B+ joined at the top end = mid tap. "
               "OD/OC drive the dual FET in the B- leg. Pack minus after the FETs is board GND.")
-add("Conn_01x04", "2x18650 holder", {1: "VBAT", 2: "BAT_MID", 3: "BAT_MID", 4: "BAT_NEG"}, prefix="BT",
+add("Conn_01x04", "2x18650 holder", {1: "VBAT_CELL", 2: "BAT_MID", 3: "BAT_MID", 4: "BAT_NEG"}, prefix="BT",
     fp="baton:BatteryHolder_BLM_2x18650_SMD", mpn="2x18650 SMD dual holder, Blossom Electronics BLM style (Robocraze); footprint from the vendor STEP: 4 solder feet, one d1.5 locating peg at the A+ corner",
     note="board BACK, centre (CAD 0, -50): pad 1 A+, 2 A-, 3 B+, 4 B-; production part (owner): Blossom BLM holder, one d1.5 peg into a 1.9 mm NPTH at the A+ (BAT+) corner")
+add("F", "4A fast 32V", {1: "VBAT_CELL", 2: "VBAT"}, prefix="F", fp=FP["F1206"], mpn="Littelfuse 0466004.NR (1206, 4 A fast-acting, 32 V; or Bel 0ZCJ-class equivalent rated >= 16 V)",
+    note="pack short-circuit fuse right at the holder + tab (owner, J3d): every pack current (load and charge, about 1 A) passes it; opens on a hard short")
 add("HY2120-CB", "HY2120-CB", {5: "PROT_VDD", 4: "PROT_VC", 6: "BAT_N", 1: "PROT_OD", 2: "PROT_OC", 3: "PROT_CS"}, mpn="HY2120-CB", note="LCSC C116509")
 R("330", "VBAT", "PROT_VDD"); C("100n", "PROT_VDD", "PROT_VC")
 R("330", "BAT_MID", "PROT_VC"); C("100n", "PROT_VC", "BAT_N")
@@ -235,9 +237,9 @@ add("IP2326", "IP2326", {13: "VBUS_C", 12: "CHG_EN", 15: "CHG_LX", 16: "CHG_LX",
                          23: "CHG_VBATM", 24: "BAT_N", 5: "CHG_STAT_RAW", 6: "CHG_LED_K", 18: "GND", 25: "GND"}, mpn="IP2326", note="LCSC C2832094")
 C("10u 25V", "VBUS_C", "GND", "C0805"); C("10u 25V", "VBUS_C", "GND", "C0805")
 R("100k", "VBUS_C", "CHG_EN")
-Lx("2.2u >5A", "VBUS_C", "CHG_LX", mpn="CD43-class 2.2 uH, Isat > 5 A, DCR < 20 mOhm")
+Lx("2.2u 4A+", "VBUS_C", "CHG_LX", mpn="2.2 uH shielded 4.0 x 4.0 mm on the SRN4018 land, Isat >= 4 A (boost peak ~2.8 A): YJYCOIN YNR4030-2R2M (LCSC C340389, ~4.9 A, ~30 mOhm) or Abracon ASPIAIG-S4035-2R2M-T (LCSC C7217583, ~4.8 A); NOT SRN4018TA-2R2M (Isat ~3 A); confirm the land drawing before ordering")
 C("100n", "CHG_BST", "CHG_LX", "C0603")
-C("22u 25V", "CHG_VSYS", "GND", "C0805"); C("22u 25V", "CHG_VSYS", "GND", "C0805")
+C("22u 25V", "CHG_VSYS", "GND", "C0805", mpn="22 uF 25 V X5R 0805; choose a part whose DC-bias curve keeps >= 8 uF at 8.4 V"); C("22u 25V", "CHG_VSYS", "GND", "C0805", mpn="22 uF 25 V X5R 0805; choose a part whose DC-bias curve keeps >= 8 uF at 8.4 V")
 C("10u 25V", "VBAT", "GND", "C0805"); C("10u 25V", "VBAT", "GND", "C0805")
 R("91k 1%", "CHG_ISET", "GND")
 R("51k", "CHG_NTC", "GND", note="no NTC fitted: datasheet value for 'unused'")
@@ -312,7 +314,7 @@ ASSIGN = {  # pin name -> net (J3d: 34 plain-GPIO nets re-mapped by route length
     "PC3": "POT3", "PC5": "KEY_RTN", "PB10": "CHG_STAT", "PC6": "TRAINER_OUT", "PC7": "TRAINER_IN", "PC8": "SD_D0",
     "PC9": "SD_D1", "PC10": "SD_D2", "PC11": "SD_D3", "PC12": "SD_CK", "PC13": "TRIM_LH_R", "PA15": "SW_SC", "PD3": "RF_PWR_EN",
     "PD2": "SD_CMD", "PD0": "SW_SF_L", "PD1": "SW_SF_H", "PD4": "OLED_RST", "PD5": "OLED_DC", "PD6": "OLED_CS",
-    "PD8": "AUX_TX", "PD9": "AUX_RX", "PD10": "TRIM_RV_D", "PD11": "TRIM_RH_L", "PD12": "TRIM_RH_R", "PB9": "INTMOD_BOOT",
+    "PD10": "TRIM_RV_D", "PD11": "TRIM_RH_L", "PD12": "TRIM_RH_R", "PB9": "INTMOD_BOOT",
     "PD14": "KEY_UP", "PD15": "TRIM_RV_U", "PE3": "TRIM_L_C", "PE2": "TRIM_LV_U", "PE4": "KEY_SYS", "PC4": "KEY_MDL",
     "PE5": "TRIM_LH_L", "PE6": "TRIM_LV_D", "PE8": "PWR_SW_N"
 }
@@ -321,7 +323,7 @@ for num, p in pinmap.items():
         continue
     nm = short(p[1])
     MCU_NETS[num] = ASSIGN.get(nm, NC)
-cur = S.block("STM32H563VGT6 (LQFP-100, 250 MHz Cortex-M33, 1 MB flash, 640 KB RAM; the VIT6 (2 MB) fits the same footprint)", "Spare I/O left unconnected: PB13 PB14 PD13 PE7 PE9 PE10 PE11 PE12 PE13 PE14 PE15. (J3d option 1: 27 nets re-mapped again for the horizontal-battery layout.) PC3 (was VEXT_SENSE) now reads the SD roller pot.")
+cur = S.block("STM32H563VGT6 (LQFP-100, 250 MHz Cortex-M33, 1 MB flash, 640 KB RAM; the VIT6 (2 MB) fits the same footprint)", "Spare I/O left unconnected: PB13 PB14 PD8 PD9 PD13 PE7 PE9 PE10 PE11 PE12 PE13 PE14 PE15 (PD8/PD9 = USART3, the AUX UART: its test pads were dropped in J3d). (J3d option 1: 27 nets re-mapped again for the horizontal-battery layout.) PC3 (was VEXT_SENSE) now reads the SD roller pot.")
 add("STM32H563VGT6", "STM32H563VGT6", MCU_NETS, mpn="STM32H563VGT6 (tray for prototypes, STM32H563VGT6TR for machine assembly; DigiKey India)")
 cur = S.block("Decoupling, VCAP, reset, boot")
 for _ in range(5):
@@ -329,7 +331,7 @@ for _ in range(5):
 C("4u7", "+3V3", "GND", "C0603"); C("100n", "+3V3", "GND", note="VDDUSB")
 C("1u", "+3V3A", "GND"); C("100n", "+3V3A", "GND")
 C("2u2", "VCAP1", "GND", "C0603"); C("2u2", "VCAP2", "GND", "C0603")
-C("100n", "NRST", "GND"); R("10k", "BOOT0", "GND"); TP("BOOT0")
+C("100n", "NRST", "GND"); R("10k", "BOOT0", "GND"); nref("TP")   # TP6 (BOOT0) dropped, J3d: no room by R24; probe R24 pad 1 instead (ref kept free so TP7+ keep their numbers)
 cur = S.block("Clocks: 8 MHz HSE, 32.768 kHz LSE (RTC for timers and logs)")
 add("Crystal_GND24", "8MHz 10pF", {1: "OSC_IN", 3: "OSC_OUT", 2: "GND", 4: "GND"}, mpn="8 MHz 3225 crystal, CL 10 pF")
 C("12p", "OSC_IN", "GND"); C("12p", "OSC_OUT", "GND")
@@ -354,19 +356,19 @@ cur = S.block("ESP32-WROOM-32E (ELRS TX firmware). CRSF on UART0 to the STM32; f
 # rev J (ESP on the board front, antenna down): every signal sits on pins 25-38 (inner side) or pin 16 (top end);
 # pins 1-14 face the board edge and carry only GND, 3V3 and EN. ELRS target pins: SCK 18, MISO 19, MOSI 23, NSS 5, BUSY 21,
 # DIO1 4, RST 13, TXEN 16, RXEN 17, LED 22; CRSF on UART0 (TX0 / RX0); IO0 = boot.
-add("ESP32-WROOM-32E", "ESP32-WROOM-32E-N4", {2: "+3V3_RF", 3: "INTMOD_EN", 25: "INTMOD_BOOT", 24: NC, 26: "RF_DIO1", 29: "RF_NSS", 14: NC, 16: "RF_NRESET",
+add("ESP32-WROOM-32E", "ESP32-WROOM-32UE-N4", {2: "+3V3_RF", 3: "INTMOD_EN", 25: "INTMOD_BOOT", 24: NC, 26: "RF_DIO1", 29: "RF_NSS", 14: NC, 16: "RF_NRESET",
                                              13: NC, 23: NC, 27: "RF_TXEN", 28: "RF_RXEN", 34: "INTMOD_TX", 35: "INTMOD_RX", 1: "GND", 15: "GND", 38: "GND",
                                              39: "GND", 30: "RF_SCK_E", 31: "RF_MISO", 33: "RF_BUSY", 36: "ESP_LED", 37: "RF_MOSI_E", 10: NC, 11: NC,
                                              12: NC, 8: NC, 9: NC, 4: NC, 5: NC, 6: NC, 7: NC, 21: NC, 22: NC, 17: NC, 18: NC, 19: NC, 20: NC, 32: NC},
-    mpn="ESP32-WROOM-32E-N4")
+    mpn="ESP32-WROOM-32UE-N4 (U.FL antenna version, pin- and footprint-compatible with the 32E)", note="owner, J3d: external FPC antenna on the case wall via U.FL, away from the cells; keep the pigtail short")
 C("10u", "+3V3_RF", "GND", "C0805"); C("100n", "+3V3_RF", "GND")
 R("10k", "+3V3_RF", "INTMOD_EN"); C("1u", "INTMOD_EN", "GND")
 R("10k", "+3V3_RF", "INTMOD_BOOT")
 R("33", "RF_SCK_E", "RF_SCK", note="at the ESP32: damps the ~110 mm SPI run to the E28 (rev J placement)")
 R("33", "RF_MOSI_E", "RF_MOSI", note="at the ESP32: damps the ~110 mm SPI run to the E28 (rev J placement)")
 R("1k", "ESP_LED", "ESP_LED_A"); Dx("LED", "blue", "ESP_LED_A", "GND", "LED0805", note="left of the three LEDs in the row above the power button (own light hole): ELRS link status")
-for n in ("INTMOD_TX", "INTMOD_RX", "INTMOD_BOOT", "INTMOD_EN"):
-    TP(n)
+nref("TP"); nref("TP"); nref("TP")   # TP7-TP9 (INTMOD_TX/RX/BOOT) dropped, J3d: no bottom-side room by their vias
+TP("INTMOD_EN")
 cur = S.block("E28-2G4M27SX (SX1281 + PA/LNA). Its own IPEX (U.FL) takes the RadioMaster U.FL 2.4 GHz T-antenna (95 mm) in the folding paddle; no RF on the main board", "Bulk caps right at pin 1 for the 580 mA TX bursts.")
 add("E28-2G4M27SX", "E28-2G4M27SX", {1: "+3V3_RF", 6: "RF_NSS", 5: "RF_SCK", 4: "RF_MOSI", 3: "RF_MISO", 11: "RF_NRESET", 12: "RF_BUSY", 13: "RF_DIO1",
                                     14: NC, 15: NC, 9: "RF_TXEN", 8: "RF_RXEN", 2: "GND", 7: "GND", 10: "GND", 16: "GND"}, mpn="E28-2G4M27SX")
@@ -425,7 +427,7 @@ cur = S.block("Trainer jack (3.5 mm, on the board's bottom edge)")
 J(5, ["JACK_TIP", "JACK_RING", "GND", NC, NC], "baton:Jack_3.5mm_PJ-327A0_SMD", "XKB PJ-327A0-SMT (LCSC C381135)",
   "3.5 mm trainer jack: tip PPM out, ring PPM in; footprint pins 1 tip / 2 ring / 3 sleeve / 4-5 tip and ring switches (XKB pins 3/2/4/5/6)")
 R("1k", "TRAINER_OUT", "JACK_TIP"); R("1k", "JACK_RING", "TRAINER_IN")
-TP("AUX_TX"); TP("AUX_RX")
+# TP11/TP12 (AUX_TX/RX) dropped, J3d: no bottom-side room by their vias
 
 # ------------------------------------------------------------------------------------------------ AUDIO / HAPTIC
 S = Sheet("Audio", "audio.kicad_sch", "Audio (DAC -> PAM8302A -> 12 mm speaker, location in the case OPEN); no haptic motor", "A3", 380)
@@ -647,7 +649,7 @@ S = SHEETS[0]
 cur = S.block("Charging from the top USB-C too (rev H)",
               "Schottky from the data port's VBUS into the charger input. Either port charges; with both plugged the bottom port "
               "wins and neither back-feeds the other. Drop ~0.45 V at the ~2 A input current.")
-Dx("DS", "SS54", "VBUS_D", "VBUS_C", "SMA", mpn="SS54 (5 A Schottky, SMA)")
+Dx("DS", "SS34", "VBUS_D", "VBUS_C", "SMA", mpn="SS34 (3 A 40 V Schottky, SMA; same part as D1). Data-port charging draws < 2 A")
 
 
 # nets that appear on more than one sheet -> global labels

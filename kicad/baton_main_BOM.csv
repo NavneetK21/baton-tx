@@ -1,5 +1,6 @@
 Qty,Value,MPN / description,Footprint,References
 1,2x18650 holder,"2x18650 SMD dual holder, Blossom Electronics BLM style (Robocraze); footprint from the vendor STEP: 4 solder feet, one d1.5 locating peg at the A+ corner",baton:BatteryHolder_BLM_2x18650_SMD,BT1
+1,4A fast 32V,"Littelfuse 0466004.NR (1206, 4 A fast-acting, 32 V; or Bel 0ZCJ-class equivalent rated >= 16 V)",Fuse:Fuse_1206_3216Metric,F1
 1,HY2120-CB,HY2120-CB,Package_TO_SOT_SMD:SOT-23-6,U1
 2,330,,Resistor_SMD:R_0402_1005Metric,R1 R2
 16,100n,,Capacitor_SMD:C_0402_1005Metric,C1 C2 C12 C21 C27 C28 C29 C30 C31 C33 C35 C38 C45 C49 C59 C68
@@ -10,9 +11,9 @@ Qty,Value,MPN / description,Footprint,References
 1,IP2326,IP2326,Package_DFN_QFN:QFN-24-1EP_4x4mm_P0.5mm_EP2.6x2.6mm,U3
 4,10u 25V,,Capacitor_SMD:C_0805_2012Metric,C3 C4 C8 C9
 8,100k,,Resistor_SMD:R_0402_1005Metric,R6 R13 R14 R17 R21 R45 R48 R53
-1,2.2u >5A,"CD43-class 2.2 uH, Isat > 5 A, DCR < 20 mOhm",Inductor_SMD:L_Bourns-SRN4018,L1
+1,2.2u 4A+,"2.2 uH shielded 4.0 x 4.0 mm on the SRN4018 land, Isat >= 4 A (boost peak ~2.8 A): YJYCOIN YNR4030-2R2M (LCSC C340389, ~4.9 A, ~30 mOhm) or Abracon ASPIAIG-S4035-2R2M-T (LCSC C7217583, ~4.8 A); NOT SRN4018TA-2R2M (Isat ~3 A); confirm the land drawing before ordering",Inductor_SMD:L_Bourns-SRN4018,L1
 4,100n,,Capacitor_SMD:C_0603_1608Metric,C5 C10 C17 C24
-2,22u 25V,,Capacitor_SMD:C_0805_2012Metric,C6 C7
+2,22u 25V,22 uF 25 V X5R 0805; choose a part whose DC-bias curve keeps >= 8 uF at 8.4 V,Capacitor_SMD:C_0805_2012Metric,C6 C7
 1,91k 1%,,Resistor_SMD:R_0402_1005Metric,R7
 1,51k,,Resistor_SMD:R_0402_1005Metric,R8
 1,100,,Resistor_SMD:R_1206_3216Metric,R9
@@ -38,12 +39,12 @@ Qty,Value,MPN / description,Footprint,References
 2,22k 1%,,Resistor_SMD:R_0402_1005Metric,R20 R23
 2,BLM18PG221,BLM18PG221SN1D,Inductor_SMD:L_0603_1608Metric,FB1 FB2
 9,1u,,Capacitor_SMD:C_0402_1005Metric,C20 C34 C43 C46 C61 C63 C64 C65 C67
-12,Test point,,TestPoint:TestPoint_Pad_D1.0mm,TP1 TP2 TP3 TP4 TP5 TP6 TP7 TP8 TP9 TP10 TP11 TP12
+6,Test point,,TestPoint:TestPoint_Pad_D1.0mm,TP1 TP2 TP3 TP4 TP5 TP10
 1,4.7k,,Resistor_SMD:R_0402_1005Metric,R52
 1,BZT52C12,BZT52C12,Diode_SMD:D_SOD-123,D7
 1,HT7533-1,"Holtek HT7533-1 SOT-89 (LCSC C14289: 1 GND, 2 VIN, 3 VOUT)",Package_TO_SOT_SMD:SOT-89-3,U11
 1,1u 25V,,Capacitor_SMD:C_0603_1608Metric,C66
-1,SS54,"SS54 (5 A Schottky, SMA)",Diode_SMD:D_SMA,D9
+1,SS34,"SS34 (3 A 40 V Schottky, SMA; same part as D1). Data-port charging draws < 2 A",Diode_SMD:D_SMA,D9
 1,STM32H563VGT6,"STM32H563VGT6 (tray for prototypes, STM32H563VGT6TR for machine assembly; DigiKey India)",Package_QFP:LQFP-100_14x14mm_P0.5mm,U6
 1,4u7,,Capacitor_SMD:C_0603_1608Metric,C32
 2,2u2,,Capacitor_SMD:C_0603_1608Metric,C36 C37
@@ -57,7 +58,7 @@ Qty,Value,MPN / description,Footprint,References
 1,USB-C data,TYPE-C-31-M-12 16P top-mount (Hubtronics / Evelta; LCSC C165948),Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12,J3
 1,USBLC6-2SC6,USBLC6-2SC6,Package_TO_SOT_SMD:SOT-23-6,U7
 1,20k,,Resistor_SMD:R_0402_1005Metric,R29
-1,ESP32-WROOM-32E-N4,ESP32-WROOM-32E-N4,baton:ESP32-WROOM-32E,U8
+1,ESP32-WROOM-32UE-N4,"ESP32-WROOM-32UE-N4 (U.FL antenna version, pin- and footprint-compatible with the 32E)",baton:ESP32-WROOM-32E,U8
 4,10u,,Capacitor_SMD:C_0805_2012Metric,C44 C57 C58 C60
 2,33,,Resistor_SMD:R_0402_1005Metric,R32 R33
 1,blue,,LED_SMD:LED_0805_2012Metric,D6

@@ -259,3 +259,25 @@ Mechanical items to settle before ordering boards (not before placement):
 
 DRC clean, then export: Gerbers + drill, BOM and CPL (pick-and-place) for assembly, a STEP of the board, and a 3D view.
 Report anything that moved relative to `pcb/placement.csv`.
+
+## J3d finish (owner, 19-20 Dec 2026): fully routed, DRC 0 / unconnected 0 / parity 0 / ERC 0
+
+- Routing: Freerouting + hand routing (scratch tools), USB pair / E28-ESP bus / neck-down tracks locked. Charger placement
+  tightened (C5 by L1 for a short BST loop, C7 beside C6, C10 below U3, R15 into the VBUS_C pour); C11 moved OUT of the ESP32
+  antenna keep-out; RF_TXEN re-run to free a GND via for E28 pin 10.
+- Battery fuse F1 (1206, 4 A fast, 32 V) right at BT1's + tab: net /Power/VBAT_CELL (BT1 pad 1 -> F1) -> VBAT. A no-pour rule
+  area keeps the B.Cu VBAT pour off BT1's + pad.
+- ESP32 is now the WROOM-32UE (U.FL, same footprint): external FPC antenna on the case wall.
+- Test points: TP1-TP5, TP10 on the back next to vias of their nets. TP6-TP9, TP11, TP12 dropped (no room); their refs are
+  burned in gen.py so the others keep their numbers. PD8/PD9 (AUX UART) freed (spare).
+- Net classes: Power3V3 0.3 (+3V3), Rail 0.4 (VSYS/VSYS_SW), Switch 0.5 (BUCK1/2_SW), RF_supply 0.5, Battery/HighCurrent 0.6
+  + pours. Current audit (20 C rise, IPC-2152 with In1 GND under In2): only mA links below width. Fab note: 1 oz on ALL layers.
+- GND: F.Cu and In2 GND fills at priority 0 under the power pours, In1 solid, 104 GND stitching vias (edge + RF modules),
+  pour islands removed, 2nd via on the high-current layer changes. 5 fiducials (3 top, 2 bottom; board-only).
+- Silk: reference designators hidden (LumenPnP build; refs go in the assembly PDF), cell +/- marks, "BATON TX rev J" label.
+- Footprints checked against vendor drawings: E28 (EBYTE manual) OK, TF-01A OK (<= 0.1 mm), K1-1504SA-06 pad rows FIXED
+  to +/-5.90 (were 5.10), PJ-327A0 pads re-drawn from drawing rev A1 (pin functions unchanged: 1 tip, 2 ring, 3 sleeve).
+- BOM fixes: L1 = 4x4 mm 2.2 uH Isat >= 4 A (YNR4030-2R2M / ASPIAIG-S4035-2R2M-T; SRN4018TA-2R2M saturates at ~3 A),
+  D9 SS54 -> SS34 (SMA land), C6/C7 22 uF 0805 must keep >= 8 uF at 8.4 V.
+- OPEN before ordering: gimbal body below the ears must be <= 37 mm tall to fit the 45 x 38 notches (owner's drawing: holes
+  ~42 x 35, outline with ears ~48 x 41); multimeter check of the jack tip/ring/sleeve; L1 land drawing for the chosen part.

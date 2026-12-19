@@ -164,10 +164,13 @@ n.write(ref_y=-7.6, val_y=7.6)
 # 3 tip -> 1, 2 ring -> 2, 4 sleeve -> 3, 5 tip switch -> 4, 6 ring switch -> 5.
 j = FP("Jack_3.5mm_PJ-327A0_SMD", "3.5 mm SMT jack XKB PJ-327A0-SMT (LCSC C381135), barrel toward -x. Pins: 1 tip, 2 ring, 3 sleeve, "
        "4/5 tip/ring switches (XKB 3/2/4/5/6)", "audio jack 3.5mm PJ-327A0 SMT")
-for num, (x, y) in {"1": (-3.75, 3.5), "2": (3.15, 3.5), "3": (-4.75, -3.5), "4": (-1.15, -3.5), "5": (4.75, -3.5)}.items():
-    j.smd(num, x, y, 1.5, 3.0, "rect")
-for x in (-3.35, 2.65):
-    j.items.append(f'\t(pad "" np_thru_hole circle (at {f(x)} 0.05) (size 1.1 1.1) (drill 1.1) (layers "*.Cu" "*.Mask") (uuid "{u(j.name, "peg", x)}"))')
+# J3d: pads re-drawn from the XKB drawing PJ-327AX-SMT rev A1 (2024-07-30, "dimension correction"): 5 pads 1.40 x 1.95,
+# 1.75 / 3.60 / 5.70 and 2.65 / 6.50 from the barrel face, rows 7.67 apart, 2 x dia 1.25 peg holes on the centre line.
+# Our pin -> A1 pin: 1 tip -> 1, 2 ring -> 4, 3 sleeve -> 2, 4 tip switch -> 3, 5 ring switch -> 5 (A1 shows the 5-4 switch).
+for num, (x, y) in {"1": (-3.70, 3.83), "2": (2.80, 3.83), "3": (-4.60, -3.83), "4": (-1.00, -3.83), "5": (4.70, -3.83)}.items():
+    j.smd(num, x, y, 1.40, 1.95, "rect")
+for x in (-3.50, 2.66):
+    j.items.append(f'\t(pad "" np_thru_hole circle (at {f(x)} 0) (size 1.25 1.25) (drill 1.25) (layers "*.Cu" "*.Mask") (uuid "{u(j.name, "peg", x)}"))')
 j.rect("F.Fab", -6.35, -3.0, 5.65, 3.1)
 j.rect("F.Fab", -8.43, -2.5, -6.35, 2.5)
 j.line("F.SilkS", -6.46, -2.4, -6.46, 2.5); j.line("F.SilkS", 5.76, -1.7, 5.76, 1.7)

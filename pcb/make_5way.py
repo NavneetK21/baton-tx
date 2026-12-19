@@ -1,7 +1,7 @@
 """K1-1504SA-06 5-way navigation switch (Korean Hroparts, SMD 10x10 mm; Robu Rs 89, LCSC C136712) -> kicad/baton.pretty/SW_5Way_10x10_SMD
 
 From the maker's drawing (LCSC datasheet C136712), top view, KiCad y down:
-  body 10.0 x 10.0 (10.5 over the side tabs), 13.0 over the leads; rows of 3 pads 10.20 apart (pad 1.30 x 1.60)
+  body 10.0 x 10.0 (10.5 over the side tabs), 13.0 over the leads; rows of 3 pads 11.80 apart (pad 1.30 x 1.60, per the Hroparts land drawing)
   top row   pin 3 (-3.25), pin 2 (+0.45), pin 1 (+3.25)   [3.70 then 2.80 between pins]
   bottom row pin 6 (-3.25), pin 5 (+0.45), pin 4 (+3.25)
   2 x dia 0.70 posts -> dia 0.90 NPTH at (+2.20, -2.20) and (+2.20, +2.20); the knob is at the origin
@@ -14,7 +14,7 @@ NAME = "SW_5Way_10x10_SMD"
 NS = uuid.UUID("7a3c2e10-5b44-4d21-9e1f-5a0d1504a606")
 u = lambda *k: str(uuid.uuid5(NS, "/".join(map(str, k))))
 f = lambda v: f"{v:.3f}".rstrip("0").rstrip(".")
-ROW = 5.10
+ROW = 5.90   # J3d: datasheet K1-1504SA land pattern: pad rows 11.80 apart (was 5.10, half the foot off the pad)
 PADS = [("3", -3.25, -ROW, "C"), ("2", 0.45, -ROW, "U"), ("1", 3.25, -ROW, "COM"),
         ("6", -3.25, ROW, "L"), ("5", 0.45, ROW, "D"), ("4", 3.25, ROW, "R")]
 L = [f'(footprint "{NAME}" (version 20221018) (generator pcbnew) (layer "F.Cu")',
