@@ -1,0 +1,41 @@
+BATON TX main board, rev J3d (December 2026)
+================================================
+
+Board
+  Size .................. 152.1 x 106.1 mm, outline in baton_main-Edge_Cuts.gm1 (with gimbal notches and edge notches)
+  Layers ................ 4: F.Cu / In1.Cu (solid GND) / In2.Cu (power islands + GND fill) / B.Cu
+  Thickness ............. 1.6 mm, FR-4 (Tg 150 or better)
+  Copper ................ 1 oz (35 um) on ALL FOUR layers. Do not use 0.5 oz inner copper: the inner power runs are sized for 1 oz.
+  Stackup ............... the fab's standard 4-layer 1.6 mm stackup (JLC04161H-7628 or equivalent)
+  Surface finish ........ HASL lead-free (ENIG optional, better for the 0.5 mm pitch LQFP-100 and QFN-24)
+  Solder mask ........... green, both sides; Silkscreen: white, both sides
+  Via treatment ......... tented vias (no via-in-pad anywhere)
+
+Minimums used on this board (both PCB Power and Lion Circuits standard rules)
+  Track ................. 0.20 mm      Clearance ........... 0.16 mm
+  Via ................... 0.70 mm pad / 0.35 mm drill (annular ring 0.175 mm); high-current vias 0.80 / 0.40 mm
+  Hole to copper ........ 0.30 mm      Copper to edge ...... 0.30 mm
+  Smallest plated hole .. 0.35 mm      Non-plated holes .... 0.65 to 2.4 mm (separate NPTH drill file)
+
+Impedance (optional): USB D+/D- pair on F.Cu over In1 GND, 0.30 mm / 0.16 mm gap, target 90 ohm differential.
+  If the fab offers impedance control at low cost, ask for it on this pair; otherwise standard tolerance is fine for USB full speed.
+
+Files
+  gerbers/  ............. Gerbers (F/In1/In2/B copper, masks, paste, silkscreen, Edge.Cuts), Excellon PTH + NPTH drills,
+                          drill maps, Gerber job file, IPC-D-356 netlist (baton_main.ipc: please use it for the electrical test)
+  assembly/ ............. bom.csv (with MPNs), pnp_top.csv / pnp_bottom.csv (mm, KiCad origin), assembly_top.pdf / assembly_bottom.pdf
+  docs/ ................. all_layers.pdf, baton_main.step, render_top.png / render_bottom.png
+
+Assembly notes (Opulo LumenPnP / hand)
+  Fiducials ............. 3 on the top (FID1-FID3), 2 on the bottom (FID4, FID5): 1 mm copper dots, 2 mm mask opening.
+  Top side .............. all SMD parts by machine, then reflow.
+  Bottom side ........... ESP32-WROOM-32UE (U8) by machine (second pass, bottom fiducials) or by hand; BT1 battery holder by hand.
+  Hand-soldered THT ..... 6x6 tact switches, RK09K pots RV1/RV2, dial pot RV3, USB-C shell legs (trim J1/J3 legs flush on the back).
+  Wired parts ........... gimbals, shoulder switches, speaker: soldered to the labelled wire pads P1-P6 / J7.
+  Reference designators . not on the silkscreen (board is machine-assembled): see assembly_top.pdf / assembly_bottom.pdf.
+
+Check before ordering (open items)
+  1. Gimbal: the body below the screw ears must be <= 37 mm tall to fit the 45 x 38 mm notches.
+  2. Jack J6 (XKB PJ-327A0-SMT): continuity check with a plug: pin 1 = tip, 2 = ring, 3 = sleeve (pads per XKB drawing rev A1).
+  3. L1: confirm the land drawing of the chosen 2.2 uH part (YJYCOIN YNR4030-2R2M or Abracon ASPIAIG-S4035-2R2M-T) against the 4 x 4 mm land.
+  4. C6/C7 (22 uF 25 V 0805): pick a part that keeps >= 8 uF at 8.4 V DC bias.
