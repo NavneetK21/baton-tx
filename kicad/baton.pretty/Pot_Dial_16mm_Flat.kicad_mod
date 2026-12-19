@@ -12,4 +12,5 @@
   (pad "3" thru_hole circle (at 5.0 6.5) (size 1.6 1.6) (drill 0.9) (layers "*.Cu" "*.Mask") (tstamp "16d0aad0-67dd-55c5-a02d-2f5f765ef3e8"))
   (pad "" thru_hole oval (at -7.0 2.0) (size 1.6 2.6) (drill oval 0.9 1.9) (layers "*.Cu" "*.Mask") (tstamp "f27d8431-d9b6-5e20-8c8f-9dd2df85516f"))
   (pad "" thru_hole oval (at 7.0 2.0) (size 1.6 2.6) (drill oval 0.9 1.9) (layers "*.Cu" "*.Mask") (tstamp "740f0e13-eab9-5b51-837e-f682b224512e"))
+	(model "${KIPRJMOD}/baton.3dshapes/Pot_Dial_16mm_Flat.step" (offset (xyz 0 0 0)) (scale (xyz 1 1 1)) (rotate (xyz 0 0 0)))
 )

@@ -2406,6 +2406,17 @@
 			(uuid "3f05a297-2a0b-4c76-866a-3694ac4702b3")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/baton.3dshapes/SW_5Way_10x10_SMD.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "Resistor_SMD:R_0402_1005Metric"
 		(layer "F.Cu")
@@ -7284,6 +7295,17 @@
 			(uuid "2a55b6ae-9986-41c5-a700-a5b9dfdee9f9")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/baton.3dshapes/Pot_Dial_16mm_Flat.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "Resistor_SMD:R_0402_1005Metric"
 		(layer "F.Cu")
@@ -18931,6 +18953,17 @@
 			(uuid "9910a37e-5cd0-40b8-9017-a99963e8b5f9")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/baton.3dshapes/SW_5Way_10x10_SMD.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12"
 		(locked yes)
@@ -40197,6 +40230,17 @@
 			(uuid "a0fd0a85-72a9-4278-b4bf-e8d0b00997ec")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/baton.3dshapes/BatteryHolder_BLM_2x18650_SMD.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "TestPoint:TestPoint_Pad_D1.0mm"
 		(layer "B.Cu")
