@@ -271,7 +271,9 @@ Report anything that moved relative to `pcb/placement.csv`.
 - Test points: TP1-TP5, TP10 on the back next to vias of their nets. TP6-TP9, TP11, TP12 dropped (no room); their refs are
   burned in gen.py so the others keep their numbers. PD8/PD9 (AUX UART) freed (spare).
 - Net classes: Power3V3 0.3 (+3V3), Rail 0.4 (VSYS/VSYS_SW), Switch 0.5 (BUCK1/2_SW), RF_supply 0.5, Battery/HighCurrent 0.6
-  + pours. Current audit (20 C rise, IPC-2152 with In1 GND under In2): only mA links below width. Fab note: 1 oz on ALL layers.
+  + pours. Inner copper 0.5 oz (owner, J3d, cost): charge current cut to 0.68 A (R7 133k, ICHG = 90000/R7) so the 0.60 mm
+  In2 VBUS_C run (the limit, ~1.35 A at 20 C on 0.5 oz) carries the ~2 x ICHG USB input. Pours kept 0.5 mm off the edge
+  (kicad/baton_main.kicad_dru), after the Cu Circuits DFM flagged inner pours at 0.32-0.36 mm.
 - GND: F.Cu and In2 GND fills at priority 0 under the power pours, In1 solid, 104 GND stitching vias (edge + RF modules),
   pour islands removed, 2nd via on the high-current layer changes. 5 fiducials (3 top, 2 bottom; board-only).
 - Silk: reference designators hidden (LumenPnP build; refs go in the assembly PDF), cell +/- marks, "BATON TX rev J" label.

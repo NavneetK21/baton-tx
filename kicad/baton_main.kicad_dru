@@ -1,0 +1,6 @@
+(version 1)
+# J3d (Cu Circuits DFM): keep copper pours 0.5 mm off the routed board edge on every layer
+# (tracks and pads keep the 0.3 mm board rule)
+(rule "pour edge clearance"
+  (constraint edge_clearance (min 0.5mm))
+  (condition "A.Type == 'Zone'"))

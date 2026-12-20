@@ -5,7 +5,8 @@ Board
   Size .................. 152.1 x 106.1 mm, outline in baton_main-Edge_Cuts.gm1 (with gimbal notches and edge notches)
   Layers ................ 4: F.Cu / In1.Cu (solid GND) / In2.Cu (power islands + GND fill) / B.Cu
   Thickness ............. 1.6 mm, FR-4 (Tg 150 or better)
-  Copper ................ 1 oz (35 um) on ALL FOUR layers. Do not use 0.5 oz inner copper: the inner power runs are sized for 1 oz.
+  Copper ................ 1 oz (35 um) outer, 0.5 oz (17.5 um) inner (the fab default). Charge current is set to 0.68 A (R7 133k)
+                          so the inner-layer VBUS runs stay within a 20 C rise on 0.5 oz.
   Stackup ............... the fab's standard 4-layer 1.6 mm stackup (JLC04161H-7628 or equivalent)
   Surface finish ........ HASL lead-free (ENIG optional, better for the 0.5 mm pitch LQFP-100 and QFN-24)
   Solder mask ........... green, both sides; Silkscreen: white, both sides
@@ -14,7 +15,7 @@ Board
 Minimums used on this board (both PCB Power and Lion Circuits standard rules)
   Track ................. 0.20 mm      Clearance ........... 0.16 mm
   Via ................... 0.70 mm pad / 0.35 mm drill (annular ring 0.175 mm); high-current vias 0.80 / 0.40 mm
-  Hole to copper ........ 0.30 mm      Copper to edge ...... 0.30 mm
+  Hole to copper ........ 0.30 mm      Copper to edge ...... 0.30 mm (tracks/pads), pours 0.50 mm on every layer
   Smallest plated hole .. 0.35 mm      Non-plated holes .... 0.65 to 2.4 mm (separate NPTH drill file)
 
 Impedance (optional): USB D+/D- pair on F.Cu over In1 GND, 0.30 mm / 0.16 mm gap, target 90 ohm differential.

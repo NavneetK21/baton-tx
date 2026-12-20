@@ -14,7 +14,7 @@ Qty,Value,MPN / description,Footprint,References
 1,2.2u 4A+,"2.2 uH shielded 4.0 x 4.0 mm on the SRN4018 land, Isat >= 4 A (boost peak ~2.8 A): YJYCOIN YNR4030-2R2M (LCSC C340389, ~4.9 A, ~30 mOhm) or Abracon ASPIAIG-S4035-2R2M-T (LCSC C7217583, ~4.8 A); NOT SRN4018TA-2R2M (Isat ~3 A); confirm the land drawing before ordering",Inductor_SMD:L_Bourns-SRN4018,L1
 4,100n,,Capacitor_SMD:C_0603_1608Metric,C5 C10 C17 C24
 2,22u 25V,22 uF 25 V X5R 0805; choose a part whose DC-bias curve keeps >= 8 uF at 8.4 V,Capacitor_SMD:C_0805_2012Metric,C6 C7
-1,91k 1%,,Resistor_SMD:R_0402_1005Metric,R7
+1,133k 1%,,Resistor_SMD:R_0402_1005Metric,R7
 1,51k,,Resistor_SMD:R_0402_1005Metric,R8
 1,100,,Resistor_SMD:R_1206_3216Metric,R9
 8,10k,,Resistor_SMD:R_0402_1005Metric,R10 R16 R24 R28 R30 R31 R50 R51

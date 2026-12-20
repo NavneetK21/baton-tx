@@ -227,8 +227,8 @@ add("FS8205A", "FS8205A", {2: "BAT_N", 3: "BAT_N", 4: "PROT_OD", 1: "PROT_D", 8:
 add("PWR_FLAG", "PWR_FLAG", {1: "VBAT"}, prefix="#FLG")
 add("PWR_FLAG", "PWR_FLAG", {1: "GND"}, prefix="#FLG")
 
-cur = S.block("USB-C charge port -> IP2326 2S boost charger (1.0 A, 8.4 V, cell balancing)",
-              "ICHG = 90000 / RISET = 0.99 A. CON_SEL, VSET, TIME_SET, UV/OV set left open: 2S, 8.4 V, 24 h, 4.65 V / 8.75 V defaults.")
+cur = S.block("USB-C charge port -> IP2326 2S boost charger (0.68 A, 8.4 V, cell balancing)",
+              "ICHG = 90000 / RISET = 0.68 A (J3d: R7 133k, limited by the 0.5 oz inner-layer VBUS runs). CON_SEL, VSET, TIME_SET, UV/OV set left open: 2S, 8.4 V, 24 h, 4.65 V / 8.75 V defaults.")
 add("USB_C_6P", "USB-C charge", {"A9": "VBUS_C", "B9": "VBUS_C", "A5": "CHG_CC1", "B5": "CHG_CC2", "A12": "GND", "B12": "GND", "S1": "GND"},
     mpn="USB-C 6P power-only top-mount (GCT USB4125 land)", note="board bottom edge, faces down; 5.1k CC pull-downs = 5 V sink")
 R("5k1", "CHG_CC1", "GND"); R("5k1", "CHG_CC2", "GND")
@@ -241,7 +241,7 @@ Lx("2.2u 4A+", "VBUS_C", "CHG_LX", mpn="2.2 uH shielded 4.0 x 4.0 mm on the SRN4
 C("100n", "CHG_BST", "CHG_LX", "C0603")
 C("22u 25V", "CHG_VSYS", "GND", "C0805", mpn="22 uF 25 V X5R 0805; choose a part whose DC-bias curve keeps >= 8 uF at 8.4 V"); C("22u 25V", "CHG_VSYS", "GND", "C0805", mpn="22 uF 25 V X5R 0805; choose a part whose DC-bias curve keeps >= 8 uF at 8.4 V")
 C("10u 25V", "VBAT", "GND", "C0805"); C("10u 25V", "VBAT", "GND", "C0805")
-R("91k 1%", "CHG_ISET", "GND")
+R("133k 1%", "CHG_ISET", "GND", note="J3d (owner): 0.5 oz inner copper; ICHG = 90000/133k = 0.68 A keeps the USB input (~2 x ICHG worst case) within the 0.60 mm In2 VBUS_C run")
 R("51k", "CHG_NTC", "GND", note="no NTC fitted: datasheet value for 'unused'")
 R("100", "CHG_VBATM", "BAT_MID", "R1206", note="balance current limit (< 40 mA)")
 C("100n", "CHG_VBATM", "BAT_N", "C0603")
