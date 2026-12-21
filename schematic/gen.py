@@ -233,8 +233,8 @@ add("USB_C_6P", "USB-C charge", {"A9": "VBUS_C", "B9": "VBUS_C", "A5": "CHG_CC1"
     mpn="HRO TYPE-C-31-M-17 (LCSC C283540; same land as GCT USB4125-GF-A, which is out of stock at JLC)", note="board bottom edge, faces down; 5.1k CC pull-downs = 5 V sink")
 R("5k1", "CHG_CC1", "GND"); R("5k1", "CHG_CC2", "GND")
 add("IP2326", "IP2326", {13: "VBUS_C", 12: "CHG_EN", 15: "CHG_LX", 16: "CHG_LX", 17: "CHG_LX", 14: "CHG_BST", 1: NC, 2: NC, 11: "CHG_ISET",
-                         3: NC, 7: NC, 8: NC, 9: NC, 10: NC, 4: "CHG_NTC", 19: "CHG_VSYS", 20: "CHG_VSYS", 21: "VBAT", 22: "VBAT",
-                         23: "CHG_VBATM", 24: "BAT_N", 5: "CHG_STAT_RAW", 6: "CHG_LED_K", 18: "GND", 25: "GND"}, mpn="IP2326", note="LCSC C2832094")
+                         3: NC, 7: NC, 8: "CHG_UVSET", 9: NC, 10: NC, 4: "CHG_NTC", 19: "CHG_VSYS", 20: "CHG_VSYS", 21: "VBAT", 22: "VBAT",
+                         23: "CHG_VBATM", 24: "GND", 5: "CHG_STAT_RAW", 6: "CHG_LED", 18: "GND", 25: "GND"}, mpn="IP2326", note="LCSC C2832094")
 C("10u 25V", "VBUS_C", "GND", "C0805"); C("10u 25V", "VBUS_C", "GND", "C0805")
 R("100k", "VBUS_C", "CHG_EN")
 Lx("2.2u 4A+", "VBUS_C", "CHG_LX", mpn="2.2 uH shielded 4.0 x 4.0 mm on the SRN4018 land, Isat >= 4 A (boost peak ~2.8 A): YJYCOIN YNR4030-2R2M (LCSC C340389, ~4.9 A, ~30 mOhm) or Abracon ASPIAIG-S4035-2R2M-T (LCSC C7217583, ~4.8 A); NOT SRN4018TA-2R2M (Isat ~3 A); confirm the land drawing before ordering")
@@ -243,8 +243,8 @@ C("22u 25V", "CHG_VSYS", "GND", "C0805", mpn="22 uF 25 V X5R 0805; choose a part
 C("10u 25V", "VBAT", "GND", "C0805"); C("10u 25V", "VBAT", "GND", "C0805")
 R("133k 1%", "CHG_ISET", "GND", note="J3d (owner): 0.5 oz inner copper; ICHG = 90000/133k = 0.68 A keeps the USB input (~2 x ICHG worst case) within the 0.60 mm In2 VBUS_C run")
 R("51k", "CHG_NTC", "GND", note="no NTC fitted: datasheet value for 'unused'")
-R("100", "CHG_VBATM", "BAT_MID", "R1206", note="balance current limit (< 40 mA)")
-C("100n", "CHG_VBATM", "BAT_N", "C0603")
+R("120", "CHG_VBATM", "BAT_MID", "R1206", note="balance current limit: datasheet RCB > 100 R, < 40 mA (rev K)")
+C("100n", "CHG_VBATM", "GND", "C0603")
 R("10k", "CHG_STAT_RAW", "CHG_STAT")
 
 cur = S.block("Power path: internal 2S pack only (rev J: XT60 external input removed)",
@@ -263,8 +263,8 @@ NMOS("AO3400A", "PWR_HOLD", "PWR_GATE", "GND", mpn="AO3400A"); R("100k", "PWR_HO
 add("BAT54C", "BAT54C", {1: "PWR_GATE", 2: "PWR_SW_N", 3: "PWR_BTN"}, mpn="BAT54C")
 add("SW", "PWR 6x6x5 THT", {1: "PWR_BTN", 2: "GND"}, prefix="SW", fp="Button_Switch_THT:SW_PUSH_6mm_H5mm",
     mpn="6x6x5 mm THT tact (same part as the face keys)", note="J3d (owner): THT like the face keys; legs trimmed flush on the back so they clear the battery holder")
-R("1k", "VBUS_C", "CHG_LED_A", note="red ~3 mA from USB 5 V")
-Dx("LED", "red", "CHG_LED_A", "CHG_LED_K", "LED0805", note="right of the three LEDs in the row above the power button (own light hole): red = charging; IP2326 LED pin sinks while charging, off when full, flashes on fault (sink drive ASSUMED, confirm on bench)")
+R("1k", "CHG_LED_C", "GND", note="rev K: IP2326 LED pin SOURCES the LED current (datasheet p.14: LED pin -> R -> LED -> GND, 5 mA max); 1k = ~2-3 mA")
+Dx("LED", "red", "CHG_LED", "CHG_LED_C", "LED0805", note="right of the three LEDs in the row above the power button (own light hole): red = charging; IP2326 LED pin drives the LED while charging, off when full, flashes on fault (rev K: wired as the datasheet application circuit)")
 R("10k", "PWR_SW_N", "+3V3")
 C("10u 35V", "VSYS_SW", "GND", "C1206")
 add("PWR_FLAG", "PWR_FLAG", {1: "VSYS_SW"}, prefix="#FLG")
@@ -361,12 +361,12 @@ add("ESP32-WROOM-32E", "ESP32-WROOM-32UE-N4", {2: "+3V3_RF", 3: "INTMOD_EN", 25:
                                              39: "GND", 30: "RF_SCK_E", 31: "RF_MISO", 33: "RF_BUSY", 36: "ESP_LED", 37: "RF_MOSI_E", 10: NC, 11: NC,
                                              12: NC, 8: NC, 9: NC, 4: NC, 5: NC, 6: NC, 7: NC, 21: NC, 22: NC, 17: NC, 18: NC, 19: NC, 20: NC, 32: NC},
     mpn="ESP32-WROOM-32UE-N4 (U.FL antenna version, pin- and footprint-compatible with the 32E)", note="owner, J3d: external FPC antenna on the case wall via U.FL, away from the cells; keep the pigtail short")
-C("10u", "+3V3_RF", "GND", "C0805"); C("100n", "+3V3_RF", "GND")
+C("22u", "+3V3_RF", "GND", "C0805", note="rev K: at the ESP32 3V3 pin (Espressif ref: 22 uF + 0.1 uF)"); C("100n", "+3V3_RF", "GND", note="rev K: at the ESP32 3V3 pin")
 R("10k", "+3V3_RF", "INTMOD_EN"); C("1u", "INTMOD_EN", "GND")
 R("10k", "+3V3_RF", "INTMOD_BOOT")
 R("33", "RF_SCK_E", "RF_SCK", note="at the ESP32: damps the ~110 mm SPI run to the E28 (rev J placement)")
 R("33", "RF_MOSI_E", "RF_MOSI", note="at the ESP32: damps the ~110 mm SPI run to the E28 (rev J placement)")
-R("1k", "ESP_LED", "ESP_LED_A"); Dx("LED", "blue", "ESP_LED_A", "GND", "LED0805", note="left of the three LEDs in the row above the power button (own light hole): ELRS link status")
+R("470", "ESP_LED", "ESP_LED_A"); Dx("LED", "blue", "ESP_LED_A", "GND", "LED0805", note="left of the three LEDs in the row above the power button (own light hole): ELRS link status")
 nref("TP"); nref("TP"); nref("TP")   # TP7-TP9 (INTMOD_TX/RX/BOOT) dropped, J3d: no bottom-side room by their vias
 TP("INTMOD_EN")
 cur = S.block("E28-2G4M27SX (SX1281 + PA/LNA). Its own IPEX (U.FL) takes the RadioMaster U.FL 2.4 GHz T-antenna (95 mm) in the folding paddle; no RF on the main board", "Bulk caps right at pin 1 for the 580 mA TX bursts.")
@@ -409,8 +409,8 @@ for _s, _c in (("L", "TL"), ("R", "TR")):
         prefix="SW", mpn="Korean Hroparts K1-1504SA-06 5-way SMD 10x10 (Robu Rs 89; LCSC C136712)", note=f"case position {_c}; UP toward the top edge")
 cur = S.block("1.54 inch 128x64 OLED (Waveshare module 43 x 37.5 mm, SSD1309, 4-wire SPI)")
 J(7, ["+3V3", "GND", "OLED_MOSI", "OLED_SCK", "OLED_CS", "OLED_DC", "OLED_RST"], "Connector_PinHeader_2.54mm:PinHeader_1x07_P2.54mm_Vertical_SMD_Pin1Left",
-  "1x7 2.54 mm SMD male header (pin 1 left)",
-  "rev J (owner): the display module has normal 2.54 mm header pins; keep this SMD 2.54 mm header (SMD because the battery holder is behind it): VCC GND DIN CLK CS DC RST")
+  "1x7 2.54 mm SMD female socket, 8.5 mm (HX PM2.54-1x7P TP H8.5-YQ, LCSC C46635843)",
+  "rev K (owner): FEMALE socket, the display module has male 2.54 mm pins; same staggered land as the HX male header (drawing checked). VCC GND DIN CLK CS DC RST. Display PCB sits ~11 mm above the board: the case must follow")
 C("10u", "+3V3", "GND", "C0805")
 cur = S.block("microSD (SDMMC1, 4-bit)", "47k pull-ups on CMD/DAT, 22R on CLK at the MCU side.")
 add("MicroSD_Socket", "microSD push-push", {4: "+3V3", 5: "SD_CLK", 3: "SD_CMD", 7: "SD_D0", 8: "SD_D1", 1: "SD_D2", 2: "SD_D3", 9: "SD_DET",
@@ -424,9 +424,9 @@ add("R_Pack04", "4x47k", {1: "+3V3", 2: "+3V3", 3: "+3V3", 4: "+3V3", 8: "SD_CMD
 R("47k", "+3V3", "SD_D3")
 R("100k", "+3V3", "SD_DET"); C("10u", "+3V3", "GND", "C0805"); C("100n", "+3V3", "GND")
 cur = S.block("Trainer jack (3.5 mm, on the board's bottom edge)")
-J(5, ["JACK_TIP", "JACK_RING", "GND", NC, NC], "baton:Jack_3.5mm_PJ-327A0_SMD", "XKB PJ-327A0-SMT (LCSC C381135)",
-  "3.5 mm trainer jack: tip PPM out, ring PPM in; footprint pins 1 tip / 2 ring / 3 sleeve / 4-5 tip and ring switches (XKB pins 3/2/4/5/6)")
-R("1k", "TRAINER_OUT", "JACK_TIP"); R("1k", "JACK_RING", "TRAINER_IN")
+J(5, ["GND", "JACK_TIP", "GND", "JACK_RING", NC], "baton:Jack_3.5mm_PJ-327A0_SMD", "XKB PJ-327A0-SMT (LCSC C381135)",
+  "3.5 mm trainer jack: tip PPM out, ring PPM in. Footprint pads = XKB pins 1,4,2,3,5: pad 1 XKB1 sleeve, pad 2 XKB4 TIP, pad 3 XKB2 sleeve, pad 4 XKB3 RING, pad 5 XKB5 tip switch (rev K fix: was tip on a sleeve contact)")
+R("1k", "TRAINER_OUT", "JACK_TIP"); R("10k", "JACK_RING", "TRAINER_IN", note="rev K: limits injection into PC7 when another radio drives 5 V PPM while the Baton is off")
 # TP11/TP12 (AUX_TX/RX) dropped, J3d: no bottom-side room by their vias
 
 # ------------------------------------------------------------------------------------------------ AUDIO / HAPTIC
@@ -438,8 +438,8 @@ FBx("BLM18PG221", "+3V3", "+3V3_AUD", mpn="BLM18PG221SN1D"); C("10u", "+3V3_AUD"
 add("PWR_FLAG", "PWR_FLAG", {1: "+3V3_AUD"}, prefix="#FLG")
 R("100k", "AUDIO_EN", "GND")
 R("1k", "AUDIO_DAC", "AUD_F"); C("10n", "AUD_F", "GND")
-R("10k", "AUD_F", "AUD_R1"); C("1u", "AUD_R1", "AUD_INP")
-R("10k", "GND", "AUD_R2"); C("1u", "AUD_R2", "AUD_INN")
+R("75k", "AUD_F", "AUD_R1", note="rev K: PAM8302 gain 150k/(10k+75k) = 1.76: full-scale DAC 5.8 Vpp, just under the 3.3 V bridge limit (ngspice)"); C("1u", "AUD_R1", "AUD_INP")
+R("75k", "GND", "AUD_R2"); C("1u", "AUD_R2", "AUD_INN")
 J(2, ["SPK_P", "SPK_N"], "Connector_Wire:SolderWire-0.25sqmm_1x02_P4.2mm_D0.65mm_OD1.7mm", "solder pads", "12 mm 8 ohm speaker leads; rev J: speaker moved off the face, location OPEN")
 
 
@@ -628,7 +628,7 @@ def build_root():
 # ------------------------------------------------------------------------------------------------ rev H additions to the power sheet
 S = SHEETS[0]
 cur = S.block("Soft-latch gate clamp (rev H)", "Keeps Q1 Vgs within -12 V under VSYS transients (TVS clamp level).")
-R("4.7k", "PWR_GATE", "PWR_GATE_Q")
+R("47k", "PWR_GATE", "PWR_GATE_Q", note="rev K: 47k + 10 nF gate-drain cap = real soft start (inrush 0.25 A, was >10 A)")
 Dx("D", "BZT52C12", "PWR_GATE_Q", "VSYS", "SOD123", mpn="BZT52C12")
 C("1u", "PWR_HOLD", "GND", note="with R16 (100k) holds the power latch ~100 ms: power survives a watchdog reset")
 cur = S.block("Pack reverse-polarity protection (rev H)",
@@ -650,6 +650,28 @@ cur = S.block("Charging from the top USB-C too (rev H)",
               "Schottky from the data port's VBUS into the charger input. Either port charges; with both plugged the bottom port "
               "wins and neither back-feeds the other. Drop ~0.45 V at the ~2 A input current.")
 Dx("DS", "SS34", "VBUS_D", "VBUS_C", "SMA", mpn="SS34 (3 A 40 V Schottky, SMA; same part as D1). Data-port charging draws < 2 A")
+
+# ------------------------------------------------------------------------------------------------ rev K additions (pre-fab test review, Dec 2026)
+# appended at the end so every existing reference designator keeps its number
+S = SHEETS[0]
+cur = S.block("Charger input and UV setting (rev K)",
+              "IP2326 VIN decoupling at the IC (datasheet p.14), and VIN_UVSET 1k = 4.25 V input UV, so charging through D9 from the top port still runs.")
+C("10u 25V", "VBUS_C", "GND", "C0805", note="rev K: at IP2326 VIN / L1 input")
+C("100n", "VBUS_C", "GND", note="rev K: at IP2326 VIN pin 13")
+R("1k", "CHG_UVSET", "GND", note="rev K: VIN_UVSET 1k = 4.25 V (open was 4.65 V: the D9 drop stalled top-port charging)")
+cur = S.block("Buck feed-forward and soft-start capacitors (rev K)",
+              "TI TPS54202 table 7-2: 56 pF across the upper FB resistor with ceramic output caps. 10 nF Q1 gate-drain with the 47k gate resistor sets the VSYS_SW slew (~0.7 ms).")
+C("56p", "+3V3", "BUCK1_FB", note="rev K: feed-forward across R19 (TI C6)")
+C("56p", "+3V3_RF", "BUCK2_FB", note="rev K: feed-forward across R22 (TI C6)")
+C("10n 50V", "PWR_GATE_Q", "VSYS_SW", "C0603", note="rev K: Miller cap, soft start")
+cur = S.block("Power-hold test point (rev K)", "Hold PWR_HOLD high here to keep a blank MCU powered for first programming.")
+TP("PWR_HOLD")
+S = SHEETS[1]
+cur = S.block("Extra analogue-rail bulk (rev K)", "+3V3A (VREF+ / VDDA / stick pots): more bulk against class-D ripple on the ADC reference.")
+C("4u7", "+3V3A", "GND", "C0603")
+S = SHEETS[2]
+cur = S.block("PA / LNA enables held off during ESP32 reset and boot (rev K)", "GPIO16/17 float at reset: 100k pull-downs keep the E28 TX/RX switches off.")
+R("100k", "RF_TXEN", "GND"); R("100k", "RF_RXEN", "GND")
 
 
 # nets that appear on more than one sheet -> global labels

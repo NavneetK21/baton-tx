@@ -1,0 +1,7 @@
+Ref,Val,Package,PosX,PosY,Rot,Side
+"BT1","2x18650 holder","BatteryHolder_BLM_2x18650_SMD",151.250000,-141.000000,180.000000,bottom
+"C44","22u","C_0805_2012Metric",127.300000,-98.700000,90.000000,bottom
+"C49","100n","C_0402_1005Metric",125.050000,-99.350000,90.000000,bottom
+"FID4","Fiducial_1mm_Mask2mm","Fiducial_1mm_Mask2mm",218.530000,-163.730000,180.000000,bottom
+"FID5","Fiducial_1mm_Mask2mm","Fiducial_1mm_Mask2mm",80.040000,-78.460000,180.000000,bottom
+"U8","ESP32-WROOM-32UE-N4","ESP32-WROOM-32E",132.785000,-110.400000,-90.000000,bottom

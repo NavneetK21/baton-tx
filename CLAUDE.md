@@ -131,7 +131,7 @@ Zones are in `pcb/rev_j/board_in_case.json` → `front_zones`, drawn in `board_f
 - ESP32 (U8) is on the front in the right-hand strip beside UP/ENTER/DOWN, antenna end down to the bottom edge; the keep-out runs from the
   antenna to the board edge (`board_in_case.json` → `esp32.antenna_keepout_cad`).
 - E28 (U9): solid ground under and around it, stitching vias, keep the 3V3_RF supply and its bulk caps close (TX peaks ~580 mA).
-- ESP32-WROOM-32E (U8): its PCB antenna end points to the board's bottom edge; keep all copper on every layer, inner layers included, out from under the antenna.
+- ESP32 (U8, now WROOM-32UE on the BACK, U.FL antenna): its antenna end points to the board's bottom edge; keep all copper on every layer, inner layers included, out from under the antenna.
 - USB (J5): route D+/D− as a 90 Ω differential pair (width/gap from the fab calculator for this stackup) through the USBLC6 to the MCU, over unbroken In1 ground.
 - Keep the gimbal and pot ADC lines (+3V3A) away from the buck converters and the E28.
 - The battery path BT1 → protection FETs → VSYS carries the whole radio's current: use wide copper and short loops there.
@@ -189,6 +189,40 @@ bus via column x 54, gimbal cut-out 1 mm (not 2) on its top side so the RK09K po
     **The case must follow at the rebuild** (layout.py/geom.py NOT updated): same strips, gimbals 4 mm further apart.
   - Space round the MCU: R16, R40, R42, R45 (pull-ups) and C32, C58 (+3V3 bulk) stepped back; U6 now has 2.8 mm clear above it and
     ~1 mm on the other sides, where only pin-bound parts (VCAP1, ADC filter, crystal, decoupling) remain.
+
+## Rev K (pre-fab test review, 22 Dec 2026): DRC 0 / unconnected 0 / parity 0 / ERC 0; fab files in fab/rev-K/
+
+Six tester agents (battery/charger, regulators/latch, MCU, RF, footprints/assembly, IO/analog) checked the design against the
+vendor datasheets and the routed board; analog parts were simulated with KiCad's bundled ngspice (scratch driver, ctypes).
+All new parts were appended at the END of gen.py ("rev K additions") so no existing reference designator changed.
+- Blockers fixed: J6 trainer jack wired to the real XKB contacts (footprint pads 1-5 = XKB 1,4,2,3,5: pad 2 tip, pad 4 ring,
+  pads 1/3 sleeve); IP2326 pin 24 (VBAT_GND) and C10 to GND (datasheet application circuit; on BAT_N it sat below the IC's
+  GND whenever the protection FETs opened); IP2326 LED pin SOURCES current (pin -> D4 -> R15 1k -> GND).
+- Layout: C44 (22 uF) + C49 at the ESP32 3V3 pin (back side, hand/second-pass with U8); C25/C26 at the RF buck L3 output;
+  C18/C19 at the 3V3 buck L2 output; FB dividers short and away from SW (pin 4 -> R19 1.1 mm, no vias); C71/C72 56 pF
+  feed-forward (TI TPS54202 table 7-2); C69/C70 at the IP2326 input; 2 GND vias in the IP2326 EP (only its left column:
+  BT1's + pad is under the rest on the back); BAT_MID series link is a B.Cu pour (zone "B.Cu BAT_MID series link (rev K)");
+  extra vias on the VBAT_CELL and BAT_NEG tab connections; VSYS_SW widened to 0.8 mm where clearance allows.
+- Circuit: soft start R52 47k + C73 10 nF gate-drain (ngspice: inrush 0.5-0.64 A, was 7-12 A, VSYS_SW up in ~0.8 ms);
+  audio R50/R51 75k (PAM8302 gain 150k/(10k+75k) = 1.76, full-scale DAC 5.8 Vpp, no clipping); R54 1k on VIN_UVSET (4.25 V)
+  so charging through D9 from the top port works; R9 (RCB) 120R; R55/R56 100k pull-downs on RF_TXEN/RF_RXEN; C74 4.7 uF on
+  +3V3A; blue LED R34 470R; trainer ring R47 10k; TP11 on PWR_HOLD.
+- J4 is a FEMALE SMD socket (HX PM2.54-1x7P TP H8.5-YQ, C46635843; same staggered land as the HX male header, drawing
+  checked): the display PCB sits ~11 mm above the board, the case front must follow. J1 = HRO TYPE-C-31-M-17 (C283540).
+- Known leftovers (warnings only): 3 short dead track stubs on POT1 / USB_VBUS_DET from re-routing; C27 could not get closer
+  to MCU pin 11 (pin 11 is decoupled through the +3V3 plane; MCU tester rated it minor).
+
+### Firmware (EdgeTX board port) requirements from the review
+- Power: PWR_HOLD = PB1, power button = PE8 (PWR_SW_N, active low). Standard EdgeTX press-and-hold: the button powers the
+  board directly while held (BAT54C pulls Q1's gate), EdgeTX boots and shows the 4-box power-on progress, and only then
+  drives PB1 high (radio stays on); released early -> power drops by itself. Power-off: EdgeTX reads PE8 held, shows the
+  4-box shutdown, drives PB1 LOW (not hi-Z) and power goes when the button is released. Drive PB1 high within ~80 ms of a
+  reset (100k/1 uF hold) before any LSE/RTC wait. A blank MCU cannot hold power: hold the button or pull TP11 high.
+- Set USB33SV (PWR_USBSCR) before USB; UCPD dead-battery off; RCC_LSEDRIVE_HIGH (EdgeTX H5 default); PC13 RTC/tamper off;
+  VREFBUF off (VREF+ = +3V3A); keep PA9/PB7/PB9 low or hi-Z while RF_PWR_EN (PD3) is low (else back-powers the ESP32).
+- ELRS hardware.json (start from "DIY 2400 E28"): serial_rx 3, serial_tx 1, radio_sck 18, radio_miso 19, radio_mosi 23,
+  radio_nss 5, radio_busy 21, radio_dio1 4, radio_rst 13, power_txen 16, power_rxen 17, led 22 (no radio_dcdc).
+- IP2326 BAT_STAT (PB10) is low only in trickle charge; charge may not terminate while the radio runs (system load on VBAT).
 
 ## Option 1 layout (J3d, owner, 19 Dec 2026) -- current placement, NOT routed yet
 - **Battery holder BT1 horizontal on the BACK**, under the MCU column (KiCad (151.25, 141.0), rot 180): pack end (BAT+ pad 1,

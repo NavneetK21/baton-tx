@@ -1,0 +1,63 @@
+BATON TX main board, rev K (December 2026; rev J3d + pre-fab test-review fixes)
+==============================================================================
+
+Board
+  Size .................. 152.1 x 106.1 mm, outline in baton_main-Edge_Cuts.gm1 (with gimbal notches and edge notches)
+  Layers ................ 4: F.Cu / In1.Cu (solid GND) / In2.Cu (power islands + GND fill) / B.Cu
+  Thickness ............. 1.6 mm, FR-4 (Tg 150 or better)
+  Copper ................ 1 oz (35 um) outer, 0.5 oz (17.5 um) inner (the fab default). Charge current is set to 0.68 A (R7 133k)
+                          so the inner-layer VBUS runs stay within a 20 C rise on 0.5 oz.
+  Stackup ............... the fab's standard 4-layer 1.6 mm stackup (JLC04161H-7628 or equivalent)
+  Surface finish ........ HASL lead-free (ENIG optional, better for the 0.5 mm pitch LQFP-100 and QFN-24)
+  Solder mask ........... green, both sides; Silkscreen: white, both sides
+  Via treatment ......... tented vias; the only vias in a pad are 2 GND thermal vias in the IP2326 (U3) exposed pad
+
+Minimums used on this board (both PCB Power and Lion Circuits standard rules)
+  Track ................. 0.20 mm      Clearance ........... 0.16 mm
+  Via ................... 0.70 mm pad / 0.35 mm drill (annular ring 0.175 mm); high-current vias 0.80 / 0.40 mm
+  Hole to copper ........ 0.30 mm      Copper to edge ...... 0.30 mm (outer tracks/pads), pours 0.50 mm on every layer;
+                         inner layers >= 0.40 mm (unused inner rings removed on the J1/J3 shell legs, RV1 pin 1, RV3 tab)
+  Smallest plated hole .. 0.35 mm      Non-plated holes .... 0.65 to 2.4 mm (separate NPTH drill file)
+
+Impedance (optional): USB D+/D- pair on F.Cu over In1 GND, 0.30 mm / 0.16 mm gap, target 90 ohm differential.
+  If the fab offers impedance control at low cost, ask for it on this pair; otherwise standard tolerance is fine for USB full speed.
+
+Files
+  gerbers/  ............. Gerbers (F/In1/In2/B copper, masks, paste, silkscreen, Edge.Cuts), Excellon PTH + NPTH drills,
+                          drill maps, Gerber job file, IPC-D-356 netlist (baton_main.ipc: please use it for the electrical test)
+  assembly/ ............. bom.csv (with MPNs), pnp_top.csv / pnp_bottom.csv (mm, KiCad origin), assembly_top.pdf / assembly_bottom.pdf
+  docs/ ................. all_layers.pdf, baton_main.step, render_top.png / render_bottom.png / render_iso_*.png
+  jlc/ .................. JLCPCB top-side assembly: bom_top_jlc_lcsc.csv (69 lines, LCSC numbers, merged per part),
+                          cpl_top_jlc.csv (rotations corrected for JLC's convention: SOT-23/89 +180, QFN/TSSOP/MSOP/LQFP +270,
+                          USB-C +180, resistor array +90; CHECK every part in JLC's placement preview before paying)
+
+Assembly notes (Opulo LumenPnP / hand)
+  Fiducials ............. 3 on the top (FID1-FID3), 2 on the bottom (FID4, FID5): 1 mm copper dots, 2 mm mask opening.
+  Top side .............. all SMD parts by machine, then reflow.
+  Bottom side ........... ESP32-WROOM-32UE (U8) plus its supply caps C44 (22 uF 0805) and C49 (100 nF 0402) by machine (second
+                          pass, bottom fiducials) or by hand; BT1 battery holder by hand.
+  Hand-soldered THT ..... 6x6 tact switches, RK09K pots RV1/RV2, dial pot RV3, USB-C shell legs (trim J1/J3 legs flush on the back).
+  Wired parts ........... gimbals, shoulder switches, speaker: soldered to the labelled wire pads P1-P6 / J7.
+  Reference designators . not on the silkscreen (board is machine-assembled): see assembly_top.pdf / assembly_bottom.pdf.
+
+Check before ordering (open items)
+  1. Gimbal: the body below the screw ears must be <= 37 mm tall to fit the 45 x 38 mm notches.
+  2. Jack J6 (XKB PJ-327A0-SMT): footprint pads 1-5 = XKB pins 1,4,2,3,5. Rev K wiring: pad 2 (XKB4) = TIP, pad 4 (XKB3) = RING,
+     pads 1 + 3 (XKB1/2) = sleeve/GND. Confirm on a loose jack with a plug (continuity) before ordering.
+  3. L1: confirm the land drawing of the chosen 2.2 uH part (YJYCOIN YNR4030-2R2M or Abracon ASPIAIG-S4035-2R2M-T) against the 4 x 4 mm land.
+  4. C6/C7 (22 uF 25 V 0805): pick a part that keeps >= 8 uF at 8.4 V DC bias.
+  5. J4 is now a FEMALE 1x7 2.54 mm SMD socket (HX PM2.54-1x7P TP H8.5-YQ, LCSC C46635843, same land as the old male header):
+     the display PCB sits about 11 mm above the board; the case front must follow.
+  6. ESP32 must be exactly ESP32-WROOM-32UE-N4 (no PSRAM variant: IO16 is RF_TXEN).
+
+Rev K changes (pre-fab test review, 6 reviewers + ngspice; DRC 0 / unconnected 0 / parity 0 / ERC 0)
+  Blockers fixed: trainer jack contacts (tip was on a sleeve contact); IP2326 pin 24 VBAT_GND to GND (was on the cell side of the
+  protection FETs); charge LED now driven by the IP2326 LED pin (pin -> LED -> 1k -> GND, as the datasheet).
+  Layout: ESP32 supply caps at its 3V3 pin (were ~95 mm away); RF buck output caps at L3; 3V3 buck output caps at L2; both buck
+  FB networks short, away from SW; 56 pF feed-forward on both bucks (TI table 7-2); IP2326 input caps + 2 EP thermal vias;
+  BAT_MID cell-to-cell link is a ~150 mm2 B.Cu pour (was a 0.2 mm track); more vias on the battery + and - tab connections;
+  VSYS_SW widened to 0.8 mm where clearance allows.
+  Circuit: soft start 47k + 10 nF gate-drain (simulated inrush 0.5-0.6 A, was 7-12 A); audio input resistors 75k (gain 1.76,
+  no clipping); IP2326 VIN_UVSET 1k (4.25 V) so top-port charging through D9 works; RCB 120R; 100k pull-downs on RF_TXEN/RXEN;
+  4.7 uF more on +3V3A; blue LED 470R; trainer ring input 10k; TP11 on PWR_HOLD (hold it high to power a blank MCU).
+
