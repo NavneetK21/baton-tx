@@ -22,7 +22,7 @@ BZT52C12,D7,D_SOD-123,C22379459
 PESD5V0S2BT,D8,SOT-23,C5451656
 4A fast 32V,F1,Fuse_1206_3216Metric,C136349
 BLM18PG221,"FB1,FB2",L_0603_1608Metric,C80165
-USB-C charge,J1,USB_C_Receptacle_GCT_USB4125-xx-x_6P_TopMnt_Horizontal,C3151650
+USB-C charge,J1,USB_C_Receptacle_GCT_USB4125-xx-x_6P_TopMnt_Horizontal,C283540
 USB-C data,J3,USB_C_Receptacle_HRO_TYPE-C-31-M-12,C165948
 1x7 2.54 mm SMD male header (pin 1 left),J4,PinHeader_1x07_P2.54mm_Vertical_SMD_Pin1Left,C41417364
 microSD push-push,J5,microSD_TF-01A,C91145

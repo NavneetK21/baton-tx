@@ -15,7 +15,8 @@ Board
 Minimums used on this board (both PCB Power and Lion Circuits standard rules)
   Track ................. 0.20 mm      Clearance ........... 0.16 mm
   Via ................... 0.70 mm pad / 0.35 mm drill (annular ring 0.175 mm); high-current vias 0.80 / 0.40 mm
-  Hole to copper ........ 0.30 mm      Copper to edge ...... 0.30 mm (tracks/pads), pours 0.50 mm on every layer
+  Hole to copper ........ 0.30 mm      Copper to edge ...... 0.30 mm (outer tracks/pads), pours 0.50 mm on every layer;
+                         inner layers >= 0.40 mm (unused inner rings removed on the J1/J3 shell legs, RV1 pin 1, RV3 tab)
   Smallest plated hole .. 0.35 mm      Non-plated holes .... 0.65 to 2.4 mm (separate NPTH drill file)
 
 Impedance (optional): USB D+/D- pair on F.Cu over In1 GND, 0.30 mm / 0.16 mm gap, target 90 ohm differential.

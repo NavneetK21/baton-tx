@@ -281,5 +281,10 @@ Report anything that moved relative to `pcb/placement.csv`.
   to +/-5.90 (were 5.10), PJ-327A0 pads re-drawn from drawing rev A1 (pin functions unchanged: 1 tip, 2 ring, 3 sleeve).
 - BOM fixes: L1 = 4x4 mm 2.2 uH Isat >= 4 A (YNR4030-2R2M / ASPIAIG-S4035-2R2M-T; SRN4018TA-2R2M saturates at ~3 A),
   D9 SS54 -> SS34 (SMA land), C6/C7 22 uF 0805 must keep >= 8 uF at 8.4 V.
+- Inner copper to edge (Cu Circuits DFM, limit 0.40 mm): J1/J3 shell legs, RV1 pin 1 and the RV3 tab have their unused
+  inner-layer rings removed (pad 'remove unconnected layers', keep top/bottom) and a .kicad_dru rule keeps the inner planes
+  from connecting to them. RV2 pin 3 stays at 0.436 mm (its +3V3A In2 track needs the ring; warning only).
+- J1 part: HRO TYPE-C-31-M-17 (LCSC C283540), same land as the GCT USB4125-GF-A (out of stock at JLC; drawings compared).
+  J6 PJ-327A0-SMT kept (no drop-in in stock; the stocked PJ-327 types have other pad grids): pre-order it at JLC.
 - OPEN before ordering: gimbal body below the ears must be <= 37 mm tall to fit the 45 x 38 notches (owner's drawing: holes
   ~42 x 35, outline with ears ~48 x 41); multimeter check of the jack tip/ring/sleeve; L1 land drawing for the chosen part.

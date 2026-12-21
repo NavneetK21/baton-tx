@@ -230,7 +230,7 @@ add("PWR_FLAG", "PWR_FLAG", {1: "GND"}, prefix="#FLG")
 cur = S.block("USB-C charge port -> IP2326 2S boost charger (0.68 A, 8.4 V, cell balancing)",
               "ICHG = 90000 / RISET = 0.68 A (J3d: R7 133k, limited by the 0.5 oz inner-layer VBUS runs). CON_SEL, VSET, TIME_SET, UV/OV set left open: 2S, 8.4 V, 24 h, 4.65 V / 8.75 V defaults.")
 add("USB_C_6P", "USB-C charge", {"A9": "VBUS_C", "B9": "VBUS_C", "A5": "CHG_CC1", "B5": "CHG_CC2", "A12": "GND", "B12": "GND", "S1": "GND"},
-    mpn="USB-C 6P power-only top-mount (GCT USB4125 land)", note="board bottom edge, faces down; 5.1k CC pull-downs = 5 V sink")
+    mpn="HRO TYPE-C-31-M-17 (LCSC C283540; same land as GCT USB4125-GF-A, which is out of stock at JLC)", note="board bottom edge, faces down; 5.1k CC pull-downs = 5 V sink")
 R("5k1", "CHG_CC1", "GND"); R("5k1", "CHG_CC2", "GND")
 add("IP2326", "IP2326", {13: "VBUS_C", 12: "CHG_EN", 15: "CHG_LX", 16: "CHG_LX", 17: "CHG_LX", 14: "CHG_BST", 1: NC, 2: NC, 11: "CHG_ISET",
                          3: NC, 7: NC, 8: NC, 9: NC, 10: NC, 4: "CHG_NTC", 19: "CHG_VSYS", 20: "CHG_VSYS", 21: "VBAT", 22: "VBAT",

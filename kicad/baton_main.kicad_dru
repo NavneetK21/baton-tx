@@ -4,3 +4,7 @@
 (rule "pour edge clearance"
   (constraint edge_clearance (min 0.5mm))
   (condition "A.Type == 'Zone'"))
+(rule "edge THT pads: no inner-plane connection (Cu Circuits 0.4 mm copper-to-edge)"
+  (layer inner)
+  (constraint zone_connection none)
+  (condition "A.Type == 'Pad' && (A.memberOfFootprint('J1') || A.memberOfFootprint('J3') || (A.memberOfFootprint('RV1') && A.Pad_Number == '1'))"))
