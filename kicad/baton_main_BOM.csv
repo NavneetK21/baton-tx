@@ -3,21 +3,21 @@ Qty,Value,MPN / description,Footprint,References
 1,4A fast 32V,"Littelfuse 0466004.NR (1206, 4 A fast-acting, 32 V; or Bel 0ZCJ-class equivalent rated >= 16 V)",Fuse:Fuse_1206_3216Metric,F1
 1,HY2120-CB,HY2120-CB,Package_TO_SOT_SMD:SOT-23-6,U1
 2,330,,Resistor_SMD:R_0402_1005Metric,R1 R2
-16,100n,,Capacitor_SMD:C_0402_1005Metric,C1 C2 C12 C21 C27 C28 C29 C30 C31 C33 C35 C38 C45 C49 C59 C68
+17,100n,,Capacitor_SMD:C_0402_1005Metric,C1 C2 C12 C21 C27 C28 C29 C30 C31 C33 C35 C38 C45 C49 C59 C68 C70
 1,2k2,,Resistor_SMD:R_0402_1005Metric,R3
 1,FS8205A,FS8205A,Package_SO:TSSOP-8_4.4x3mm_P0.65mm,U2
-1,USB-C charge,USB-C 6P power-only top-mount (GCT USB4125 land),Connector_USB:USB_C_Receptacle_GCT_USB4125-xx-x_6P_TopMnt_Horizontal,J1
+1,USB-C charge,"HRO TYPE-C-31-M-17 (LCSC C283540; same land as GCT USB4125-GF-A, which is out of stock at JLC)",Connector_USB:USB_C_Receptacle_GCT_USB4125-xx-x_6P_TopMnt_Horizontal,J1
 4,5k1,,Resistor_SMD:R_0402_1005Metric,R4 R5 R26 R27
 1,IP2326,IP2326,Package_DFN_QFN:QFN-24-1EP_4x4mm_P0.5mm_EP2.6x2.6mm,U3
-4,10u 25V,,Capacitor_SMD:C_0805_2012Metric,C3 C4 C8 C9
-8,100k,,Resistor_SMD:R_0402_1005Metric,R6 R13 R14 R17 R21 R45 R48 R53
+5,10u 25V,,Capacitor_SMD:C_0805_2012Metric,C3 C4 C8 C9 C69
+10,100k,,Resistor_SMD:R_0402_1005Metric,R6 R13 R14 R17 R21 R45 R48 R53 R55 R56
 1,2.2u 4A+,"2.2 uH shielded 4.0 x 4.0 mm on the SRN4018 land, Isat >= 4 A (boost peak ~2.8 A): YJYCOIN YNR4030-2R2M (LCSC C340389, ~4.9 A, ~30 mOhm) or Abracon ASPIAIG-S4035-2R2M-T (LCSC C7217583, ~4.8 A); NOT SRN4018TA-2R2M (Isat ~3 A); confirm the land drawing before ordering",Inductor_SMD:L_Bourns-SRN4018,L1
 4,100n,,Capacitor_SMD:C_0603_1608Metric,C5 C10 C17 C24
 2,22u 25V,22 uF 25 V X5R 0805; choose a part whose DC-bias curve keeps >= 8 uF at 8.4 V,Capacitor_SMD:C_0805_2012Metric,C6 C7
 1,133k 1%,,Resistor_SMD:R_0402_1005Metric,R7
 1,51k,,Resistor_SMD:R_0402_1005Metric,R8
-1,100,,Resistor_SMD:R_1206_3216Metric,R9
-8,10k,,Resistor_SMD:R_0402_1005Metric,R10 R16 R24 R28 R30 R31 R50 R51
+1,120,,Resistor_SMD:R_1206_3216Metric,R9
+7,10k,,Resistor_SMD:R_0402_1005Metric,R10 R16 R24 R28 R30 R31 R47
 1,SS34,SS34,Diode_SMD:D_SMA,D1
 1,SMBJ18A,SMBJ18A,Diode_SMD:D_SMB,D2
 4,10u 35V,,Capacitor_SMD:C_1206_3216Metric,C11 C14 C15 C22
@@ -28,25 +28,27 @@ Qty,Value,MPN / description,Footprint,References
 2,AO3400A,AO3400A,Package_TO_SOT_SMD:SOT-23,Q2 Q3
 1,BAT54C,BAT54C,Package_TO_SOT_SMD:SOT-23,D3
 1,PWR 6x6x5 THT,6x6x5 mm THT tact (same part as the face keys),Button_Switch_THT:SW_PUSH_6mm_H5mm,SW1
-9,1k,,Resistor_SMD:R_0402_1005Metric,R15 R34 R35 R36 R37 R38 R46 R47 R49
+8,1k,,Resistor_SMD:R_0402_1005Metric,R15 R35 R36 R37 R38 R46 R49 R54
 1,red,,LED_SMD:LED_0805_2012Metric,D4
 2,TPS54202,TPS54202DDCR,Package_TO_SOT_SMD:SOT-23-6,U4 U5
 2,100n 50V,,Capacitor_SMD:C_0603_1608Metric,C16 C23
 1,30k,,Resistor_SMD:R_0402_1005Metric,R18
 2,15u,Bourns SRN6045TA-150M (15 uH; confirm Isat >= 2.2 A),Inductor_SMD:L_Bourns_SRN6045TA,L2 L3
-6,22u,,Capacitor_SMD:C_0805_2012Metric,C18 C19 C25 C26 C47 C48
+7,22u,,Capacitor_SMD:C_0805_2012Metric,C18 C19 C25 C26 C44 C47 C48
 2,100k 1%,,Resistor_SMD:R_0402_1005Metric,R19 R22
 2,22k 1%,,Resistor_SMD:R_0402_1005Metric,R20 R23
 2,BLM18PG221,BLM18PG221SN1D,Inductor_SMD:L_0603_1608Metric,FB1 FB2
 9,1u,,Capacitor_SMD:C_0402_1005Metric,C20 C34 C43 C46 C61 C63 C64 C65 C67
-6,Test point,,TestPoint:TestPoint_Pad_D1.0mm,TP1 TP2 TP3 TP4 TP5 TP10
-1,4.7k,,Resistor_SMD:R_0402_1005Metric,R52
+7,Test point,,TestPoint:TestPoint_Pad_D1.0mm,TP1 TP2 TP3 TP4 TP5 TP10 TP11
+2,47k,,Resistor_SMD:R_0402_1005Metric,R44 R52
 1,BZT52C12,BZT52C12,Diode_SMD:D_SOD-123,D7
 1,HT7533-1,"Holtek HT7533-1 SOT-89 (LCSC C14289: 1 GND, 2 VIN, 3 VOUT)",Package_TO_SOT_SMD:SOT-89-3,U11
 1,1u 25V,,Capacitor_SMD:C_0603_1608Metric,C66
 1,SS34,"SS34 (3 A 40 V Schottky, SMA; same part as D1). Data-port charging draws < 2 A",Diode_SMD:D_SMA,D9
+2,56p,,Capacitor_SMD:C_0402_1005Metric,C71 C72
+1,10n 50V,,Capacitor_SMD:C_0603_1608Metric,C73
 1,STM32H563VGT6,"STM32H563VGT6 (tray for prototypes, STM32H563VGT6TR for machine assembly; DigiKey India)",Package_QFP:LQFP-100_14x14mm_P0.5mm,U6
-1,4u7,,Capacitor_SMD:C_0603_1608Metric,C32
+2,4u7,,Capacitor_SMD:C_0603_1608Metric,C32 C74
 2,2u2,,Capacitor_SMD:C_0603_1608Metric,C36 C37
 1,8MHz 10pF,"8 MHz 3225 crystal, CL 10 pF",Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm,Y1
 2,12p,,Capacitor_SMD:C_0402_1005Metric,C39 C40
@@ -59,8 +61,8 @@ Qty,Value,MPN / description,Footprint,References
 1,USBLC6-2SC6,USBLC6-2SC6,Package_TO_SOT_SMD:SOT-23-6,U7
 1,20k,,Resistor_SMD:R_0402_1005Metric,R29
 1,ESP32-WROOM-32UE-N4,"ESP32-WROOM-32UE-N4 (U.FL antenna version, pin- and footprint-compatible with the 32E)",baton:ESP32-WROOM-32E,U8
-4,10u,,Capacitor_SMD:C_0805_2012Metric,C44 C57 C58 C60
 2,33,,Resistor_SMD:R_0402_1005Metric,R32 R33
+1,470,,Resistor_SMD:R_0402_1005Metric,R34
 1,blue,,LED_SMD:LED_0805_2012Metric,D6
 1,E28-2G4M27SX,E28-2G4M27SX,baton:E28-2G4M27SX,U9
 1,wire pads,solder pads (no part),baton:WirePads_GimbalL_1x04,P5
@@ -80,12 +82,13 @@ Qty,Value,MPN / description,Footprint,References
 1,KEY ENTER,6x6x5 mm THT tact,Button_Switch_THT:SW_PUSH_6mm_H5mm,SW7
 1,KEY DOWN,6x6x5 mm THT tact,Button_Switch_THT:SW_PUSH_6mm_H5mm,SW8
 2,5-way 10x10,Korean Hroparts K1-1504SA-06 5-way SMD 10x10 (Robu Rs 89; LCSC C136712),baton:SW_5Way_10x10_SMD,SW9 SW10
-1,1x7 2.54 mm SMD male header (pin 1 left),1x7 2.54 mm SMD male header (pin 1 left),Connector_PinHeader_2.54mm:PinHeader_1x07_P2.54mm_Vertical_SMD_Pin1Left,J4
+1,"1x7 2.54 mm SMD female socket, 8.5 mm (HX PM2.54-1x7P TP H8.5-YQ, LCSC C46635843)","1x7 2.54 mm SMD female socket, 8.5 mm (HX PM2.54-1x7P TP H8.5-YQ, LCSC C46635843)",Connector_PinHeader_2.54mm:PinHeader_1x07_P2.54mm_Vertical_SMD_Pin1Left,J4
+3,10u,,Capacitor_SMD:C_0805_2012Metric,C57 C58 C60
 1,microSD push-push,Korean Hroparts TF-01A (LCSC C91145),baton:microSD_TF-01A,J5
 1,22,,Resistor_SMD:R_0402_1005Metric,R39
 1,4x47k,4x47k 0603 convex array (Yageo YC164-JR-0747KL / Bourns CAY16-473J4),Resistor_SMD:R_Array_Convex_4x0603,RN1
-1,47k,,Resistor_SMD:R_0402_1005Metric,R44
 1,XKB PJ-327A0-SMT (LCSC C381135),XKB PJ-327A0-SMT (LCSC C381135),baton:Jack_3.5mm_PJ-327A0_SMD,J6
 1,PESD5V0S2BT,"Nexperia PESD5V0S2BT,215 (LCSC C49338)",Package_TO_SOT_SMD:SOT-23,D8
 1,PAM8302A,PAM8302AASCR,Package_SO:MSOP-8_3x3mm_P0.65mm,U10
+2,75k,,Resistor_SMD:R_0402_1005Metric,R50 R51
 1,solder pads,solder pads,Connector_Wire:SolderWire-0.25sqmm_1x02_P4.2mm_D0.65mm_OD1.7mm,J7
