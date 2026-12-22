@@ -212,6 +212,13 @@ All new parts were appended at the END of gen.py ("rev K additions") so no exist
 - Known leftovers (warnings only): 3 short dead track stubs on POT1 / USB_VBUS_DET from re-routing; C27 could not get closer
   to MCU pin 11 (pin 11 is decoupled through the +3V3 plane; MCU tester rated it minor).
 
+- Rev K narrowing (owner, 22 Dec 2026): board 152.0 -> 148.05 mm. Both outer side edges moved 2 mm in (Edge.Cuts points
+  shifted x +/- 2 for |x - 148.5| >= ~69.5 KiCad, faded to 0 over 6 mm so the corners stay smooth; the top-right SC-cage dip
+  at KiCad x < 212.5 is unchanged). H3 moved 4 mm UP instead of in (owner: KiCad (79.0, 155.5)); RV3 2 mm in and 0.5 mm up
+  (its tab keeps 0.3 mm from the sloped top edge); FID2, FID4, P4 and the edge stitching vias moved with the edges.
+  NOT in cad/layout.py / geom.py yet: at the case rebuild the side walls come 2 mm in each side, H3 and the SD roller
+  (RV3) follow these positions.
+
 ### Firmware (EdgeTX board port) requirements from the review
 - Power: PWR_HOLD = PB1, power button = PE8 (PWR_SW_N, active low). Standard EdgeTX press-and-hold: the button powers the
   board directly while held (BAT54C pulls Q1's gate), EdgeTX boots and shows the 4-box power-on progress, and only then

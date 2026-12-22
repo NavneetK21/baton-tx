@@ -4,7 +4,7 @@ From the maker's drawing (LCSC datasheet C136712), top view, KiCad y down:
   body 10.0 x 10.0 (10.5 over the side tabs), 13.0 over the leads; rows of 3 pads 11.80 apart (pad 1.30 x 1.60, per the Hroparts land drawing)
   top row   pin 3 (-3.25), pin 2 (+0.45), pin 1 (+3.25)   [3.70 then 2.80 between pins]
   bottom row pin 6 (-3.25), pin 5 (+0.45), pin 4 (+3.25)
-  2 x dia 0.70 posts -> dia 0.90 NPTH at (+2.20, -2.20) and (+2.20, +2.20); the knob is at the origin
+  2 x dia 0.70 posts -> dia 1.10 NPTH (rev K: was 0.90, only 0.1 mm radial play) at (+2.20, -2.20) and (+2.20, +2.20); the knob is at the origin
   truth table: pin 1 = common; F2 up = pin 2, F5 centre push = pin 3, F1 right = pin 4, F4 down = pin 5, F3 left = pin 6
 """
 import os, uuid
@@ -31,7 +31,7 @@ L = [f'(footprint "{NAME}" (version 20221018) (generator pcbnew) (layer "F.Cu")'
 for num, x, y, nm in PADS:
     L.append(f'  (pad "{num}" smd rect (at {f(x)} {f(y)}) (size 1.3 1.6) (layers "F.Cu" "F.Paste" "F.Mask") (tstamp "{u("pad", num)}"))')
 for i, y in enumerate((-2.2, 2.2)):
-    L.append(f'  (pad "" np_thru_hole circle (at 2.2 {f(y)}) (size 0.9 0.9) (drill 0.9) (layers "*.Cu" "*.Mask") (tstamp "{u("post", i)}"))')
+    L.append(f'  (pad "" np_thru_hole circle (at 2.2 {f(y)}) (size 1.1 1.1) (drill 1.1) (layers "*.Cu" "*.Mask") (tstamp "{u("post", i)}"))')
 L.append(")")
 open(os.path.join(OUT, NAME + ".kicad_mod"), "w", newline="\n").write("\n".join(L) + "\n")
 print("wrote", NAME)

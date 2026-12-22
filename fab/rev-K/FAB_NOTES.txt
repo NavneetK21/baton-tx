@@ -2,7 +2,7 @@ BATON TX main board, rev K (December 2026; rev J3d + pre-fab test-review fixes)
 ==============================================================================
 
 Board
-  Size .................. 152.1 x 106.1 mm, outline in baton_main-Edge_Cuts.gm1 (with gimbal notches and edge notches)
+  Size .................. 148.1 x 106.1 mm (rev K: 2 mm narrower each side), outline in baton_main-Edge_Cuts.gm1 (with gimbal notches and edge notches)
   Layers ................ 4: F.Cu / In1.Cu (solid GND) / In2.Cu (power islands + GND fill) / B.Cu
   Thickness ............. 1.6 mm, FR-4 (Tg 150 or better)
   Copper ................ 1 oz (35 um) outer, 0.5 oz (17.5 um) inner (the fab default). Charge current is set to 0.68 A (R7 133k)
@@ -60,4 +60,8 @@ Rev K changes (pre-fab test review, 6 reviewers + ngspice; DRC 0 / unconnected 0
   Circuit: soft start 47k + 10 nF gate-drain (simulated inrush 0.5-0.6 A, was 7-12 A); audio input resistors 75k (gain 1.76,
   no clipping); IP2326 VIN_UVSET 1k (4.25 V) so top-port charging through D9 works; RCB 120R; 100k pull-downs on RF_TXEN/RXEN;
   4.7 uF more on +3V3A; blue LED 470R; trainer ring input 10k; TP11 on PWR_HOLD (hold it high to power a blank MCU).
+  Rev K narrowing: both outer sides 2 mm in (blended over 6 mm at the corners; the SC-cage dip unchanged); screw H3 moved
+  4 mm up (owner); RV3 2 mm in and 0.5 mm up; FID2/FID4, P4 and the edge stitching vias moved with it. Also: HY2120 C1 to
+  VDD-VSS (datasheet); 8 MHz crystal Y1 = YXC YSX321SL (C42388155, drive up to 200 uW); LED part numbers; SW9/SW10 peg holes
+  1.1 mm (SW9 upper 0.95 mm, VBAT track clearance).
 

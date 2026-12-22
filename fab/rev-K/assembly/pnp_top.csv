@@ -1,5 +1,5 @@
 Ref,Val,Package,PosX,PosY,Rot,Side
-"C1","100n","C_0402_1005Metric",186.997573,-149.546144,180.000000,top
+"C1","100n","C_0402_1005Metric",186.997600,-149.546100,180.000000,top
 "C2","100n","C_0402_1005Metric",184.497573,-149.546144,0.000000,top
 "C3","10u 25V","C_0805_2012Metric",177.382582,-149.832582,180.000000,top
 "C4","10u 25V","C_0805_2012Metric",177.205806,-147.355806,180.000000,top
@@ -84,7 +84,7 @@ Ref,Val,Package,PosX,PosY,Rot,Side
 "FB1","BLM18PG221","L_0603_1608Metric",138.550000,-140.800000,0.000000,top
 "FB2","BLM18PG221","L_0603_1608Metric",91.896073,-162.851314,180.000000,top
 "FID1","Fiducial_1mm_Mask2mm","Fiducial_1mm_Mask2mm",82.970000,-77.390000,0.000000,top
-"FID2","Fiducial_1mm_Mask2mm","Fiducial_1mm_Mask2mm",203.740000,-75.720000,0.000000,top
+"FID2","Fiducial_1mm_Mask2mm","Fiducial_1mm_Mask2mm",203.110000,-75.480000,0.000000,top
 "FID3","Fiducial_1mm_Mask2mm","Fiducial_1mm_Mask2mm",98.475000,-160.730000,0.000000,top
 "J1","USB-C charge","USB_C_Receptacle_GCT_USB4125-xx-x_6P_TopMnt_Horizontal",175.699999,-160.149000,0.000000,top
 "J3","USB-C data","USB_C_Receptacle_HRO_TYPE-C-31-M-12",121.000000,-66.762000,180.000000,top
@@ -152,7 +152,7 @@ Ref,Val,Package,PosX,PosY,Rot,Side
 "RN1","4x47k","R_Array_Convex_4x0603",164.008036,-147.762447,-90.000000,top
 "RV1","10k B","Potentiometer_Alps_RK09K_Single_Vertical",103.967154,-79.921545,125.000000,top
 "RV2","10k B","Potentiometer_Alps_RK09K_Single_Vertical",188.937084,-77.300123,55.000000,top
-"RV3","10k B dial","Pot_Dial_16mm_Flat",215.957809,-71.876689,-30.000000,top
+"RV3","10k B dial","Pot_Dial_16mm_Flat",213.957809,-71.376689,-30.000000,top
 "SW1","PWR 6x6x5 THT","SW_PUSH_6mm_H5mm",145.250000,-112.750000,0.000000,top
 "SW2","KEY SYS","SW_PUSH_6mm_H5mm",89.250000,-128.250000,0.000000,top
 "SW3","KEY MDL","SW_PUSH_6mm_H5mm",80.750000,-136.750000,0.000000,top
