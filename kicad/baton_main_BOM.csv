@@ -17,7 +17,7 @@ Qty,Value,MPN / description,Footprint,References
 1,133k 1%,,Resistor_SMD:R_0402_1005Metric,R7
 1,51k,,Resistor_SMD:R_0402_1005Metric,R8
 1,120,,Resistor_SMD:R_1206_3216Metric,R9
-7,10k,,Resistor_SMD:R_0402_1005Metric,R10 R16 R24 R28 R30 R31 R47
+6,10k,,Resistor_SMD:R_0402_1005Metric,R10 R16 R24 R30 R31 R47
 1,SS34,SS34,Diode_SMD:D_SMA,D1
 1,SMBJ18A,SMBJ18A,Diode_SMD:D_SMB,D2
 4,10u 35V,,Capacitor_SMD:C_1206_3216Metric,C11 C14 C15 C22
@@ -28,7 +28,7 @@ Qty,Value,MPN / description,Footprint,References
 2,AO3400A,AO3400A,Package_TO_SOT_SMD:SOT-23,Q2 Q3
 1,BAT54C,BAT54C,Package_TO_SOT_SMD:SOT-23,D3
 1,PWR 6x6x5 THT,6x6x5 mm THT tact (same part as the face keys),Button_Switch_THT:SW_PUSH_6mm_H5mm,SW1
-8,1k,,Resistor_SMD:R_0402_1005Metric,R15 R35 R36 R37 R38 R46 R49 R54
+9,1k,,Resistor_SMD:R_0402_1005Metric,R15 R28 R35 R36 R37 R38 R46 R49 R54
 1,red,NationStar NCD0805R1 red 0805 (LCSC C84256),LED_SMD:LED_0805_2012Metric,D4
 2,TPS54202,TPS54202DDCR,Package_TO_SOT_SMD:SOT-23-6,U4 U5
 2,100n 50V,,Capacitor_SMD:C_0603_1608Metric,C16 C23
@@ -59,7 +59,7 @@ Qty,Value,MPN / description,Footprint,References
 1,green,KENTO KT-0805G green 0805 (LCSC C2297),LED_SMD:LED_0805_2012Metric,D5
 1,USB-C data,TYPE-C-31-M-12 16P top-mount (Hubtronics / Evelta; LCSC C165948),Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12,J3
 1,USBLC6-2SC6,USBLC6-2SC6,Package_TO_SOT_SMD:SOT-23-6,U7
-1,20k,,Resistor_SMD:R_0402_1005Metric,R29
+1,2k,,Resistor_SMD:R_0402_1005Metric,R29
 1,ESP32-WROOM-32UE-N4,"ESP32-WROOM-32UE-N4 (U.FL antenna version, pin- and footprint-compatible with the 32E)",baton:ESP32-WROOM-32E,U8
 2,33,,Resistor_SMD:R_0402_1005Metric,R32 R33
 1,470,,Resistor_SMD:R_0402_1005Metric,R34

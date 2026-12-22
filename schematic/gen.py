@@ -346,7 +346,7 @@ add("USB_C_16P", "USB-C data", {"A4": "VBUS_D", "A9": "VBUS_D", "B4": "VBUS_D", 
     mpn="TYPE-C-31-M-12 16P top-mount (Hubtronics / Evelta; LCSC C165948)", note="rev J: board top edge under the display; the display sits on its 2.54 mm header pins at J4, so there is room for the normal top-mount part")
 add("USBLC6-2SC6", "USBLC6-2SC6", {1: "USB_DM", 6: "USB_DM", 3: "USB_DP", 4: "USB_DP", 5: "VBUS_D", 2: "GND"}, mpn="USBLC6-2SC6")
 R("5k1", "USB_CC1", "GND"); R("5k1", "USB_CC2", "GND")
-R("10k", "VBUS_D", "USB_VBUS_DET"); R("20k", "USB_VBUS_DET", "GND"); C("1u", "VBUS_D", "GND")
+R("1k", "VBUS_D", "USB_VBUS_DET", note="rev K: 1k/2k (was 10k/20k): D9 reverse leakage (SS34, up to 0.5 mA) must not fake VBUS when only the charge port is plugged (ngspice)"); R("2k", "USB_VBUS_DET", "GND"); C("1u", "VBUS_D", "GND")
 
 # ------------------------------------------------------------------------------------------------ RF
 S = Sheet("RF", "rf.kicad_sch", "Internal ELRS 2.4 GHz module: ESP32-WROOM-32E + EBYTE E28-2G4M27SX (SX1281, 500 mW)", "A3", 380)

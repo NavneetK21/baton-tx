@@ -30264,7 +30264,7 @@
 				)
 			)
 		)
-		(property "Value" "20k"
+		(property "Value" "2k"
 			(at 0 1.17 180)
 			(layer "F.Fab")
 			(uuid "c22be114-2d4f-49b8-921d-87037e3a0a14")
@@ -33006,7 +33006,7 @@
 				)
 			)
 		)
-		(property "Value" "10k"
+		(property "Value" "1k"
 			(at 0 1.17 270)
 			(layer "F.Fab")
 			(uuid "0ad503a1-2766-4922-806c-f012b55c7f18")
@@ -33036,6 +33036,18 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Note" "rev K: 1k/2k (was 10k/20k): D9 reverse leakage (SS34, up to 0.5 mA) must not fake VBUS when only the charge port is plugged (ngspice)"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "df9967a1-0f55-4dd2-98c7-715cf0b30c05")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
