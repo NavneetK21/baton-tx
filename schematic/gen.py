@@ -270,7 +270,7 @@ C("10u 35V", "VSYS_SW", "GND", "C1206")
 add("PWR_FLAG", "PWR_FLAG", {1: "VSYS_SW"}, prefix="#FLG")
 
 cur = S.block("3V3 main rail (MCU, OLED, SD, audio)",
-              "TPS54202 (4.5-28 V). Vout = 0.596 x (1 + 100k / 22k) = 3.305 V. EN 100k/30k: on at ~5.2 V. L 15 uH (TI eq. 8 gave >= 12.2 uH at the old 20 V input; fine at 8.4 V).")
+              "TPS54202 (4.5-28 V). Vout = 0.596 x (1 + 100k / 22k) = 3.305 V. EN 100k/36k: on at ~4.6 V (1.21 V x 136/36). L 15 uH (TI eq. 8 gave >= 12.2 uH at the old 20 V input; fine at 8.4 V).")
 add("TPS54202", "TPS54202", {3: "VSYS_SW", 5: "BUCK1_EN", 4: "BUCK1_FB", 2: "BUCK1_SW", 6: "BUCK1_BST", 1: "GND"}, mpn="TPS54202DDCR")
 C("10u 35V", "VSYS_SW", "GND", "C1206"); C("100n 50V", "VSYS_SW", "GND", "C0603")
 R("100k", "VSYS_SW", "BUCK1_EN"); R("36k", "BUCK1_EN", "GND", note="rev K: 36k (was 30k): turn-on ~4.6 V gives 0.7 V margin to the TX-burst sag at 2 x 3.0 V cells (ngspice + Monte Carlo); stays above the 4.2 V UVLO")

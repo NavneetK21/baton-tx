@@ -13,3 +13,9 @@
   1.5 x 3.6 mm pad, U11's tab edge and U3's exposed-pad vias kept); tombstoning (C2, R1, R53, C70 -> thermal reliefs);
   solder-mask web >= 0.2 mm on every fine-pitch part; back-layer signals over In2 island gaps (no USB/RF/crystal lines,
   fast lines cross only a few mm, B.Cu GND pour nearby: accepted).
+
+## prefab_check.py (23 Dec 2026)
+`"C:/Program Files/KiCad/10.0/bin/python.exe" audit/prefab_check.py kicad/baton_main.kicad_pcb kicad/net.net fab/rev-K/jlc`
+Board vs schematic values, board vs JLC CPL (position, side; rotation corrections listed), CPL vs BOM, BOM value / LCSC /
+footprint, and the parts JLC will not place. Result: 0 problems (the 7 key switches share the SW1 BOM line, whose comment
+reads "PWR 6x6x5 THT"; same part, so this is cosmetic). JLC stock and pinout notes are in fab/rev-K/FAB_NOTES.txt.

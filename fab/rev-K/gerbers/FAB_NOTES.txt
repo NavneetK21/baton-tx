@@ -73,3 +73,14 @@ compare it with JLC's placement preview before paying.
 Board risk audit (22 Dec 2026, audit/board_risk_audit.py): vias moved out of the small pads of RN1 pin 1, C9 pin 1 and SW10
 pins 2/5 (solder wicking); C2, R1, R53, C70 pads on thermal reliefs (tombstoning). Gerbers, drills and IPC-D-356 regenerated.
 No part moved: BOM and CPL unchanged.
+
+Pre-order check (23 Dec 2026, audit/prefab_check.py + JLC parts library)
+  Board, JLC BOM and JLC CPL agree: 172 placed parts, positions match the board, every line has an LCSC number; 17 polarised
+  parts carry a JLC rotation correction in the CPL (check them in JLC's placement preview against jlc/pin1_reference.txt).
+  Not placed by JLC: BT1, U8, C44, C49 (bottom side) and RV3. Gerbers and drills re-exported from the board: identical to
+  these files. DRC 0 / unconnected 0 / parity 0, ERC 0.
+  Order as STANDARD PCBA: JLC lists the E28-2G4M27SX (C5333988) as "Standard only", with 27 in stock on 23 Dec (minimum 2).
+  Low stock on 23 Dec: STM32H563VGT6 1,555; HL8205A 885; J4 socket C46635843 466; K1-1504SA-06 915; PJ-327A0-SMT 2,122.
+  U2: JLC's C47665727 is the HL8205A (HL), not the Fortune FS8205A. Its datasheet has the same 8205A pinout (1/8 D, 2/3 S1,
+  4 G1, 5 G2, 6/7 S2), 20 V, VGS +/-12 V, 18.5 mohm at 4.5 V: OK for the HY2120 2S protector.
+  30 of the 69 BOM lines are Extended parts (JLC charges a setup fee per Extended line).

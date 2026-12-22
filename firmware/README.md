@@ -23,6 +23,11 @@ Based on the n14 target (BetaFPV, STM32H562, SSD1309 OLED, trainer on PC6/PC7 TI
 - `build/baton-edgetx-68d4858.bin`: the firmware image with the EdgeTX bootloader built in (loadboot): flash it at
   0x08000000 over SWD (TC2030) or STM32 USB DFU (BOOT0 high). Not run on hardware yet.
 
+### Unit tests (23 Dec 2026)
+EdgeTX's own gtests built natively for PCB=BATON (Debug, same container): 238 tests in 37 suites, all PASSED (model/YAML
+storage, mixer, switches, sources, trims, CRSF, Lua and the rest). The patch now also wraps tests/haptic.cpp in
+`#if defined(HAPTIC)`: upstream builds it unconditionally, which fails on a target without a vibration motor.
+
 ### Open, on hardware stick/pot directions (set `inverted` in baton.json), key and switch polarity, USART1 pins hi-Z while the RF
    rail is off (back-powering), PE8 power-button timing with the 4-box hold.
 

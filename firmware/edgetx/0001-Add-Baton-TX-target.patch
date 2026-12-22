@@ -1,4 +1,4 @@
-From e5f851c13750b639a5e400e3b42a3b6fc5db99b5 Mon Sep 17 00:00:00 2001
+From 7e6ce631789db3fd52e4b2958fd2b677bf7aff29 Mon Sep 17 00:00:00 2001
 From: Navneet Kumar <noreply@users.noreply.github.com>
 Date: Tue, 22 Dec 2026 15:03:53 +0530
 Subject: [PATCH] Add Baton TX target (STM32H563VGT6, SSD1309 OLED, internal
@@ -19,8 +19,9 @@ Subject: [PATCH] Add Baton TX target (STM32H563VGT6, SSD1309 OLED, internal
  radio/src/targets/baton/CMakeLists.txt        | 147 +++
  radio/src/targets/baton/baton_extra.cpp       |  10 +
  radio/src/targets/baton/hal.h                 | 217 ++++
+ radio/src/tests/haptic.cpp                    |   6 +-
  radio/util/hw_defs/legacy_names.py            |  12 +
- 15 files changed, 1748 insertions(+), 2 deletions(-)
+ 16 files changed, 1753 insertions(+), 3 deletions(-)
  create mode 100644 radio/src/boards/generic_stm32/linker/stm32h563vg/extra_sections.ld
  create mode 100644 radio/src/boards/generic_stm32/linker/stm32h563vg/layout.ld
  create mode 100644 radio/src/boards/hw_defs/baton.json
@@ -1904,6 +1905,27 @@ index 0000000..62ac0ef
 +
 +// Clocks: 8 MHz HSE (YXC 3225, CL 10 pF), 32.768 kHz LSE (CL 6 pF): drive high
 +#define LSE_DRIVE_STRENGTH  RCC_LSEDRIVE_HIGH
+diff --git a/radio/src/tests/haptic.cpp b/radio/src/tests/haptic.cpp
+index 375a0c1..98a9b21 100644
+--- a/radio/src/tests/haptic.cpp
++++ b/radio/src/tests/haptic.cpp
+@@ -21,6 +21,8 @@
+ 
+ #include "gtests.h"
+ 
++#if defined(HAPTIC)
++
+ TEST(Haptic, DefaultIntensityUsesUserStrength)
+ {
+   hapticQueue hq;
+@@ -62,4 +64,6 @@ TEST(Haptic, QueuedPlayDoesNotChangeCurrentIntensity)
+   // queue busy -> gets queued rather than applied immediately
+   hq.play(5, 1, PLAY_REPEAT(1), 80);
+   EXPECT_EQ(50, hq.getIntensity());
+-}
++}
++
++#endif // HAPTIC
 diff --git a/radio/util/hw_defs/legacy_names.py b/radio/util/hw_defs/legacy_names.py
 index 794ab11..cfc61c7 100644
 --- a/radio/util/hw_defs/legacy_names.py

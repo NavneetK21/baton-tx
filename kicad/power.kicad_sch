@@ -2572,7 +2572,7 @@
 (text "Soft power latch (power tact on the PCB front)" (at 25.4 182.118 0) (effects (font (size 1.8 1.8) bold) (justify left bottom)) (uuid "ab3534c1-167b-520c-a650-84e479d99f53"))
 (text "Press: BAT54C pulls the P-FET gate low. MCU then holds PWR_HOLD high. Long press read on PWR_SW_N; MCU releases PWR_HOLD to switch off." (at 25.4 185.418 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "481771d9-8291-5f7a-8b10-817d8a95f690"))
 (text "3V3 main rail (MCU, OLED, SD, audio)" (at 25.4 211.328 0) (effects (font (size 1.8 1.8) bold) (justify left bottom)) (uuid "237bb679-0bdb-5f26-a4bc-2ea557170505"))
-(text "TPS54202 (4.5-28 V). Vout = 0.596 x (1 + 100k / 22k) = 3.305 V. EN 100k/30k: on at ~5.2 V. L 15 uH (TI eq. 8 gave >= 12.2 uH at the old 20 V input; fine at 8.4 V)." (at 25.4 214.628 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "497d13b7-98bf-5eb1-a967-6150760b80e6"))
+(text "TPS54202 (4.5-28 V). Vout = 0.596 x (1 + 100k / 22k) = 3.305 V. EN 100k/36k: on at ~4.6 V (1.21 V x 136/36). L 15 uH (TI eq. 8 gave >= 12.2 uH at the old 20 V input; fine at 8.4 V)." (at 25.4 214.628 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "497d13b7-98bf-5eb1-a967-6150760b80e6"))
 (text "3V3_RF rail (ESP32 + E28 PA, 580 mA TX peaks), enabled by the MCU" (at 25.4 255.778 0) (effects (font (size 1.8 1.8) bold) (justify left bottom)) (uuid "a3645e64-eb31-5b7b-a377-21f12db2839e"))
 (text "Internal module off until RF_PWR_EN goes high." (at 25.4 259.078 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "14ce5b7f-3d5d-5814-a19c-09ab64ab46f4"))
 (text "Test points" (at 25.4 290.068 0) (effects (font (size 1.8 1.8) bold) (justify left bottom)) (uuid "81e19e1f-3a47-550b-b572-018889896286"))
