@@ -38,3 +38,13 @@ Second round (22 Dec 2026, `s_more1.py`, `s_more2.py`, `s_more3.py`, `board_audi
 - USB pair: JLC calculator (JLC04161H-7628, 0.15 mm gap) wants 0.247 mm for 90 ohm; ours 0.30 mm ~ 82 ohm, inside USB FS
   tolerance (90 +-15 %); STM32H5 USB is full speed only.
 - Not simulated: TPS54202 loop stability (TI model encrypted; WEBENCH was down for maintenance on 22 Dec 2026).
+
+Buck stability with TI's own model (22 Dec 2026, `ti_convert.py`, `buck_ti.py`, `buck_job.py`): TI's TPS54202H PSpice
+transient model (SLVMBJ7, plain text, includes the internal compensation; the TPS54202H is the TPS54202 without spread
+spectrum, same control loop) converted for ngspice. Our exact parts: 15 uH (90 mOhm), effective output C at 3.3 V
+(22u 0805 ~13 uF), 100k/22k + 56 pF, EN 100k/36k. Model check: 493 kHz, 3.310 V, 23 mVpp.
+- Loop gain (Middlebrook injection, VIN 6.0 V): buck 1 crossover ~20 kHz, phase margin ~63 deg; buck 2 (+3V3_RF, 5 x 22 uF)
+  crossover ~15 kHz, phase margin ~63 deg; gain falls -20 dB/dec to 100 kHz (no gain-margin problem).
+- Load steps: buck 1 0.1->0.4 A: -75 mV (8.4 V in) / -45 mV (5.4 V), settles in 44-76 us; buck 2 0.1->0.68 A (E28 TX):
+  -80 to -105 mV, +90 mV on release, settles in 76-90 us. No ringing.
+- Buck 1 turns off by its EN divider below ~4.9 V input (by design); with EN high the IC regulates down to 4.6 V.

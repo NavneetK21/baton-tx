@@ -17,3 +17,4 @@ docs/datasheets/
 
 # KiCad local backups
 kicad/.history/
+sim/TPS54202H_ng.lib
