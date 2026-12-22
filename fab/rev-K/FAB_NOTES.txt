@@ -65,3 +65,7 @@ Rev K changes (pre-fab test review, 6 reviewers + ngspice; DRC 0 / unconnected 0
   VDD-VSS (datasheet); 8 MHz crystal Y1 = YXC YSX321SL (C42388155, drive up to 200 uW); LED part numbers; SW9/SW10 peg holes
   1.1 mm (SW9 upper 0.95 mm, VBAT track clearance).
 
+
+Simulation round 2 (22 Dec 2026, see sim/README.md): value-only changes R28 1k, R29 1.5k (USB detect), R18 36k (buck-1 turn-on).
+Copper, Gerbers and drill files unchanged; BOM/CPL regenerated. jlc/pin1_reference.txt lists each polarised part's pin-1 direction:
+compare it with JLC's placement preview before paying.

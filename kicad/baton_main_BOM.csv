@@ -32,7 +32,7 @@ Qty,Value,MPN / description,Footprint,References
 1,red,NationStar NCD0805R1 red 0805 (LCSC C84256),LED_SMD:LED_0805_2012Metric,D4
 2,TPS54202,TPS54202DDCR,Package_TO_SOT_SMD:SOT-23-6,U4 U5
 2,100n 50V,,Capacitor_SMD:C_0603_1608Metric,C16 C23
-1,30k,,Resistor_SMD:R_0402_1005Metric,R18
+1,36k,,Resistor_SMD:R_0402_1005Metric,R18
 2,15u,Bourns SRN6045TA-150M (15 uH; confirm Isat >= 2.2 A),Inductor_SMD:L_Bourns_SRN6045TA,L2 L3
 7,22u,,Capacitor_SMD:C_0805_2012Metric,C18 C19 C25 C26 C44 C47 C48
 2,100k 1%,,Resistor_SMD:R_0402_1005Metric,R19 R22
@@ -59,7 +59,7 @@ Qty,Value,MPN / description,Footprint,References
 1,green,KENTO KT-0805G green 0805 (LCSC C2297),LED_SMD:LED_0805_2012Metric,D5
 1,USB-C data,TYPE-C-31-M-12 16P top-mount (Hubtronics / Evelta; LCSC C165948),Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12,J3
 1,USBLC6-2SC6,USBLC6-2SC6,Package_TO_SOT_SMD:SOT-23-6,U7
-1,2k,,Resistor_SMD:R_0402_1005Metric,R29
+1,1.5k,,Resistor_SMD:R_0402_1005Metric,R29
 1,ESP32-WROOM-32UE-N4,"ESP32-WROOM-32UE-N4 (U.FL antenna version, pin- and footprint-compatible with the 32E)",baton:ESP32-WROOM-32E,U8
 2,33,,Resistor_SMD:R_0402_1005Metric,R32 R33
 1,470,,Resistor_SMD:R_0402_1005Metric,R34

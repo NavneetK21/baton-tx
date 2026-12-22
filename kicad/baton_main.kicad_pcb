@@ -17518,7 +17518,7 @@
 				)
 			)
 		)
-		(property "Value" "30k"
+		(property "Value" "36k"
 			(at 0 1.17 0)
 			(layer "F.Fab")
 			(uuid "b3c3d423-d70c-4ad1-b651-ae6f290c7ca9")
@@ -17548,6 +17548,18 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Note" "rev K: 36k (was 30k): turn-on ~4.6 V gives 0.7 V margin to the TX-burst sag at 2 x 3.0 V cells (ngspice + Monte Carlo); stays above the 4.2 V UVLO"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "4df8879d-24b1-45e3-8f7e-7c48203b5a32")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)
@@ -30264,7 +30276,7 @@
 				)
 			)
 		)
-		(property "Value" "2k"
+		(property "Value" "1.5k"
 			(at 0 1.17 180)
 			(layer "F.Fab")
 			(uuid "c22be114-2d4f-49b8-921d-87037e3a0a14")
@@ -30294,6 +30306,18 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Note" "rev K: 1.5k: 3.0 V at 5 V VBUS, hot-plug spike on PB6 (FT, 4.0 V unpowered) 4.8 V instead of 5.3 V"
+			(at 0 0 0)
+			(layer "F.Fab")
+			(hide yes)
+			(uuid "364259cd-3db7-4c13-93f5-ef34c0d9ae8d")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
 				)
 			)
 		)

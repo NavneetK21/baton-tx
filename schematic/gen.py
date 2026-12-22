@@ -273,7 +273,7 @@ cur = S.block("3V3 main rail (MCU, OLED, SD, audio)",
               "TPS54202 (4.5-28 V). Vout = 0.596 x (1 + 100k / 22k) = 3.305 V. EN 100k/30k: on at ~5.2 V. L 15 uH (TI eq. 8 gave >= 12.2 uH at the old 20 V input; fine at 8.4 V).")
 add("TPS54202", "TPS54202", {3: "VSYS_SW", 5: "BUCK1_EN", 4: "BUCK1_FB", 2: "BUCK1_SW", 6: "BUCK1_BST", 1: "GND"}, mpn="TPS54202DDCR")
 C("10u 35V", "VSYS_SW", "GND", "C1206"); C("100n 50V", "VSYS_SW", "GND", "C0603")
-R("100k", "VSYS_SW", "BUCK1_EN"); R("30k", "BUCK1_EN", "GND")
+R("100k", "VSYS_SW", "BUCK1_EN"); R("36k", "BUCK1_EN", "GND", note="rev K: 36k (was 30k): turn-on ~4.6 V gives 0.7 V margin to the TX-burst sag at 2 x 3.0 V cells (ngspice + Monte Carlo); stays above the 4.2 V UVLO")
 C("100n", "BUCK1_BST", "BUCK1_SW", "C0603")
 Lx("15u", "BUCK1_SW", "+3V3", fp="L6045", mpn="Bourns SRN6045TA-150M (15 uH; confirm Isat >= 2.2 A)")
 C("22u", "+3V3", "GND", "C0805"); C("22u", "+3V3", "GND", "C0805")
@@ -346,7 +346,7 @@ add("USB_C_16P", "USB-C data", {"A4": "VBUS_D", "A9": "VBUS_D", "B4": "VBUS_D", 
     mpn="TYPE-C-31-M-12 16P top-mount (Hubtronics / Evelta; LCSC C165948)", note="rev J: board top edge under the display; the display sits on its 2.54 mm header pins at J4, so there is room for the normal top-mount part")
 add("USBLC6-2SC6", "USBLC6-2SC6", {1: "USB_DM", 6: "USB_DM", 3: "USB_DP", 4: "USB_DP", 5: "VBUS_D", 2: "GND"}, mpn="USBLC6-2SC6")
 R("5k1", "USB_CC1", "GND"); R("5k1", "USB_CC2", "GND")
-R("1k", "VBUS_D", "USB_VBUS_DET", note="rev K: 1k/2k (was 10k/20k): D9 reverse leakage (SS34, up to 0.5 mA) must not fake VBUS when only the charge port is plugged (ngspice)"); R("2k", "USB_VBUS_DET", "GND"); C("1u", "VBUS_D", "GND")
+R("1k", "VBUS_D", "USB_VBUS_DET", note="rev K: 1k/2k (was 10k/20k): D9 reverse leakage (SS34, up to 0.5 mA) must not fake VBUS when only the charge port is plugged (ngspice)"); R("1.5k", "USB_VBUS_DET", "GND", note="rev K: 1.5k: 3.0 V at 5 V VBUS, hot-plug spike on PB6 (FT, 4.0 V unpowered) 4.8 V instead of 5.3 V"); C("1u", "VBUS_D", "GND")
 
 # ------------------------------------------------------------------------------------------------ RF
 S = Sheet("RF", "rf.kicad_sch", "Internal ELRS 2.4 GHz module: ESP32-WROOM-32E + EBYTE E28-2G4M27SX (SX1281, 500 mW)", "A3", 380)

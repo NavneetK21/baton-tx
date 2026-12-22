@@ -20,3 +20,21 @@ Results (22 Dec 2026):
 - USB_VBUS_DET with only the charge port plugged: D9 leakage faked VBUS through 10k/20k from 0.2 mA; 1k/2k (rev K) stays
   below 1.0 V up to 0.5 mA.
 - Soft start (latch_standalone.py): 47k + 10 nF -> inrush 0.5-0.64 A (was 7-12 A); audio gain 1.76 (75k), no clipping.
+
+Second round (22 Dec 2026, `s_more1.py`, `s_more2.py`, `s_more3.py`, `board_audit.py`):
+- USB hot-plug (1 m cable, 0.75 uH): charge port VBUS_C peak 7.7 V (25 V parts: fine). Data port VBUS_D 7.9 V into the USBLC6;
+  PB6 (FT, 4.0 V max unpowered) -> R29 1.5k (was 2k): 3.0 V steady, 4.8 V for a few us on a hard plug.
+- Brown-out, cells 3.0 V with 0.05-0.15 ohm and 580 mA TX bursts: VSYS_SW sags to 5.33 V; buck-1 EN 1.23 V vs 1.21 V with
+  100k/30k -> R18 36k (turn-on ~4.6 V, 0.7 V margin). +3V3 never drops (3.292 V min).
+- Monte Carlo (20 000 boards, 1 % R, Vref +-1.5 %, EN +-4 %, ICHG +-10 %): +3V3 3.22-3.40 V; VBAT reading 8.08-8.70 V at a true
+  8.40 V (calibrate the battery reading in EdgeTX once per radio); charge 0.60-0.75 A.
+- One cell reversed: IP2326 VBATM pin ESD diode carries 27 mA through R9 (90 mW, 1206 OK), HY2120 VC/VDD 5-23 mA: survivable
+  for seconds, not for hours. Mitigation: holder polarity marks (silk), check polarity before inserting.
+- SPI to the E28 (17.5 MHz, 50-60 mm): SCK/MOSI clean with 33R; MISO (no series R) overshoots to 3.66 V for ~1 ns: acceptable.
+- +3V3_RF PDN impedance at the E28: < 50 mOhm from 50 kHz to 50 MHz (target 172 mOhm for 100 mV at 580 mA).
+- Crystals (AN2867): HSE gm_crit 0.31 mA/V (STM32 max ~1.5); LSE 0.75 uA/V (LSEDRIVE high ~2.7). Load caps match CL.
+- Heights (STEP models): all front parts <= 7.9 mm and <= 3.3 mm in the OLED zone, except the parts that go through the case by
+  design (RV1/RV2 13.5, SW9/SW10 9.2) and J4 (the display socket, 9.4). Paste area ratio >= 0.66 on every aperture.
+- USB pair: JLC calculator (JLC04161H-7628, 0.15 mm gap) wants 0.247 mm for 90 ohm; ours 0.30 mm ~ 82 ohm, inside USB FS
+  tolerance (90 +-15 %); STM32H5 USB is full speed only.
+- Not simulated: TPS54202 loop stability (TI model encrypted; WEBENCH was down for maintenance on 22 Dec 2026).
