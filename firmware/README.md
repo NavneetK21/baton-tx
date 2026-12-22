@@ -1,4 +1,4 @@
-# Baton TX firmware (started 22 Dec 2026, not compiled yet)
+# Baton TX firmware (22 Dec 2026: compiles and links)
 
 ## EdgeTX (`edgetx/0001-Add-Baton-TX-target.patch`)
 Apply on EdgeTX main at 68d4858 (`git am firmware/edgetx/0001-Add-Baton-TX-target.patch`), then build PCB=BATON in the
@@ -14,11 +14,16 @@ Based on the n14 target (BetaFPV, STM32H562, SSD1309 OLED, trainer on PC6/PC7 TI
   high with the RF rail off would back-power the ESP32.
 - Navigation like the T8 (no rotary encoder): UP/DOWN keys page.
 
-### Open before first boot (compile will confirm 1-3)
-1. `datastructs.h` CHKSIZE(ModelData) for RADIO_BATON is a placeholder (n14 value): set it from the first compile error.
-2. `yaml_datastructs_baton.cpp` is the n14 file: regenerate with the `yaml_data` build target.
-3. Firmware size vs 1 MB flash.
-4. On hardware: stick/pot directions (set `inverted` in baton.json), key and switch polarity, USART1 pins hi-Z while the RF
+### Build result (EdgeTX 68d4858 + this patch, ghcr.io/edgetx/edgetx-dev, PCB=BATON, Release)
+- Links clean: text 548,740 + data 16,584 bytes = 565 KB of the 960 KB application flash (59 %); RAM ~72 KB of 640 KB.
+- ModelData size check passes (6671, same as n14); `yaml_datastructs_baton.cpp` regenerated (`yaml_data` target): it
+  differs from n14's (no USB-charge or status-LED settings).
+- Fixes the compile found: legacy input names for the target (`radio/util/hw_defs/legacy_names.py`), SOFTWARE_VOLUME for
+  DAC audio, an empty `per5ms()` (no haptic motor, `targets/baton/baton_extra.cpp`).
+- `build/baton-edgetx-68d4858.bin`: the firmware image (flash at 0x08010000 after the EdgeTX bootloader, or use the
+  `firmware.uf2`/bootloader flow once the board exists). Not run on hardware yet.
+
+### Open, on hardware stick/pot directions (set `inverted` in baton.json), key and switch polarity, USART1 pins hi-Z while the RF
    rail is off (back-powering), PE8 power-button timing with the 4-box hold.
 
 ## ExpressLRS (`elrs/hardware.json`)
