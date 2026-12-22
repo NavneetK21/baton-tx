@@ -1,0 +1,27 @@
+# Baton TX firmware (started 22 Dec 2026, not compiled yet)
+
+## EdgeTX (`edgetx/0001-Add-Baton-TX-target.patch`)
+Apply on EdgeTX main at 68d4858 (`git am firmware/edgetx/0001-Add-Baton-TX-target.patch`), then build PCB=BATON in the
+`ghcr.io/edgetx/edgetx-dev` container (EdgeTX's own build image).
+Based on the n14 target (BetaFPV, STM32H562, SSD1309 OLED, trainer on PC6/PC7 TIM3).
+- `targets/baton/hal.h`: full pin map from `kicad/stm32_pinmap.csv` (audited: `audit/mcu_pin_audit.py`).
+- `boards/hw_defs/baton.json`: 4 analog sticks, P1/P2 face pots, P3 = SD roller, VBAT (1M/330k); SA/SB/SC 2-pos, SE/SF 3-pos;
+  keys RTN=EXIT, ENTER, UP=PLUS, DOWN=MINUS, MDL, SYS, TELE, 5-way centre presses = PAGE< / PAGE>; trims T1-T4 on the 5-ways.
+- 1 MB linker layout (`linker/stm32h563vg`), FLASHSIZE 1 MB for RADIO_BATON.
+- Audio: DAC1_OUT1 (PA4) with EdgeTX's DAC driver (TIM6 + GPDMA1 ch5); PB0 = PAM8302 SD, INVERTED_MUTE_PIN
+  (board.cpp patched so boot keeps the amp off).
+- Internal ELRS on USART1 (PA9/PA10), RF rail PD3; ESP IO0 (PB9) only driven low to flash, otherwise input: driving PB7/PB9
+  high with the RF rail off would back-power the ESP32.
+- Navigation like the T8 (no rotary encoder): UP/DOWN keys page.
+
+### Open before first boot (compile will confirm 1-3)
+1. `datastructs.h` CHKSIZE(ModelData) for RADIO_BATON is a placeholder (n14 value): set it from the first compile error.
+2. `yaml_datastructs_baton.cpp` is the n14 file: regenerate with the `yaml_data` build target.
+3. Firmware size vs 1 MB flash.
+4. On hardware: stick/pot directions (set `inverted` in baton.json), key and switch polarity, USART1 pins hi-Z while the RF
+   rail is off (back-powering), PE8 power-button timing with the 4-box hold.
+
+## ExpressLRS (`elrs/hardware.json`)
+From the ELRS "DIY 2400 E28" layout (Unified_ESP32_2400_TX), with our pins: full-duplex UART GPIO3/GPIO1 to the MCU,
+SPI 18/19/23/5, BUSY 21, DIO1 4, RST 13, TXEN 16, RXEN 17, blue LED 22. Power capped at level 4 (250 mW) like the DIY
+layout; the RF rail was simulated for the E28's 580 mA bursts. Load it on the ELRS web UI hardware page after flashing.

@@ -1,0 +1,1900 @@
+From f5c74f5af5f4e2ced1ed1de599c3086bdf2ca091 Mon Sep 17 00:00:00 2001
+From: Navneet Kumar <noreply@users.noreply.github.com>
+Date: Tue, 22 Dec 2026 15:03:53 +0530
+Subject: [PATCH] Add Baton TX target (STM32H563VGT6, SSD1309 OLED, internal
+ ELRS)
+
+---
+ radio/src/CMakeLists.txt                      |   4 +-
+ radio/src/boards/generic_h5/board.cpp         |   4 +
+ radio/src/boards/generic_h5/board.h           |   8 +
+ .../linker/stm32h563vg/extra_sections.ld      |  11 +
+ .../linker/stm32h563vg/layout.ld              |  31 +
+ radio/src/boards/hw_defs/baton.json           | 363 +++++++
+ radio/src/datastructs.h                       |   2 +
+ radio/src/gui/navigation/navigation.h         |   2 +-
+ radio/src/storage/yaml/CMakeLists.txt         |   2 +
+ radio/src/storage/yaml/yaml_datastructs.cpp   |   2 +
+ .../storage/yaml/yaml_datastructs_baton.cpp   | 947 ++++++++++++++++++
+ radio/src/targets/baton/CMakeLists.txt        | 145 +++
+ radio/src/targets/baton/hal.h                 | 217 ++++
+ 13 files changed, 1736 insertions(+), 2 deletions(-)
+ create mode 100644 radio/src/boards/generic_stm32/linker/stm32h563vg/extra_sections.ld
+ create mode 100644 radio/src/boards/generic_stm32/linker/stm32h563vg/layout.ld
+ create mode 100644 radio/src/boards/hw_defs/baton.json
+ create mode 100644 radio/src/storage/yaml/yaml_datastructs_baton.cpp
+ create mode 100644 radio/src/targets/baton/CMakeLists.txt
+ create mode 100644 radio/src/targets/baton/hal.h
+
+diff --git a/radio/src/CMakeLists.txt b/radio/src/CMakeLists.txt
+index 181aa6e..dfdfd25 100644
+--- a/radio/src/CMakeLists.txt
++++ b/radio/src/CMakeLists.txt
+@@ -1,7 +1,7 @@
+ include(CMakeForceCompiler)
+ include(Bitmaps)
+ 
+-set(PCB_TYPES X9LITE X9LITES X7 XLITE XLITES X9D X9D+ X9E X10 X12S PL18 T15PRO T15H7 T18H7 ST16 PA01 TX15 GX15 GX10 TX16SMK3 T22 V12 H17 V15 N14)
++set(PCB_TYPES X9LITE X9LITES X7 XLITE XLITES X9D X9D+ X9E X10 X12S PL18 T15PRO T15H7 T18H7 ST16 PA01 TX15 GX15 GX10 TX16SMK3 T22 V12 H17 V15 N14 BATON)
+ set(RADIO_LANGUAGES AR CN CZ DA DE EN ES FI FR HE IT JP KO NL PL PT RU SE SK TW UA)
+ set(TTS_LANGUAGES AR CN CZ DA DE EN ES FI FR HE HU IT JP KO NL PL PT RU SE SK TW UA)
+ 
+@@ -116,6 +116,8 @@ elseif(PCB STREQUAL GX10)
+   include(targets/gx10/CMakeLists.txt)
+ elseif(PCB STREQUAL N14)
+   include(targets/n14/CMakeLists.txt)
++elseif(PCB STREQUAL BATON)
++  include(targets/baton/CMakeLists.txt)
+ elseif(PCB STREQUAL STM32H7S78_DK)
+   include(targets/stm32h7s78-dk/CMakeLists.txt)
+ elseif(PCB STREQUAL X9E OR PCB STREQUAL X9D+ OR PCB STREQUAL X9D OR PCB STREQUAL X7 OR PCB STREQUAL X9LITE OR PCB STREQUAL X9LITES OR PCB STREQUAL XLITE OR PCB STREQUAL XLITES)
+diff --git a/radio/src/boards/generic_h5/board.cpp b/radio/src/boards/generic_h5/board.cpp
+index 3ff2778..f273fac 100644
+--- a/radio/src/boards/generic_h5/board.cpp
++++ b/radio/src/boards/generic_h5/board.cpp
+@@ -116,8 +116,12 @@ void boardInit()
+ #if defined(AUDIO_MUTE_GPIO)
+   // Mute amplifier immediately to prevent noise during boot
+   gpio_init(AUDIO_MUTE_GPIO, GPIO_OUT, GPIO_PIN_SPEED_LOW);
++#if defined(INVERTED_MUTE_PIN)
++  gpio_clear(AUDIO_MUTE_GPIO);
++#else
+   gpio_set(AUDIO_MUTE_GPIO);
+ #endif
++#endif
+ 
+ #if defined(AUDIO) && defined(AUDIO_RCC_APB1Periph)
+   LL_APB1_GRP1_EnableClock(AUDIO_RCC_APB1Periph);
+diff --git a/radio/src/boards/generic_h5/board.h b/radio/src/boards/generic_h5/board.h
+index 02885ec..0ab7b32 100644
+--- a/radio/src/boards/generic_h5/board.h
++++ b/radio/src/boards/generic_h5/board.h
+@@ -36,7 +36,11 @@ void rotaryEncoderInit();
+ void rotaryEncoderCheck();
+ #endif
+ 
++#if defined(RADIO_BATON)
++#define FLASHSIZE                       0x100000  // 1MB (STM32H563VGT6)
++#else
+ #define FLASHSIZE                       0x200000  // 2MB
++#endif
+ #define FLASH_PAGESIZE                  256
+ 
+ #define BOOTLOADER_SIZE                 0x10000
+@@ -282,6 +286,10 @@ void lcdFlushed();
+   #else
+     #define VBAT_MOSFET_DROP   25 // * 10mV
+   #endif
++#elif defined(RADIO_BATON)
++  #define VBAT_DIV_R1        1000 // kOhms (R12 1M)
++  #define VBAT_DIV_R2         330 // kOhms (R13 330k)
++  #define VBAT_MOSFET_DROP     0 // divider on VBAT, before D1 and the latch FET
+ #elif defined(RADIO_N14)
+   #define VBAT_DIV_R1         120 // kOhms
+   #define VBAT_DIV_R2          39 // kOhms
+diff --git a/radio/src/boards/generic_stm32/linker/stm32h563vg/extra_sections.ld b/radio/src/boards/generic_stm32/linker/stm32h563vg/extra_sections.ld
+new file mode 100644
+index 0000000..f1212b4
+--- /dev/null
++++ b/radio/src/boards/generic_stm32/linker/stm32h563vg/extra_sections.ld
+@@ -0,0 +1,11 @@
++
++PROVIDE(_heap_start = _eram);
++
++/* Reserve stack and heap space in RAM */
++.stack(NOLOAD) :
++{
++  . = ALIGN(4);
++  . = . + MIN_HEAP_SIZE;
++  . = . + MAIN_STACK_SIZE;
++  . = ALIGN(4);
++} > REGION_RAM
+diff --git a/radio/src/boards/generic_stm32/linker/stm32h563vg/layout.ld b/radio/src/boards/generic_stm32/linker/stm32h563vg/layout.ld
+new file mode 100644
+index 0000000..9369699
+--- /dev/null
++++ b/radio/src/boards/generic_stm32/linker/stm32h563vg/layout.ld
+@@ -0,0 +1,31 @@
++
++/* Highest address of the user mode stack */
++STACK_ADDRESS = ORIGIN(RAM) + LENGTH(RAM); /* end of RAM */
++
++/* Required amount of stack for interrupt stack (Main stack) */
++MAIN_STACK_SIZE = 1024;
++
++/* Maximum bootloader code size */
++BOOTLOADER_SIZE = 0x10000;
++
++/* Minimum Heap Size (indicative) */
++MIN_HEAP_SIZE = 0;
++
++/* Highest heap address */
++HEAP_ADDRESS = STACK_ADDRESS - MAIN_STACK_SIZE;
++
++/* Specify the memory areas */
++MEMORY
++{
++  FLASH (rx)      : ORIGIN = 0x08000000, LENGTH = 1024K
++  RAM (xrw)       : ORIGIN = 0x20000000, LENGTH = 640K
++}
++
++REGION_ALIAS("REGION_BOOTLOADER",   FLASH);
++REGION_ALIAS("REGION_ISR_VECT",     FLASH);
++REGION_ALIAS("REGION_TEXT",         FLASH);
++REGION_ALIAS("REGION_TEXT_STORAGE", FLASH);
++
++REGION_ALIAS("REGION_DATA", RAM);
++REGION_ALIAS("REGION_BSS", RAM);
++REGION_ALIAS("REGION_RAM", RAM);
+diff --git a/radio/src/boards/hw_defs/baton.json b/radio/src/boards/hw_defs/baton.json
+new file mode 100644
+index 0000000..2b130ac
+--- /dev/null
++++ b/radio/src/boards/hw_defs/baton.json
+@@ -0,0 +1,363 @@
++{
++    "identity": {
++        "manufacturer": "Elyvate",
++        "model": "Baton TX",
++        "usb_manufacturer": "Elyvate",
++        "usb_product": "Baton TX"
++    },
++    "adc_inputs": {
++        "adcs": [
++            {
++                "name": "MAIN",
++                "adc": "ADC2",
++                "dma": "GPDMA1",
++                "dma_channel": "LL_GPDMA1_REQUEST_ADC2",
++                "dma_stream": "LL_DMA_CHANNEL_0",
++                "dma_stream_irq": "GPDMA1_Channel0_IRQn",
++                "dma_stream_irq_handler": "GPDMA1_Channel0_IRQHandler",
++                "sample_time": "LL_ADC_SAMPLINGTIME_6CYCLES_5"
++            }
++        ],
++        "inputs": [
++            {
++                "name": "LH",
++                "type": "STICK",
++                "adc": "MAIN",
++                "gpio": "GPIOA",
++                "pin": "LL_GPIO_PIN_0",
++                "channel": "LL_ADC_CHANNEL_0"
++            },
++            {
++                "name": "LV",
++                "type": "STICK",
++                "adc": "MAIN",
++                "gpio": "GPIOA",
++                "pin": "LL_GPIO_PIN_1",
++                "channel": "LL_ADC_CHANNEL_1"
++            },
++            {
++                "name": "RV",
++                "type": "STICK",
++                "adc": "MAIN",
++                "gpio": "GPIOC",
++                "pin": "LL_GPIO_PIN_2",
++                "channel": "LL_ADC_CHANNEL_12"
++            },
++            {
++                "name": "RH",
++                "type": "STICK",
++                "adc": "MAIN",
++                "gpio": "GPIOC",
++                "pin": "LL_GPIO_PIN_0",
++                "channel": "LL_ADC_CHANNEL_10"
++            },
++            {
++                "name": "P1",
++                "type": "FLEX",
++                "adc": "MAIN",
++                "gpio": "GPIOA",
++                "pin": "LL_GPIO_PIN_2",
++                "channel": "LL_ADC_CHANNEL_14",
++                "inverted": false,
++                "label": "P1",
++                "short_label": "1",
++                "default": "POT"
++            },
++            {
++                "name": "P2",
++                "type": "FLEX",
++                "adc": "MAIN",
++                "gpio": "GPIOC",
++                "pin": "LL_GPIO_PIN_1",
++                "channel": "LL_ADC_CHANNEL_11",
++                "inverted": false,
++                "label": "P2",
++                "short_label": "2",
++                "default": "POT"
++            },
++            {
++                "name": "P3",
++                "type": "FLEX",
++                "adc": "MAIN",
++                "gpio": "GPIOC",
++                "pin": "LL_GPIO_PIN_3",
++                "channel": "LL_ADC_CHANNEL_13",
++                "inverted": false,
++                "label": "SD",
++                "short_label": "D",
++                "default": "POT"
++            },
++            {
++                "name": "VBAT",
++                "type": "VBAT",
++                "adc": "MAIN",
++                "gpio": "GPIOA",
++                "pin": "LL_GPIO_PIN_3",
++                "channel": "LL_ADC_CHANNEL_15"
++            },
++            {
++                "name": "RTC_BAT",
++                "type": "RTC_BAT",
++                "adc": "MAIN",
++                "channel": "LL_ADC_CHANNEL_VBAT"
++            }
++        ]
++    },
++    "switches": [
++        {
++            "name": "SA",
++            "type": "2POS",
++            "flags": 0,
++            "inverted": false,
++            "default": "2POS",
++            "display": [
++                0,
++                0
++            ],
++            "gpio": "GPIOE",
++            "pin": "LL_GPIO_PIN_0",
++            "is_cfs": false
++        },
++        {
++            "name": "SB",
++            "type": "2POS",
++            "flags": 0,
++            "inverted": false,
++            "default": "2POS",
++            "display": [
++                0,
++                1
++            ],
++            "gpio": "GPIOB",
++            "pin": "LL_GPIO_PIN_8",
++            "is_cfs": false
++        },
++        {
++            "name": "SC",
++            "type": "2POS",
++            "flags": 0,
++            "inverted": false,
++            "default": "2POS",
++            "display": [
++                0,
++                2
++            ],
++            "gpio": "GPIOA",
++            "pin": "LL_GPIO_PIN_15",
++            "is_cfs": false
++        },
++        {
++            "name": "SE",
++            "type": "3POS",
++            "flags": 0,
++            "inverted": false,
++            "default": "3POS",
++            "display": [
++                1,
++                0
++            ],
++            "gpio_high": "GPIOB",
++            "pin_high": "LL_GPIO_PIN_4",
++            "gpio_low": "GPIOB",
++            "pin_low": "LL_GPIO_PIN_5",
++            "is_cfs": false
++        },
++        {
++            "name": "SF",
++            "type": "3POS",
++            "flags": 0,
++            "inverted": false,
++            "default": "3POS",
++            "display": [
++                1,
++                1
++            ],
++            "gpio_high": "GPIOD",
++            "pin_high": "LL_GPIO_PIN_1",
++            "gpio_low": "GPIOD",
++            "pin_low": "LL_GPIO_PIN_0",
++            "is_cfs": false
++        }
++    ],
++    "keys": [
++        {
++            "gpio": "GPIOC",
++            "pin": "LL_GPIO_PIN_5",
++            "active_low": true,
++            "key": "KEY_EXIT",
++            "name": "EXIT",
++            "label": "RTN"
++        },
++        {
++            "gpio": "GPIOB",
++            "pin": "LL_GPIO_PIN_15",
++            "active_low": true,
++            "key": "KEY_ENTER",
++            "name": "ENTER",
++            "label": "Enter"
++        },
++        {
++            "gpio": "GPIOE",
++            "pin": "LL_GPIO_PIN_3",
++            "active_low": true,
++            "key": "KEY_PAGEUP",
++            "name": "PAGEUP",
++            "label": "PAGE<"
++        },
++        {
++            "gpio": "GPIOA",
++            "pin": "LL_GPIO_PIN_8",
++            "active_low": true,
++            "key": "KEY_PAGEDN",
++            "name": "PAGEDN",
++            "label": "PAGE>"
++        },
++        {
++            "gpio": "GPIOD",
++            "pin": "LL_GPIO_PIN_14",
++            "active_low": true,
++            "key": "KEY_PLUS",
++            "name": "PLUS",
++            "label": "UP"
++        },
++        {
++            "gpio": "GPIOB",
++            "pin": "LL_GPIO_PIN_12",
++            "active_low": true,
++            "key": "KEY_MINUS",
++            "name": "MINUS",
++            "label": "DOWN"
++        },
++        {
++            "gpio": "GPIOC",
++            "pin": "LL_GPIO_PIN_4",
++            "active_low": true,
++            "key": "KEY_MODEL",
++            "name": "MDL",
++            "label": "MDL"
++        },
++        {
++            "gpio": "GPIOE",
++            "pin": "LL_GPIO_PIN_4",
++            "active_low": true,
++            "key": "KEY_SYS",
++            "name": "SYS",
++            "label": "SYS"
++        },
++        {
++            "gpio": "GPIOA",
++            "pin": "LL_GPIO_PIN_6",
++            "active_low": true,
++            "key": "KEY_TELE",
++            "name": "TELE",
++            "label": "TELE"
++        }
++    ],
++    "trims": [
++        {
++            "name": "T1",
++            "dec": {
++                "gpio": "GPIOE",
++                "pin": "LL_GPIO_PIN_5",
++                "active_low": true
++            },
++            "inc": {
++                "gpio": "GPIOC",
++                "pin": "LL_GPIO_PIN_13",
++                "active_low": true
++            },
++            "active_low": true
++        },
++        {
++            "name": "T2",
++            "dec": {
++                "gpio": "GPIOE",
++                "pin": "LL_GPIO_PIN_6",
++                "active_low": true
++            },
++            "inc": {
++                "gpio": "GPIOE",
++                "pin": "LL_GPIO_PIN_2",
++                "active_low": true
++            },
++            "active_low": true
++        },
++        {
++            "name": "T3",
++            "dec": {
++                "gpio": "GPIOD",
++                "pin": "LL_GPIO_PIN_10",
++                "active_low": true
++            },
++            "inc": {
++                "gpio": "GPIOD",
++                "pin": "LL_GPIO_PIN_15",
++                "active_low": true
++            },
++            "active_low": true
++        },
++        {
++            "name": "T4",
++            "dec": {
++                "gpio": "GPIOD",
++                "pin": "LL_GPIO_PIN_11",
++                "active_low": true
++            },
++            "inc": {
++                "gpio": "GPIOD",
++                "pin": "LL_GPIO_PIN_12",
++                "active_low": true
++            },
++            "active_low": true
++        }
++    ],
++    "display": {
++        "lcd_w": 128,
++        "lcd_h": 64,
++        "lcd_phys_w": 128,
++        "lcd_phys_h": 64,
++        "lcd_depth": 1,
++        "oled_screen": true
++    },
++    "hardware": {
++        "has_ext_module_support": false,
++        "has_int_module_support": true,
++        "cpu": "STM32H563xx",
++        "cpu_type": "STM32H5"
++    },
++    "timers": {
++        "cpu_freq": 248000000,
++        "peri1_frequency": 248000000,
++        "peri2_frequency": 248000000,
++        "timer_mult_apb1": 1,
++        "timer_mult_apb2": 1,
++        "ms_timer": "TIM14",
++        "ms_timer_irqn": "TIM14_IRQn",
++        "ms_timer_irqhandler": "TIM14_IRQHandler",
++        "mixer_scheduler_timer": "TIM12",
++        "mixer_scheduler_timer_freq": "(PERI1_FREQUENCY * TIMER_MULT_APB1)",
++        "mixer_scheduler_timer_irqn": "TIM12_IRQn",
++        "mixer_scheduler_timer_irqhandler": "TIM12_IRQHandler"
++    },
++    "usb": {
++        "usb_gpio_vbus": "GPIO_PIN(GPIOB, 6)",
++        "usb_gpio_dm": "GPIO_PIN(GPIOA, 11)",
++        "usb_gpio_dp": "GPIO_PIN(GPIOA, 12)",
++        "usb_gpio_af": "GPIO_AF10"
++    },
++    "trainer": {
++        "trainer_in_gpio": "GPIO_PIN(GPIOC, 7)",
++        "trainer_in_timer_channel": "LL_TIM_CHANNEL_CH2",
++        "trainer_out_gpio": "GPIO_PIN(GPIOC, 6)",
++        "trainer_out_timer_channel": "LL_TIM_CHANNEL_CH1",
++        "trainer_timer": "TIM3",
++        "trainer_timer_irqn": "TIM3_IRQn",
++        "trainer_timer_irqhandler": "TIM3_IRQHandler",
++        "trainer_gpio_af": "LL_GPIO_AF_2",
++        "trainer_timer_freq": "(PERI1_FREQUENCY * TIMER_MULT_APB1)"
++    },
++    "key_lock_combo": [
++        "KEY_SYS",
++        "KEY_MODEL"
++    ]
++}
+\ No newline at end of file
+diff --git a/radio/src/datastructs.h b/radio/src/datastructs.h
+index cdcf50f..24d4c71 100644
+--- a/radio/src/datastructs.h
++++ b/radio/src/datastructs.h
+@@ -117,6 +117,8 @@ static inline void check_struct()
+   CHKSIZE(ModelData, 6963);
+ #elif defined(PCBX9D) || defined(PCBX9DP)
+   CHKSIZE(ModelData, 6962);
++#elif defined(RADIO_BATON)
++  CHKSIZE(ModelData, 6671);  // TODO: set from the first compile
+ #elif defined(RADIO_N14)
+   CHKSIZE(ModelData, 6671);
+ #elif defined(PCBX7) || defined(PCBXLITE) || defined(PCBX9LITE) || defined(RADIO_T14) || defined(RADIO_T12MAX)
+diff --git a/radio/src/gui/navigation/navigation.h b/radio/src/gui/navigation/navigation.h
+index dc1bbdf..3ca7145 100644
+--- a/radio/src/gui/navigation/navigation.h
++++ b/radio/src/gui/navigation/navigation.h
+@@ -50,7 +50,7 @@
+ 
+ #define EVT_KEY_CONTEXT_MENU           EVT_KEY_LONG(KEY_ENTER)
+ 
+-#if defined(RADIO_T8) || defined(RADIO_COMMANDO8)
++#if defined(RADIO_T8) || defined(RADIO_COMMANDO8) || defined(RADIO_BATON)
+ #define EVT_KEY_PREVIOUS_VIEW          EVT_KEY_BREAK(KEY_PAGEUP)
+ #define EVT_KEY_NEXT_VIEW              EVT_KEY_BREAK(KEY_PAGEDN)
+ #define EVT_KEY_NEXT_PAGE              EVT_KEY_BREAK(KEY_PLUS)
+diff --git a/radio/src/storage/yaml/CMakeLists.txt b/radio/src/storage/yaml/CMakeLists.txt
+index 113c321..77b8f89 100644
+--- a/radio/src/storage/yaml/CMakeLists.txt
++++ b/radio/src/storage/yaml/CMakeLists.txt
+@@ -62,6 +62,8 @@ elseif(PCB STREQUAL GX10)
+   set(YAML_GEN_OUTPUT storage/yaml/yaml_datastructs_gx10.cpp)
+ elseif(PCB STREQUAL N14)
+   set(YAML_GEN_OUTPUT storage/yaml/yaml_datastructs_n14.cpp)
++elseif(PCB STREQUAL BATON)
++  set(YAML_GEN_OUTPUT storage/yaml/yaml_datastructs_baton.cpp)
+ elseif(PCB STREQUAL X7)
+   if(PCBREV STREQUAL TPRO)
+     set(YAML_GEN_OUTPUT storage/yaml/yaml_datastructs_tpro.cpp)
+diff --git a/radio/src/storage/yaml/yaml_datastructs.cpp b/radio/src/storage/yaml/yaml_datastructs.cpp
+index de5d4c2..1dcd40f 100644
+--- a/radio/src/storage/yaml/yaml_datastructs.cpp
++++ b/radio/src/storage/yaml/yaml_datastructs.cpp
+@@ -86,6 +86,8 @@
+  #else
+   #include "yaml_datastructs_128x64.cpp"
+  #endif
++#elif defined(PCBBATON)
++  #include "yaml_datastructs_baton.cpp"
+ #elif defined(PCBN14)
+   #include "yaml_datastructs_n14.cpp"
+ #elif defined(PCBX9LITE)
+diff --git a/radio/src/storage/yaml/yaml_datastructs_baton.cpp b/radio/src/storage/yaml/yaml_datastructs_baton.cpp
+new file mode 100644
+index 0000000..f0df803
+--- /dev/null
++++ b/radio/src/storage/yaml/yaml_datastructs_baton.cpp
+@@ -0,0 +1,947 @@
++// generated by generate_yaml.py
++
++//
++// Enums first
++//
++
++const struct YamlIdStr enum_BacklightMode[] = {
++  {  e_backlight_mode_off, "backlight_mode_off"  },
++  {  e_backlight_mode_keys, "backlight_mode_keys"  },
++  {  e_backlight_mode_sticks, "backlight_mode_sticks"  },
++  {  e_backlight_mode_all, "backlight_mode_all"  },
++  {  e_backlight_mode_on, "backlight_mode_on"  },
++  {  0, NULL  }
++};
++const struct YamlIdStr enum_AntennaModes[] = {
++  {  ANTENNA_MODE_INTERNAL, "MODE_INTERNAL"  },
++  {  ANTENNA_MODE_ASK, "MODE_ASK"  },
++  {  ANTENNA_MODE_PER_MODEL, "MODE_PER_MODEL"  },
++  {  ANTENNA_MODE_EXTERNAL, "MODE_EXTERNAL"  },
++  {  0, NULL  }
++};
++const struct YamlIdStr enum_ModuleType[] = {
++  {  MODULE_TYPE_NONE, "TYPE_NONE"  },
++  {  MODULE_TYPE_PPM, "TYPE_PPM"  },
++  {  MODULE_TYPE_XJT_PXX1, "TYPE_XJT_PXX1"  },
++  {  MODULE_TYPE_ISRM_PXX2, "TYPE_ISRM_PXX2"  },
++  {  MODULE_TYPE_DSM2, "TYPE_DSM2"  },
++  {  MODULE_TYPE_CROSSFIRE, "TYPE_CROSSFIRE"  },
++  {  MODULE_TYPE_MULTIMODULE, "TYPE_MULTIMODULE"  },
++  {  MODULE_TYPE_R9M_PXX1, "TYPE_R9M_PXX1"  },
++  {  MODULE_TYPE_R9M_PXX2, "TYPE_R9M_PXX2"  },
++  {  MODULE_TYPE_R9M_LITE_PXX1, "TYPE_R9M_LITE_PXX1"  },
++  {  MODULE_TYPE_R9M_LITE_PXX2, "TYPE_R9M_LITE_PXX2"  },
++  {  MODULE_TYPE_GHOST, "TYPE_GHOST"  },
++  {  MODULE_TYPE_R9M_LITE_PRO_PXX2, "TYPE_R9M_LITE_PRO_PXX2"  },
++  {  MODULE_TYPE_SBUS, "TYPE_SBUS"  },
++  {  MODULE_TYPE_XJT_LITE_PXX2, "TYPE_XJT_LITE_PXX2"  },
++  {  MODULE_TYPE_FLYSKY_AFHDS2A, "TYPE_FLYSKY_AFHDS2A"  },
++  {  MODULE_TYPE_FLYSKY_AFHDS3, "TYPE_FLYSKY_AFHDS3"  },
++  {  MODULE_TYPE_LEMON_DSMP, "TYPE_LEMON_DSMP"  },
++  {  0, NULL  }
++};
++const struct YamlIdStr enum_TrainerMultiplex[] = {
++  {  TRAINER_OFF, "OFF"  },
++  {  TRAINER_ADD, "ADD"  },
++  {  TRAINER_REPL, "REPL"  },
++  {  0, NULL  }
++};
++const struct YamlIdStr enum_BeeperMode[] = {
++  {  e_mode_quiet, "mode_quiet"  },
++  {  e_mode_alarms, "mode_alarms"  },
++  {  e_mode_nokeys, "mode_nokeys"  },
++  {  e_mode_all, "mode_all"  },
++  {  0, NULL  }
++};
++const struct YamlIdStr enum_BluetoothModes[] = {
++  {  BLUETOOTH_OFF, "OFF"  },
++  {  BLUETOOTH_TELEMETRY, "TELEMETRY"  },
++  {  BLUETOOTH_TRAINER, "TRAINER"  },
++  {  0, NULL  }
++};
++const struct YamlIdStr enum_Functions[] = {
++  {  FUNC_OVERRIDE_CHANNEL, "OVERRIDE_CHANNEL"  },
++  {  FUNC_TRAINER, "TRAINER"  },
++  {  FUNC_INSTANT_TRIM, "INSTANT_TRIM"  },
++  {  FUNC_RESET, "RESET"  },
++  {  FUNC_SET_TIMER, "SET_TIMER"  },
++  {  FUNC_ADJUST_GVAR, "ADJUST_GVAR"  },
++  {  FUNC_VOLUME, "VOLUME"  },
++  {  FUNC_SET_FAILSAFE, "SET_FAILSAFE"  },
++  {  FUNC_RANGECHECK, "RANGECHECK"  },
++  {  FUNC_BIND, "BIND"  },
++  {  FUNC_PLAY_SOUND, "PLAY_SOUND"  },
++  {  FUNC_PLAY_TRACK, "PLAY_TRACK"  },
++  {  FUNC_PLAY_VALUE, "PLAY_VALUE"  },
++  {  FUNC_PLAY_SCRIPT, "PLAY_SCRIPT"  },
++  {  FUNC_BACKGND_MUSIC, "BACKGND_MUSIC"  },
++  {  FUNC_BACKGND_MUSIC_PAUSE, "BACKGND_MUSIC_PAUSE"  },
++  {  FUNC_VARIO, "VARIO"  },
++  {  FUNC_HAPTIC, "HAPTIC"  },
++  {  FUNC_LOGS, "LOGS"  },
++  {  FUNC_BACKLIGHT, "BACKLIGHT"  },
++  {  FUNC_SCREENSHOT, "SCREENSHOT"  },
++  {  FUNC_RACING_MODE, "RACING_MODE"  },
++  {  FUNC_SET_SCREEN, "SET_SCREEN"  },
++  {  FUNC_DISABLE_AUDIO_AMP, "DISABLE_AUDIO_AMP"  },
++  {  FUNC_RGB_LED, "RGB_LED"  },
++  {  FUNC_DISABLE_KEYS, "DISABLE_KEYS"  },
++  {  FUNC_TEST, "TEST"  },
++  {  0, NULL  }
++};
++const struct YamlIdStr enum_SwitchConfig[] = {
++  {  SWITCH_NONE, "NONE"  },
++  {  SWITCH_TOGGLE, "TOGGLE"  },
++  {  SWITCH_2POS, "2POS"  },
++  {  SWITCH_3POS, "3POS"  },
++  {  SWITCH_none, "none"  },
++  {  SWITCH_toggle, "toggle"  },
++  {  SWITCH_2pos, "2pos"  },
++  {  SWITCH_3pos, "3pos"  },
++  {  0, NULL  }
++};
++const struct YamlIdStr enum_StatusLedColor[] = {
++  {  STATUS_LED_COLOR_DEFAULT, "LED_COLOR_DEFAULT"  },
++  {  STATUS_LED_COLOR_RED, "LED_COLOR_RED"  },
++  {  STATUS_LED_COLOR_GREEN, "LED_COLOR_GREEN"  },
++  {  STATUS_LED_COLOR_BLUE, "LED_COLOR_BLUE"  },
++  {  0, NULL  }
++};
++const struct YamlIdStr enum_TimerModes[] = {
++  {  TMRMODE_OFF, "OFF"  },
++  {  TMRMODE_ON, "ON"  },
++  {  TMRMODE_START, "START"  },
++  {  TMRMODE_THR, "THR"  },
++  {  TMRMODE_THR_REL, "THR_REL"  },
++  {  TMRMODE_THR_START, "THR_START"  },
++  {  0, NULL  }
++};
++const struct YamlIdStr enum_PotsWarnMode[] = {
++  {  POTS_WARN_OFF, "WARN_OFF"  },
++  {  POTS_WARN_MANUAL, "WARN_MANUAL"  },
++  {  POTS_WARN_AUTO, "WARN_AUTO"  },
++  {  0, NULL  }
++};
++const struct YamlIdStr enum_ModelOverridableEnable[] = {
++  {  OVERRIDE_GLOBAL, "GLOBAL"  },
++  {  OVERRIDE_OFF, "OFF"  },
++  {  OVERRIDE_ON, "ON"  },
++  {  0, NULL  }
++};
++const struct YamlIdStr enum_ModelUsbMode[] = {
++  {  USBMODE_GLOBAL, "GLOBAL"  },
++  {  USBMODE_ASK, "ASK"  },
++  {  USBMODE_JOYSTICK, "JOYSTICK"  },
++  {  USBMODE_STORAGE, "STORAGE"  },
++  {  USBMODE_SERIAL, "SERIAL"  },
++  {  0, NULL  }
++};
++const struct YamlIdStr enum_MixerMultiplex[] = {
++  {  MLTPX_ADD, "ADD"  },
++  {  MLTPX_MUL, "MUL"  },
++  {  MLTPX_REPL, "REPL"  },
++  {  0, NULL  }
++};
++const struct YamlIdStr enum_MixSources[] = {
++  {  MIXSRC_NONE, "NONE"  },
++  {  MIXSRC_MIN, "MIN"  },
++  {  MIXSRC_MAX, "MAX"  },
++  {  MIXSRC_TX_VOLTAGE, "TX_VOLTAGE"  },
++  {  MIXSRC_TX_TIME, "TX_TIME"  },
++  {  MIXSRC_TX_GPS, "TX_GPS"  },
++  {  0, NULL  }
++};
++const struct YamlIdStr enum_LogicalSwitchesFunctions[] = {
++  {  LS_FUNC_NONE, "FUNC_NONE"  },
++  {  LS_FUNC_VEQUAL, "FUNC_VEQUAL"  },
++  {  LS_FUNC_VALMOSTEQUAL, "FUNC_VALMOSTEQUAL"  },
++  {  LS_FUNC_VPOS, "FUNC_VPOS"  },
++  {  LS_FUNC_VNEG, "FUNC_VNEG"  },
++  {  LS_FUNC_APOS, "FUNC_APOS"  },
++  {  LS_FUNC_ANEG, "FUNC_ANEG"  },
++  {  LS_FUNC_AND, "FUNC_AND"  },
++  {  LS_FUNC_OR, "FUNC_OR"  },
++  {  LS_FUNC_XOR, "FUNC_XOR"  },
++  {  LS_FUNC_EDGE, "FUNC_EDGE"  },
++  {  LS_FUNC_EQUAL, "FUNC_EQUAL"  },
++  {  LS_FUNC_GREATER, "FUNC_GREATER"  },
++  {  LS_FUNC_LESS, "FUNC_LESS"  },
++  {  LS_FUNC_DIFFEGREATER, "FUNC_DIFFEGREATER"  },
++  {  LS_FUNC_ADIFFEGREATER, "FUNC_ADIFFEGREATER"  },
++  {  LS_FUNC_TIMER, "FUNC_TIMER"  },
++  {  LS_FUNC_STICKY, "FUNC_STICKY"  },
++  {  0, NULL  }
++};
++const struct YamlIdStr enum_SwashType[] = {
++  {  SWASH_TYPE_NONE, "TYPE_NONE"  },
++  {  SWASH_TYPE_120, "TYPE_120"  },
++  {  SWASH_TYPE_120X, "TYPE_120X"  },
++  {  SWASH_TYPE_140, "TYPE_140"  },
++  {  SWASH_TYPE_90, "TYPE_90"  },
++  {  0, NULL  }
++};
++const struct YamlIdStr enum_SwitchSources[] = {
++  {  SWSRC_NONE, "NONE"  },
++  {  SWSRC_ON, "ON"  },
++  {  SWSRC_ONE, "ONE"  },
++  {  SWSRC_TELEMETRY_STREAMING, "TELEMETRY_STREAMING"  },
++  {  SWSRC_RADIO_ACTIVITY, "RADIO_ACTIVITY"  },
++  {  SWSRC_TRAINER_CONNECTED, "TRAINER_CONNECTED"  },
++  {  SWSRC_OFF, "OFF"  },
++  {  0, NULL  }
++};
++const struct YamlIdStr enum_FailsafeModes[] = {
++  {  FAILSAFE_NOT_SET, "NOT_SET"  },
++  {  FAILSAFE_HOLD, "HOLD"  },
++  {  FAILSAFE_CUSTOM, "CUSTOM"  },
++  {  FAILSAFE_NOPULSES, "NOPULSES"  },
++  {  FAILSAFE_RECEIVER, "RECEIVER"  },
++  {  0, NULL  }
++};
++const struct YamlIdStr enum_TelemetrySensorFormula[] = {
++  {  TELEM_FORMULA_ADD, "FORMULA_ADD"  },
++  {  TELEM_FORMULA_AVERAGE, "FORMULA_AVERAGE"  },
++  {  TELEM_FORMULA_MIN, "FORMULA_MIN"  },
++  {  TELEM_FORMULA_MAX, "FORMULA_MAX"  },
++  {  TELEM_FORMULA_MULTIPLY, "FORMULA_MULTIPLY"  },
++  {  TELEM_FORMULA_TOTALIZE, "FORMULA_TOTALIZE"  },
++  {  TELEM_FORMULA_CELL, "FORMULA_CELL"  },
++  {  TELEM_FORMULA_CONSUMPTION, "FORMULA_CONSUMPTION"  },
++  {  TELEM_FORMULA_DIST, "FORMULA_DIST"  },
++  {  0, NULL  }
++};
++const struct YamlIdStr enum_TelemetrySensorType[] = {
++  {  TELEM_TYPE_CUSTOM, "TYPE_CUSTOM"  },
++  {  TELEM_TYPE_CALCULATED, "TYPE_CALCULATED"  },
++  {  0, NULL  }
++};
++const struct YamlIdStr enum_USBJoystickIfMode[] = {
++  {  USBJOYS_JOYSTICK, "JOYSTICK"  },
++  {  USBJOYS_GAMEPAD, "GAMEPAD"  },
++  {  USBJOYS_MULTIAXIS, "MULTIAXIS"  },
++  {  0, NULL  }
++};
++const struct YamlIdStr enum_USBJoystickCh[] = {
++  {  USBJOYS_CH_NONE, "CH_NONE"  },
++  {  USBJOYS_CH_BUTTON, "CH_BUTTON"  },
++  {  USBJOYS_CH_AXIS, "CH_AXIS"  },
++  {  USBJOYS_CH_SIM, "CH_SIM"  },
++  {  0, NULL  }
++};
++
++//
++// Structs last
++//
++
++static const struct YamlNode struct_CalibData[] = {
++  YAML_IDX_CUST("calib",r_calib,w_calib),
++  YAML_SIGNED( "mid", 16 ),
++  YAML_SIGNED( "spanNeg", 16 ),
++  YAML_SIGNED( "spanPos", 16 ),
++  YAML_END
++};
++static const struct YamlNode struct_signed_16[] = {
++  YAML_IDX,
++  YAML_SIGNED( "val", 16 ),
++  YAML_END
++};
++static const struct YamlNode struct_TrainerMix[] = {
++  YAML_IDX,
++  YAML_UNSIGNED( "srcChn", 6 ),
++  YAML_ENUM("mode", 2, enum_TrainerMultiplex, NULL),
++  YAML_SIGNED( "studWeight", 8 ),
++  YAML_END
++};
++static const struct YamlNode struct_TrainerData[] = {
++  YAML_ARRAY("calib", 16, 4, struct_signed_16, NULL),
++  YAML_ARRAY("mix", 16, 4, struct_TrainerMix, NULL),
++  YAML_END
++};
++static const struct YamlNode struct_anonymous_1[] = {
++  YAML_STRING("name", 8),
++  YAML_END
++};
++static const struct YamlNode struct_anonymous_2[] = {
++  YAML_SIGNED( "val", 16 ),
++  YAML_UNSIGNED( "mode", 8 ),
++  YAML_UNSIGNED( "param", 8 ),
++  YAML_SIGNED( "val2", 32 ),
++  YAML_END
++};
++static const struct YamlNode struct_anonymous_3[] = {
++  YAML_SIGNED( "val1", 32 ),
++  YAML_SIGNED( "val2", 32 ),
++  YAML_END
++};
++static const struct YamlNode union_anonymous_0_elmts[] = {
++  YAML_STRUCT("play", 64, struct_anonymous_1, NULL),
++  YAML_STRUCT("all", 64, struct_anonymous_2, NULL),
++  YAML_STRUCT("clear", 64, struct_anonymous_3, NULL),
++  YAML_END
++};
++static const struct YamlNode struct_CustomFunctionData[] = {
++  YAML_IDX,
++  YAML_SIGNED_CUST( "swtch", 10, r_swtchSrc, w_swtchSrc ),
++  YAML_ENUM("func", 6, enum_Functions, NULL),
++  YAML_CUSTOM("def",r_customFn,w_customFn),
++  YAML_PADDING( 64 ),
++  YAML_PADDING( 1 ),
++  YAML_PADDING( 7 ),
++  YAML_END
++};
++static const struct YamlNode struct_switchDef[] = {
++  YAML_IDX_CUST("sw",sw_idx_read,sw_idx_write),
++  YAML_STRING("name", 3),
++  YAML_ENUM("type", 3, enum_SwitchConfig, NULL),
++  YAML_PADDING( 5 ),
++  YAML_END
++};
++static const struct YamlNode struct_RadioData[] = {
++  YAML_UNSIGNED( "manuallyEdited", 1 ),
++  YAML_SIGNED( "timezoneMinutes", 3 ),
++  YAML_UNSIGNED( "ppmunit", 2 ),
++  YAML_PADDING( 2 ),
++  YAML_CUSTOM("semver",nullptr,w_semver),
++  YAML_CUSTOM("board",nullptr,w_board),
++  YAML_ARRAY("calib", 48, 12, struct_CalibData, NULL),
++  YAML_PADDING( 16 ),
++  YAML_SIGNED( "currModel", 8 ),
++  YAML_UNSIGNED( "contrast", 8 ),
++  YAML_UNSIGNED( "vBatWarn", 8 ),
++  YAML_SIGNED( "txVoltageCalibration", 8 ),
++  YAML_ENUM("backlightMode", 3, enum_BacklightMode, NULL),
++  YAML_ENUM("antennaMode", 2, enum_AntennaModes, NULL),
++  YAML_UNSIGNED( "disableRtcWarning", 1 ),
++  YAML_UNSIGNED( "keysBacklight", 1 ),
++  YAML_UNSIGNED( "dontPlayHello", 1 ),
++  YAML_ENUM("internalModule", 8, enum_ModuleType, NULL),
++  YAML_STRUCT("trainer", 128, struct_TrainerData, NULL),
++  YAML_UNSIGNED( "view", 8 ),
++  YAML_PADDING( 2 ),
++  YAML_UNSIGNED( "fai", 1 ),
++  YAML_SIGNED_CUST( "beepMode", 2, r_beeperMode, w_beeperMode ),
++  YAML_UNSIGNED( "alarmsFlash", 1 ),
++  YAML_UNSIGNED( "disableMemoryWarning", 1 ),
++  YAML_UNSIGNED( "disableAlarmWarning", 1 ),
++  YAML_UNSIGNED( "stickMode", 2 ),
++  YAML_SIGNED( "timezone", 5 ),
++  YAML_UNSIGNED( "adjustRTC", 1 ),
++  YAML_UNSIGNED( "inactivityTimer", 8 ),
++  YAML_CUSTOM("telemetryBaudrate",r_telemetryBaudrate,nullptr),
++  YAML_UNSIGNED( "internalModuleBaudrate", 3 ),
++  YAML_SIGNED( "splashMode", 3 ),
++  YAML_SIGNED_CUST( "hapticMode", 2, r_beeperMode, w_beeperMode ),
++  YAML_SIGNED( "switchesDelay", 8 ),
++  YAML_UNSIGNED( "lightAutoOff", 8 ),
++  YAML_UNSIGNED( "templateSetup", 8 ),
++  YAML_SIGNED( "PPM_Multiplier", 8 ),
++  YAML_SIGNED_CUST( "hapticLength", 8, r_5pos, w_5pos ),
++  YAML_SIGNED_CUST( "beepLength", 3, r_5pos, w_5pos ),
++  YAML_SIGNED_CUST( "hapticStrength", 3, r_5pos, w_5pos ),
++  YAML_UNSIGNED( "gpsFormat", 1 ),
++  YAML_UNSIGNED( "audioMuteEnable", 1 ),
++  YAML_UNSIGNED_CUST( "speakerPitch", 8, r_spPitch, w_spPitch ),
++  YAML_SIGNED_CUST( "speakerVolume", 8, r_vol, w_vol ),
++  YAML_SIGNED_CUST( "vBatMin", 8, r_vbat_min, w_vbat_min ),
++  YAML_SIGNED_CUST( "vBatMax", 8, r_vbat_max, w_vbat_max ),
++  YAML_UNSIGNED( "backlightBright", 8 ),
++  YAML_UNSIGNED( "globalTimer", 32 ),
++  YAML_UNSIGNED( "bluetoothBaudrate", 4 ),
++  YAML_ENUM("bluetoothMode", 4, enum_BluetoothModes, NULL),
++  YAML_UNSIGNED( "countryCode", 2 ),
++  YAML_SIGNED( "pwrOnSpeed", 3 ),
++  YAML_SIGNED( "pwrOffSpeed", 3 ),
++  YAML_CUSTOM("jitterFilter",r_jitterFilter,nullptr),
++  YAML_UNSIGNED( "noJitterFilter", 1 ),
++  YAML_UNSIGNED( "imperial", 1 ),
++  YAML_UNSIGNED( "disableRssiPoweroffAlarm", 1 ),
++  YAML_UNSIGNED( "USBMode", 2 ),
++  YAML_UNSIGNED( "jackMode", 2 ),
++  YAML_PADDING( 1 ),
++  YAML_STRING("ttsLanguage", 2),
++  YAML_STRING("uiLanguage", 2),
++  YAML_SIGNED_CUST( "beepVolume", 4, r_5pos, w_5pos ),
++  YAML_SIGNED_CUST( "wavVolume", 4, r_5pos, w_5pos ),
++  YAML_SIGNED_CUST( "varioVolume", 4, r_5pos, w_5pos ),
++  YAML_SIGNED_CUST( "backgroundVolume", 4, r_5pos, w_5pos ),
++  YAML_SIGNED_CUST( "varioPitch", 8, r_vPitch, w_vPitch ),
++  YAML_SIGNED_CUST( "varioRange", 8, r_vPitch, w_vPitch ),
++  YAML_SIGNED( "varioRepeat", 8 ),
++  YAML_ARRAY("customFn", 88, 64, struct_CustomFunctionData, cfn_is_active),
++  YAML_CUSTOM("auxSerialMode",r_serialMode,nullptr),
++  YAML_CUSTOM("aux2SerialMode",r_serialMode,nullptr),
++  YAML_ARRAY("serialPort", 8, 4, struct_serialConfig, nullptr),
++  YAML_ARRAY("sticksConfig", 0, MAX_STICKS, struct_stickConfig, stick_name_valid),
++  YAML_ARRAY("slidersConfig", 0, MAX_POTS, struct_sliderConfig, nullptr),
++  YAML_PADDING( 8 ),
++  YAML_ARRAY("potsConfig", 4, 8, struct_potConfig, nullptr),
++  YAML_ARRAY("switchConfig", 32, 20, struct_switchDef, switchIsActive),
++  YAML_ARRAY("flexSwitches", 0, MAX_FLEX_SWITCHES, struct_flexSwitch, flex_sw_valid),
++  YAML_UNSIGNED( "backlightColor", 8 ),
++  YAML_STRING("bluetoothName", 10),
++  YAML_STRING("ownerRegistrationID", 8),
++  YAML_CUSTOM("rotEncDirection",r_rotEncDirection,nullptr),
++  YAML_UNSIGNED( "rotEncMode", 3 ),
++  YAML_PADDING( 2 ),
++  YAML_PADDING( 3 ),
++  YAML_SIGNED_CUST( "backlightSrc", 10, r_mixSrcRawEx, w_mixSrcRawEx ),
++  YAML_UNSIGNED( "radioGFDisabled", 1 ),
++  YAML_UNSIGNED( "radioTrainerDisabled", 1 ),
++  YAML_UNSIGNED( "modelHeliDisabled", 1 ),
++  YAML_UNSIGNED( "modelFMDisabled", 1 ),
++  YAML_UNSIGNED( "modelCurvesDisabled", 1 ),
++  YAML_UNSIGNED( "modelGVDisabled", 1 ),
++  YAML_SIGNED_CUST( "volumeSrc", 10, r_mixSrcRawEx, w_mixSrcRawEx ),
++  YAML_UNSIGNED( "modelLSDisabled", 1 ),
++  YAML_UNSIGNED( "modelSFDisabled", 1 ),
++  YAML_UNSIGNED( "modelCustomScriptsDisabled", 1 ),
++  YAML_UNSIGNED( "modelTelemetryDisabled", 1 ),
++  YAML_UNSIGNED( "disableTrainerPoweroffAlarm", 1 ),
++  YAML_UNSIGNED( "disablePwrOnOffHaptic", 1 ),
++  YAML_UNSIGNED( "modelQuickSelect", 1 ),
++  YAML_UNSIGNED( "oneLogPerDay", 1 ),
++  YAML_UNSIGNED( "keyLockEnabled", 1 ),
++  YAML_UNSIGNED( "invertLCD", 1 ),
++  YAML_UNSIGNED( "usbChargeDisabled", 1 ),
++  YAML_PADDING( 3 ),
++  YAML_UNSIGNED( "pwrOffIfInactive", 8 ),
++  YAML_ENUM("statusLedError", 2, enum_StatusLedColor, NULL),
++  YAML_ENUM("statusLedReady", 2, enum_StatusLedColor, NULL),
++  YAML_ENUM("statusLedEmit", 2, enum_StatusLedColor, NULL),
++  YAML_PADDING( 2 ),
++  YAML_END
++};
++static const struct YamlNode struct_unsigned_8[] = {
++  YAML_IDX,
++  YAML_UNSIGNED( "val", 8 ),
++  YAML_END
++};
++static const struct YamlNode struct_ModelHeader[] = {
++  YAML_STRING("name", 10),
++  YAML_ARRAY("modelId", 8, 2, struct_unsigned_8, NULL),
++  YAML_END
++};
++static const struct YamlNode struct_TimerData[] = {
++  YAML_IDX,
++  YAML_UNSIGNED( "start", 22 ),
++  YAML_SIGNED_CUST( "swtch", 10, r_swtchSrc, w_swtchSrc ),
++  YAML_SIGNED( "value", 22 ),
++  YAML_ENUM("mode", 3, enum_TimerModes, NULL),
++  YAML_UNSIGNED( "countdownBeep", 2 ),
++  YAML_UNSIGNED( "minuteBeep", 1 ),
++  YAML_UNSIGNED( "persistent", 2 ),
++  YAML_SIGNED( "countdownStart", 2 ),
++  YAML_UNSIGNED( "showElapsed", 1 ),
++  YAML_UNSIGNED( "extraHaptic", 1 ),
++  YAML_PADDING( 6 ),
++  YAML_STRING("name", 3),
++  YAML_END
++};
++static const struct YamlNode struct_CurveRef[] = {
++  YAML_UNSIGNED( "type", 4 ),
++  YAML_UNSIGNED_CUST( "value", 12, r_sourceNumVal, w_sourceNumVal ),
++  YAML_END
++};
++static const struct YamlNode struct_MixData[] = {
++  YAML_UNSIGNED( "destCh", 5 ),
++  YAML_SIGNED_CUST( "srcRaw", 10, r_mixSrcRawEx, w_mixSrcRawEx ),
++  YAML_UNSIGNED( "carryTrim", 1 ),
++  YAML_UNSIGNED( "mixWarn", 2 ),
++  YAML_ENUM("mltpx", 2, enum_MixerMultiplex, NULL),
++  YAML_UNSIGNED( "delayPrec", 1 ),
++  YAML_UNSIGNED( "speedPrec", 1 ),
++  YAML_UNSIGNED_CUST( "flightModes", 9, r_flightModes, w_flightModes ),
++  YAML_PADDING( 1 ),
++  YAML_UNSIGNED_CUST( "weight", 12, r_sourceNumVal, w_sourceNumVal ),
++  YAML_UNSIGNED_CUST( "offset", 12, r_sourceNumVal, w_sourceNumVal ),
++  YAML_UNSIGNED( "delayUp", 8 ),
++  YAML_SIGNED_CUST( "swtch", 10, r_swtchSrc, w_swtchSrc ),
++  YAML_PADDING( 6 ),
++  YAML_STRUCT("curve", 16, struct_CurveRef, NULL),
++  YAML_UNSIGNED( "delayDown", 8 ),
++  YAML_UNSIGNED( "speedUp", 8 ),
++  YAML_UNSIGNED( "speedDown", 8 ),
++  YAML_STRING("name", 6),
++  YAML_END
++};
++static const struct YamlNode struct_LimitData[] = {
++  YAML_IDX,
++  YAML_UNSIGNED_CUST( "min", 12, r_limitNumVal, w_limitNumVal ),
++  YAML_UNSIGNED_CUST( "max", 12, r_limitNumVal, w_limitNumVal ),
++  YAML_SIGNED( "ppmCenter", 10 ),
++  YAML_UNSIGNED_CUST( "offset", 12, r_limitNumVal, w_limitNumVal ),
++  YAML_UNSIGNED( "symetrical", 1 ),
++  YAML_UNSIGNED( "revert", 1 ),
++  YAML_SIGNED( "curve", 8 ),
++  YAML_STRING("name", 4),
++  YAML_END
++};
++static const struct YamlNode struct_ExpoData[] = {
++  YAML_UNSIGNED( "mode", 2 ),
++  YAML_UNSIGNED( "scale", 14 ),
++  YAML_UNSIGNED_CUST( "flightModes", 9, r_flightModes, w_flightModes ),
++  YAML_SIGNED_CUST( "srcRaw", 11, r_mixSrcRawEx, w_mixSrcRawEx ),
++  YAML_UNSIGNED_CUST( "weight", 12, r_sourceNumVal, w_sourceNumVal ),
++  YAML_CUSTOM("carryTrim",r_carryTrim,nullptr),
++  YAML_SIGNED( "trimSource", 6 ),
++  YAML_UNSIGNED_CUST( "offset", 12, r_sourceNumVal, w_sourceNumVal ),
++  YAML_SIGNED_CUST( "swtch", 10, r_swtchSrc, w_swtchSrc ),
++  YAML_PADDING( 4 ),
++  YAML_STRUCT("curve", 16, struct_CurveRef, NULL),
++  YAML_UNSIGNED( "chn", 5 ),
++  YAML_PADDING( 3 ),
++  YAML_STRING("name", 6),
++  YAML_END
++};
++static const struct YamlNode struct_CurveHeader[] = {
++  YAML_IDX,
++  YAML_UNSIGNED( "type", 1 ),
++  YAML_UNSIGNED( "smooth", 1 ),
++  YAML_SIGNED( "points", 6 ),
++  YAML_STRING("name", 3),
++  YAML_END
++};
++static const struct YamlNode struct_signed_8[] = {
++  YAML_IDX,
++  YAML_SIGNED( "val", 8 ),
++  YAML_END
++};
++static const struct YamlNode struct_LogicalSwitchData[] = {
++  YAML_IDX,
++  YAML_ENUM("func", 8, enum_LogicalSwitchesFunctions, NULL),
++  YAML_CUSTOM("def",r_logicSw,w_logicSw),
++  YAML_PADDING( 11 ),
++  YAML_PADDING( 10 ),
++  YAML_SIGNED_CUST( "andsw", 10, r_swtchSrc, w_swtchSrc ),
++  YAML_UNSIGNED( "lsPersist", 1 ),
++  YAML_UNSIGNED( "lsState", 1 ),
++  YAML_PADDING( 7 ),
++  YAML_PADDING( 16 ),
++  YAML_UNSIGNED( "delay", 8 ),
++  YAML_UNSIGNED( "duration", 8 ),
++  YAML_END
++};
++static const struct YamlNode struct_SwashRingData[] = {
++  YAML_ENUM("type", 8, enum_SwashType, NULL),
++  YAML_UNSIGNED( "value", 8 ),
++  YAML_UNSIGNED_CUST( "collectiveSource", 8, r_mixSrcRaw, w_mixSrcRaw ),
++  YAML_UNSIGNED_CUST( "aileronSource", 8, r_mixSrcRaw, w_mixSrcRaw ),
++  YAML_UNSIGNED_CUST( "elevatorSource", 8, r_mixSrcRaw, w_mixSrcRaw ),
++  YAML_SIGNED( "collectiveWeight", 8 ),
++  YAML_SIGNED( "aileronWeight", 8 ),
++  YAML_SIGNED( "elevatorWeight", 8 ),
++  YAML_END
++};
++static const struct YamlNode struct_trim_t[] = {
++  YAML_IDX,
++  YAML_SIGNED( "value", 11 ),
++  YAML_UNSIGNED( "mode", 5 ),
++  YAML_END
++};
++static const struct YamlNode struct_FlightModeData[] = {
++  YAML_IDX,
++  YAML_ARRAY("trim", 16, 6, struct_trim_t, NULL),
++  YAML_STRING("name", 6),
++  YAML_SIGNED_CUST( "swtch", 10, r_swtchSrc, w_swtchSrc ),
++  YAML_PADDING( 6 ),
++  YAML_UNSIGNED( "fadeIn", 8 ),
++  YAML_UNSIGNED( "fadeOut", 8 ),
++  YAML_ARRAY("gvars", 16, 15, struct_signed_16, gvar_is_active),
++  YAML_END
++};
++static const struct YamlNode struct_GVarData[] = {
++  YAML_IDX,
++  YAML_STRING("name", 3),
++  YAML_UNSIGNED( "min", 12 ),
++  YAML_UNSIGNED( "max", 12 ),
++  YAML_UNSIGNED( "popup", 1 ),
++  YAML_UNSIGNED( "prec", 1 ),
++  YAML_UNSIGNED( "unit", 2 ),
++  YAML_PADDING( 4 ),
++  YAML_END
++};
++static const struct YamlNode struct_VarioData[] = {
++  YAML_UNSIGNED_CUST( "source", 7, r_tele_sensor, w_tele_sensor ),
++  YAML_UNSIGNED( "centerSilent", 1 ),
++  YAML_SIGNED( "centerMax", 8 ),
++  YAML_SIGNED( "centerMin", 8 ),
++  YAML_SIGNED( "min", 8 ),
++  YAML_SIGNED( "max", 8 ),
++  YAML_END
++};
++static const struct YamlNode struct_RssiAlarmData[] = {
++  YAML_CUSTOM("disabled",r_rssiDisabled,nullptr),
++  YAML_CUSTOM("warning",r_rssiWarning,nullptr),
++  YAML_CUSTOM("critical",r_rssiCritical,nullptr),
++  YAML_END
++};
++static const struct YamlNode struct_RFAlarmData[] = {
++  YAML_SIGNED( "warning", 8 ),
++  YAML_SIGNED( "critical", 8 ),
++  YAML_END
++};
++static const struct YamlNode struct_PpmModule[] = {
++  YAML_SIGNED( "delay", 6 ),
++  YAML_UNSIGNED( "pulsePol", 1 ),
++  YAML_UNSIGNED( "outputType", 1 ),
++  YAML_SIGNED( "frameLength", 8 ),
++  YAML_END
++};
++static const struct YamlNode struct_anonymous_5[] = {
++  YAML_PADDING( 8 ),
++  YAML_UNSIGNED( "disableTelemetry", 1 ),
++  YAML_UNSIGNED( "disableMapping", 1 ),
++  YAML_UNSIGNED( "autoBindMode", 1 ),
++  YAML_UNSIGNED( "lowPowerMode", 1 ),
++  YAML_UNSIGNED( "receiverTelemetryOff", 1 ),
++  YAML_UNSIGNED( "receiverHigherChannels", 1 ),
++  YAML_PADDING( 2 ),
++  YAML_SIGNED( "optionValue", 8 ),
++  YAML_END
++};
++static const struct YamlNode struct_anonymous_6[] = {
++  YAML_UNSIGNED( "power", 2 ),
++  YAML_PADDING( 2 ),
++  YAML_UNSIGNED( "receiverTelemetryOff", 1 ),
++  YAML_UNSIGNED( "receiverHigherChannels", 1 ),
++  YAML_PADDING( 2 ),
++  YAML_PADDING( 8 ),
++  YAML_END
++};
++static const struct YamlNode struct_anonymous_7[] = {
++  YAML_PADDING( 6 ),
++  YAML_UNSIGNED( "noninverted", 1 ),
++  YAML_PADDING( 1 ),
++  YAML_SIGNED( "refreshRate", 8 ),
++  YAML_END
++};
++static const struct YamlNode struct_string_64[] = {
++  YAML_IDX,
++  YAML_STRING("val", 8),
++  YAML_END
++};
++static const struct YamlNode struct_anonymous_8[] = {
++  YAML_UNSIGNED( "receivers", 7 ),
++  YAML_UNSIGNED( "racingMode", 1 ),
++  YAML_ARRAY("receiverName", 64, 3, struct_string_64, NULL),
++  YAML_END
++};
++static const struct YamlNode struct_anonymous_9[] = {
++  YAML_ARRAY("rx_id", 8, 4, struct_unsigned_8, NULL),
++  YAML_UNSIGNED( "mode", 3 ),
++  YAML_UNSIGNED( "rfPower", 1 ),
++  YAML_UNSIGNED( "reserved", 4 ),
++  YAML_ARRAY("rx_freq", 8, 2, struct_unsigned_8, NULL),
++  YAML_END
++};
++static const struct YamlNode struct_anonymous_10[] = {
++  YAML_UNSIGNED( "emi", 2 ),
++  YAML_UNSIGNED( "telemetry", 1 ),
++  YAML_UNSIGNED( "phyMode", 3 ),
++  YAML_UNSIGNED( "reserved", 2 ),
++  YAML_UNSIGNED( "rfPower", 8 ),
++  YAML_END
++};
++static const struct YamlNode struct_anonymous_11[] = {
++  YAML_UNSIGNED( "raw12bits", 1 ),
++  YAML_UNSIGNED( "telemetryBaudrate", 3 ),
++  YAML_PADDING( 4 ),
++  YAML_END
++};
++static const struct YamlNode struct_anonymous_12[] = {
++  YAML_UNSIGNED( "telemetryBaudrate", 3 ),
++  YAML_UNSIGNED( "crsfArmingMode", 1 ),
++  YAML_PADDING( 4 ),
++  YAML_SIGNED_CUST( "crsfArmingTrigger", 10, r_swtchSrc, w_swtchSrc ),
++  YAML_SIGNED( "spare3", 6 ),
++  YAML_END
++};
++static const struct YamlNode struct_anonymous_13[] = {
++  YAML_UNSIGNED( "flags", 8 ),
++  YAML_UNSIGNED( "enableAETR", 1 ),
++  YAML_END
++};
++static const struct YamlNode union_anonymous_4_elmts[] = {
++  YAML_ARRAY("raw", 8, 25, struct_unsigned_8, NULL),
++  YAML_STRUCT("ppm", 16, struct_PpmModule, NULL),
++  YAML_STRUCT("multi", 24, struct_anonymous_5, NULL),
++  YAML_STRUCT("pxx", 16, struct_anonymous_6, NULL),
++  YAML_STRUCT("sbus", 16, struct_anonymous_7, NULL),
++  YAML_STRUCT("pxx2", 200, struct_anonymous_8, NULL),
++  YAML_STRUCT("flysky", 56, struct_anonymous_9, NULL),
++  YAML_STRUCT("afhds3", 16, struct_anonymous_10, NULL),
++  YAML_STRUCT("ghost", 8, struct_anonymous_11, NULL),
++  YAML_STRUCT("crsf", 24, struct_anonymous_12, NULL),
++  YAML_STRUCT("dsmp", 16, struct_anonymous_13, NULL),
++  YAML_END
++};
++static const struct YamlNode struct_ModuleData[] = {
++  YAML_IDX,
++  YAML_UNSIGNED_CUST( "type", 6, r_moduleType, w_moduleType ),
++  YAML_ENUM("antennaMode", 2, enum_AntennaModes, NULL),
++  YAML_CUSTOM("subType",r_modSubtype,w_modSubtype),
++  YAML_UNSIGNED( "channelsStart", 8 ),
++  YAML_SIGNED_CUST( "channelsCount", 8, r_channelsCount, w_channelsCount ),
++  YAML_ENUM("failsafeMode", 4, enum_FailsafeModes, NULL),
++  YAML_PADDING( 4 ),
++  YAML_UNION("mod", 200, union_anonymous_4_elmts, select_mod_type),
++  YAML_END
++};
++static const struct YamlNode struct_TrainerModuleData[] = {
++  YAML_UNSIGNED_CUST( "mode", 8, r_trainerMode, w_trainerMode ),
++  YAML_UNSIGNED( "channelsStart", 8 ),
++  YAML_SIGNED( "channelsCount", 8 ),
++  YAML_SIGNED( "frameLength", 8 ),
++  YAML_SIGNED( "delay", 6 ),
++  YAML_UNSIGNED( "pulsePol", 1 ),
++  YAML_PADDING( 1 ),
++  YAML_END
++};
++static const struct YamlNode union_ScriptDataInput_elmts[] = {
++  YAML_SIGNED( "value", 16 ),
++  YAML_UNSIGNED_CUST( "source", 16, r_mixSrcRaw, w_mixSrcRaw ),
++  YAML_END
++};
++static const struct YamlNode union_ScriptDataInput[] = {
++  YAML_IDX,
++  YAML_UNION("u", 16, union_ScriptDataInput_elmts, select_script_input),
++  YAML_END
++};
++static const struct YamlNode struct_ScriptData[] = {
++  YAML_IDX,
++  YAML_STRING("file", 6),
++  YAML_STRING("name", 6),
++  YAML_ARRAY("inputs", 16, 6, union_ScriptDataInput, NULL),
++  YAML_END
++};
++static const struct YamlNode struct_string_24[] = {
++  YAML_IDX,
++  YAML_STRING("val", 3),
++  YAML_END
++};
++static const struct YamlNode union_anonymous_14_elmts[] = {
++  YAML_UNSIGNED( "id", 16 ),
++  YAML_UNSIGNED( "persistentValue", 16 ),
++  YAML_END
++};
++static const struct YamlNode struct_anonymous_16[] = {
++  YAML_UNSIGNED( "physID", 5 ),
++  YAML_UNSIGNED( "rxIndex", 3 ),
++  YAML_END
++};
++static const struct YamlNode union_anonymous_15_elmts[] = {
++  YAML_STRUCT("frskyInstance", 8, struct_anonymous_16, NULL),
++  YAML_UNSIGNED( "instance", 8 ),
++  YAML_ENUM("formula", 8, enum_TelemetrySensorFormula, NULL),
++  YAML_END
++};
++static const struct YamlNode struct_anonymous_18[] = {
++  YAML_UNSIGNED( "ratio", 16 ),
++  YAML_SIGNED( "offset", 16 ),
++  YAML_END
++};
++static const struct YamlNode struct_anonymous_19[] = {
++  YAML_UNSIGNED( "source", 8 ),
++  YAML_UNSIGNED( "index", 8 ),
++  YAML_PADDING( 16 ),
++  YAML_END
++};
++static const struct YamlNode struct_CalcSensorSource[] = {
++  YAML_IDX,
++  YAML_SIGNED_CUST( "val", 8, r_calcSource, w_calcSource ),
++  YAML_END
++};
++static const struct YamlNode struct_anonymous_20[] = {
++  YAML_ARRAY("sources", 8, 4, struct_CalcSensorSource, NULL),
++  YAML_END
++};
++static const struct YamlNode struct_anonymous_21[] = {
++  YAML_UNSIGNED( "source", 8 ),
++  YAML_PADDING( 24 ),
++  YAML_END
++};
++static const struct YamlNode struct_anonymous_22[] = {
++  YAML_UNSIGNED( "gps", 8 ),
++  YAML_UNSIGNED( "alt", 8 ),
++  YAML_PADDING( 16 ),
++  YAML_END
++};
++static const struct YamlNode union_anonymous_17_elmts[] = {
++  YAML_STRUCT("custom", 32, struct_anonymous_18, NULL),
++  YAML_STRUCT("cell", 32, struct_anonymous_19, NULL),
++  YAML_STRUCT("calc", 32, struct_anonymous_20, NULL),
++  YAML_STRUCT("consumption", 32, struct_anonymous_21, NULL),
++  YAML_STRUCT("dist", 32, struct_anonymous_22, NULL),
++  YAML_UNSIGNED( "param", 32 ),
++  YAML_END
++};
++static const struct YamlNode struct_TelemetrySensor[] = {
++  YAML_IDX,
++  YAML_UNION("id1", 16, union_anonymous_14_elmts, select_id1),
++  YAML_UNION("id2", 8, union_anonymous_15_elmts, select_id2),
++  YAML_STRING("label", 4),
++  YAML_UNSIGNED( "subId", 8 ),
++  YAML_ENUM("type", 1, enum_TelemetrySensorType, NULL),
++  YAML_PADDING( 1 ),
++  YAML_UNSIGNED( "unit", 6 ),
++  YAML_UNSIGNED( "prec", 2 ),
++  YAML_UNSIGNED( "autoOffset", 1 ),
++  YAML_UNSIGNED( "filter", 1 ),
++  YAML_UNSIGNED( "logs", 1 ),
++  YAML_UNSIGNED( "persistent", 1 ),
++  YAML_UNSIGNED( "onlyPositive", 1 ),
++  YAML_PADDING( 1 ),
++  YAML_UNION("cfg", 32, union_anonymous_17_elmts, select_sensor_cfg),
++  YAML_END
++};
++static const struct YamlNode struct_FrSkyBarData[] = {
++  YAML_IDX,
++  YAML_UNSIGNED_CUST( "source", 16, r_mixSrcRaw, w_mixSrcRaw ),
++  YAML_SIGNED( "barMin", 16 ),
++  YAML_SIGNED( "barMax", 16 ),
++  YAML_END
++};
++static const struct YamlNode struct_LineDataSource[] = {
++  YAML_IDX,
++  YAML_UNSIGNED_CUST( "val", 16, r_mixSrcRaw, w_mixSrcRaw ),
++  YAML_END
++};
++static const struct YamlNode struct_FrSkyLineData[] = {
++  YAML_IDX,
++  YAML_ARRAY("sources", 16, 2, struct_LineDataSource, NULL),
++  YAML_END
++};
++static const struct YamlNode struct_TelemetryScriptData[] = {
++  YAML_STRING("file", 6),
++  YAML_ARRAY("inputs", 16, 8, struct_signed_16, NULL),
++  YAML_END
++};
++static const struct YamlNode union_TelemetryScreenData_u_elmts[] = {
++  YAML_ARRAY("bars", 48, 4, struct_FrSkyBarData, NULL),
++  YAML_ARRAY("lines", 32, 4, struct_FrSkyLineData, NULL),
++  YAML_STRUCT("script", 176, struct_TelemetryScriptData, NULL),
++  YAML_END
++};
++static const struct YamlNode struct_TelemetryScreenData[] = {
++  YAML_IDX,
++  YAML_CUSTOM("type",r_tele_screen_type,w_tele_screen_type),
++  YAML_UNION("u", 192, union_TelemetryScreenData_u_elmts, select_tele_screen_data),
++  YAML_END
++};
++static const struct YamlNode struct_USBJoystickChData[] = {
++  YAML_IDX,
++  YAML_ENUM("mode", 3, enum_USBJoystickCh, NULL),
++  YAML_UNSIGNED( "inversion", 1 ),
++  YAML_UNSIGNED( "param", 4 ),
++  YAML_UNSIGNED( "btn_num", 5 ),
++  YAML_UNSIGNED( "switch_npos", 3 ),
++  YAML_END
++};
++static const struct YamlNode struct_UserData[] = {
++  YAML_IDX,
++  YAML_CUSTOM("key",r_userdata_key,w_userdata_key),
++  YAML_CUSTOM("type",r_userdata_type,w_userdata_type),
++  YAML_CUSTOM("value",r_userdata_value,w_userdata_value),
++  YAML_END
++};
++static const struct YamlNode struct_ModelData[] = {
++  YAML_CUSTOM("semver",nullptr,w_semver),
++  YAML_STRUCT("header", 96, struct_ModelHeader, NULL),
++  YAML_ARRAY("timers", 96, 3, struct_TimerData, NULL),
++  YAML_UNSIGNED( "telemetryProtocol", 3 ),
++  YAML_UNSIGNED( "thrTrim", 1 ),
++  YAML_UNSIGNED( "noGlobalFunctions", 1 ),
++  YAML_UNSIGNED( "displayTrims", 2 ),
++  YAML_UNSIGNED( "ignoreSensorIds", 1 ),
++  YAML_SIGNED( "trimInc", 3 ),
++  YAML_UNSIGNED( "disableThrottleWarning", 1 ),
++  YAML_UNSIGNED( "displayChecklist", 1 ),
++  YAML_UNSIGNED( "extendedLimits", 1 ),
++  YAML_UNSIGNED( "extendedTrims", 1 ),
++  YAML_UNSIGNED( "throttleReversed", 1 ),
++  YAML_UNSIGNED( "enableCustomThrottleWarning", 1 ),
++  YAML_UNSIGNED( "disableTelemetryWarning", 1 ),
++  YAML_UNSIGNED( "showInstanceIds", 1 ),
++  YAML_UNSIGNED( "checklistInteractive", 1 ),
++  YAML_ENUM("potsWarnMode", 2, enum_PotsWarnMode, NULL),
++  YAML_ENUM("jitterFilter", 2, enum_ModelOverridableEnable, NULL),
++  YAML_UNSIGNED( "thrTrimSw", 3 ),
++  YAML_ENUM("usbMode", 3, enum_ModelUsbMode, NULL),
++  YAML_PADDING( 2 ),
++  YAML_SIGNED( "customThrottleWarningPosition", 8 ),
++  YAML_UNSIGNED( "beepANACenter", 16 ),
++  YAML_ARRAY("mixData", 168, 64, struct_MixData, NULL),
++  YAML_ARRAY("limitData", 88, 32, struct_LimitData, NULL),
++  YAML_ARRAY("expoData", 152, 64, struct_ExpoData, NULL),
++  YAML_ARRAY("curves", 32, 32, struct_CurveHeader, NULL),
++  YAML_ARRAY("points", 8, 512, struct_signed_8, NULL),
++  YAML_ARRAY("logicalSw", 80, 64, struct_LogicalSwitchData, NULL),
++  YAML_ARRAY("customFn", 88, 64, struct_CustomFunctionData, cfn_is_active),
++  YAML_STRUCT("swashR", 64, struct_SwashRingData, swash_is_active),
++  YAML_ARRAY("flightModeData", 416, 9, struct_FlightModeData, fmd_is_active),
++  YAML_UNSIGNED_CUST( "thrTraceSrc", 8, r_thrSrc, w_thrSrc ),
++  YAML_CUSTOM("switchWarningState",r_swtchWarn,nullptr),
++  YAML_ARRAY("switchWarning", 2, 32, struct_swtchWarn, nullptr),
++  YAML_ARRAY("gvars", 56, 15, struct_GVarData, NULL),
++  YAML_STRUCT("varioData", 40, struct_VarioData, NULL),
++  YAML_UNSIGNED_CUST( "rssiSource", 8, r_tele_sensor, w_tele_sensor ),
++  YAML_STRUCT("rssiAlarms", 0, struct_RssiAlarmData, NULL),
++  YAML_STRUCT("rfAlarms", 16, struct_RFAlarmData, NULL),
++  YAML_ARRAY("moduleData", 232, 2, struct_ModuleData, NULL),
++  YAML_ARRAY("failsafeChannels", 16, 32, struct_signed_16, NULL),
++  YAML_STRUCT("trainerData", 40, struct_TrainerModuleData, NULL),
++  YAML_ARRAY("scriptsData", 192, 7, struct_ScriptData, NULL),
++  YAML_ARRAY("inputNames", 24, 32, struct_string_24, NULL),
++  YAML_UNSIGNED( "potsWarnEnabled", 8 ),
++  YAML_ARRAY("potsWarnPosition", 8, 8, struct_signed_8, NULL),
++  YAML_ARRAY("telemetrySensors", 112, 40, struct_TelemetrySensor, NULL),
++  YAML_PADDING( 8 ),
++  YAML_ARRAY("screens", 192, 4, struct_TelemetryScreenData, NULL),
++  YAML_UNSIGNED( "view", 8 ),
++  YAML_STRING("modelRegistrationID", 8),
++  YAML_UNSIGNED( "usbJoystickExtMode", 1 ),
++  YAML_ENUM("usbJoystickIfMode", 3, enum_USBJoystickIfMode, NULL),
++  YAML_UNSIGNED( "usbJoystickCircularCut", 4 ),
++  YAML_ARRAY("usbJoystickCh", 16, 26, struct_USBJoystickChData, NULL),
++  YAML_ENUM("radioGFDisabled", 2, enum_ModelOverridableEnable, NULL),
++  YAML_ENUM("radioTrainerDisabled", 2, enum_ModelOverridableEnable, NULL),
++  YAML_ENUM("modelHeliDisabled", 2, enum_ModelOverridableEnable, NULL),
++  YAML_ENUM("modelFMDisabled", 2, enum_ModelOverridableEnable, NULL),
++  YAML_ENUM("modelCurvesDisabled", 2, enum_ModelOverridableEnable, NULL),
++  YAML_ENUM("modelGVDisabled", 2, enum_ModelOverridableEnable, NULL),
++  YAML_ENUM("modelLSDisabled", 2, enum_ModelOverridableEnable, NULL),
++  YAML_ENUM("modelSFDisabled", 2, enum_ModelOverridableEnable, NULL),
++  YAML_ENUM("modelCustomScriptsDisabled", 2, enum_ModelOverridableEnable, NULL),
++  YAML_ENUM("modelTelemetryDisabled", 2, enum_ModelOverridableEnable, NULL),
++  YAML_PADDING( 4 ),
++  YAML_ARRAY("userData", 0, 50, struct_UserData, userdata_is_active),
++  YAML_END
++};
++static const struct YamlNode struct_PartialModel[] = {
++  YAML_CUSTOM("semver",nullptr,w_semver),
++  YAML_STRUCT("header", 96, struct_ModelHeader, NULL),
++  YAML_ARRAY("moduleData", 232, 2, struct_ModuleData, NULL),
++  YAML_END
++};
++
++#define MAX_RADIODATA_MODELDATA_PARTIALMODEL_STR_LEN 29
++
++static const struct YamlNode __RadioData_root_node = YAML_ROOT( struct_RadioData );
++
++const YamlNode* get_radiodata_nodes()
++{
++   return &__RadioData_root_node;
++}
++static const struct YamlNode __ModelData_root_node = YAML_ROOT( struct_ModelData );
++
++const YamlNode* get_modeldata_nodes()
++{
++   return &__ModelData_root_node;
++}
++static const struct YamlNode __PartialModel_root_node = YAML_ROOT( struct_PartialModel );
++
++const YamlNode* get_partialmodel_nodes()
++{
++   return &__PartialModel_root_node;
++}
++
+diff --git a/radio/src/targets/baton/CMakeLists.txt b/radio/src/targets/baton/CMakeLists.txt
+new file mode 100644
+index 0000000..8ae709a
+--- /dev/null
++++ b/radio/src/targets/baton/CMakeLists.txt
+@@ -0,0 +1,145 @@
++option(SHUTDOWN_CONFIRMATION "Shutdown confirmation" OFF)
++option(PXX1 "PXX1 protocol support" ON)
++option(PXX2 "PXX2 protocol support" OFF)
++option(AFHDS3 "AFHDS3 TX Module" OFF)
++option(GHOST "Ghost TX Module" OFF)
++option(INTERNAL_MODULE_PPM "Support for PPM internal module" OFF)
++option(AUTOUPDATE "Auto update internal chips from SD" OFF)
++option(BIND_KEY "Enable bind button" OFF)
++option(BLUETOOTH "FrSky BT module support" OFF)
++option(RGBLEDS "WS2812 addressable LED support" OFF)
++
++set(USE_RTC_CLOCK YES)
++set(TARGET_DIR baton)
++
++set(HSE_VALUE 8000000)
++set(PPM_LIMITS_SYMETRICAL YES)
++
++# PCBN14 is defined for the shared 128x64 code paths of the n14 family; RADIO_BATON for Baton specifics
++add_definitions(-DPCBTARANIS -DPCBN14 -DPCBBATON -DAUDIO -DVOICE)
++
++set(PWR_BUTTON "PRESS" CACHE STRING "Pwr button type (PRESS/SWITCH)")
++set(HAPTIC NO)
++set(GUI_DIR 128x64)
++set(BITMAPS_DIR 128x64)
++set(BITMAPS_TARGET 9x_bitmaps)
++set(FONTS_TARGET 9x_fonts_1bit)
++add_definitions(-DPWR_BUTTON_${PWR_BUTTON})
++set(INTERNAL_MODULES CRSF CACHE STRING "Internal modules")  # ELRS (ESP32 + E28) on USART1
++set(DEFAULT_INTERNAL_MODULE CROSSFIRE CACHE STRING "Default internal module")
++set(INTERNAL_MODULE_SERIAL YES)
++set(LCD_DRIVER lcd_driver_newspi.cpp)
++set(ROTARY_ENCODER NO)
++set(MODULE_SIZE_SML YES)
++set(USB_CHARGER NO)  # IP2326 charges from VBUS by itself
++set(FLAVOUR baton)
++set(CPU_TYPE_FULL STM32H562xx)  # STM32H563VGT6: H562 code base (H563 = H562 + extra peripherals)
++set(ENABLE_SERIAL_PASSTHROUGH ON CACHE BOOL "Enable serial passthrough")
++
++
++set(CPU_TYPE STM32H5)
++set(RTC_BACKUP_RAM YES)
++add_definitions(-DSTM32H562xx -DSTM32H5)
++set(TARGET_LINKER_DIR stm32h563vg)  # 1 MB flash (VGT6)
++
++if(ENABLE_SERIAL_PASSTHROUGH)
++  set(CLI ON "Enable CLI")
++endif()
++
++add_definitions(-DINTERNAL_MODULE_SERIAL)
++
++set(BOARD generic_h5)
++
++include_directories(boards/${BOARD})
++
++set(TARGET_SRC_DIR targets/${TARGET_DIR})
++set(BOARD_SRC_DIR boards/${BOARD})
++
++set(BOARD_COMMON_SRC
++  ${BOARD_SRC_DIR}/board.cpp
++  ${BOARD_SRC_DIR}/system_clock.cpp
++  ${BOARD_SRC_DIR}/backlight_driver.cpp
++  ${BOARD_SRC_DIR}/${LCD_DRIVER}
++  targets/common/arm/stm32/abnormal_reboot.cpp
++  targets/common/arm/stm32/delays_driver.cpp
++  targets/common/arm/stm32/flash_driver.cpp
++  targets/common/arm/stm32/pwr_driver.cpp
++  targets/common/arm/stm32/rtc_driver.cpp
++  targets/common/arm/stm32/watchdog_driver.cpp
++)
++
++if(ROTARY_ENCODER)
++  list(APPEND BOARD_COMMON_SRC
++    targets/common/arm/stm32/rotary_encoder_driver.cpp
++  )
++endif()
++
++if(BLUETOOTH)
++  list(APPEND BOARD_COMMON_SRC
++    targets/common/arm/stm32/bluetooth_driver.cpp
++  )
++endif()
++
++# Bootloader board library
++add_library(board_bl OBJECT EXCLUDE_FROM_ALL
++  ${BOARD_COMMON_SRC}
++  ${RADIO_SRC_DIR}/gui/common/stdlcd/boot_menu.cpp
++)
++# add_dependencies(board_bl ${BITMAPS_TARGET})
++set(BOOTLOADER_SRC ${BOOTLOADER_SRC} $<TARGET_OBJECTS:board_bl>)
++
++# Firmware board library
++add_library(board OBJECT EXCLUDE_FROM_ALL
++  ${BOARD_COMMON_SRC}
++  targets/common/arm/stm32/audio_dac_driver.cpp
++  targets/common/arm/stm32/heartbeat_driver.cpp
++  targets/common/arm/stm32/mixer_scheduler_driver.cpp
++  targets/common/arm/stm32/module_timer_driver.cpp
++  targets/common/arm/stm32/stm32_pulse_driver.cpp
++  targets/common/arm/stm32/stm32_softserial_driver.cpp
++  targets/common/arm/stm32/stm32_switch_driver.cpp
++  targets/common/arm/stm32/trainer_driver.cpp
++)
++set(FIRMWARE_SRC ${FIRMWARE_SRC} $<TARGET_OBJECTS:board>)
++
++if(RGBLEDS)
++  target_sources(board PRIVATE targets/common/arm/stm32/stm32_rgbleds.cpp)
++  add_definitions(-DRGBLEDS)
++endif()
++
++if(USB_CHARGE_LED)
++  add_definitions(-DUSB_CHARGE_LED)
++endif()
++
++if(USB_CHARGER)
++  add_definitions(-DUSB_CHARGER)
++  add_definitions(-DUSB_CHARGE_CONTROL)
++endif()
++
++if(USE_RTC_CLOCK)
++  add_definitions(-DRTCLOCK)
++endif()
++
++set(SRC ${SRC}
++  io/frsky_firmware_update.cpp
++  io/multi_firmware_update.cpp
++)
++
++set(GUI_SRC ${GUI_SRC}
++  model_input_edit.cpp
++  model_mix_edit.cpp
++  model_display.cpp
++  radio_diagkeys.cpp
++  radio_diaganas.cpp
++  view_channels.cpp
++  view_telemetry.cpp
++  view_about.cpp
++  bmp.cpp
++)
++
++set(FIRMWARE_SRC
++  ${FIRMWARE_SRC}
++  bootloader/loadboot.cpp
++  )
++
++set(RADIO_DEPENDENCIES ${RADIO_DEPENDENCIES} ${BITMAPS_TARGET})
+diff --git a/radio/src/targets/baton/hal.h b/radio/src/targets/baton/hal.h
+new file mode 100644
+index 0000000..62ac0ef
+--- /dev/null
++++ b/radio/src/targets/baton/hal.h
+@@ -0,0 +1,217 @@
++/*
++ * Copyright (C) EdgeTX
++ *
++ * Based on code named
++ *   opentx - https://github.com/opentx/opentx
++ *   th9x - http://code.google.com/p/th9x
++ *   er9x - http://code.google.com/p/er9x
++ *   gruvin9x - http://code.google.com/p/gruvin9x
++ *
++ * License GPLv2: http://www.gnu.org/licenses/gpl-2.0.html
++ *
++ * This program is free software; you can redistribute it and/or modify
++ * it under the terms of the GNU General Public License version 2 as
++ * published by the Free Software Foundation.
++ *
++ * This program is distributed in the hope that it will be useful,
++ * but WITHOUT ANY WARRANTY; without even the implied warranty of
++ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
++ * GNU General Public License for more details.
++ */
++
++/*
++Baton TX (Elyvate): pocket ExpressLRS 2.4 GHz radio, STM32H563VGT6 (1 MB flash),
++128x64 SSD1309 OLED, internal ELRS module (ESP32-WROOM-32UE + EBYTE E28) on USART1.
++Pin map: baton-tx repo, kicad/stm32_pinmap.csv (audited against ST's open pin data).
++Started from the n14 target (STM32H562, same OLED controller, same trainer pins).
++
++GPDMA1
++Channel0:  ADC_DMA_STREAM (ADC2)
++Channel1:  INTMODULE_DMA_STREAM (USART1 TX, ELRS)
++Channel2:  INTMODULE_RX_DMA_STREAM (USART1 RX, ELRS)
++Channel5:  AUDIO_DMA (DAC1_CH1, PA4 -> PAM8302)
++(channels 6/7 are 2D-capable: not used for circular RX, see the n14 notes)
++
++TIM3:   TRAINER_TIMER (PC6 out CH1, PC7 in CH2)
++TIM6:   AUDIO_TIMER (DAC trigger)
++TIM12:  MIXER_SCHEDULER_TIMER
++TIM14:  MS_TIMER
++*/
++
++#pragma once
++
++#include "hal_settings.h"
++
++// Keys (polled; EXTI lines are shared, only the power button uses EXTI8)
++#define KEYS_GPIO_REG_EXIT            GPIOC
++#define KEYS_GPIO_PIN_EXIT            LL_GPIO_PIN_5  // PC.05 RTN
++#define KEYS_GPIO_REG_ENTER           GPIOB
++#define KEYS_GPIO_PIN_ENTER           LL_GPIO_PIN_15 // PB.15
++#define KEYS_GPIO_REG_PAGEUP          GPIOE
++#define KEYS_GPIO_PIN_PAGEUP          LL_GPIO_PIN_3  // PE.03 left 5-way centre
++#define KEYS_GPIO_REG_PAGEDN          GPIOA
++#define KEYS_GPIO_PIN_PAGEDN          LL_GPIO_PIN_8  // PA.08 right 5-way centre
++#define KEYS_GPIO_REG_PLUS            GPIOD
++#define KEYS_GPIO_PIN_PLUS            LL_GPIO_PIN_14 // PD.14 UP
++#define KEYS_GPIO_REG_MINUS           GPIOB
++#define KEYS_GPIO_PIN_MINUS           LL_GPIO_PIN_12 // PB.12 DOWN
++#define KEYS_GPIO_REG_MDL             GPIOC
++#define KEYS_GPIO_PIN_MDL             LL_GPIO_PIN_4  // PC.04
++#define KEYS_GPIO_REG_SYS             GPIOE
++#define KEYS_GPIO_PIN_SYS             LL_GPIO_PIN_4  // PE.04
++#define KEYS_GPIO_REG_TELE            GPIOA
++#define KEYS_GPIO_PIN_TELE            LL_GPIO_PIN_6  // PA.06
++
++// Trims (two 5-way switches, COM to GND)
++#define TRIMS_GPIO_REG_LHL            GPIOE
++#define TRIMS_GPIO_PIN_LHL            LL_GPIO_PIN_5  // PE.05
++#define TRIMS_GPIO_REG_LHR            GPIOC
++#define TRIMS_GPIO_PIN_LHR            LL_GPIO_PIN_13 // PC.13 (backup domain, input only)
++#define TRIMS_GPIO_REG_LVD            GPIOE
++#define TRIMS_GPIO_PIN_LVD            LL_GPIO_PIN_6  // PE.06
++#define TRIMS_GPIO_REG_LVU            GPIOE
++#define TRIMS_GPIO_PIN_LVU            LL_GPIO_PIN_2  // PE.02
++#define TRIMS_GPIO_REG_RVD            GPIOD
++#define TRIMS_GPIO_PIN_RVD            LL_GPIO_PIN_10 // PD.10
++#define TRIMS_GPIO_REG_RVU            GPIOD
++#define TRIMS_GPIO_PIN_RVU            LL_GPIO_PIN_15 // PD.15
++#define TRIMS_GPIO_REG_RHL            GPIOD
++#define TRIMS_GPIO_PIN_RHL            LL_GPIO_PIN_11 // PD.11
++#define TRIMS_GPIO_REG_RHR            GPIOD
++#define TRIMS_GPIO_PIN_RHR            LL_GPIO_PIN_12 // PD.12
++
++// Switches (SD is the roller pot P3)
++#define SWITCHES_GPIO_REG_A           GPIOE
++#define SWITCHES_GPIO_PIN_A           LL_GPIO_PIN_0  // PE.00 SA push, 2 pos
++#define SWITCHES_GPIO_REG_B           GPIOB
++#define SWITCHES_GPIO_PIN_B           LL_GPIO_PIN_8  // PB.08 SB latching push
++#define SWITCHES_GPIO_REG_C           GPIOA
++#define SWITCHES_GPIO_PIN_C           LL_GPIO_PIN_15 // PA.15 SC latching push (JTDI after reset)
++#define SWITCHES_GPIO_REG_E_H         GPIOB
++#define SWITCHES_GPIO_PIN_E_H         LL_GPIO_PIN_4  // PB.04 (NJTRST after reset)
++#define SWITCHES_GPIO_REG_E_L         GPIOB
++#define SWITCHES_GPIO_PIN_E_L         LL_GPIO_PIN_5  // PB.05
++#define SWITCHES_GPIO_REG_F_H         GPIOD
++#define SWITCHES_GPIO_PIN_F_H         LL_GPIO_PIN_1  // PD.01
++#define SWITCHES_GPIO_REG_F_L         GPIOD
++#define SWITCHES_GPIO_PIN_F_L         LL_GPIO_PIN_0  // PD.00
++
++// ADC: sticks, P1/P2 face pots, P3 = SD roller, VBAT. Inputs: 1k / 10 nF RC on +3V3A.
++#define ADC_MAIN                      ADC2   // RTC bat reading is only available on ADC2
++#define ADC_DMA                       GPDMA1
++#define ADC_DMA_CHANNEL               LL_GPDMA1_REQUEST_ADC2
++#define ADC_DMA_STREAM                LL_DMA_CHANNEL_0
++#define ADC_DMA_STREAM_IRQ            GPDMA1_Channel0_IRQn
++#define ADC_DMA_STREAM_IRQHandler     GPDMA1_Channel0_IRQHandler
++#define ADC_SAMPTIME                  LL_ADC_SAMPLINGTIME_47CYCLES_5 // 1k/10n source: long sample OK
++#define ADC_CHANNEL_RTC_BAT           LL_ADC_CHANNEL_VBAT
++
++#define ADC_GPIO_PIN_STICK_LH         LL_GPIO_PIN_0  // PA.00
++#define ADC_GPIO_PIN_STICK_LV         LL_GPIO_PIN_1  // PA.01
++#define ADC_GPIO_PIN_STICK_RV         LL_GPIO_PIN_2  // PC.02
++#define ADC_GPIO_PIN_STICK_RH         LL_GPIO_PIN_0  // PC.00
++#define ADC_GPIO_PIN_POT1             LL_GPIO_PIN_2  // PA.02
++#define ADC_GPIO_PIN_POT2             LL_GPIO_PIN_1  // PC.01
++#define ADC_GPIO_PIN_POT3             LL_GPIO_PIN_3  // PC.03 SD roller
++#define ADC_GPIO_PIN_BATT             LL_GPIO_PIN_3  // PA.03 (1M / 330k)
++#define ADC_CHANNEL_STICK_LH          LL_ADC_CHANNEL_0  // ADC12_INP0
++#define ADC_CHANNEL_STICK_LV          LL_ADC_CHANNEL_1  // ADC12_INP1
++#define ADC_CHANNEL_STICK_RV          LL_ADC_CHANNEL_12 // ADC12_INP12
++#define ADC_CHANNEL_STICK_RH          LL_ADC_CHANNEL_10 // ADC12_INP10
++#define ADC_CHANNEL_POT1              LL_ADC_CHANNEL_14 // ADC12_INP14
++#define ADC_CHANNEL_POT2              LL_ADC_CHANNEL_11 // ADC12_INP11
++#define ADC_CHANNEL_POT3              LL_ADC_CHANNEL_13 // ADC12_INP13
++#define ADC_CHANNEL_BATT              LL_ADC_CHANNEL_15 // ADC12_INP15
++#define ADC_GPIOA_PINS                (ADC_GPIO_PIN_STICK_LH | ADC_GPIO_PIN_STICK_LV | ADC_GPIO_PIN_POT1 | ADC_GPIO_PIN_BATT)
++#define ADC_GPIOC_PINS                (ADC_GPIO_PIN_STICK_RV | ADC_GPIO_PIN_STICK_RH | ADC_GPIO_PIN_POT2 | ADC_GPIO_PIN_POT3)
++#define ADC_VREF_PREC2                330   // VREF+ = +3V3A (VREFBUF off)
++
++// Power: press-and-hold. PE8 low while the button is held (BAT54C), PB1 high latches Q1.
++#define PWR_SWITCH_GPIO               GPIO_PIN(GPIOE, 8)  // PE.08 PWR_SW_N
++#define PWR_ON_GPIO                   GPIO_PIN(GPIOB, 1)  // PB.01 PWR_HOLD
++
++// Internal module: ESP32 + E28 (ELRS), own TPS54202 rail switched by RF_PWR_EN.
++// PB7 (ESP EN) and PB9 (ESP IO0) are left as inputs (10k pull-ups to +3V3_RF on the board):
++// driving them high while the RF rail is off would back-power the ESP32.
++#define INTMODULE_PWR_GPIO              GPIO_PIN(GPIOD, 3)  // PD.03 RF_PWR_EN
++#define INTMODULE_BOOTCMD_BSP
++#define INTMODULE_BOOTCMD_GPIO_PIN      GPIO_PIN(GPIOB, 9)  // PB.09 -> ESP32 IO0
++#define INTERNAL_MODULE_BOOTCMD(en)                                   \
++  do {                                                                \
++    if (en) {                                                         \
++      gpio_init(INTMODULE_BOOTCMD_GPIO_PIN, GPIO_OUT, GPIO_PIN_SPEED_LOW); \
++      gpio_clear(INTMODULE_BOOTCMD_GPIO_PIN);                         \
++    } else {                                                          \
++      gpio_init(INTMODULE_BOOTCMD_GPIO_PIN, GPIO_IN, GPIO_PIN_SPEED_LOW); \
++    }                                                                 \
++  } while (0)
++#define INTMODULE_TX_GPIO               GPIO_PIN(GPIOA, 9)   // PA.09 USART1_TX -> ESP RXD0
++#define INTMODULE_RX_GPIO               GPIO_PIN(GPIOA, 10)  // PA.10 USART1_RX <- ESP TXD0
++#define INTMODULE_USART                 USART1
++#define INTMODULE_USART_IRQHandler      USART1_IRQHandler
++#define INTMODULE_USART_IRQn            USART1_IRQn
++#define INTMODULE_DMA                   GPDMA1
++#define INTMODULE_DMA_STREAM            LL_DMA_CHANNEL_1
++#define INTMODULE_DMA_STREAM_IRQ        GPDMA1_Channel1_IRQn
++#define INTMODULE_DMA_STREAM_IRQHandler GPDMA1_Channel1_IRQHandler
++#define INTMODULE_DMA_CHANNEL           LL_GPDMA1_REQUEST_USART1_TX
++#define INTMODULE_RX_DMA                GPDMA1
++#define INTMODULE_RX_DMA_STREAM         LL_DMA_CHANNEL_2
++#define INTMODULE_RX_DMA_CHANNEL        LL_GPDMA1_REQUEST_USART1_RX
++
++// No external module bay
++
++// Telemetry: none (ELRS telemetry comes back over the internal module UART)
++
++// USB
++#define USB_GPIO_VBUS                   GPIO_PIN(GPIOB, 6)   // PB.06 (1k / 1.5k from VBUS_D)
++
++// Charger status (IP2326 BAT_STAT, low only in trickle charge): read-only, unused by EdgeTX
++#define CHARGER_STAT_GPIO               GPIO_PIN(GPIOB, 10)  // PB.10
++
++// Status LED (green, D5)
++#define STATUS_LED_GPIO                 GPIO_PIN(GPIOD, 7)   // PD.07
++
++// LCD: SSD1309 128x64 on SPI1 (PA5 SCK, PA7 MOSI, AF5)
++#define SSD1309_LCD
++#define LCD_MOSI_GPIO                 GPIO_PIN(GPIOA, 7)  // PA.07 SPI1_MOSI
++#define LCD_CLK_GPIO                  GPIO_PIN(GPIOA, 5)  // PA.05 SPI1_SCK
++#define LCD_A0_GPIO                   GPIO_PIN(GPIOD, 5)  // PD.05 OLED_DC
++#define LCD_NCS_GPIO                  GPIO_PIN(GPIOD, 6)  // PD.06 OLED_CS
++#define LCD_RST_GPIO                  GPIO_PIN(GPIOD, 4)  // PD.04 OLED_RST
++// Legacy F4-style LCD_DMA names kept as in n14 (OLED refresh is polled)
++#define LCD_DMA                       DMA1
++#define LCD_DMA_Stream                DMA1_Stream7
++#define LCD_DMA_Stream_IRQn           DMA1_Stream7_IRQn
++#define LCD_DMA_Stream_IRQHandler     DMA1_Stream7_IRQHandler
++#define LCD_DMA_FLAGS                 (DMA_HIFCR_CTCIF7 | DMA_HIFCR_CHTIF7 | DMA_HIFCR_CTEIF7 | DMA_HIFCR_CDMEIF7 | DMA_HIFCR_CFEIF7)
++#define LCD_DMA_FLAG_INT              DMA_HIFCR_CTCIF7
++#define LCD_SPI                       SPI1
++#define LCD_GPIO_AF                   GPIO_AF5
++#define LCD_SPI_PRESCALER             SPI_CR1_BR_1
++
++// microSD on SDMMC1, 4-bit, card detect PB2 (switch to GND)
++#define STORAGE_USE_SDIO
++#define SD_PRESENT_GPIO               GPIO_PIN(GPIOB, 2)   // PB.02
++#define SD_SDIO                       SDMMC1
++#define SD_SDIO_TRANSFER_CLK_DIV      SDMMC_NSPEED_CLK_DIV
++
++// Audio: DAC1_OUT1 (PA4) -> PAM8302 (gain 1.76), PB0 = amplifier shutdown (high = on)
++#define AUDIO_OUTPUT_GPIO             GPIO_PIN(GPIOA, 4)   // PA.04
++#define AUDIO_MUTE_GPIO               GPIO_PIN(GPIOB, 0)   // PB.00 AUDIO_EN (PAM8302 SD, active low = muted)
++#define INVERTED_MUTE_PIN                                 // high = amplifier on
++#define AUDIO_MUTE_DELAY              500  // ms
++#define AUDIO_UNMUTE_DELAY            150  // ms
++#define AUDIO_DAC                     DAC1
++#define AUDIO_DAC_CH                  1
++#define AUDIO_TIMER                   TIM6
++#define AUDIO_DMA                     GPDMA1
++#define AUDIO_DMA_Stream              LL_DMA_CHANNEL_5
++#define AUDIO_DMA_REQUEST             LL_GPDMA1_REQUEST_DAC1_CH1
++#define AUDIO_DMA_Stream_IRQn         GPDMA1_Channel5_IRQn
++#define AUDIO_DMA_Stream_IRQHandler   GPDMA1_Channel5_IRQHandler
++#define AUDIO_TIM_IRQn                TIM6_IRQn
++#define AUDIO_TIM_IRQHandler          TIM6_IRQHandler
++
++// Clocks: 8 MHz HSE (YXC 3225, CL 10 pF), 32.768 kHz LSE (CL 6 pF): drive high
++#define LSE_DRIVE_STRENGTH  RCC_LSEDRIVE_HIGH
+-- 
+2.45.1.windows.1
+

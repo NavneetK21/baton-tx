@@ -1,0 +1,21 @@
+{
+    "serial_rx": 3,
+    "serial_tx": 1,
+    "radio_busy": 21,
+    "radio_dio1": 4,
+    "radio_miso": 19,
+    "radio_mosi": 23,
+    "radio_nss": 5,
+    "radio_rst": 13,
+    "radio_sck": 18,
+    "power_rxen": 17,
+    "power_txen": 16,
+    "power_lna_gain": 12,
+    "power_min": 0,
+    "power_high": 4,
+    "power_max": 4,
+    "power_default": 2,
+    "power_control": 0,
+    "power_values": [-15,-11,-8,-5,-1],
+    "led_blue": 22
+}
