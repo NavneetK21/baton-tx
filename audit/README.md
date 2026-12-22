@@ -8,3 +8,8 @@
   datasheet (pin 1 OD, 2 OC, 3 CS, 4 VC, 5 VDD, 6 VSS; R1/R2 330, R3 2k2, C 100n all inside the datasheet ranges);
   OLED J4 = Waveshare 1.54" order VCC GND DIN CLK CS DC RST. No errors.
 - ESP32 boot pins: EN 10k + 1 uF, IO0 10k pull-up, IO2/IO12/IO15 open (normal boot, 3.3 V flash), IO5 = E28 NSS (harmless).
+- `board_risk_audit.py`: USB-C CC pull-downs (4 x 5.1k, OK); VBUS capacitance (charge port 30 uF, above USB 2.0's 10 uF
+  plug-in limit, tolerated by chargers; data port 1 uF); vias in SMD pads (RN1 pin 1, C9, SW10 pins 2/5 moved out; L1's
+  1.5 x 3.6 mm pad, U11's tab edge and U3's exposed-pad vias kept); tombstoning (C2, R1, R53, C70 -> thermal reliefs);
+  solder-mask web >= 0.2 mm on every fine-pitch part; back-layer signals over In2 island gaps (no USB/RF/crystal lines,
+  fast lines cross only a few mm, B.Cu GND pour nearby: accepted).
