@@ -20,8 +20,8 @@ Based on the n14 target (BetaFPV, STM32H562, SSD1309 OLED, trainer on PC6/PC7 TI
   differs from n14's (no USB-charge or status-LED settings).
 - Fixes the compile found: legacy input names for the target (`radio/util/hw_defs/legacy_names.py`), SOFTWARE_VOLUME for
   DAC audio, an empty `per5ms()` (no haptic motor, `targets/baton/baton_extra.cpp`).
-- `build/baton-edgetx-68d4858.bin`: the firmware image (flash at 0x08010000 after the EdgeTX bootloader, or use the
-  `firmware.uf2`/bootloader flow once the board exists). Not run on hardware yet.
+- `build/baton-edgetx-68d4858.bin`: the firmware image with the EdgeTX bootloader built in (loadboot): flash it at
+  0x08000000 over SWD (TC2030) or STM32 USB DFU (BOOT0 high). Not run on hardware yet.
 
 ### Open, on hardware stick/pot directions (set `inverted` in baton.json), key and switch polarity, USART1 pins hi-Z while the RF
    rail is off (back-powering), PE8 power-button timing with the 4-box hold.
