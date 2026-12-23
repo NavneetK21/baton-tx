@@ -69,7 +69,7 @@ Qty,Value,MPN / description,Footprint,References
 1,wire pads,solder pads (no part),baton:WirePads_GimbalR_1x04,P6
 8,10n,,Capacitor_SMD:C_0402_1005Metric,C50 C51 C52 C53 C54 C55 C56 C62
 2,10k B,"Alps RK09K 10k B, vertical",Potentiometer_THT:Potentiometer_Alps_RK09K_Single_Vertical,RV1 RV2
-1,10k B dial,"B103 10k 16 x 2 mm dial pot, 3 pins (Probots / Kitsguru); measure the body",baton:Pot_Dial_16mm_Flat,RV3
+1,10k B dial,"Probots PRO2301 B103 10k linear 16 x 2 mm dial pot, 3 pins 4.0 mm pitch (cut the +x shield tab off); check pin row 7.5 mm from axis",baton:Pot_Dial_16mm_Flat,RV3
 1,wire pads,solder pads (no part),baton:WirePads_SE_1x03,P1
 1,wire pads,solder pads (no part),baton:WirePads_SA_SB_1x04,P2
 1,wire pads,solder pads (no part),baton:WirePads_SF_1x03,P3

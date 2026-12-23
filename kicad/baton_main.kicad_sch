@@ -9,7 +9,7 @@
 (text "Wired parts solder to marked pads, no connectors: P1 SE, P2 SA+SB, P3 SF, P4 SC, P5/P6 gimbals; speaker to its own pads. Battery: SMT holder BT1." (at 30.48 36.83 0) (effects (font (size 1.6 1.6)) (justify left bottom)) (uuid "b743d54e-9caf-503d-b3bb-259995fe1927"))
 (text "Board-mounted: STM32H563VGT6, ESP32-WROOM-32E, E28-2G4M27SX, IP2326 charger, HY2120 + FS8205A protection, 2x TPS54202, PAM8302A, microSD, 2x RK09K pots, SD dial pot, 2x 5-way trims, 7 keys." (at 30.48 40.64 0) (effects (font (size 1.6 1.6)) (justify left bottom)) (uuid "c16dafaf-82a1-5f7b-b3b9-d6886bdec19c"))
 (text "Firmware note: EdgeTX supports the STM32H562/563 family from v2.11 (radio hardware spec); Baton still needs its own board target (pins, keys, ADC map)." (at 30.48 44.45 0) (effects (font (size 1.6 1.6)) (justify left bottom)) (uuid "4e980e1c-9765-5ef5-8d3e-b9ecca25659d"))
-(text "OPEN / to confirm with parts in hand: gimbal lead order, OLED header order, microSD pin map, SD dial pot body, speaker location." (at 30.48 48.26 0) (effects (font (size 1.6 1.6)) (justify left bottom)) (uuid "9910e20d-960e-5fe8-8aa8-84d2134120d6"))
+(text "OPEN / to confirm with parts in hand: gimbal lead order, OLED header order, microSD pin map, SD dial pot pin row distance and back boss (PRO2301), speaker location." (at 30.48 48.26 0) (effects (font (size 1.6 1.6)) (justify left bottom)) (uuid "9910e20d-960e-5fe8-8aa8-84d2134120d6"))
 (sheet (at 30.48 50.8) (size 101.6 38.1) (fields_autoplaced)
   (stroke (width 0.1524) (type solid)) (fill (color 0 0 0 0.0000))
   (uuid "d30dacf5-a973-53ba-ba9d-5336a6c7dcce")

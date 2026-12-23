@@ -142,7 +142,8 @@ TOGGLE["zc"] = PCB_Z_BACK - 0.15 - TOGGLE["body"][1] / 2
 # straight pins soldered into the board), on the top edge just inside the right shoulder (the spot where a 16 mm disc
 # clears the right gimbal and the SC slide cage by ~1.1 mm). Its knurled rim pokes ROLLER["protrude"] out of a slot in the
 # top wall (front shell) and is rolled sideways along the edge. Pin row on the body edge facing INTO the board; the body
-# overhangs the board edge ~1 mm on the wall side. Dims ASSUMED (common C10K/B10K 16 mm dial pot): measure the real part.
+# overhangs the board edge ~1 mm on the wall side. Part: Probots PRO2301 B103 (wheel 16 x 2, body 10 wide, per the vendor drawing;
+# pin-row distance still to check on a real part, see pcb/make_dialpot.py).
 # SD becomes an analogue (ADC) input.
 ROLLER = dict(d=16.0, t=2.2, protrude=1.8, body=(9.5, 9.5, 2.8), slot_cl=0.6, axis="z", wall_min=1.0)
 # the pot body is concentric with the wheel and only ~3 mm smaller in radius, so the rim can poke out 1.8 mm with the top

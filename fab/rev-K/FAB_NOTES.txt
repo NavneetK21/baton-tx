@@ -87,3 +87,9 @@ Pre-order check (23 Dec 2026, audit/prefab_check.py + JLC parts library)
   23 Dec 2026: the last two dead-end track stubs removed (POT1 on In2 trimmed back to its via; USB_VBUS_DET on B.Cu, the
   branch past its T-junction). DRC: 0 errors, 0 unconnected, 0 dangling, parity 0. Gerbers regenerated; drills, IPC-D-356, BOM
   and CPL unchanged.
+24 Dec 2026: RV3 (SD roller) footprint set to the part being bought, Probots PRO2301 B103 10k linear 16 x 2 mm dial pot
+  (3 pins on 4.0 mm pitch, 1.0 mm drills, pin row 7.5 mm from the wheel axis; one shield-tab hole, 1.3 mm). The second
+  shield tab would land on the board edge at the corner: cut it off the part before fitting. Check the pin-row distance and
+  the small boss on the shield back against a real part (not dimensioned on the vendor drawing). P4 (SC wire pads, back)
+  moved 2.0 mm left to clear RV3 pin 2. DRC: 0 errors, 0 unconnected, parity 0. Gerbers, drills and IPC-D-356 regenerated;
+  JLC BOM and CPL unchanged (RV3 and P4 are not placed by JLC).

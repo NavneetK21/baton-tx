@@ -456,7 +456,7 @@
   (property "Value" "10k B dial" (at 175.26 83.28 0) (effects (font (size 1.27 1.27))))
   (property "Footprint" "baton:Pot_Dial_16mm_Flat" (at 175.26 78.74 0) (effects (font (size 1.27 1.27)) hide))
   (property "Datasheet" "~" (at 175.26 78.74 0) (effects (font (size 1.27 1.27)) hide))
-  (property "MPN" "B103 10k 16 x 2 mm dial pot, 3 pins (Probots / Kitsguru); measure the body" (at 175.26 78.74 0) (effects (font (size 1.27 1.27)) hide))
+  (property "MPN" "Probots PRO2301 B103 10k linear 16 x 2 mm dial pot, 3 pins 4.0 mm pitch (cut the +x shield tab off); check pin row 7.5 mm from axis" (at 175.26 78.74 0) (effects (font (size 1.27 1.27)) hide))
   (property "Note" "SD, right top corner; axis in the board plane" (at 175.26 78.74 0) (effects (font (size 1.27 1.27)) hide))
   (pin "1" (uuid "cd52bc60-e478-5c83-b917-77614f5c0923"))
   (pin "3" (uuid "ea2da9a6-fc96-5dea-989e-2486039d5d26"))

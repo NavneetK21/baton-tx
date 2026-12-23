@@ -20,5 +20,5 @@ cells = [cylx(-32.6, y, 1.7 + 9.3, 9.3, 65.2) for y in (-9.4, 9.4)]
 save("BatteryHolder_BLM_2x18650_SMD", [(holder, "black")] + [(f, "gold") for f in feet] + [(c, "cell") for c in cells])
 # Hroparts K1-1504SA-06: body 10 x 10 x 4.4, stick dia 3.75 up to 9.2
 save("SW_5Way_10x10_SMD", [(box(-5, -5, 0, 5, 5, 4.4), "black"), (cylz(0, 0, 4.4, 1.875, 4.8), "grey")])
-# B103 16 x 2 mm dial pot (provisional): body 12 x 10 x 1.6, wheel dia 16 x 2 above it
-save("Pot_Dial_16mm_Flat", [(box(-6, -5, 0, 6, 5, 1.6), "metal"), (cylz(0, 0, 1.6, 8.0, 2.0), "beige")])
+# Probots PRO2301 B103 16 x 2 mm dial pot: body 10 wide (-4..8 from the axis, pins side +y) x 1.6, wheel dia 16 x 2 above it
+save("Pot_Dial_16mm_Flat", [(box(-5, -4, 0, 5, 8, 1.6), "metal"), (cylz(0, 0, 1.6, 8.0, 2.0), "beige")])

@@ -388,7 +388,7 @@ cur = S.block("Face pots (RK09K 10k B on the PCB front) and the SD roller pot (1
 for i in (1, 2):
     add("Pot", "10k B", {1: "GND", 2: f"POT{i}", 3: "+3V3A"}, mpn="Alps RK09K 10k B, vertical")
     C("10n", f"POT{i}", "GND")
-add("Pot", "10k B dial", {1: "GND", 2: "POT3", 3: "+3V3A"}, fp="baton:Pot_Dial_16mm_Flat", mpn="B103 10k 16 x 2 mm dial pot, 3 pins (Probots / Kitsguru); measure the body",
+add("Pot", "10k B dial", {1: "GND", 2: "POT3", 3: "+3V3A"}, fp="baton:Pot_Dial_16mm_Flat", mpn="Probots PRO2301 B103 10k linear 16 x 2 mm dial pot, 3 pins 4.0 mm pitch (cut the +x shield tab off); check pin row 7.5 mm from axis",
     note="SD, right top corner; axis in the board plane")
 C("10n", "POT3", "GND")
 cur = S.block("Shoulder switches (in the case top, wired): SE/SF MTS-103 ON-OFF-ON toggles, SA 5.8 mm non-locking push, SB/SC 5.8 mm self-locking push",
@@ -609,7 +609,7 @@ def build_root():
         "Wired parts solder to marked pads, no connectors: P1 SE, P2 SA+SB, P3 SF, P4 SC, P5/P6 gimbals; speaker to its own pads. Battery: SMT holder BT1.",
         "Board-mounted: STM32H563VGT6, ESP32-WROOM-32E, E28-2G4M27SX, IP2326 charger, HY2120 + FS8205A protection, 2x TPS54202, PAM8302A, microSD, 2x RK09K pots, SD dial pot, 2x 5-way trims, 7 keys.",
         "Firmware note: EdgeTX supports the STM32H562/563 family from v2.11 (radio hardware spec); Baton still needs its own board target (pins, keys, ADC map).",
-        "OPEN / to confirm with parts in hand: gimbal lead order, OLED header order, microSD pin map, SD dial pot body, speaker location.",
+        "OPEN / to confirm with parts in hand: gimbal lead order, OLED header order, microSD pin map, SD dial pot pin row distance and back boss (PRO2301), speaker location.",
     ]
     nt = [f'(text {SL._q(n)} (at 30.48 {ser(25.4 + i * 3.81)} 0) (effects (font (size 1.6 1.6){" bold" if i == 0 else ""}) (justify left bottom)) (uuid "{U("note", i)}"))'
           for i, n in enumerate(notes)]
