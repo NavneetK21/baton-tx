@@ -84,3 +84,6 @@ Pre-order check (23 Dec 2026, audit/prefab_check.py + JLC parts library)
   U2: JLC's C47665727 is the HL8205A (HL), not the Fortune FS8205A. Its datasheet has the same 8205A pinout (1/8 D, 2/3 S1,
   4 G1, 5 G2, 6/7 S2), 20 V, VGS +/-12 V, 18.5 mohm at 4.5 V: OK for the HY2120 2S protector.
   30 of the 69 BOM lines are Extended parts (JLC charges a setup fee per Extended line).
+  23 Dec 2026: the last two dead-end track stubs removed (POT1 on In2 trimmed back to its via; USB_VBUS_DET on B.Cu, the
+  branch past its T-junction). DRC: 0 errors, 0 unconnected, 0 dangling, parity 0. Gerbers regenerated; drills, IPC-D-356, BOM
+  and CPL unchanged.
