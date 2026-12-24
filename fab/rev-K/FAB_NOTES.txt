@@ -1,16 +1,22 @@
 BATON TX main board, rev K (December 2026; rev J3d + pre-fab test-review fixes)
 ==============================================================================
 
+ORDER SPEC (use this; nothing else in these notes changes it)
+  4 layers, FR-4 STANDARD Tg (Tg 130-140 is fine: high Tg NOT required), 1.6 mm, 1 oz outer / 0.5 oz inner,
+  HASL (leaded or lead-free, whichever is cheaper): ENIG NOT required. Green mask, white silk, tented vias,
+  electrical test (use baton_main.ipc). NO impedance control, NO via filling, NO special stackup.
+
 Board
   Size .................. 148.1 x 106.1 mm (rev K: 2 mm narrower each side), outline in baton_main-Edge_Cuts.gm1 (with gimbal notches and edge notches)
   Layers ................ 4: F.Cu / In1.Cu (solid GND) / In2.Cu (power islands + GND fill) / B.Cu
-  Thickness ............. 1.6 mm, FR-4 (Tg 150 or better)
-  Copper ................ 1 oz (35 um) outer, 0.5 oz (17.5 um) inner (the fab default). Charge current is set to 0.68 A (R7 133k)
-                          so the inner-layer VBUS runs stay within a 20 C rise on 0.5 oz.
+  Thickness ............. 1.6 mm, FR-4, standard Tg
+  Copper ................ 1 oz (35 um) outer, 0.5 oz (17.5 um) inner (the fab default). Charge current 0.75 A (R7 120k); the
+                          charger input runs on F.Cu VBUS pours.
   Stackup ............... the fab's standard 4-layer 1.6 mm stackup (JLC04161H-7628 or equivalent)
-  Surface finish ........ HASL lead-free (ENIG optional, better for the 0.5 mm pitch LQFP-100 and QFN-24)
+  Surface finish ........ HASL (leaded or lead-free). ENIG is not required.
   Solder mask ........... green, both sides; Silkscreen: white, both sides
-  Via treatment ......... tented vias; the only vias in a pad are 2 GND thermal vias in the IP2326 (U3) exposed pad
+  Via treatment ......... tented vias, no filling. Vias in or touching a pad (same net, all on power/ground pads): 2 GND thermal
+                          vias in the IP2326 (U3) exposed pad; L1 pin 1, U11 tab, C9 pin 1, C69 pin 1 (VBUS/VBAT); C15 pin 2, C23 pin 1.
 
 Minimums used on this board (both PCB Power and Lion Circuits standard rules)
   Track ................. 0.20 mm      Clearance ........... 0.16 mm
@@ -19,8 +25,8 @@ Minimums used on this board (both PCB Power and Lion Circuits standard rules)
                          inner layers >= 0.40 mm (unused inner rings removed on the J1/J3 shell legs, RV1 pin 1, RV3 tab)
   Smallest plated hole .. 0.35 mm      Non-plated holes .... 0.65 to 2.4 mm (separate NPTH drill file)
 
-Impedance (optional): USB D+/D- pair on F.Cu over In1 GND, 0.30 mm / 0.16 mm gap, target 90 ohm differential.
-  If the fab offers impedance control at low cost, ask for it on this pair; otherwise standard tolerance is fine for USB full speed.
+Impedance control: NOT required. The USB D+/D- pair (F.Cu over In1 GND, 0.30 mm / 0.16 mm gap) runs at full speed, where
+  standard tolerance is fine.
 
 Files
   gerbers/  ............. Gerbers (F/In1/In2/B copper, masks, paste, silkscreen, Edge.Cuts), Excellon PTH + NPTH drills,
@@ -36,7 +42,8 @@ Assembly notes (Opulo LumenPnP / hand)
   Top side .............. all SMD parts by machine, then reflow.
   Bottom side ........... ESP32-WROOM-32UE (U8) plus its supply caps C44 (22 uF 0805) and C49 (100 nF 0402) by machine (second
                           pass, bottom fiducials) or by hand; BT1 battery holder by hand.
-  Hand-soldered THT ..... 6x6 tact switches, RK09K pots RV1/RV2, dial pot RV3, USB-C shell legs (trim J1/J3 legs flush on the back).
+  Hand-soldered THT ..... 6x6 tact switches SW1-SW8, RK09K pots RV1/RV2, dial pot RV3 (none of them in the JLC CPL/BOM), USB-C
+                          shell legs (trim J1/J3 legs flush on the back).
   Wired parts ........... gimbals, shoulder switches, speaker: soldered to the labelled wire pads P1-P6 / J7.
   Reference designators . not on the silkscreen (board is machine-assembled): see assembly_top.pdf / assembly_bottom.pdf.
 
@@ -93,3 +100,17 @@ Pre-order check (23 Dec 2026, audit/prefab_check.py + JLC parts library)
   the small boss on the shield back against a real part (not dimensioned on the vendor drawing). P4 (SC wire pads, back)
   moved 2.0 mm left to clear RV3 pin 2. DRC: 0 errors, 0 unconnected, parity 0. Gerbers, drills and IPC-D-356 regenerated;
   JLC BOM and CPL unchanged (RV3 and P4 are not placed by JLC).
+24 Dec 2026: independent review (Baton_TX_revK_review) fixes, checked against the IP2326 datasheet and ST AN5711.
+  Charger: R7 133k -> 120k (0.75 A). The IP2326 datasheet (p.11) requires the IP2326_NPD for charge currents below 700 mA.
+  Balance pin: AO3401A P-FET Q4 + R57 5.1k (gate-GND) + R58 3M (gate-source) between the cell mid-point and the 120 R RCB, as
+  the datasheet application circuit (p.14, Q1 3401 / R6 5.1k / R7 3.1M). Stops the IP2326 draining BAT_MID when the HY2120 opens.
+  ESP32 recovery pads on the front: TP12 INTMOD_TX, TP13 INTMOD_RX, TP14 INTMOD_BOOT (IO0); GND TP5, 3V3_RF TP4, EN TP10.
+  16 GND stitching vias under and around the E28 (6 -> 19 within 10 mm of its centre).
+  RN1: the two +3V3 vias inside its pad row removed (row fed from the via beyond pin 1). C39 GND via moved off its pad.
+  Wire-pad names P1-P6 moved off their pads (were clipped by the mask); P4 moved 1.5 mm further left (label clear of RV3).
+  JLC CPL/BOM: the THT tact switches SW1-SW8 and pots RV1/RV2 removed (hand-soldered, as these notes say); Q4, R57, R58 added.
+  Not changed, on purpose: U6 pin 11 keeps C28 (7.7 mm away, via the +3V3 track and via): the front beside the pin is taken by
+  the 8 MHz crystal and the back under U6 by the battery holder's base. VCAP1/VCAP2 stay separate with 2.2 uF each, which
+  AN5711 requires; joining them is only recommended there.
+  DRC: 0 errors, 0 unconnected, parity 0 (warnings: 145 library-copy mismatches, 11 silk at the board edge, 6 holder/USB silk
+  over pads). Schematic verify 0 mismatches; audit/prefab_check.py 0 problems. Gerbers, drills and IPC-D-356 regenerated.

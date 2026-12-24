@@ -227,8 +227,8 @@ add("FS8205A", "FS8205A", {2: "BAT_N", 3: "BAT_N", 4: "PROT_OD", 1: "PROT_D", 8:
 add("PWR_FLAG", "PWR_FLAG", {1: "VBAT"}, prefix="#FLG")
 add("PWR_FLAG", "PWR_FLAG", {1: "GND"}, prefix="#FLG")
 
-cur = S.block("USB-C charge port -> IP2326 2S boost charger (0.68 A, 8.4 V, cell balancing)",
-              "ICHG = 90000 / RISET = 0.68 A (J3d: R7 133k, limited by the 0.5 oz inner-layer VBUS runs). CON_SEL, VSET, TIME_SET, UV/OV set left open: 2S, 8.4 V, 24 h, 4.65 V / 8.75 V defaults.")
+cur = S.block("USB-C charge port -> IP2326 2S boost charger (0.75 A, 8.4 V, cell balancing)",
+              "ICHG = 90000 / RISET = 0.75 A (rev K review: R7 120k; the datasheet p.11 requires the IP2326_NPD below 700 mA). CON_SEL, VSET, TIME_SET, UV/OV set left open: 2S, 8.4 V, 24 h, 4.65 V / 8.75 V defaults.")
 add("USB_C_6P", "USB-C charge", {"A9": "VBUS_C", "B9": "VBUS_C", "A5": "CHG_CC1", "B5": "CHG_CC2", "A12": "GND", "B12": "GND", "S1": "GND"},
     mpn="HRO TYPE-C-31-M-17 (LCSC C283540; same land as GCT USB4125-GF-A, which is out of stock at JLC)", note="board bottom edge, faces down; 5.1k CC pull-downs = 5 V sink")
 R("5k1", "CHG_CC1", "GND"); R("5k1", "CHG_CC2", "GND")
@@ -241,9 +241,9 @@ Lx("2.2u 4A+", "VBUS_C", "CHG_LX", mpn="2.2 uH shielded 4.0 x 4.0 mm on the SRN4
 C("100n", "CHG_BST", "CHG_LX", "C0603")
 C("22u 25V", "CHG_VSYS", "GND", "C0805", mpn="22 uF 25 V X5R 0805; choose a part whose DC-bias curve keeps >= 8 uF at 8.4 V"); C("22u 25V", "CHG_VSYS", "GND", "C0805", mpn="22 uF 25 V X5R 0805; choose a part whose DC-bias curve keeps >= 8 uF at 8.4 V")
 C("10u 25V", "VBAT", "GND", "C0805"); C("10u 25V", "VBAT", "GND", "C0805")
-R("133k 1%", "CHG_ISET", "GND", note="J3d (owner): 0.5 oz inner copper; ICHG = 90000/133k = 0.68 A keeps the USB input (~2 x ICHG worst case) within the 0.60 mm In2 VBUS_C run")
+R("120k 1%", "CHG_ISET", "GND", mpn="RC0402FR-07120KL (LCSC C93945)", note="rev K review: ICHG = 90000/120k = 0.75 A, the IP2326 datasheet table value; below 700 mA needs the IP2326_NPD (p.11). The charger input runs on the F.Cu VBUS_C pours; the 0.6 mm In2/B.Cu run only feeds D9 / VSYS.")
 R("51k", "CHG_NTC", "GND", note="no NTC fitted: datasheet value for 'unused'")
-R("120", "CHG_VBATM", "BAT_MID", "R1206", note="balance current limit: datasheet RCB > 100 R, < 40 mA (rev K)")
+R("120", "CHG_VBATM", "CHG_BAL_S", "R1206", note="balance current limit: datasheet RCB > 100 R, < 40 mA (rev K); to the cell mid-point through the balance P-FET (rev K review)")
 C("100n", "CHG_VBATM", "GND", "C0603")
 R("10k", "CHG_STAT_RAW", "CHG_STAT")
 
@@ -672,6 +672,17 @@ C("4u7", "+3V3A", "GND", "C0603")
 S = SHEETS[2]
 cur = S.block("PA / LNA enables held off during ESP32 reset and boot (rev K)", "GPIO16/17 float at reset: 100k pull-downs keep the E28 TX/RX switches off.")
 R("100k", "RF_TXEN", "GND"); R("100k", "RF_RXEN", "GND")
+S = SHEETS[0]
+cur = S.block("Balance-pin P-FET (rev K review, IP2326 datasheet p.14 / p.15 BOM: Q1 3401, R6 5.1k, R7 3.1M)",
+              "Between the cell mid-point and the 120 R balance resistor. Gate to GND through 5.1k turns it on while the pack GND is "
+              "connected; when the HY2120 opens the pack and GND floats up, the gate follows and the FET blocks current from the IP2326 "
+              "balance pin into BAT_MID (which would drain the upper cell).")
+PMOS("AO3401A", "CHG_BAL_G", "BAT_MID", "CHG_BAL_S", mpn="AO3401A (LCSC C15127)", note="rev K review: source to the 120 R, drain to the cell mid-point")
+R("5k1", "CHG_BAL_G", "GND", note="datasheet R6 5.1k")
+R("3M 1%", "CHG_BAL_G", "CHG_BAL_S", mpn="FRC0402F3004TS (LCSC C2998139)", note="datasheet R7 3.1M (3M is the nearest E-series value)")
+S = SHEETS[2]
+cur = S.block("ESP32 recovery pads (rev K review)", "UART0 TX/RX and IO0 for flashing the ESP32 directly if EdgeTX passthrough fails (GND: TP5; 3V3_RF: TP4; EN: TP10).")
+TP("INTMOD_TX"); TP("INTMOD_RX"); TP("INTMOD_BOOT")
 
 
 # nets that appear on more than one sheet -> global labels

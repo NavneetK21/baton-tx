@@ -83,7 +83,7 @@ Check KiCad's stock libraries first and reuse a stock footprint if one fits (the
 |---|---|---|
 | `E28-2G4M27SX` | U9 | EBYTE module, 16 × 20 × 2.9 mm, 16 pads. Pins: 1 VCC, 2/7/10/16 GND, 3 MISO, 4 MOSI, 5 SCK, 6 NSS, 8 RX_EN, 9 TX_EN, 11 NRESET, 12 BUSY, 13–15 DIO1–3. Take the pad pitch and positions from the EBYTE user manual; do not guess. Its U.FL (IPEX) is on the module; no RF trace on our board. |
 | `SW_5Way_10x10_SMD` | SW9, SW10 | **Done** (`pcb/make_5way.py`): Korean Hroparts K1-1504SA-06 (Robu ₹89, LCSC C136712). Pins as on the part: 1 COM, 2 UP, 3 CENTER, 4 RIGHT, 5 DOWN, 6 LEFT. |
-| `Pot_Dial_16mm_Flat` | RV3 | **Provisional** (`pcb/make_dialpot.py`): B103 16 × 2 mm dial pot (Probots ₹39). Only the 3-pin span (10.8 mm) is published; body 12 × 10, pin row offset and tab positions are assumed. **Measure a part and fix the footprint before ordering.** |
+| `Pot_Dial_16mm_Flat` | RV3 | **Done 24 Dec 2026** (`pcb/make_dialpot.py`) from the Probots PRO2301 (B103 3-pin) dimension drawing: 3 pins on 4.0 mm pitch, one 1.3 mm shield-tab hole (the other tab is cut off the part: it would land on the board edge). Pin row 7.5 mm from the axis is scaled, not dimensioned: check on a real part. |
 | (stock) `USB_C_Receptacle_HRO_TYPE-C-31-M-12` | J3 | Top-mount 16P data USB-C (3.26 mm tall), OK under the display now that it plugs on headers (owner). J1 (bottom) is the 6P charge-only port. |
 | `Jack_3.5mm_PJ-327A0_SMD` | J6 | Exists; barrel to the bottom edge. |
 | `WirePads_*` | P1–P6 | Done: `pcb/make_wirepads.py`. |
@@ -115,7 +115,7 @@ Zones are in `pcb/rev_j/board_in_case.json` → `front_zones`, drawn in `board_f
 | SE / SF | MTS-103 mini toggle ON-OFF-ON (Robu, Flyrobo, Robocraze, ~₹20–35) | body 13.2 (along the throw) × 7.9 × 10, M6×0.75 bushing 9, lever 9.5 × Ø3, lugs ~4.5, nut ~8 AF × 2 |
 | SB / SC | 5.8 × 5.8 mm 6-pin self-locking push (Hubtronics, Robu, ~₹5) | ≤ 10.3 tall incl. plunger, pins ~4 |
 | SA | 5.8 × 5.8 mm 6-pin non-locking push (Rajiv Electronics, Robu) | ~8 tall; pins bent SIDEWAYS (the gimbal is 1–2 mm away straight in) |
-| SD | B103 10 kΩ 16 × 2 mm dial pot, 3 pins (Probots ₹39, Kitsguru) | wheel Ø16 × 2, ~6 tall; body size unknown (12 × 10 assumed) |
+| SD | Probots PRO2301 B103 10 kΩ linear 16 × 2 mm dial pot, 3 pins (₹39) | wheel Ø16 × 2, body 10 wide (vendor drawing), pins 4.0 mm pitch |
 
 - All switch bodies sit behind the board: toggles with the body top 1.5 mm under the board back (z centre −19.9, J3c: clears J3's trimmed legs), 5 mm panel
   (2 mm wall + inner boss) so only the nut, ~2 mm of thread and the lever show outside. Toggle wires leave toward the board centre to P1/P3.
@@ -139,7 +139,7 @@ Zones are in `pcb/rev_j/board_in_case.json` → `front_zones`, drawn in `board_f
 ## Open questions (ask the owner before deciding)
 
 - Parts still to choose: speaker location (moved off the face). Display header height (2.54 mm pins on the module, SMD 2.54 mm header J4) → display height in the case.
-- Measure samples before ordering boards: top controls (above), the B103 dial pot (RV3 footprint is provisional), the 5-way trims.
+- Measure samples before ordering boards: top controls (above), the B103 dial pot (RV3 pin-row distance and back boss), the 5-way trims.
 - Confirm with parts in hand: BetaFPV gimbal lead order, OLED header order, microSD footprint.
 
 ## Board file (J3c)
@@ -329,3 +329,20 @@ Report anything that moved relative to `pcb/placement.csv`.
   J6 PJ-327A0-SMT kept (no drop-in in stock; the stocked PJ-327 types have other pad grids): pre-order it at JLC.
 - OPEN before ordering: gimbal body below the ears must be <= 37 mm tall to fit the 45 x 38 notches (owner's drawing: holes
   ~42 x 35, outline with ears ~48 x 41); multimeter check of the jack tip/ring/sleeve; L1 land drawing for the chosen part.
+
+## Independent review fixes (24 Dec 2026): DRC 0 / unconnected 0 / parity 0; prefab_check 0 problems
+
+An outside review (Baton_TX_revK_review) was checked against the IP2326 datasheet (pp. 5, 10, 11, 14, 15) and ST AN5711.
+Parts were appended at the END of gen.py (Q4, R57, R58, TP12-TP14; refs unchanged elsewhere) and added to the board in place
+(scratch script doing update_board.py's netlist sync without touching the outline/planes).
+- R7 133k -> 120k (0.75 A): the plain IP2326 is specified only from 700 mA (p.11, below that the IP2326_NPD). The charger input
+  runs on F.Cu VBUS_C pours; the 0.6 mm In2/B.Cu VBUS_C run only feeds D9.
+- Balance P-FET Q4 AO3401A (S to R9 via net CHG_BAL_S, D to BAT_MID, G via R57 5k1 to GND and R58 3M to S), datasheet p.14.
+  Placed above KEY_ENTER left of R9; BAT_MID now reaches Q4 on a B.Cu track at x 179.0 from the via at (180.79, 147.68).
+- TP12 INTMOD_TX, TP13 INTMOD_RX, TP14 INTMOD_BOOT on the FRONT (the back under U6/U8 is covered by BT1's base plate).
+- 16 GND stitching vias under/around the E28 (e28 clearance-checked on all layers). RN1's two in-pad +3V3 vias removed; C39's GND via
+  moved off its pad. P1-P6 pad names moved off the pads (P2/P4 labels to the far side); P4 1.5 mm further left (label vs RV3).
+- JLC CPL/BOM: SW1-SW8 and RV1/RV2 removed (hand-soldered THT); Q4/R57/R58 added (SOT-23 +180 in the CPL).
+- Not changed: U6 pin 11 extra cap (no room on either side), VCAP1/VCAP2 join (AN5711 only recommends it; 2.2 uF each is met).
+- FAB_NOTES now opens with the ORDER SPEC (standard Tg, HASL, no ENIG, no impedance control): PCB Power's CAM had picked
+  ENIG / Tg 170 / impedance control from the old optional notes.

@@ -7,14 +7,14 @@ Qty,Value,MPN / description,Footprint,References
 1,2k2,,Resistor_SMD:R_0402_1005Metric,R3
 1,FS8205A,FS8205A,Package_SO:TSSOP-8_4.4x3mm_P0.65mm,U2
 1,USB-C charge,"HRO TYPE-C-31-M-17 (LCSC C283540; same land as GCT USB4125-GF-A, which is out of stock at JLC)",Connector_USB:USB_C_Receptacle_GCT_USB4125-xx-x_6P_TopMnt_Horizontal,J1
-4,5k1,,Resistor_SMD:R_0402_1005Metric,R4 R5 R26 R27
+5,5k1,,Resistor_SMD:R_0402_1005Metric,R4 R5 R26 R27 R57
 1,IP2326,IP2326,Package_DFN_QFN:QFN-24-1EP_4x4mm_P0.5mm_EP2.6x2.6mm,U3
 5,10u 25V,,Capacitor_SMD:C_0805_2012Metric,C3 C4 C8 C9 C69
 10,100k,,Resistor_SMD:R_0402_1005Metric,R6 R13 R14 R17 R21 R45 R48 R53 R55 R56
 1,2.2u 4A+,"2.2 uH shielded 4.0 x 4.0 mm on the SRN4018 land, Isat >= 4 A (boost peak ~2.8 A): YJYCOIN YNR4030-2R2M (LCSC C340389, ~4.9 A, ~30 mOhm) or Abracon ASPIAIG-S4035-2R2M-T (LCSC C7217583, ~4.8 A); NOT SRN4018TA-2R2M (Isat ~3 A); confirm the land drawing before ordering",Inductor_SMD:L_Bourns-SRN4018,L1
 4,100n,,Capacitor_SMD:C_0603_1608Metric,C5 C10 C17 C24
 2,22u 25V,22 uF 25 V X5R 0805; choose a part whose DC-bias curve keeps >= 8 uF at 8.4 V,Capacitor_SMD:C_0805_2012Metric,C6 C7
-1,133k 1%,,Resistor_SMD:R_0402_1005Metric,R7
+1,120k 1%,RC0402FR-07120KL (LCSC C93945),Resistor_SMD:R_0402_1005Metric,R7
 1,51k,,Resistor_SMD:R_0402_1005Metric,R8
 1,120,,Resistor_SMD:R_1206_3216Metric,R9
 6,10k,,Resistor_SMD:R_0402_1005Metric,R10 R16 R24 R30 R31 R47
@@ -39,7 +39,7 @@ Qty,Value,MPN / description,Footprint,References
 2,22k 1%,,Resistor_SMD:R_0402_1005Metric,R20 R23
 2,BLM18PG221,BLM18PG221SN1D,Inductor_SMD:L_0603_1608Metric,FB1 FB2
 9,1u,,Capacitor_SMD:C_0402_1005Metric,C20 C34 C43 C46 C61 C63 C64 C65 C67
-7,Test point,,TestPoint:TestPoint_Pad_D1.0mm,TP1 TP2 TP3 TP4 TP5 TP10 TP11
+10,Test point,,TestPoint:TestPoint_Pad_D1.0mm,TP1 TP2 TP3 TP4 TP5 TP10 TP11 TP12 TP13 TP14
 2,47k,,Resistor_SMD:R_0402_1005Metric,R44 R52
 1,BZT52C12,BZT52C12,Diode_SMD:D_SOD-123,D7
 1,HT7533-1,"Holtek HT7533-1 SOT-89 (LCSC C14289: 1 GND, 2 VIN, 3 VOUT)",Package_TO_SOT_SMD:SOT-89-3,U11
@@ -47,6 +47,8 @@ Qty,Value,MPN / description,Footprint,References
 1,SS34,"SS34 (3 A 40 V Schottky, SMA; same part as D1). Data-port charging draws < 2 A",Diode_SMD:D_SMA,D9
 2,56p,,Capacitor_SMD:C_0402_1005Metric,C71 C72
 1,10n 50V,,Capacitor_SMD:C_0603_1608Metric,C73
+1,AO3401A,AO3401A (LCSC C15127),Package_TO_SOT_SMD:SOT-23,Q4
+1,3M 1%,FRC0402F3004TS (LCSC C2998139),Resistor_SMD:R_0402_1005Metric,R58
 1,STM32H563VGT6,"STM32H563VGT6 (tray for prototypes, STM32H563VGT6TR for machine assembly; DigiKey India)",Package_QFP:LQFP-100_14x14mm_P0.5mm,U6
 2,4u7,,Capacitor_SMD:C_0603_1608Metric,C32 C74
 2,2u2,,Capacitor_SMD:C_0603_1608Metric,C36 C37
