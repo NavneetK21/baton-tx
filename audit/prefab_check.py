@@ -53,5 +53,35 @@ for r, b in sorted(bom.items()):
     if b['Footprint'] != fpn: flag(f"{r}: BOM footprint {b['Footprint']} vs board {fpn}")
 print("== 4. Not placed by JLC (hand solder / mechanical):")
 for h in hand: print(f"  {h[0]:6} {h[1]:32} {h[2]:6} {h[3]}")
+print("== 5. Drill-to-drill gaps (vias vs vias and pad holes, slots as capsules; KiCad DRC skips same-net pairs)")
+import math
+def holes():
+    for t in B.GetTracks():
+        if t.GetClass() == "PCB_VIA":
+            p = t.GetPosition(); r = mm(t.GetDrillValue()) / 2
+            yield ("via", mm(p.x), mm(p.y), mm(p.x), mm(p.y), r)
+    for f in B.GetFootprints():
+        for p in f.Pads():
+            ds = p.GetDrillSize()
+            if ds.x <= 0: continue
+            w, h = mm(ds.x), mm(ds.y); r = min(w, h) / 2; half = (max(w, h) - min(w, h)) / 2
+            a = math.radians(p.GetOrientation().AsDegrees()) + (math.pi / 2 if h > w else 0)
+            cx, cy = mm(p.GetPosition().x), mm(p.GetPosition().y)
+            dx, dy = half * math.cos(a), -half * math.sin(a)
+            yield (f"{f.GetReference()}.{p.GetNumber() or '?'}", cx - dx, cy - dy, cx + dx, cy + dy, r)
+def segdist(a, b):
+    def pd(px, py, x1, y1, x2, y2):
+        vx, vy = x2 - x1, y2 - y1; L = vx * vx + vy * vy
+        t = 0 if L == 0 else max(0, min(1, ((px - x1) * vx + (py - y1) * vy) / L))
+        return math.hypot(px - x1 - t * vx, py - y1 - t * vy)
+    return min(pd(a[1], a[2], *b[1:5]), pd(a[3], a[4], *b[1:5]), pd(b[1], b[2], *a[1:5]), pd(b[3], b[4], *a[1:5]))
+H = list(holes()); MIN_HOLE_GAP = 0.25
+for i, a in enumerate(H):
+    if a[0] != "via": continue
+    for b in H[:i] + H[i + 1:]:
+        if b[0] == "via" and H.index(b) < i: continue
+        if abs(a[1] - b[1]) > 5 or abs(a[2] - b[2]) > 5: continue
+        g = segdist(a, b) - a[5] - b[5]
+        if g < MIN_HOLE_GAP: flag(f"via ({a[1]:.3f},{a[2]:.3f}) to {b[0]} hole gap {g:+.3f} mm (< {MIN_HOLE_GAP})")
 print(f"\nBoard footprints {len(fps)}, CPL {len(cpl)}, BOM refs {len(bom)}, BOM lines "
       f"{len(set(b['LCSC Part #'] for b in bom.values()))} unique LCSC. Problems: {bad}")

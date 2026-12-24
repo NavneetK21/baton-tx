@@ -346,3 +346,6 @@ Parts were appended at the END of gen.py (Q4, R57, R58, TP12-TP14; refs unchange
 - Not changed: U6 pin 11 extra cap (no room on either side), VCAP1/VCAP2 join (AN5711 only recommends it; 2.2 uF each is met).
 - FAB_NOTES now opens with the ORDER SPEC (standard Tg, HASL, no ENIG, no impedance control): PCB Power's CAM had picked
   ENIG / Tg 170 / impedance control from the old optional notes.
+- 25 Dec 2026: two GND vias moved off the plated USB-C shell slots (drills overlapped; DRC skips same-net hole pairs):
+  J3 (125.575, 70.807) -> (125.575, 71.25), J1 (179.65, 157.069) -> (179.65, 158.15). `audit/prefab_check.py` section 5 now checks
+  every via drill against all via/pad holes (slots as capsules, >= 0.25 mm).

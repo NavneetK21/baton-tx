@@ -114,3 +114,8 @@ Pre-order check (23 Dec 2026, audit/prefab_check.py + JLC parts library)
   AN5711 requires; joining them is only recommended there.
   DRC: 0 errors, 0 unconnected, parity 0 (warnings: 145 library-copy mismatches, 11 silk at the board edge, 6 holder/USB silk
   over pads). Schematic verify 0 mismatches; audit/prefab_check.py 0 problems. Gerbers, drills and IPC-D-356 regenerated.
+25 Dec 2026: two GND vias moved clear of the plated USB-C shell slots (their drills overlapped the slot drills; KiCad DRC does
+  not check same-net hole pairs). J3 via (125.575, 70.807) -> (125.575, 71.25): hole gap to the J3 shell slot -0.03 -> +0.37 mm.
+  J1 via (179.650, 157.069) -> (179.65, 158.15): hole gap to the J1 shell slot -0.105 -> +0.32 mm. Each via keeps its F.Cu
+  stub from the connector GND pin. audit/prefab_check.py now checks every via drill against every via and pad hole (slots as
+  capsules, min 0.25 mm): 0 problems. DRC 0 errors / 0 unconnected / parity 0. Gerbers, drills and IPC-D-356 regenerated.
