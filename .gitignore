@@ -18,3 +18,5 @@ docs/datasheets/
 # KiCad local backups
 kicad/.history/
 sim/TPS54202H_ng.lib
+
+pcb/rev_k/board_bodies.stl

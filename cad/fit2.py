@@ -49,7 +49,7 @@ CM = {c["id"]: to_man(comp_mesh(c)) for c in C}
 hits = []
 for (x, y) in SNAPS:
     p, t, n = S.frame_at(x, y, WALL)
-    arm = S.s_local_box(p, t, -3.0, 3.0, 1.55, 2.6, Z_SPLIT - LAP_H - 0.3, -11.4)   # swept volume of a 1.05 mm flex
+    arm = S.s_local_box(p, t, -3.0, 3.0, 1.55, 2.6, Z_SPLIT - LAP_H - 0.3, Z_SPLIT + 5.35)   # swept volume of a 1.05 mm flex
     vs, fs = arm.tessellate(0.05, 0.3)
     am = to_man(trimesh.Trimesh([(v.x, v.y, v.z) for v in vs], fs))
     for cid, cm in CM.items():

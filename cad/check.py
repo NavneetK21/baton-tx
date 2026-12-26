@@ -57,17 +57,18 @@ def ivol(a, b, key=None):
 def main():
     global shells, parts, M, comps, CM
     shells = {k: trimesh.load(f"{OUT}/{k}.stl") for k in ("front_shell", "back_shell")}
-    parts = {k: trimesh.load(f"{OUT}/asm_{k}.stl") for k in ("battery_door", "key_cap", "trim_cap", "led_pipe", "lens", "button_cap", "bezel_ring", "power_cap", "antenna_paddle")}
+    parts = {k: trimesh.load(f"{OUT}/asm_{k}.stl") for k in ("battery_door", "key_cap", "trim_cap", "led_pipe", "lens", "button_cap", "bezel_ring", "power_cap", "antenna_paddle", "pot_knob", "button_lid")}
     M = {k: to_man(v) for k, v in {**shells, **parts}.items()}
     comps = {c["id"]: comp_mesh(c) for c in C}
     CM = {k: to_man(v) for k, v in comps.items()}
 
     # expected contacts / pass-throughs (not reported)
     skip_shell = {"PSL", "PSR", "TLs", "TRs", "SEk", "SFk", "SDk"}   # shafts, toggle bushings, roller rim pass through openings
-    pair_ok = [("PCB", "SD"), ("PCB", "PFL"), ("PCB", "PFR"), ("PFL", "PSL"), ("PFR", "PSR"), ("PWRt", "PWRa"), ("JACK", "JACKb"), ("USBT", "PCB"), ("TL", "TLs"), ("TR", "TRs")]
+    pair_ok = [("PCB", "SD"), ("PCB", "PFL"), ("PCB", "PFR"), ("PFL", "PSL"), ("PFR", "PSR"), ("PWRt", "PWRa"), ("JACK", "JACKb"), ("USBT", "PCB"), ("TL", "TLs"), ("TR", "TRs"),
+               ("GL", "GLe"), ("GR", "GRe"), ("BT1", "B1"), ("BT1", "B2"), ("JACKb", "PCB"), ("USBB", "PCB"), ("JACK", "PCB"), ("SD", "SDk")]
     pair_ok += [(nm, nm + sfx) for nm, *_ in TOP_CTRL for sfx in ("k", "p")]
     pair_ok = {tuple(sorted(p)) for p in pair_ok}
-    expect_part = {("TLs", "trim_cap"), ("TRs", "trim_cap")}          # the thumb caps sit on the sticks
+    expect_part = {("TLs", "trim_cap"), ("TRs", "trim_cap"), ("PSL", "pot_knob"), ("PSR", "pot_knob")}          # the thumb caps sit on the sticks
     report = dict(component_vs_shell=[], component_vs_component=[], part_vs_shell=[], part_vs_component=[], clearance=[])
     for cid, cm in CM.items():
         for sk, sm in M.items():

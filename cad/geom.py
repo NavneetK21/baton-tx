@@ -57,20 +57,47 @@ def _side():
 SIDE_MM = _side()
 TOP_PX = 152.0
 WALL = 2.0
-FRONT_Z, BACK_Z = 0.0, -34.5            # rev J: 2 x 18650 bay in the back shell, behind the board
+# J4 (rev K board): display on the 8.5 mm female socket J4 -> glass ~14.6 above the board, so the board front sits at
+# -16.8; the BLM holder's cells reach 20.4 below the board back (-38.8) -> back floor inside at -39.3, back face -41.3.
+# Split 8.1 mm below the board back, on the toggle axis: board and every port sit in the front shell (ports open down to the split).
+FRONT_Z, BACK_Z = 0.0, -41.3
 FRONT_IN, BACK_IN = FRONT_Z - WALL, BACK_Z + WALL
-Z_SPLIT = -16.75
+Z_SPLIT = -26.5                         # J4: on the SE/SF toggle axis (body top 1.5 under the board back): each shell holds half of its bushing hole
 DRAFT = math.tan(math.radians(1.0))
-N_PTS = 256
-EDGE_R = 5.0                            # back edge round on the centre strip (18650 bay); J2 used it for the front too
+N_PTS = 192                             # J4: 256 -> 192 (memory)
+EDGE_R = 4.5                            # back edge round on the centre strip (J4 4.5: the cell door reaches the bottom edge)
 FRONT_R = 6.0                           # J3: rounded edge where the flat front meets the side wall
 BARREL = 1.0                            # J3: the side walls tuck in toward the back (back half only), max at the back face
-EDGE_RB = 11.0                          # J3: palm round where the side meets the flat back on the grip lobes (R11: gimbal clearance under the eased back)
-SPINE_W = 48.0                          # centre strip (|x| <= 24) keeps the R5 back edge: antenna hinge, battery door, ports
+LOBE_RISE = 6.0                         # J5: the grips stop 6 mm short of the centre section: 35.3 mm thick in the hand, not 41.3
+LOBE_Z = BACK_Z + LOBE_RISE             # back face of the grips; the cells, door and antenna stay in the centre hump
+LOBE_IN = LOBE_Z + WALL
+EDGE_RB = 7.0                           # J5: R7 (was 11), so the round ends below the split;                         # J3: palm round where the side meets the flat back on the grip lobes (R11: gimbal clearance under the eased back)
+SPINE_W = 92.0                          # J4: centre strip (|x| <= 46) keeps the small back round: the cell door (x -31.5..37) needs a flat
+                                        # back and the SE/SF toggle bodies (|x| <= 45, down to z -33) must stay off the R11 palm round
 
 
 def px2mm(x, y):
     return ((x - 482.5) / PX, -(y - TOP_PX) / PX)
+
+
+# J4 (rev K board, 148.0 x 106.1 mm, gimbals at x +/-53.5 with 48 x 41 ears): the traced outline is
+#  - stretched STRETCH mm in y below STRETCH_Y (the bottom of the gimbal cut-outs), smooth over +/-STRETCH_RAMP, so the
+#    board's lower body (now 2 x 2.5 mm taller) keeps ~1.5 mm to the wall and the bottom ports sit 0.3-0.9 mm off it;
+#  - widened at the sides (WIDEN knots: y, mm), fading in from |x| 56 to 70, so the gimbal ears (x 77.5 at y -20..-61)
+#    keep 0.5 mm to the inner wall at their flange height. Top centre (y 0) and the face layout are unchanged.
+STRETCH, STRETCH_Y, STRETCH_RAMP = 7.0, -59.5, 4.0
+WIDEN = [(5.0, 0.0), (-4.0, 0.6), (-12.0, 2.2), (-18.0, 2.9), (-26.0, 2.4), (-40.0, 1.1), (-52.0, 0.8), (-60.0, 0.6), (-70.0, 0.0), (-120.0, 0.0)]
+
+
+def _revl(p):
+    from scipy.interpolate import PchipInterpolator
+    x, y = p
+    t = min(1.0, max(0.0, (STRETCH_Y + STRETCH_RAMP - y) / (2 * STRETCH_RAMP)))
+    dy = STRETCH * t * t * (3 - 2 * t)
+    ky, kw = zip(*reversed(WIDEN))
+    w = float(PchipInterpolator(ky, kw)(y))
+    u = min(1.0, max(0.0, (abs(x) - 56.0) / 14.0))
+    return (x + math.copysign(w * u * u * (3 - 2 * u), x), y - dy)
 
 
 def _outline():
@@ -78,6 +105,7 @@ def _outline():
     right = list(TOP_MM)
     right += SIDE_MM
     right += [(x, y) for x, y in BOTTOM_MM if x > 0.05] + [(0.0, BOTTOM_MM[-1][1])]
+    right = [_revl(p) for p in right]
     left = [(-x, y) for x, y in reversed(right[1:-1])]
     return sg.Polygon(right + left).buffer(0)
 
@@ -174,22 +202,19 @@ def inner_side_x(y, d=WALL, side=1):
 CROWN_DRAFT = DRAFT
 
 
-def _face_d(z):
-    return min(FRONT_Z - z, z - BACK_Z)
-
-
 def _barrel(z):
-    """J3 back-half tuck: 0 at the parting line, BARREL at the back face (quadratic, so the wall blends into the split)"""
+    """J3 back-half tuck: 0 at the parting line, BARREL at the back of the grips"""
     if z >= Z_SPLIT:
         return 0.0
-    return BARREL * ((Z_SPLIT - z) / (Z_SPLIT - BACK_Z)) ** 2
+    return BARREL * min(1.0, (Z_SPLIT - z) / (Z_SPLIT - LOBE_Z)) ** 2
 
 
-def crown(z, rb=EDGE_RB):
-    """outer-skin inset at height z: FRONT_R round at the front edge, rb round at the back edge (rb = EDGE_RB on the grip
-    lobes, EDGE_R on the centre strip), the 1 deg draft both ways from the split and the back-half barrel tuck"""
+def crown(z, rb=EDGE_RB, back=None):
+    """outer-skin inset at height z: FRONT_R round at the front edge, rb round at the back edge, 1 deg draft both ways from
+    the split and the back-half barrel tuck. back = the back face it rounds to (the grips' LOBE_Z, or BACK_Z for the hump)"""
+    back = LOBE_Z if back is None else back
     c = CROWN_DRAFT * abs(z - Z_SPLIT) + _barrel(z)
-    df, db = max(0.0, FRONT_Z - z), max(0.0, z - BACK_Z)
+    df, db = max(0.0, FRONT_Z - z), max(0.0, z - back)
     if df < FRONT_R:
         c += FRONT_R - math.sqrt(max(0.0, FRONT_R ** 2 - (FRONT_R - df) ** 2))
     elif db < rb:
@@ -197,9 +222,10 @@ def crown(z, rb=EDGE_RB):
     return c
 
 
-def inner_inset(z, rb=EDGE_RB):
+def inner_inset(z, rb=EDGE_RB, back=None):
+    back = LOBE_Z if back is None else back
     c = CROWN_DRAFT * abs(z - Z_SPLIT) + _barrel(z)
-    df, db = FRONT_Z - z, z - BACK_Z
+    df, db = FRONT_Z - z, z - back
     if df < FRONT_R:
         c += FRONT_R - math.sqrt(max(0.0, (FRONT_R - WALL) ** 2 - (FRONT_R - df) ** 2))
     elif db < rb:
@@ -209,55 +235,62 @@ def inner_inset(z, rb=EDGE_RB):
     return c
 
 
-# ---- rev J2 body sections: R13 palm round on the grip lobes, R5 on the centre strip (|x| <= SPINE_W/2) of the back.
-# Each z-section is the R13 offset plus the R5 offset inside the strip; inner sections use a strip narrower by WALL so a
-# 2 mm end wall closes the step. Points are resampled with fixed counts between anchors at the strip edges, so every
-# section has the same point correspondence and the ruled loft stays clean.
-def body_section(z, inner=False):
-    if inner:
-        d13, d5, h = inner_inset(z, EDGE_RB), inner_inset(z, EDGE_R), SPINE_W / 2 - WALL
-    else:
-        d13, d5, h = crown(z, EDGE_RB), crown(z, EDGE_R), SPINE_W / 2
-    P = off(d13)
-    if d5 < d13 - 0.5:                      # no hair-thin step faces near the top of the round
-        P = P.union(off(d5).intersection(sg.box(-h, -300.0, h, 100.0))).buffer(0)
-        if P.geom_type != "Polygon":
-            P = max(P.geoms, key=lambda g: g.area)
-    return P, h
+# ---- J5 body = grips (one loft, back at LOBE_Z) + centre hump (cells, door, antenna; back at BACK_Z). The hump's flanks are
+# finger rests: a rounded edge, a slope, then a concave flare that runs out into the grips. HUMP = (z above BACK_Z, half width)
+HUMP = [(0.0, 41.6), (0.35, 43.0), (1.0, 44.1), (2.0, 45.0), (3.0, 46.0), (4.0, 47.6), (5.0, 50.4), (5.6, 53.4), (6.2, 57.5), (7.2, 60.0), (14.0, 62.0)]
+HUMP_TOP = 13.5                         # the hump's loft ends this far above BACK_Z, inside the grips' loft
 
 
-def resample_anchored(poly, h, n=N_PTS, n_top=12, n_bot=24):
-    ring = poly.exterior
-    coords = np.array(ring.coords)[:-1]
-    if not sg.LinearRing(coords).is_ccw:
-        coords = coords[::-1]
-    top = coords[:, 1] > coords[:, 1].mean()
-    i0 = int(np.argmin(np.where(top, np.abs(coords[:, 0]), 1e9)))
-    coords = np.vstack([coords[i0:], coords[:i0], coords[i0:i0 + 1]])
-    ls = sg.LineString(coords)
-    L = ls.length
-    def anchor(x, upper):
-        hit = ls.intersection(sg.LineString([(x, 200.0), (x, -300.0)]))
-        pts = [g for g in getattr(hit, "geoms", [hit]) if g.geom_type == "Point"]
-        p_ = max(pts, key=lambda g: g.y) if upper else min(pts, key=lambda g: g.y)
-        return ls.project(p_)
-    xa = h - 0.05
-    s_tl, s_bl, s_br, s_tr = anchor(-xa, True), anchor(-xa, False), anchor(xa, False), anchor(xa, True)
-    n_side = (n - 2 * n_top - n_bot) // 2
-    spans = [(0.0, s_tl, n_top), (s_tl, s_bl, n_side), (s_bl, s_br, n_bot), (s_br, s_tr, n_side), (s_tr, L, n - 2 * n_top - n_bot - n_side + n_top)]
+def _hump_profile():
+    pts = [(h, z) for z, h in HUMP]
+    return sg.Polygon(pts + [(62.0, 40.0), (-62.0, 40.0)] + [(-h, z) for h, z in reversed(pts)])
+
+
+_HP = _hump_profile()
+_HPI = _HP.buffer(-WALL, join_style=1, resolution=24)
+
+
+def hump_half(z, inner=False):
+    P = _HPI if inner else _HP
+    return P.intersection(sg.LineString([(0.0, z - BACK_Z), (200.0, z - BACK_Z)])).bounds[2]
+
+
+def hump_ring(z, inner=False, extra=0.0):
+    """points of the hump's section at z: the outline offset, cut at the flank, corners rounded; same point order and count at
+    every z (anchored where the flanks meet the corner rounds)"""
+    f = inner_inset if inner else crown
+    lo = LOBE_IN if inner else LOBE_Z
+    u = min(1.0, max(0.0, (z - (LOBE_Z + 5.4)) / 2.0))
+    sink = 0.9 * u * u + extra          # sinks inside the grips' skin before the two would run together
+    d5, dg = f(z, EDGE_R, BACK_Z) + sink, f(max(z, lo), EDGE_RB) + sink + 0.05
+    h = hump_half(z, inner) - extra
+    A, B = off(d5), off(max(d5, dg))
+    xs = np.linspace(-h, h, 121)
+
+    def edge(P_, x, up):
+        q = P_.exterior.intersection(sg.LineString([(x, 20.0), (x, -140.0)]))
+        ys = [k.y for k in getattr(q, "geoms", [q])]
+        return max(ys) if up else min(ys)
+
+    def yy(x, up):                      # J5: along the top and bottom edges the hump's round melts into the grips' round
+        t = min(1.0, max(0.0, (abs(x) - 38.0) / 18.0)); t = t * t * (3 - 2 * t)
+        return edge(A, x, up) * (1 - t) + edge(B, x, up) * t
+    P = sg.Polygon([(x, yy(x, True)) for x in xs] + [(x, yy(x, False)) for x in xs[::-1]]).buffer(-4.0).buffer(4.0, resolution=10)
+    ring = P.exterior
+    c = np.array(ring.coords)[:-1]
+    if not ring.is_ccw:
+        c = c[::-1]
+    i0 = int(np.argmin(np.where(c[:, 1] > c[:, 1].mean(), np.abs(c[:, 0]), 1e9)))
+    c = np.vstack([c[i0:], c[:i0], c[i0:i0 + 1]])
+    ls = sg.LineString(c)
+    xm = c[:, 0].max() - 0.02
+    r_ = c[c[:, 0] >= xm]; l_ = c[c[:, 0] <= -xm]
+    s = [ls.project(sg.Point(*q)) for q in (l_[np.argmax(l_[:, 1])], l_[np.argmin(l_[:, 1])], r_[np.argmin(r_[:, 1])], r_[np.argmax(r_[:, 1])])]
     out = []
-    for a, b, k in spans:
+    for a, b, k in ((0.0, s[0], 28), (s[0], s[1], 6), (s[1], s[2], 56), (s[2], s[3], 6), (s[3], ls.length, 28)):
         out += [ls.interpolate(a + (b - a) * j / k).coords[0] for j in range(k)]
     return out
 
 
-# rev J3 back shape (sleek, after the concept top view): the centre strip (|x| <= SPINE_W/2, the 18650 bay) stays flat at
-# BACK_Z; the grip lobes ease forward by BACK_CURVE["rise"] toward the sides (smooth, deepest at the centre), so the top and
-# bottom views show one convex back line. No palm swell (it made the top silhouette lumpy); grip comes from the side panels.
-BACK_CURVE = dict(x0=24.0, x1=72.0, rise=1.5)
-PALM_SWELL = dict(depth=0.0, x_in=20.0, x_full=34.0, y_start=-46.0, y_full=-70.0)
-# antenna block (concept top view): a trapezoid on the back at the top centre, w_base wide at the back face tapering to
-# w_top at its back, down to z; lower edge at y_low; plan corners r. It is the deepest point of the case.
-ANT_BLOCK = dict(w=70.0, w_top=52.0, y_low=-20.0, z=-40.0, r=6.0)
 # raised gimbal bezel rings (concept top view): separate clip-in rings (accent colour), so the face still prints flat.
 BEZEL_RAISE = 2.0

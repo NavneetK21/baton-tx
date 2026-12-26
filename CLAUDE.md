@@ -349,3 +349,40 @@ Parts were appended at the END of gen.py (Q4, R57, R58, TP12-TP14; refs unchange
 - 25 Dec 2026: two GND vias moved off the plated USB-C shell slots (drills overlapped; DRC skips same-net hole pairs):
   J3 (125.575, 70.807) -> (125.575, 71.25), J1 (179.65, 157.069) -> (179.65, 158.15). `audit/prefab_check.py` section 5 now checks
   every via drill against all via/pad holes (slots as capsules, >= 0.25 mm).
+
+## Case J4 for the rev K board (23 Dec 2026): built and checked, NOT printed yet
+
+Plan + as-built decisions + check results: `docs/case_J4_plan.md`. The board is the master now:
+`python3 pcb/rev_k_mech.py` -> `pcb/rev_k/board_mech.json` (outline, holes, footprints, STEP body boxes) + `board_bodies.stl`;
+`cad/layout.py` reads every board-mounted position from it. Pipeline: `cd cad && python3 build.py && python3 check.py &&
+python3 fit2.py && python3 check_board.py` (real-board check against all STEP bodies), renders `python3 render/render_j5.py all`
+(needs `pip install bpy`). Build peaks ~3.5 GB (N_PTS 192, fewer loft sections: 256 points ran out of 8 GB).
+- Z: face 0, board front -16.8 (display on the H8.5 socket), split -26.5 (toggle axis), back -41.3. Case 161.8 x 113.7 x 41.3.
+- Outline: traced J3 shape stretched 7 mm below y -59.5, sides widened up to 2.9 mm for the gimbal ears (`geom.WIDEN`).
+- Moved vs J3d: SE/SF toggles +/-30 -> +/-41 (clash with the H1/H2 back bosses), SB/SC -> +/-56.5, top snaps -> +/-12,
+  speaker flat on the back floor (left lobe, back grille), cell door in the back, pot knobs (new part).
+- J4b (owner): antenna hinge INSIDE the back shell, paddle folds flush into a T recess (no block on the back); 9 slanted grip
+  slots per side over both shells; full-depth plug pockets at every port (USB-C 13.2 x 7.2 r2) -- `check_board.py` seats
+  real-size plugs in each port.
+- J4c (owner): top controls on one line (the split) and equally spaced per side (SB/SC +/-54.3, 13.41 mm arc to SA/SD and
+  SE/SF); round toggle holes + nut seats.
+- The rev J pcb scripts (`pcb/rev_j_*.py`, `pcb/build_board_rev_j.py`) import `cad/layout.py` and no longer match it: do not run them.
+- Open: gimbal body/depth, display module thickness, RK09K shaft, speaker size, FPC antenna spot are ASSUMED (see the plan).
+
+## Case J5 (25 Dec 2026): reshaped on the same rev K board; supersedes J4 where they differ. NOT printed yet
+
+- Body (`geom.HUMP`, `LOBE_RISE`): centre section 41.3 mm deep only over the cells/antenna, grips 35.3 mm; R7 grip edge; no ledges.
+- One smoked 1 mm panel (`layout.PANEL`) carries display window, LEDs (behind it) and power-key hole. Trim caps d12 cover their holes.
+- `shells.PORT_TONGUES` False = closed port windows (print, no seams); True = slots + tongues for a mould without side cores.
+- **Assembly fixes (J4 could not be put together):** the push-switch cages and toggle bosses moved from the front shell to the back
+  shell (they blocked the board); 3 printed switch covers (`button_lid`, one M2x6 self-tapper each); the SD wheel slot opens to the split
+  with a back-shell tongue; chute for J3's corner; UP/ENTER/DOWN flanges 0.6 (overlapped 0.8); LED tubes tied together (were loose);
+  finger scoop closed (it broke through).
+- Clips by hand calc: door latch is now a 34 mm in-plane beam (~1.5 % strain, was ~49 %); shell snaps ~1.3 % (was ~5.6 %).
+- Grip ribs under the gimbals. Voxel FE (0.5 mm, PETG E 1.7 GPa, allowable 28 MPa): 60 N on one grip -> 0.87 mm, 14.8 MPa (x1.9).
+- Case screws: upper two M2x25, lower two M2x20. Speaker at (-61, -82).
+- New check: `cad/check_assembly.py` (board, display, keys, toggles moved along their real way in). Run it after every build.
+- `cad/export_3d.py OUTDIR` exports the parts for the interactive 3D build.
+- 26 Dec 2026: board re-extracted after the independent-review fixes (P4 moved, Q4/R57/R58/TP12-TP14 added; outline, holes and
+  case-fixed parts unchanged), case rebuilt: all checks clear. `pcb/rev_k/board_bodies.stl` is git-ignored: run
+  `python3 pcb/rev_k_mech.py` once before `check_board.py`.
